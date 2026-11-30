@@ -681,6 +681,9 @@ a.c-line:hover{background:rgba(255,255,255,.11)}
 .hm-l .ico{width:18px;height:18px;color:var(--amber);flex:none}
 .hm-l .fwd{color:var(--navy-muted);width:16px;height:16px}
 @media (max-width:900px){.hero-art.hm{gap:10px;margin-top:14px;max-width:none}.hm-l{font-size:.84rem;padding:9px 10px;gap:6px}.hm-l .fwd{display:none}}
+
+.hm-im.photo{padding:0}
+.hero-art.hm .hm-im.photo img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -742,7 +745,7 @@ function sheetProducts(rows) {
     return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') } };
   }).filter(Boolean);
 }
-var SMAP = { 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo' };
+var SMAP = { 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo', 'صورة خلفية الواجهة': 'heroBg', 'صورة مربع الإضاءة': 'hLight', 'صورة مربع الكهرباء': 'hPower', 'صورة مربع التأسيس': 'hRough', 'صورة مربع التيار الخفيف': 'hLow' };
 function sheetSettings(rows) { var o = {}; rows.slice(1).forEach(function (r) { var k = SMAP[String(r[0] || '').trim()]; if (k) o[k] = String(r[1] || '').trim(); }); return o; }
 function gviz(name) { return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.sheetId) + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(name); }
 function hIdx(rows, map) { var idx = {}; (rows[0] || []).forEach(function (h, i) { var k = map[String(h).trim()]; if (k) idx[k] = i; }); return idx; }
@@ -1065,15 +1068,15 @@ function footer() {
 /* ---------- views ---------- */
 var HEXP = 'M94 50L72 88.1H28L6 50L28 11.9H72Z';
 function heroMosaic() {
-  var tiles = [['light', 'chandelier'], ['power', 'db'], ['rough', 'svc-wiring'], ['low', 'turret']];
-  return '<div class="hero-art hm">' + tiles.map(function (x) { var d = deptOf(x[0]); if (!d) return ''; return '<a class="hm-t" href="#d-' + x[0] + '"><span class="hm-im"><img src="' + esc(img('lib:' + x[1])) + '" alt=""></span><span class="hm-l">' + ic(d.icon || 'package') + '<span>' + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</span></a>'; }).join('') + '</div>';
+  var tiles = [['light', 'chandelier', 'hLight'], ['power', 'db', 'hPower'], ['rough', 'svc-wiring', 'hRough'], ['low', 'turret', 'hLow']];
+  return '<div class="hero-art hm">' + tiles.map(function (x) { var d = deptOf(x[0]); if (!d) return ''; var src = img(SET[x[2]]) || img('lib:' + x[1]); return '<a class="hm-t" href="#d-' + x[0] + '"><span class="hm-im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt=""></span><span class="hm-l">' + ic(d.icon || 'package') + '<span>' + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</span></a>'; }).join('') + '</div>';
 }
 function heroLogo() {
   var mk = LOGO !== LOGO0 ? LOGO.replace('class="logo-img"', 'class="logo-img hl-mk"') : '<svg class="lg hl-mk" viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#lg-m)"><path class="lg-b" d="' + HEXP + '"/><path class="lg-t" clip-path="url(#lg-c)" d="' + HEXP + '"/></g></svg>';
   return '<h1 class="hl"><span class="hl-in" dir="ltr"><span class="hl-en">' + mk + '<span class="hl-w"><b>SOLVITA</b><small>ENGINEERING</small></span></span><span class="hl-sep" aria-hidden="true"></span><span class="hl-ar" dir="rtl" lang="ar"><b>سولفيتا</b><small>الهندسية</small></span></span></h1>';
 }
 function projList() { return CAT.projects || []; }
-function isPhoto(src) { return /^https?:/.test(src); }
+function isPhoto(src) { return /^https?:|\.jpe?g$/i.test(src); }
 function svcPrice(s) { return s.price ? '<span class="price">' + fmt(s.price) + '</span><span class="cur">' + t('egp') + (L(s.unit) ? ' / ' + esc(L(s.unit)) : '') + '</span>' : '<span class="ask">' + t('afterSurvey') + '</span>'; }
 function svcCard(s) {
   var src = img(s.img), msg = (LANG === 'ar' ? 'أريد معاينة وعرض سعر لـ: ' : 'I would like a survey and quote for: ') + L(s.name);
@@ -1105,7 +1108,7 @@ function openProject(i) {
 function vHome() {
   var feat = CAT.products.filter(function (p) { return p.featured; }).slice(0, 8);
   if (feat.length < 4) feat = CAT.products.slice(0, 8);
-  return '<section class="hero"><div class="wrap"><div class="hero-card">' + heroLogo() + '<div class="hero-txt"><span class="tagline">' + ic('badge-check') + t('heroTag') + '</span><p class="lead">' + t('heroP') + '</p>' +
+  return '<section class="hero"><div class="wrap"><div class="hero-card"' + (img(SET.heroBg) ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.80)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : '') + '>' + heroLogo() + '<div class="hero-txt"><span class="tagline">' + ic('badge-check') + t('heroTag') + '</span><p class="lead">' + t('heroP') + '</p>' +
     '<div class="btns"><a class="btn amber" href="#shop">' + ic('shopping-bag') + t('shopNow') + '</a><a class="btn glass" href="#contact">' + ic('clipboard-list') + t('reqInstall') + '</a></div>' +
     '<div class="hero-feats"><span>' + ic('tag') + t('f1') + '</span><span>' + ic('message-circle') + t('f2') + '</span><span>' + ic('wrench') + t('f3') + '</span></div></div>' +
     heroMosaic() + '</div></div></section>' +

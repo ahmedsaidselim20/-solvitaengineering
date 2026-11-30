@@ -1,0 +1,9 @@
+موقع سولفيتا الهندسية - خطوات الرفع على فيرسل (تنفع من الموبايل)
+
+١) فك الضغط عن الملف (على الآيفون: افتح الملف من تطبيق Files واضغط عليه مرة).
+٢) ادخل github.com، واضغط New repository، وسمّيه solvita، واضغط Create repository.
+٣) اضغط «uploading an existing file»، واختار كل الملفات اللي في الفولدر مرة واحدة، واضغط Commit changes.
+٤) ادخل vercel.com، واختار Add New ثم Project، واختار solvita، وخلي Framework Preset على Other، واضغط Deploy.
+٥) الرابط هيبقى زي solvita.vercel.app.
+
+الأسعار والصور بتتعدل من شيت جوجل المربوط بالموقع، والتعديل بيظهر لوحده.

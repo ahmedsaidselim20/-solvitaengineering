@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "سولفيتا الهندسية",
+  "short_name": "سولفيتا",
+  "description": "سولفيتا الهندسية: توريد وتركيب كاميرات المراقبة والمنزل الذكي وأنظمة الإنذار والحريق والتحكم في الدخول والصوتيات، وبيع الكابلات والأسلاك ومواد التأسيس وأعمال الكهرباء للبنوك والمباني الإدارية والسكنية والمواقع في مصر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#0A2348",
+  "categories": [
+    "shopping",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

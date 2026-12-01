@@ -2,12 +2,17 @@
   "id": "./",
   "name": "سولفيتا الهندسية",
   "short_name": "سولفيتا",
-  "description": "سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التركيب. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. اطلب على واتساب وادفع بإنستاباي.",
+  "description": "متجر سولفيتا الهندسية: كهرباء وإضاءة وتيار خفيف وتأسيس، توريد وتركيب. اطلب على واتساب وادفع بإنستاباي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
   "background_color": "#F4F6F9",
   "theme_color": "#0A2348",
   "categories": [
@@ -30,6 +35,74 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المتجر",
+      "short_name": "المتجر",
+      "url": "./#shop",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "المصنعيات والتركيب",
+      "short_name": "المصنعيات",
+      "url": "./#labor",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "حسابي",
+      "short_name": "حسابي",
+      "url": "./#account",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "shot-m-home.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "سولفيتا الهندسية"
+    },
+    {
+      "src": "shot-m-labor.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "سولفيتا الهندسية"
+    },
+    {
+      "src": "shot-m-shop.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "سولفيتا الهندسية"
+    },
+    {
+      "src": "shot-w-home.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "سولفيتا الهندسية"
     }
   ]
 }

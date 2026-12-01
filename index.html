@@ -1633,9 +1633,9 @@ function drawCus() {
   var q = CUS.q.toLowerCase(), list = CUS.list.filter(function (x) { return !q || [x.name, x.email, x.phone, x.address].join(' ').toLowerCase().indexOf(q) >= 0; });
   var st = $('cusStats'); if (st) st.textContent = CUS.list.length + ' ' + t('cusN');
   box.innerHTML = list.length ? '<div class="cus-list">' + list.map(function (x) {
-    var ph = String(x.phone || '').trim(), wa = ph ? 'https://wa.me/' + normPhone(ph) : '';
+    var ph = String(x.phone || '').trim(), np = normPhone(ph), wa = np ? 'https://wa.me/20' + np.slice(1) : '';
     return '<div class="cus"><div class="cus-h"><span class="av">' + esc((x.name || x.email || '?').trim().charAt(0).toUpperCase()) + '</span><div><b>' + esc(x.name || '—') + '</b><small>' + esc(x.email || '') + '</small></div><span class="cus-d">' + esc(cusDate(x.createdAt)) + '</span></div>' +
-      '<div class="cus-i">' + (ph ? '<a href="tel:' + esc(ph) + '" dir="ltr">' + esc(ph) + '</a><a href="' + esc(wa) + '" target="_blank" rel="noopener">' + t('wa') + '</a>' : '') + (x.address ? '<span>' + esc(x.address) + '</span>' : '') + '</div>' +
+      '<div class="cus-i">' + (ph ? '<a href="tel:' + esc(np || ph) + '" dir="ltr">' + esc(np || ph) + '</a>' + (wa ? '<a href="' + esc(wa) + '" target="_blank" rel="noopener">' + t('wa') + '</a>' : '') : '') + (x.address ? '<span>' + esc(x.address) + '</span>' : '') + '</div>' +
       '<div><button class="btn line sm" type="button" data-cusord="' + esc(x.uid) + '">' + ic('receipt-text') + t('cusOrders') + '</button></div><div class="cus-o" id="co-' + esc(x.uid) + '"></div></div>';
   }).join('') + '</div>' : '<div class="empty">' + ic('users') + '<h3>' + t(CUS.list.length ? 'noRes' : 'cusNone') + '</h3></div>';
 }

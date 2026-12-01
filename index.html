@@ -1601,6 +1601,7 @@ function submitAuth(form) {
 function googleSignIn() {
   if (!FB.auth) return;
   var p = new firebase.auth.GoogleAuthProvider();
+  try { p.setCustomParameters({ prompt: 'select_account' }); } catch (e) {}
   FB.auth.signInWithPopup(p).then(function (cred) { closeLayer(); toast(t('welcome') + ' ' + ((cred.user && cred.user.displayName) || '')); }, function (e) {
     if (e && /popup-blocked|operation-not-supported/.test(e.code || '')) return FB.auth.signInWithRedirect(p);
     var m = authErr(e); if (m) aErr(m);

@@ -839,6 +839,21 @@ html{-webkit-tap-highlight-color:transparent}
 .inst.on{transform:none}
 .inst-app-n{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
 @media (min-width:761px){.inst{top:16px;bottom:auto}}
+
+/* header install pill */
+.inst-h .lbs{display:none}
+@media (max-width:760px){
+  .inst-h{width:auto;min-width:0;height:32px;padding:0 10px 0 9px;gap:5px;border-radius:999px;font-size:.78rem;box-shadow:0 6px 14px -8px rgba(244,165,28,.9)}
+  .inst-h .lb{display:none}.inst-h .lbs{display:inline}
+  .inst-h .ico{width:15px;height:15px}
+  .inst-h .idot{width:10px;height:10px;top:-3px;inset-inline-end:-3px}
+}
+@media (max-width:374px){.inst-h{width:auto;min-width:0;height:30px;padding:0 8px;font-size:.74rem}}
+/* "view all": a small soft pill instead of big text */
+.sh .more,.dept-h .more{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:.78rem;font-weight:700;line-height:1.2;white-space:nowrap;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);transition:background .18s,color .18s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.sh .more .ico,.dept-h .more .ico{display:inline-block;width:14px;height:14px;color:currentColor}
+.sh .more:hover,.dept-h .more:hover{background:var(--primary);color:var(--on-primary)}
+.sh .more:active,.dept-h .more:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -971,9 +986,14 @@ function loadSheet() {
     var st = res[1] ? sheetSettings(rows(1)) : {}, v2 = num(st.ver) >= 2, d = { settings: st };
     if (!v2 && !Object.keys(st).length) return;
     if (v2) { var cs = sheetCats(rows(2)); if (cs.length) d.cats = cs; d.services = sheetServices(rows(3)); d.projects = sheetProjects(rows(4)); d.texts = sheetTexts(rows(5)); }
+    var ps = v2 ? sheetProducts(rows(0)) : [];
+    var js = JSON.stringify(ps.length ? Object.assign({}, d, { products: ps }) : d), old = ''; try { old = localStorage.getItem('solvita-sheet2') || ''; } catch (e) {}
+    if (SHEET_DONE && js === old) return;
+    if (SHEET_DONE && appBusy()) return;
+    SHEET_DONE = true;
     applySheet(d);
-    if (v2) { var ps = sheetProducts(rows(0)); if (ps.length) { d.products = ps; CAT.products = ps; } }
-    try { localStorage.setItem('solvita-sheet2', JSON.stringify(d)); } catch (e) {}
+    if (ps.length) { d.products = ps; CAT.products = ps; }
+    try { localStorage.setItem('solvita-sheet2', js); } catch (e) {}
     var open = !!$('cartPanel'); shell(); CUR = ''; route({ keep: true, quiet: true }); if (open) openCart();
   });
 }
@@ -1209,7 +1229,7 @@ function shell() {
     '<header class="hdr"><div class="wrap hdr-row"><a class="logo" href="#home" aria-label="' + esc(t('cardH')) + '">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a>' +
     '<label class="search"><span class="sr">' + t('search') + '</span>' + ic('search') + '<input id="q" type="search" autocomplete="off" placeholder="' + esc(t('search')) + '" value="' + esc(ST.q) + '"></label>' +
     '<div class="hdr-actions"><a class="btn line hdr-survey" href="#contact">' + ic('clipboard-list') + t('survey') + '</a>' + (ADMIN.on ? '<a class="icon-btn" href="#admin" aria-label="' + esc(t('admin')) + '" title="' + esc(t('admin')) + '">' + ic('settings') + '</a>' : '') +
-    '<button class="inst-h" type="button" data-install aria-label="' + esc(t('install')) + '" title="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="lb">' + t('install') + '</span><span class="idot"></span></button>' +
+    '<button class="inst-h" type="button" data-install aria-label="' + esc(t('install')) + '" title="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="lb">' + t('install') + '</span><span class="lbs">' + t('instGo') + '</span><span class="idot"></span></button>' +
     acctBtn() + '<button class="cart-btn" type="button" data-cart aria-label="' + esc(t('cart')) + '">' + ic('shopping-cart') + '<span class="lbl">' + t('cart') + '</span><span class="count" id="cartN">0</span></button></div></div></header>' +
     '<nav class="catnav" aria-label="' + esc(t('shopCats')) + '"><div class="wrap">' + nav + '</div></nav>' +
     '<main id="view"></main>' + footer() +
@@ -1442,6 +1462,34 @@ function route(o) {
   requestAnimationFrame(revealAll);
 }
 var PICK = '';
+/* ---------- live updates for the installed app ----------
+   Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
+   it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
+   sheet changes (prices, products, texts) are fetched again too. */
+var BUILD = 'mx48pfdm', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+function appBusy() {
+  var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+  return typing || !!($('layer') && $('layer').innerHTML);
+}
+function checkUpdate() {
+  if (!window.fetch || BUILD.indexOf('__') === 0 || (navigator.onLine === false)) return;
+  UPD.last = Date.now();
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.v || j.v === BUILD) return;
+    try { if (sessionStorage.getItem('solvita-upd-to') === j.v) return; sessionStorage.setItem('solvita-upd-to', j.v); } catch (e) { return; } // one automatic reload per new version, never a loop
+    var go = function () { if (appBusy()) { clearTimeout(UPD.wait); UPD.wait = setTimeout(go, 15000); return; } try { sessionStorage.setItem('solvita-upd', '1'); } catch (e) {} location.reload(); };
+    try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(function (g) { if (g) g.update(); }); } catch (e) {}
+    go();
+  }).catch(function () {});
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState !== 'visible') return;
+  if (Date.now() - UPD.last > 20000) checkUpdate();
+  if (Date.now() - UPD.sheet > 60000) { UPD.sheet = Date.now(); loadSheet(); }
+});
+setInterval(function () { if (document.visibilityState === 'visible') { checkUpdate(); if (Date.now() - UPD.sheet > 4 * 60000) { UPD.sheet = Date.now(); loadSheet(); } } }, 3 * 60000);
+setTimeout(checkUpdate, 5000);
+
 /* ---------- motion: header shadow on scroll, sections fade up into view ---------- */
 (function () {
   var hdr = null, tick = false;
@@ -1801,7 +1849,7 @@ Object.assign(T, {
   instA2: ['اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Choose <b>"Install app"</b> or <b>"Add to Home screen"</b>.'],
   instA3: ['اضغط <b>«تثبيت»</b>، والتطبيق هيظهر مع باقي تطبيقاتك.', 'Tap <b>"Install"</b>, and the app appears with your other apps.'],
   instIn: ['انت فاتح الموقع من جوه تطبيق تاني. افتحه في Safari أو Chrome الأول: اضغط <b>⋯</b> واختار <b>«فتح في المتصفح»</b>.', 'You opened this inside another app. Open it in Safari or Chrome first: tap <b>⋯</b> and choose <b>"Open in browser"</b>.'],
-  instDone: ['تم تثبيت التطبيق', 'App installed'], instApp: ['سولفيتا · الآن', 'Solvita · now']
+  instDone: ['تم تثبيت التطبيق', 'App installed'], updDone: ['تم تحديث التطبيق لآخر نسخة', 'Updated to the latest version'], instApp: ['سولفيتا · الآن', 'Solvita · now']
 });
 function instMobile() { var ua = navigator.userAgent || ''; return /android|iphone|ipad|ipod|mobile/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1); }
 function instInApp() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || ''); }
@@ -1961,6 +2009,7 @@ document.addEventListener('submit', function (ev) {
 });
 
 applySettings(); loadCached(); setupInstall(); shell(); route({ init: true, quiet: true }); loadSheet(); initAccounts();
+try { if (sessionStorage.getItem('solvita-upd')) { sessionStorage.removeItem('solvita-upd'); setTimeout(function () { toast(t('updDone')); }, 600); } } catch (e) {}
 
 /* admin features light up only for editors inside the Claude viewer */
 if (window.claude && typeof window.claude.use === 'function') {

@@ -821,6 +821,24 @@ html{-webkit-tap-highlight-color:transparent}
 #cartPanel.still .drawer,#cartPanel.still .scrim{animation:none}
 .ci .qty span{display:inline-block;text-align:center;font-variant-numeric:tabular-nums}
 .ci .qty span.bump{animation:bump .4s cubic-bezier(.3,1.6,.5,1)}
+
+/* header install button: always there until installed */
+.inst-h{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:0;background:var(--amber);color:var(--on-amber);font:700 .9rem var(--f-display);cursor:pointer;box-shadow:0 8px 18px -10px rgba(244,165,28,.9);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s}
+.inst-h[hidden]{display:none}
+.inst-h .ico{width:20px;height:20px;animation:dl 2.4s ease-in-out infinite}
+.inst-h:active{transform:scale(.94)}
+.inst-h:hover{filter:brightness(1.06)}
+.inst-h .idot{position:absolute;top:-4px;inset-inline-end:-4px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
+.inst-h .idot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #E5484D;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(2.2);opacity:0}}
+@keyframes dl{0%,60%,100%{transform:none}70%{transform:translateY(2px)}80%{transform:translateY(-1px)}}
+@media (max-width:374px){.hdr-row{gap:8px}.hdr-actions{gap:6px}.hdr-actions .icon-btn,.hdr-actions .acct,.inst-h{width:40px;min-width:40px;height:40px}.cart-btn{height:40px;padding:0 10px}.logo b{letter-spacing:.14em}}
+@media (max-width:760px){.inst-h{padding:0;width:44px}.inst-h .lb{display:none}.utility .langb[data-install]{display:none!important}}
+/* reminder card slides down from the top like a notification */
+.inst{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;transform:translateY(-140%);opacity:1;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-radius:20px;z-index:70;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
+.inst.on{transform:none}
+.inst-app-n{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+@media (min-width:761px){.inst{top:16px;bottom:auto}}
 </style>
 </head>
 <body>
@@ -983,7 +1001,7 @@ function setupInstall() {
   INSTALL.android = /android/i.test(ua);
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL.prompt = e; showInstall(); });
   if (INSTALL.ios) showInstall();
-  setTimeout(instBanner, /install/.test(location.search) ? 1200 : 3500);
+  INST_T = setTimeout(instBanner, /install/.test(location.search) ? 1200 : 4000);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 }
 function showInstall() { document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = false; }); }
@@ -1191,6 +1209,7 @@ function shell() {
     '<header class="hdr"><div class="wrap hdr-row"><a class="logo" href="#home" aria-label="' + esc(t('cardH')) + '">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a>' +
     '<label class="search"><span class="sr">' + t('search') + '</span>' + ic('search') + '<input id="q" type="search" autocomplete="off" placeholder="' + esc(t('search')) + '" value="' + esc(ST.q) + '"></label>' +
     '<div class="hdr-actions"><a class="btn line hdr-survey" href="#contact">' + ic('clipboard-list') + t('survey') + '</a>' + (ADMIN.on ? '<a class="icon-btn" href="#admin" aria-label="' + esc(t('admin')) + '" title="' + esc(t('admin')) + '">' + ic('settings') + '</a>' : '') +
+    '<button class="inst-h" type="button" data-install aria-label="' + esc(t('install')) + '" title="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="lb">' + t('install') + '</span><span class="idot"></span></button>' +
     acctBtn() + '<button class="cart-btn" type="button" data-cart aria-label="' + esc(t('cart')) + '">' + ic('shopping-cart') + '<span class="lbl">' + t('cart') + '</span><span class="count" id="cartN">0</span></button></div></div></header>' +
     '<nav class="catnav" aria-label="' + esc(t('shopCats')) + '"><div class="wrap">' + nav + '</div></nav>' +
     '<main id="view"></main>' + footer() +
@@ -1782,21 +1801,28 @@ Object.assign(T, {
   instA2: ['اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Choose <b>"Install app"</b> or <b>"Add to Home screen"</b>.'],
   instA3: ['اضغط <b>«تثبيت»</b>، والتطبيق هيظهر مع باقي تطبيقاتك.', 'Tap <b>"Install"</b>, and the app appears with your other apps.'],
   instIn: ['انت فاتح الموقع من جوه تطبيق تاني. افتحه في Safari أو Chrome الأول: اضغط <b>⋯</b> واختار <b>«فتح في المتصفح»</b>.', 'You opened this inside another app. Open it in Safari or Chrome first: tap <b>⋯</b> and choose <b>"Open in browser"</b>.'],
-  instDone: ['تم تثبيت التطبيق', 'App installed']
+  instDone: ['تم تثبيت التطبيق', 'App installed'], instApp: ['سولفيتا · الآن', 'Solvita · now']
 });
 function instMobile() { var ua = navigator.userAgent || ''; return /android|iphone|ipad|ipod|mobile/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1); }
 function instInApp() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || ''); }
-function instSeen() { try { var v = +localStorage.getItem('solvita-inst2') || 0; return Date.now() < v; } catch (e) { return false; } }
-function instMark(days) { try { localStorage.setItem('solvita-inst2', String(Date.now() + (days || 1) * 864e5)); } catch (e) {} }
-function instClose(mark) { var b = $('instBar'); if (b) { b.classList.remove('on'); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 260); } if (mark) instMark(); }
+var INST_EVERY = 3 * 60 * 1000, INST_T = null;
+function instLast() { try { return +localStorage.getItem('solvita-inst3') || 0; } catch (e) { return 0; } }
+function instSeen() { return Date.now() - instLast() < INST_EVERY; }
+function instMark() { try { localStorage.setItem('solvita-inst3', String(Date.now())); } catch (e) {} }
+function instNext() { clearTimeout(INST_T); if (INSTALL.done || INSTALL.standalone) return; INST_T = setTimeout(instBanner, Math.max(1500, INST_EVERY - (Date.now() - instLast()))); }
+function instClose(mark) { var b = $('instBar'); if (b) { clearTimeout(b._t); b.classList.remove('on'); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 320); } if (mark) instMark(); instNext(); }
 function instBanner() {
-  if (INSTALL.done || INSTALL.standalone || $('instBar') || !instMobile() || (instSeen() && !/install/.test(location.search))) return;
+  if (INSTALL.done || INSTALL.standalone || $('instBar') || !instMobile()) return;
+  if (instSeen() && !/install/.test(location.search)) { instNext(); return; }
+  if ($('cartPanel') || $('authPanel') || $('instPanel') || $('edPanel')) { INST_T = setTimeout(instBanner, 20000); return; }
+  instMark();
   if (!INSTALL.ios && !INSTALL.prompt && !/android/i.test(navigator.userAgent || '')) return;
   var d = document.createElement('div');
   d.className = 'inst'; d.id = 'instBar'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', t('instH'));
-  d.innerHTML = '<img src="icon-192.png" alt="" width="46" height="46"><div class="inst-t"><b>' + t('instH') + '</b><small>' + t('instP') + '</small></div><button class="btn amber sm" type="button" data-instgo>' + ic('download') + t('instGo') + '</button><button class="inst-x" type="button" data-instx aria-label="' + esc(t('close')) + '">' + ic('x') + '</button>';
+  d.innerHTML = '<img src="icon-192.png" alt="" width="46" height="46"><div class="inst-t"><span class="inst-app-n">' + t('instApp') + '</span><b>' + t('instH') + '</b><small>' + t('instP') + '</small></div><button class="btn amber sm" type="button" data-instgo>' + ic('download') + t('instGo') + '</button><button class="inst-x" type="button" data-instx aria-label="' + esc(t('close')) + '">' + ic('x') + '</button>';
   document.body.appendChild(d);
   requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
+  d._t = setTimeout(function () { instClose(false); }, 9000);
 }
 function instSteps() {
   var ios = INSTALL.ios, crios = /CriOS|EdgiOS|FxiOS/i.test(navigator.userAgent || ''), inapp = instInApp();
@@ -1816,7 +1842,8 @@ function instGo() {
 }
 document.addEventListener('click', function (ev) {
   if (ev.target.closest('[data-instgo]')) { instGo(); return; }
-  if (ev.target.closest('[data-instx]')) { instClose(true); }
+  if (ev.target.closest('[data-instx]')) { instClose(true); return; }
+  if (ev.target.closest('#instBar')) { instGo(); }
 });
 window.addEventListener('appinstalled', function () { INSTALL.done = true; INSTALL.prompt = null; instClose(true); document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = true; }); try { toast(t('instDone')); } catch (e) {} });
 /* ---------- owner dashboard: customers and their orders ---------- */

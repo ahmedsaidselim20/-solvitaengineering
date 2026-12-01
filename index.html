@@ -854,6 +854,8 @@ html{-webkit-tap-highlight-color:transparent}
 .sh .more .ico,.dept-h .more .ico{display:inline-block;width:14px;height:14px;color:currentColor}
 .sh .more:hover,.dept-h .more:hover{background:var(--primary);color:var(--on-primary)}
 .sh .more:active,.dept-h .more:active{transform:scale(.94)}
+
+.hl-w small{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -1466,7 +1468,7 @@ var PICK = '';
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'mx48pfdm', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'mx497tp2', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

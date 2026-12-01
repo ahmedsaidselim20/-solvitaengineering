@@ -716,7 +716,7 @@ var WA = '201224427795', PHONE = '0122 442 7795', TEL = '+201224427795', EMAIL =
 
 var CAT = JSON.parse(document.getElementById('catalog').textContent);
 var SAVED = JSON.stringify(CAT);
-var CONFIG = { sheetId: "1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk", firebase: null };
+var CONFIG = { sheetId: "1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk", firebase: {"apiKey": "AIzaSyAjxGpLaRQq65iQI8s1XSwJiMjza4FZbsc", "authDomain": "solvita-277ec.firebaseapp.com", "projectId": "solvita-277ec", "storageBucket": "solvita-277ec.firebasestorage.app", "messagingSenderId": "1001266343012", "appId": "1:1001266343012:web:67949174827dff2b268371", "measurementId": "G-QE9K721Y4G"} };
 var SET = CAT.settings || {};
 var INSTALL = { prompt: null, ios: false };
 function normPhone(v) { var d = String(v || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\D/g, ''); if (/^1\d{9}$/.test(d)) d = '0' + d; if (/^20\d{10}$/.test(d)) d = '0' + d.slice(2); return /^0\d{10}$/.test(d) ? d : ''; }

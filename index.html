@@ -1023,7 +1023,8 @@ function setupInstall() {
   INSTALL.android = /android/i.test(ua);
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL.prompt = e; showInstall(); });
   if (INSTALL.ios) showInstall();
-  INST_T = setTimeout(instBanner, /install/.test(location.search) ? 1200 : 4000);
+  if (/[?&](app|install)\b/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} setTimeout(instLanding, 1200); }
+  else INST_T = setTimeout(instBanner, 4000);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 }
 function showInstall() { document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = false; }); }
@@ -1468,7 +1469,7 @@ var PICK = '';
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'mx497tp2', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'mx49c1xn', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -1851,7 +1852,7 @@ Object.assign(T, {
   instA2: ['اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Choose <b>"Install app"</b> or <b>"Add to Home screen"</b>.'],
   instA3: ['اضغط <b>«تثبيت»</b>، والتطبيق هيظهر مع باقي تطبيقاتك.', 'Tap <b>"Install"</b>, and the app appears with your other apps.'],
   instIn: ['انت فاتح الموقع من جوه تطبيق تاني. افتحه في Safari أو Chrome الأول: اضغط <b>⋯</b> واختار <b>«فتح في المتصفح»</b>.', 'You opened this inside another app. Open it in Safari or Chrome first: tap <b>⋯</b> and choose <b>"Open in browser"</b>.'],
-  instDone: ['تم تثبيت التطبيق', 'App installed'], updDone: ['تم تحديث التطبيق لآخر نسخة', 'Updated to the latest version'], instApp: ['سولفيتا · الآن', 'Solvita · now']
+  instDone: ['تم تثبيت التطبيق', 'App installed'], updDone: ['تم تحديث التطبيق لآخر نسخة', 'Updated to the latest version'], instNow: ['ثبّت التطبيق الآن', 'Install now'], instLater: ['مش دلوقتي', 'Not now'], instApp: ['سولفيتا · الآن', 'Solvita · now']
 });
 function instMobile() { var ua = navigator.userAgent || ''; return /android|iphone|ipad|ipod|mobile/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1); }
 function instInApp() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || ''); }
@@ -1863,7 +1864,7 @@ function instNext() { clearTimeout(INST_T); if (INSTALL.done || INSTALL.standalo
 function instClose(mark) { var b = $('instBar'); if (b) { clearTimeout(b._t); b.classList.remove('on'); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 320); } if (mark) instMark(); instNext(); }
 function instBanner() {
   if (INSTALL.done || INSTALL.standalone || $('instBar') || !instMobile()) return;
-  if (instSeen() && !/install/.test(location.search)) { instNext(); return; }
+  if (instSeen()) { instNext(); return; }
   if ($('cartPanel') || $('authPanel') || $('instPanel') || $('edPanel')) { INST_T = setTimeout(instBanner, 20000); return; }
   instMark();
   if (!INSTALL.ios && !INSTALL.prompt && !/android/i.test(navigator.userAgent || '')) return;
@@ -1873,6 +1874,19 @@ function instBanner() {
   document.body.appendChild(d);
   requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
   d._t = setTimeout(function () { instClose(false); }, 9000);
+}
+
+function instLanding() {
+  instMark(); instNext();
+  if (INSTALL.done || INSTALL.standalone || !instMobile()) return;
+  if (INSTALL.ios) { instSteps(); return; }
+  var n = 0; (function wait() { if (INSTALL.prompt) return instOffer(); if (++n > 14) return instSteps(); setTimeout(wait, 250); })();
+}
+function instOffer() {
+  $('layer').innerHTML = '<div class="layer" id="instPanel"><div class="scrim" data-x></div><div class="modal inst-m" role="dialog" aria-modal="true" aria-label="' + esc(t('instSH')) + '"><div class="dr-h"><h2>' + t('instSH') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd">' +
+    '<div class="inst-app"><img src="icon-192.png" alt="" width="58" height="58"><div><b>' + t('cardH') + '</b><small>' + t('instNote') + '</small></div></div>' +
+    '<button class="btn amber block" type="button" data-instgo>' + ic('download') + t('instNow') + '</button><button class="btn line block" type="button" data-x>' + t('instLater') + '</button></div></div></div>';
+  document.body.style.overflow = 'hidden';
 }
 function instSteps() {
   var ios = INSTALL.ios, crios = /CriOS|EdgiOS|FxiOS/i.test(navigator.userAgent || ''), inapp = instInApp();
@@ -1886,7 +1900,7 @@ function instSteps() {
 }
 function instGo() {
   if (INSTALL.prompt) {
-    var p = INSTALL.prompt; p.prompt();
+    var p = INSTALL.prompt; p.prompt(); if ($('instPanel')) closeLayer();
     p.userChoice.then(function (r) { INSTALL.prompt = null; if (r && r.outcome === 'accepted') { INSTALL.done = true; instClose(true); document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = true; }); } }, function () {});
   } else { instClose(true); instSteps(); }
 }

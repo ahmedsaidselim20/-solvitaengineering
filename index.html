@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سولفيتا الهندسية | كاميرات مراقبة، منزل ذكي، إنذار، كهرباء ومواد تأسيس</title>
-<meta name="description" content="سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التركيب. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. اطلب على واتساب وادفع بإنستاباي.">
-<meta name="keywords" content="سولفيتا, سولفيتا الهندسية, Solvita Engineering, تراك ماجنتك, سبوت ماجنتك, نجف, إضاءة LED, إضاءة خارجية, تريهات كابلات, مواسير EMT, فلكسبل, أرضي, مانعة صواعق, كابل فايبر, كاميرات مراقبة, منزل ذكي, سمارت هوم, إنذار حريق, بصمة, إنتركم, سماعات, أسلاك كهرباء, مواسير كهرباء, قواطع, لوحات كهرباء, مصر">
+<meta name="description" content="سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التصميم والتركيب، وتصميم الإضاءة بـ DIALux evo. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. اطلب على واتساب وادفع بإنستاباي.">
+<meta name="keywords" content="سولفيتا, سولفيتا الهندسية, Solvita Engineering, تصميم إضاءة, DIALux evo, تراك ماجنتك, سبوت ماجنتك, نجف, إضاءة LED, إضاءة خارجية, تريهات كابلات, مواسير EMT, فلكسبل, أرضي, مانعة صواعق, كابل فايبر, كاميرات مراقبة, منزل ذكي, سمارت هوم, إنذار حريق, بصمة, إنتركم, سماعات, أسلاك كهرباء, مواسير كهرباء, قواطع, لوحات كهرباء, مصر">
 <meta name="theme-color" content="#0A2348">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("solvita-theme2")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -856,6 +856,12 @@ html{-webkit-tap-highlight-color:transparent}
 .sh .more:active,.dept-h .more:active{transform:scale(.94)}
 
 .hl-w small{color:var(--amber)}
+/* Polish: e-mail stays on one line; footer contact column spans the width on phones; single "view all" above departments on phones */
+.c-line b.em{white-space:nowrap;overflow-wrap:normal;font-size:min(1.05rem,3.6vw)}
+.foot a.em{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:900px){.foot-in>div:last-child{grid-column:1/-1}}
+@media (max-width:640px){#categories>.wrap>.sh>.more{display:none}}
+
 </style>
 </head>
 <body>
@@ -1195,10 +1201,10 @@ var SYS = [
     i: ['صوت واضح وموزع بالتساوي: موسيقى خلفية للمحلات، نداء عام للمباني والمصانع، تجهيز القاعات والمساجد، وسينما منزلية.', 'Clear, even sound: background music, public address, meeting rooms, mosques and home cinema.'],
     f: [['music', 'الموسيقى الخلفية', 'Background music', 'سماعات سقف وحائط لكل منطقة.', 'Ceiling and wall speakers per zone.'], ['megaphone', 'النداء العام PA', 'Public address', 'نداء وإخلاء طوارئ.', 'Paging and evacuation.'], ['presentation', 'قاعات الاجتماعات', 'Meeting rooms', 'ميكروفونات وسماعات.', 'Mics and speakers.'], ['audio-lines', 'القاعات والمساجد', 'Halls and mosques', 'بدون صدى أو صفير.', 'No echo or feedback.'], ['clapperboard', 'السينما المنزلية', 'Home cinema', 'أنظمة 5.1 و 7.1.', '5.1 and 7.1 systems.'], ['sliders-horizontal', 'الضبط والمعايرة', 'Tuning', 'حسب مساحة المكان.', 'Tuned to each room.']],
     tech: ['100V Line', 'Zones', 'DSP', '5.1 · 7.1'] },
-  { id: 'lighting', icon: 'lamp-ceiling', img: 'chandelier', cat: 'heavy', cats: ['track', 'chandeliers', 'outdoor', 'led'], t: ['الإضاءة والتراك ماجنتك', 'Lighting & Magnetic Track'], s: ['تراك ماجنتك، نجف ودلايات، LED في الجبس، وإضاءة خارجية.', 'Magnetic track, chandeliers, LED coves and outdoor lighting.'],
-    i: ['نصمم توزيع الإضاءة لكل مساحة: تراك ماجنتك وسبوتات، نجف ودلايات، شرايط LED مخفية، وإضاءة واجهات وحدائق، ونركبها ونسلمها شغالة.', 'We plan the lighting for every space: magnetic track and spots, chandeliers and pendants, hidden LED strips and façade and garden lighting, installed and handed over working.'],
-    f: [['lamp-wall-down', 'تراك ماجنتك', 'Magnetic track', 'سبوتات ولينير تتحرك وتتوجه بسهولة.', 'Spots and linears you can move and aim.'], ['lamp-ceiling', 'نجف ودلايات', 'Chandeliers and pendants', 'تركيب وتعليق آمن ومظبوط.', 'Safe, level installation.'], ['lightbulb', 'LED وجبس', 'LED and gypsum', 'شرايط مخفية وسبوتات وبانل.', 'Hidden strips, downlights and panels.'], ['trees', 'إضاءة خارجية', 'Outdoor lighting', 'واجهات وحدائق ومداخل.', 'Façades, gardens and entrances.'], ['sliders-horizontal', 'التحكم والديمر', 'Dimming and control', 'ديمر ومشاهد وتحكم ذكي.', 'Dimmers, scenes and smart control.'], ['sun-medium', 'درجات الإضاءة', 'Colour temperature', 'دافي وأبيض حسب المكان.', 'Warm or cool to suit each room.']],
-    tech: ['48V Magnetic', 'LED', 'IP65', 'DALI', '3000K · 4000K'] },
+  { id: 'lighting', icon: 'lamp-ceiling', img: 'chandelier', cat: 'heavy', cats: ['track', 'chandeliers', 'outdoor', 'led'], t: ['الإضاءة والتراك ماجنتك', 'Lighting & Magnetic Track'], s: ['تصميم بالـ DIALux evo، تراك ماجنتك، نجف ودلايات، LED في الجبس، وإضاءة خارجية.', 'DIALux evo design, magnetic track, chandeliers, LED coves and outdoor lighting.'],
+    i: ['نصمم إضاءة كل مساحة بحسابات دقيقة على برنامج DIALux evo، ونختار لها الكشافات المناسبة: تراك ماجنتك وسبوتات، نجف ودلايات، شرائط LED مخفية، وإضاءة واجهات وحدائق، ثم نوردها ونركبها ونسلمها جاهزة للعمل.', 'We design the lighting for every space with accurate DIALux evo calculations and choose the right fixtures: magnetic track and spots, chandeliers and pendants, hidden LED strips, and façade and garden lighting, then supply, install and hand it over ready to use.'],
+    f: [['compass', 'تصميم بالـ DIALux evo', 'DIALux evo design', 'حساب شدة الإضاءة وتوزيعها ورندر للمكان قبل التنفيذ.', 'Illuminance, layout and a render of the space before installation.'], ['lamp-wall-down', 'تراك ماجنتك', 'Magnetic track', 'سبوتات ولينير تتحرك وتتوجه بسهولة.', 'Spots and linears you can move and aim.'], ['lamp-ceiling', 'نجف ودلايات', 'Chandeliers and pendants', 'تركيب وتعليق آمن ومضبوط بدقة.', 'Safe, level installation.'], ['lightbulb', 'LED وجبس', 'LED and gypsum', 'شرايط مخفية وسبوتات وبانل.', 'Hidden strips, downlights and panels.'], ['trees', 'إضاءة خارجية', 'Outdoor lighting', 'واجهات وحدائق ومداخل.', 'Façades, gardens and entrances.'], ['sliders-horizontal', 'التحكم والديمر', 'Dimming and control', 'ديمر ومشاهد وتحكم ذكي.', 'Dimmers, scenes and smart control.'], ['sun-medium', 'درجات الإضاءة', 'Colour temperature', 'دافي وأبيض حسب المكان.', 'Warm or cool to suit each room.']],
+    tech: ['DIALux evo', '48V Magnetic', 'LED', 'IP65', 'DALI', '3000K · 4000K'] },
   { id: 'power', icon: 'zap', img: 'db', cat: 'heavy', cats: ['electrical', 'cables', 'wiring', 'earthing', 'conduits', 'trays', 'fixings'], t: ['الكهرباء والباور', 'Power & Electrical'], s: ['تأسيس وتشطيب، لوحات توزيع، مولدات و UPS.', 'Wiring, distribution boards, generators and UPS.'],
     i: ['كل أعمال الكهرباء من التأسيس حتى التشغيل: حساب الأحمال، الكابلات، اللوحات، المولدات بتحويل أوتوماتيك، والباور الاحتياطي.', 'Every electrical job from first fix to energizing: load calculations, cabling, panels, generators with ATS and backup power.'],
     f: [['cable', 'التأسيس والتشطيب', 'Wiring and finishing', 'مواسير وكابلات ومخارج.', 'Conduits, cables and outlets.'], ['layout-panel-top', 'لوحات التوزيع', 'Distribution boards', 'MDB و SMDB و DB.', 'MDB, SMDB and DB.'], ['fuel', 'المولدات و ATS', 'Generators and ATS', 'تحويل تلقائي عند الانقطاع.', 'Automatic changeover.'], ['battery-charging', 'أنظمة UPS', 'UPS systems', 'باور لا ينقطع للأجهزة الحساسة.', 'Uninterrupted power.'], ['cloud-lightning', 'الأرضي والصواعق', 'Earthing', 'حماية الأفراد والأجهزة.', 'Protects people and equipment.'], ['lamp-ceiling', 'الإضاءة', 'Lighting', 'داخلية وخارجية وطوارئ LED.', 'Indoor, outdoor and emergency LED.']],
@@ -1334,7 +1340,7 @@ function vContact() {
   return '<section class="sec" id="contact"><div class="wrap"><div class="sh"><div><h2>' + t('contactH') + '</h2><p>' + t('contactP') + '</p></div></div><div class="contact">' +
     '<div class="c-card"><h3>' + t('cardH') + '</h3><p>' + t('cardP') + '</p>' +
     '<div class="c-line">' + ic('phone') + '<div><small>' + t('phone') + '</small><b class="ltr">' + PHONE + '</b></div></div>' +
-    '<div class="c-line">' + ic('mail') + '<div><small>' + t('email') + '</small><b class="ltr">' + EMAIL + '</b></div></div>' +
+    '<a class="c-line" href="mailto:' + EMAIL + '">' + ic('mail') + '<div><small>' + t('email') + '</small><b class="ltr em">' + EMAIL + '</b></div></a>' +
     '<a class="c-line" href="' + MAPS + '" target="_blank" rel="noopener">' + ic('map-pin') + '<div><small>' + t('addrL') + '</small><b>' + t('addrShort') + '</b></div></a>' +
     '<div class="btns"><a class="btn wa" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><a class="btn glass" href="tel:' + TEL + '">' + ic('phone') + t('call') + '</a></div></div>' +
     '<form class="form" id="sForm" novalidate><h3>' + t('survey') + '</h3><div class="row2"><label class="fld">' + t('fName') + '<input id="s-name" autocomplete="name"></label><label class="fld">' + t('fPhone') + '<input id="s-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></label></div>' +
@@ -1469,7 +1475,7 @@ var PICK = '';
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'mx49c1xn', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'mx6ezjzp', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -1918,6 +1924,40 @@ Object.assign(T, {
   cusOrders: ['الطلبات', 'Orders'], cusNoOrders: ['مفيش طلبات من الحساب ده لسه.', 'No orders from this account yet.'], cusNone: ['لسه محدش عمل حساب.', 'No accounts yet.'],
   cusErr: ['مش قادر أقرا بيانات العملاء. اتأكد إن قواعد الأدمن متحطة في Firebase.', 'Could not read customers. Check the admin rules in Firebase.'], cusOnly: ['الصفحة دي لصاحب الموقع بس.', 'This page is for the site owner only.'],
   cusLink: ['لوحة العملاء', 'Customers dashboard']
+});
+/* Professional copy pass: one consistent, clear register for customer-facing text. */
+Object.assign(T, {
+  byCatP: ['أربعة أقسام رئيسية تغطي كل ما يحتاجه مشروعك.', 'Four departments covering everything your project needs.'],
+  p1p: ['نصمم توزيع الكاميرات لموقعك، ثم نركّبها ونسلّمها جاهزة للعمل.', 'We plan camera placement for your site, then install it and hand it over ready to use.'],
+  p2h: ['تصميم وتوريد وتركيب الإضاءة', 'Lighting design, supply and installation'],
+  p2p: ['نصمم الإضاءة بحسابات دقيقة على DIALux evo، ثم نورّدها ونركّبها: تراك ماجنتك وسبوتات ونجف وشرائط LED مخفية.', 'We design lighting with accurate DIALux evo calculations, then supply and install it: magnetic track, spots, chandeliers and hidden LED strips.'],
+  svcH: ['الأنظمة التي ننفذها', 'Systems we deliver'],
+  svcP: ['من المعاينة والتصميم إلى التركيب والتشغيل والصيانة، بفريق متخصص لكل نظام.', 'From survey and design to installation, commissioning and maintenance, with a specialist team for each system.'],
+  howH: ['مراحل العمل', 'How we work'],
+  secH: ['قطاعات نخدمها', 'Sectors we serve'],
+  labor: ['التركيب والتنفيذ', 'Installation'],
+  laborH: ['خدمات التركيب والتنفيذ', 'Installation & site works'],
+  laborP: ['ينفّذ فريق سولفيتا الفني الأعمال في موقعك: تكسير وتمديد مواسير وسحب أسلاك، وتجميع لوحات، وتركيب الإضاءة والكاميرات والأنظمة. اطلب معاينة واحصل على عرض سعر.', 'The Solvita field team works on your site: chasing, conduits and wiring, board assembly, and installing lighting, cameras and systems. Request a survey and get a quote.'],
+  laborEmpty: ['اكتب لنا ما تحتاجه وسنرد عليك بعرض سعر.', 'Tell us what you need and we will send you a quote.'],
+  projH: ['من أعمالنا', 'Our work'],
+  ctaH: ['لديك مشروع متكامل؟', 'Have a complete project?'],
+  ctaP: ['أرسل لنا الرسومات أو اطلب معاينة، ونعود إليك بمقايسة وعرض سعر تفصيلي بنداً بنداً.', 'Send your drawings or request a survey and we will reply with a detailed, itemized quote.'],
+  aboutP: ['شركة مصرية مسجلة رسمياً، متخصصة في المقاولات العامة وأعمال الكهرباء والإضاءة والتيار الخفيف، من التصميم والتوريد حتى التركيب والصيانة.', 'An officially registered Egyptian company specialising in general contracting, electrical, lighting and low-current works, from design and supply to installation and maintenance.'],
+  footP: ['تصميم وتوريد وتركيب أعمال الكهرباء والإضاءة والتيار الخفيف: كاميرات، وإنذار وحريق، ومنزل ذكي، وصوتيات، للبنوك والمباني الإدارية والسكنية والمواقع.', 'Design, supply and installation of electrical, lighting and low-current systems for banks, offices, homes and project sites.'],
+  orderHint: ['سنتواصل معك لتأكيد الطلب وتوفر المنتجات.', 'We will contact you to confirm the order and availability.'],
+  payHint: ['ثم أرسل صورة التحويل في محادثة واتساب مع طلبك.', 'then send the transfer screenshot in the WhatsApp chat with your order.'],
+  instP: ['المتجر على شاشتك الرئيسية، يفتح بلمسة واحدة مثل أي تطبيق.', 'The shop on your home screen, one tap away like any app.'],
+  instOkB: ['حسناً', 'Got it'],
+  instNote: ['مجاني وصغير الحجم، ويفتح مباشرة دون الحاجة إلى المتصفح.', 'Free, tiny, and opens straight away without the browser.'],
+  instI1: ['اضغط زر المشاركة <b>⬆︎</b> في Safari (في الشريط السفلي أو من زر <b>•••</b>).', 'Tap the Share button <b>⬆︎</b> in Safari (bottom bar, or under <b>•••</b>).'],
+  instI1c: ['اضغط زر المشاركة <b>⬆︎</b> بجوار شريط العنوان.', 'Tap the Share button <b>⬆︎</b> next to the address bar.'],
+  instI2: ['مرّر لأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Scroll and choose <b>"Add to Home Screen"</b>.'],
+  instI3: ['اضغط <b>«إضافة»</b> وستظهر أيقونة سولفيتا على شاشتك.', 'Tap <b>"Add"</b>, and the Solvita icon appears on your home screen.'],
+  instA1: ['افتح قائمة المتصفح <b>⋮</b> في الأعلى.', 'Open the browser menu <b>⋮</b> at the top.'],
+  instA2: ['اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.', 'Choose <b>"Install app"</b> or <b>"Add to Home screen"</b>.'],
+  instA3: ['اضغط <b>«تثبيت»</b> وسيظهر التطبيق مع باقي تطبيقاتك.', 'Tap <b>"Install"</b>, and the app appears with your other apps.'],
+  instIn: ['أنت تتصفح الموقع من داخل تطبيق آخر. افتحه أولاً في Safari أو Chrome: اضغط <b>⋯</b> واختر <b>«فتح في المتصفح»</b>.', 'You opened this inside another app. Open it in Safari or Chrome first: tap <b>⋯</b> and choose <b>"Open in browser"</b>.'],
+  instLater: ['لاحقاً', 'Not now']
 });
 var CUS = { list: null, q: '', err: false, orders: {} };
 function isAdmin() { var u = FB.user; return !!(u && u.email && u.emailVerified !== false && ADMINS.indexOf(String(u.email).toLowerCase()) >= 0); }

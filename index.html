@@ -914,6 +914,7 @@ html{-webkit-tap-highlight-color:transparent}
 .pc-im img.ph-d,.pd-im img.ph-d{object-fit:cover}
 .pc-im img.ph-t{filter:drop-shadow(0 14px 16px rgba(10,20,40,.16))}
 .pc-im img.ph-ok{animation:turnIn .9s cubic-bezier(.2,.7,.2,1) backwards}
+.pc-im img:not(.ph-ok),.pd-im img:not(.ph-ok),.ctile .im img:not(.ph-ok),.ci .im img:not(.ph-ok){opacity:0}
 @keyframes turnIn{from{opacity:0;transform:rotateY(-35deg) rotateX(8deg) scale(.86)}to{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}}
 @media (prefers-reduced-motion:reduce){.pc-im img.ph-ok{animation:none}.pc-im img,.pd-im img{transition:none}}
 
@@ -976,12 +977,13 @@ html[data-fam="dk"] .tr-ic{background:rgba(var(--k-rgb),.1);color:var(--amber-in
 html[data-fam="dk"] .pc,html[data-fam="dk"] .svc,html[data-fam="dk"] .ctile,html[data-fam="dk"] .pd-pr{background:linear-gradient(165deg,var(--k-c1),var(--k-c2));border-color:rgba(var(--k-rgb),.13)}
 html[data-fam="dk"] .pc{transition:transform .25s,box-shadow .25s,border-color .25s}
 html[data-fam="dk"] .pc:hover{transform:translateY(-4px);border-color:rgba(var(--k-rgb),.38);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-html[data-fam="dk"] .pc-im,html[data-fam="dk"] .pd-im,html[data-fam="dk"] .svc .im,html[data-fam="dk"] .ctile .im{background:radial-gradient(circle at 50% 42%,var(--k-t1) 0%,var(--k-t2) 62%,var(--k-c2) 100%)}
+html[data-fam="dk"] .svc .im{background:radial-gradient(circle at 50% 42%,var(--k-t1) 0%,var(--k-t2) 62%,var(--k-c2) 100%)}
+/* one studio look: every product photo sits on the same white plate, in every dark skin */
+html[data-fam="dk"] .pc-im,html[data-fam="dk"] .pd-im,html[data-fam="dk"] .ctile .im,html[data-fam="dk"] .ci .im{background:radial-gradient(75% 75% at 50% 42%,#FFFFFF 0%,#F3F5F8 62%,#E6EAF0 100%)}
 html[data-fam="dk"] .pc-im img,html[data-fam="dk"] .ctile .im img,html[data-fam="dk"] .pd-im img,html[data-fam="dk"] .cat .im img,html[data-fam="dk"] .ci .im img,html[data-fam="dk"] .lcard .im img,html[data-fam="dk"] .hero-art.hm img{mix-blend-mode:normal}
 html[data-fam="dk"] .pc-im img.ph-w,html[data-fam="dk"] .pd-im img.ph-w,html[data-fam="dk"] .ctile .im img.ph-w{mix-blend-mode:multiply}
-html[data-fam="dk"] .ctile .im:has(img.ph-w){background:radial-gradient(circle at 50% 42%,#fffaf0 0%,#efe5d2 70%,#e2d4ba 100%)}
-html[data-fam="dk"] .pc-im img.ph-t,html[data-fam="dk"] .pd-im img.ph-t{filter:drop-shadow(0 20px 22px rgba(0,0,0,.6))}
-html[data-fam="dk"] .pc-im:has(img.ph-w),html[data-fam="dk"] .pd-im:has(img.ph-w){background:radial-gradient(circle at 50% 42%,#fffaf0 0%,#efe5d2 70%,#e2d4ba 100%)}
+html[data-fam="dk"] .pc-im img.ph-t,html[data-fam="dk"] .pd-im img.ph-t{filter:drop-shadow(0 14px 16px rgba(10,20,40,.18))}
+html[data-fam="dk"] .ci .im img.ph-w{mix-blend-mode:multiply}
 html[data-fam="dk"] .pc-pr .price,html[data-fam="dk"] .pd-pr .price{color:var(--amber-ink)}
 html[data-fam="dk"] .pc-add{background:rgba(var(--k-rgb),.09);color:var(--amber-ink);box-shadow:inset 0 0 0 1px rgba(var(--k-rgb),.22)}
 html[data-fam="dk"] .pc-add:hover{background:var(--gold);color:var(--on-amber)}
@@ -1681,7 +1683,7 @@ var PICK = '';
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'mx74i803', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'mz8k4q2s', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2285,21 +2287,83 @@ document.addEventListener('submit', function (ev) {
   }
 });
 
-/* Product photos: classify each picture so it sits well on any skin, and tilt it in 3D under the pointer. */
+/* Product photos: one studio look, and a 3D tilt under the pointer.
+   Each photo is read once. A plain background (white, beige, grey, even with uneven light) is evened out to
+   pure white, so it melts into the same white plate as every other product; transparent cut-outs sit on that
+   plate as they are; real scene photos fill their frame. Photos from the sheet (Google Drive and other sites)
+   are read through /api/img, which only lets the page see their pixels. */
 (function () {
-  function classify(im) {
-    if (im.getAttribute('data-ph')) return; im.setAttribute('data-ph', '1');
-    var k = 'ph-t';
-    try {
-      var w = 24, h = 24, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      var x = cv.getContext('2d'); x.drawImage(im, 0, 0, w, h); var d = x.getImageData(0, 0, w, h).data;
-      var pts = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1], [w >> 1, 0], [0, h >> 1], [w - 1, h >> 1], [w >> 1, h - 1]], tr = 0, wh = 0;
-      pts.forEach(function (p) { var i = (p[1] * w + p[0]) * 4; if (d[i + 3] < 40) tr++; else if (d[i] > 222 && d[i + 1] > 222 && d[i + 2] > 222) wh++; });
-      k = tr >= 4 ? 'ph-t' : wh >= 5 ? 'ph-w' : 'ph-d';
-    } catch (e) { k = /\.(png|webp)(\?|$)/i.test(im.currentSrc || im.src) ? 'ph-t' : 'ph-w'; }
-    im.classList.add(k, 'ph-ok');
+  var MEMO = {}, PROXY = !window.claude && location.protocol === 'https:';
+  function local(s) { try { var u = new URL(s, location.href); return u.origin === location.origin || u.protocol === 'data:' || u.protocol === 'blob:'; } catch (e) { return false; } }
+  function readable(s) { return local(s) ? s : (PROXY && /^https:\/\//.test(s) ? '/api/img?u=' + encodeURIComponent(s) : ''); }
+  function load(s) { return new Promise(function (ok, no) { var i = new Image(); i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = no; i.src = s; }); }
+  function study(i) {
+    var W = i.naturalWidth, H = i.naturalHeight; if (!W || !H) return { k: 'ph-d' };
+    var sc = Math.min(1, 1000 / Math.max(W, H)), w = Math.max(16, Math.round(W * sc)), h = Math.max(16, Math.round(H * sc));
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, w, h);
+    var id = x.getImageData(0, 0, w, h), d = id.data, b = Math.max(2, Math.round(Math.min(w, h) * 0.02));
+    var fr = [], tot = 0, clr = 0, X, Y, k, c;
+    for (Y = 0; Y < h; Y++) for (X = 0; X < w; X++) {
+      if (X === b && Y >= b && Y < h - b) X = w - b;
+      k = (Y * w + X) * 4; tot++; if (d[k + 3] < 40) clr++; else fr.push(k);
+    }
+    if (clr > tot * 0.3) return { k: 'ph-t' };
+    function med(o) { var a = fr.map(function (q) { return d[q + o]; }).sort(function (p, q) { return p - q; }); return a[a.length >> 1]; }
+    var R = med(0), G = med(1), B = med(2), near = 0;
+    function far(q, r, g, bb) { var u = d[q] - r, v = d[q + 1] - g, z = d[q + 2] - bb; return u * u + v * v + z * z; }
+    fr.forEach(function (q) { if (far(q, R, G, B) < 1600) near++; });
+    if (near < fr.length * 0.6 || 0.299 * R + 0.587 * G + 0.114 * B < 150) return { k: 'ph-d' };
+    /* the background's own colour along each edge, smoothed, so uneven light and soft gradients are evened out too */
+    function edge(n, at) {
+      var out = new Float32Array(n * 3), got = new Uint8Array(n), i2, j, q;
+      for (i2 = 0; i2 < n; i2++) {
+        var sr = 0, sg = 0, sb = 0, m = 0;
+        for (j = 0; j < b; j++) { q = at(i2, j); if (d[q + 3] > 200 && far(q, R, G, B) < 2500) { sr += d[q]; sg += d[q + 1]; sb += d[q + 2]; m++; } }
+        if (m) { out[i2 * 3] = sr / m; out[i2 * 3 + 1] = sg / m; out[i2 * 3 + 2] = sb / m; got[i2] = 1; }
+      }
+      for (i2 = 0; i2 < n; i2++) if (!got[i2]) { for (c = 0; c < 3; c++) out[i2 * 3 + c] = [R, G, B][c]; }
+      var r2 = Math.max(2, Math.round(n * 0.04)), sm = new Float32Array(n * 3);
+      for (i2 = 0; i2 < n; i2++) for (c = 0; c < 3; c++) { var t = 0, cnt = 0; for (j = Math.max(0, i2 - r2); j <= Math.min(n - 1, i2 + r2); j++) { t += out[j * 3 + c]; cnt++; } sm[i2 * 3 + c] = t / cnt; }
+      return sm;
+    }
+    var L = edge(h, function (y, j) { return (y * w + j) * 4; }), Rt = edge(h, function (y, j) { return (y * w + w - 1 - j) * 4; });
+    var T = edge(w, function (xx, j) { return (j * w + xx) * 4; }), Bt = edge(w, function (xx, j) { return ((h - 1 - j) * w + xx) * 4; });
+    var fb = Math.max(4, Math.round(Math.min(w, h) * 0.05));
+    for (Y = 0; Y < h; Y++) {
+      var v = Y / (h - 1);
+      for (X = 0; X < w; X++) {
+        var u = X / (w - 1); k = (Y * w + X) * 4;
+        var e = Math.min(X, Y, w - 1 - X, h - 1 - Y), f = e >= fb ? 0 : 1 - e / fb, al = d[k + 3] / 255; f = f * f;
+        for (c = 0; c < 3; c++) {
+          var bg = ((1 - u) * L[Y * 3 + c] + u * Rt[Y * 3 + c] + (1 - v) * T[X * 3 + c] + v * Bt[X * 3 + c]) / 2;
+          var o = (d[k + c] * al + bg * (1 - al)) * 255 / Math.max(bg, 60);
+          if (o > 247) o = 255;
+          d[k + c] = Math.min(255, o + (255 - Math.min(255, o)) * f);
+        }
+        d[k + 3] = 255;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    return new Promise(function (ok) {
+      cv.toBlob(function (bl) { ok(bl ? { k: 'ph-w', url: URL.createObjectURL(bl) } : { k: 'ph-w' }); }, 'image/jpeg', 0.92);
+    });
   }
-  document.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.closest && im.closest('.pc-im,.pd-im,.ctile .im')) classify(im); }, true);
+  function apply(im, r) {
+    if (r.url && im.getAttribute('src') !== r.url) { im.setAttribute('data-src0', im.getAttribute('src') || ''); im.src = r.url; }
+    im.classList.remove('ph-t', 'ph-w', 'ph-d'); im.classList.add(r.k, 'ph-ok');
+  }
+  function handle(im) {
+    if (im.getAttribute('data-ph')) return; im.setAttribute('data-ph', '1');
+    var src = im.currentSrc || im.src, got = MEMO[src];
+    if (got) { if (got.then) got.then(function (r) { apply(im, r); }); else apply(im, got); return; }
+    var rs = readable(src), guess = { k: /\.(png|webp)(\?|$)/i.test(src) ? 'ph-t' : 'ph-w' };
+    var job = (rs ? load(rs).then(study) : Promise.reject(0)).catch(function () { return guess; });
+    MEMO[src] = job; job.then(function (r) { MEMO[src] = r; apply(im, r); });
+  }
+  var SEL = '.pc-im,.pd-im,.ctile .im,.ci .im';
+  document.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.closest && im.closest(SEL)) handle(im); }, true);
+  document.addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.closest && im.closest(SEL)) im.classList.add('ph-ok'); }, true);
   var mq = function (q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
   if (!mq('(hover:hover) and (pointer:fine)') || mq('(prefers-reduced-motion: reduce)')) return;
   var cur = null;

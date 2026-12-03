@@ -35,6 +35,7 @@
 | `version.json` | رقم الإصدار. التطبيق المتثبت على الموبايل بيعرف منه إن فيه تحديث. |
 | `manifest.webmanifest` | بيانات تثبيت المتجر كتطبيق. |
 | `api/img.js` | Vercel Function بتمرّر صور المنتجات اللي جاية من درايف، عشان الصفحة تقدر توحّد خلفيتها. |
+| `api/cut.js` و`api/_cut/` | Vercel Function بتشيل خلفية صور المنتجات اللي جاية من الشيت (لينكات درايف) بموديل u2netp من مشروع rembg المفتوح، وبترجع PNG شفاف بيتحط على نفس الخلفية البيضا. لو فشلت أو اتأخرت، الصفحة بترجع للطريقة القديمة (`api/img.js`). ملفاتها كلها جوه الريبو، من غير `package.json`. |
 | `pricing/index.html` | برنامج التسعير كله في ملف واحد. |
 | `pricing/sw.js` و`pricing/manifest.webmanifest` و`pricing/icon-*.png` و`pricing/apple-touch-icon.png` | تثبيت برنامج التسعير كتطبيق، وتشغيله من غير نت. |
 | `vercel.json` | الهيدرز (الكاش، وإخفاء `/pricing` من جوجل). |

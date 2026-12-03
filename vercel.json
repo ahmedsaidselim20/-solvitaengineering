@@ -41,5 +41,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/cut.js": {
+      "maxDuration": 30,
+      "includeFiles": "api/_cut/**"
+    }
+  }
 }

@@ -36,6 +36,7 @@
 | `manifest.webmanifest` | بيانات تثبيت المتجر كتطبيق. |
 | `api/img.js` | Vercel Function بتمرّر صور المنتجات اللي جاية من درايف، عشان الصفحة تقدر توحّد خلفيتها. |
 | `api/cut.js` و`api/_cut/` | Vercel Function بتشيل خلفية صور المنتجات اللي جاية من الشيت (لينكات درايف) بموديل u2netp من مشروع rembg المفتوح، وبترجع PNG شفاف بيتحط على نفس الخلفية البيضا. لو فشلت أو اتأخرت، الصفحة بترجع للطريقة القديمة (`api/img.js`). ملفاتها كلها جوه الريبو، من غير `package.json`. |
+| `api/ai.js` | المساعد الذكي في الموقع (زرار «اسأل المساعد»). بيكلم Google Gemini بالمفتاح اللي في متغير البيئة `GEMINI_API_KEY` على Vercel (ممكن تغيّر الموديل بـ `GEMINI_MODEL`). اختياري: `CALLMEBOT_PHONE` و`CALLMEBOT_KEY` عشان يبعت لأحمد رسالة واتساب لما عميل يبدأ يتكلم أو احتياجه يوضح. **المفاتيح بتتحط في Vercel بس، مش في الكود.** |
 | `pricing/index.html` | برنامج التسعير كله في ملف واحد. |
 | `pricing/sw.js` و`pricing/manifest.webmanifest` و`pricing/icon-*.png` و`pricing/apple-touch-icon.png` | تثبيت برنامج التسعير كتطبيق، وتشغيله من غير نت. |
 | `vercel.json` | الهيدرز (الكاش، وإخفاء `/pricing` من جوجل). |

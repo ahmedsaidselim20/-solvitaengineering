@@ -1183,6 +1183,26 @@ html[data-fam="dk"] .rv-bar .tr b{background:rgb(var(--k-rgb))}
 .rt.sm{font-size:.9rem}
 html[data-fam="dk"] .rt-b,html[data-fam="dk"] .rt-f{color:rgb(var(--k-rgb))}
 @media (max-width:600px){.pc-rt .rt{font-size:.92rem}}
+
+/* company reviews */
+.phead .lead{color:var(--muted);margin:8px 0 0;max-width:720px;line-height:1.8}
+.rv-sel{display:grid;gap:6px;font-size:.85rem;color:var(--muted);font-weight:600}
+.rv-sel select{font:inherit;font-size:.92rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink)}
+.rv-tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--primary-soft);color:var(--primary-ink);font-size:.72rem;font-weight:600}
+.lcard .pc-rt{margin:2px 0 6px;text-decoration:none}
+.coband{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:stretch}
+.coband .rv-sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.coband .rv-sum .btn{margin-top:6px}
+.co-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-content:start}
+.co-list .rv-empty{grid-column:1/-1;height:100%}
+.rv-share{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 4px;padding:14px 16px;border-radius:var(--r);border:1px dashed var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent)}
+.rv-share>.ico{width:22px;height:22px;color:var(--amber)}
+.rv-share>div{display:grid;gap:2px;flex:1;min-width:220px}
+.rv-share>div span{font-size:.86rem;color:var(--muted);word-break:break-all}
+@media (max-width:760px){.coband{grid-template-columns:1fr}.coband .rv-sum{flex-direction:column}}
+html[data-fam="dk"] .coband .rv-sum{background:linear-gradient(165deg,var(--k-c1),var(--k-c2));border-color:rgba(var(--k-rgb),.14)}
+html[data-fam="dk"] .rv-share{border-color:rgba(var(--k-rgb),.5);background:rgba(var(--k-rgb),.06)}
+html[data-fam="dk"] .rv-share>.ico{color:rgb(var(--k-rgb))}
 </style>
 </head>
 <body>
@@ -1578,7 +1598,7 @@ function footer() {
   return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><p>' + t('footP') + '</p></div>' +
     '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
     '<div><h4>' + t('services') + '</h4><ul>' + SYS.map(function (s) { return '<li><a href="#' + s.id + '">' + A(s.t) + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li><li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
+    '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li><li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="#reviews">' + t('coRevTitle') + '</a></li><li><a href="#rate">' + t('rateUs') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
     '<div class="wrap cr"><span>' + t('rights') + '</span><span>' + t('legal') + '</span></div></footer>';
 }
 
@@ -1597,8 +1617,8 @@ function isPhoto(src) { return /^https?:|\.jpe?g$/i.test(src); }
 function svcPrice(s) { return s.price ? '<span class="price">' + fmt(s.price) + '</span><span class="cur">' + t('egp') + (L(s.unit) ? ' / ' + esc(L(s.unit)) : '') + '</span>' : '<span class="ask">' + t('afterSurvey') + '</span>'; }
 function svcCard(s) {
   var src = img(s.img), msg = (LANG === 'ar' ? 'أريد معاينة وعرض سعر لـ: ' : 'I would like a survey and quote for: ') + L(s.name);
-  return '<article class="lcard"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="' + esc(L(s.name)) + '" loading="lazy"></div><div class="tx"><h3>' + esc(L(s.name)) + '</h3><p>' + esc(L(s.desc)) + '</p><div class="lp">' + svcPrice(s) + '</div>' +
-    '<div class="la">' + (s.price ? '<button class="btn primary sm" type="button" data-add="' + esc(s.id) + '">' + ic('shopping-cart') + t('add') + '</button>' : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + (s.price ? t('wa') : t('reqSurvey')) + '</a></div></div></article>';
+  return '<article class="lcard"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="' + esc(L(s.name)) + '" loading="lazy"></div><div class="tx"><h3>' + esc(L(s.name)) + '</h3><a class="pc-rt" data-rs="' + esc(svcPid(s.id)) + '" href="#rate-' + esc(svcPid(s.id)) + '">' + rtLine(svcPid(s.id)) + '</a><p>' + esc(L(s.desc)) + '</p><div class="lp">' + svcPrice(s) + '</div>' +
+    '<div class="la">' + (s.price ? '<button class="btn primary sm" type="button" data-add="' + esc(s.id) + '">' + ic('shopping-cart') + t('add') + '</button>' : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + (s.price ? t('wa') : t('reqSurvey')) + '</a><a class="btn line sm" href="#rate-' + esc(svcPid(s.id)) + '">' + ic('star') + t('rateSvc') + '</a></div></div></article>';
 }
 function svcTile(s) { var src = img(s.img); return '<a class="ctile" href="#labor"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(L(s.name)) + '</h4><small>' + (s.price ? fmt(s.price) + ' ' + t('egp') + (L(s.unit) ? ' / ' + esc(L(s.unit)) : '') : '<span class="ask">' + t('afterSurvey') + '</span>') + '</small></div></a>'; }
 function pjCard(p, i) { var src = img(p.img); return '<button type="button" class="pj" data-pj="' + i + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' : '<span class="ph">' + ic('image') + '</span>') + '<span class="cap"><b>' + esc(L(p.name)) + '</b>' + (p.place ? '<small>' + ic('map-pin') + esc(p.place) + '</small>' : '') + '</span></button>'; }
@@ -1656,6 +1676,7 @@ function vHome() {
     SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(img('lib:' + s.img)) + '" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
     '</div></div></section>' +
     (projList().length ? '<section class="sec tight" id="projects-home"><div class="wrap"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pjgrid">' + projList().slice(0, 6).map(pjCard).join('') + '</div></div></section>' : '') +
+    '<section class="sec tight" id="co-reviews">' + coBand() + '</section>' +
     '<section class="band"><div class="wrap sec"><div class="sh"><h2>' + t('howH') + '</h2></div><ol class="steps">' +
     STEPS.map(function (s, i) { return '<li class="step"><span class="dot">' + ic(s[0]) + '</span><span class="n">0' + (i + 1) + '</span><h3>' + (LANG === 'ar' ? s[1] : s[2]) + '</h3><p>' + (LANG === 'ar' ? s[3] : s[4]) + '</p></li>'; }).join('') +
     '</ol><div class="sh" style="margin-top:40px"><h2>' + t('secH') + '</h2></div><div class="sectors">' +
@@ -1797,6 +1818,11 @@ function route(o) {
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
   else if (h === 'fav') { html = vFav(); tab = ''; }
+  else if (h === 'reviews' || h === 'rate' || h.indexOf('rate-') === 0) {
+    if (h.indexOf('rate-') === 0) REV.target = h.slice(5); else if (h === 'rate') REV.target = 'company';
+    html = vReviews(); tab = '';
+    if (h !== 'reviews') after = function () { setTimeout(function () { var f = $('revForm') || document.querySelector('#revBox .rv-login'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450); };
+  }
   else { html = vHome(); }
   var key = shopArgs(h) ? 'shop' : (homeSecs.indexOf(h) >= 0 || !h || h === 'home' ? 'home' : h);
   var same = key === CUR && key === 'home';
@@ -1841,22 +1867,45 @@ function starsHtml(v, cls) { v = +v || 0; if (!STAR5) STAR5 = [new Array(6).join
 function rtLine(pid) { var a = revAgg(pid); return starsHtml(a.avg) + '<span class="rt-n' + (a.n ? '' : ' z') + '">' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</span>'; }
 function revDate(r) { var d = r.at && r.at.toDate ? r.at.toDate() : r.at instanceof Date ? r.at : null; try { return d ? d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : ''; } catch (e) { return ''; } }
 function revName() { var u = FB.user || {}, p = FB.prof || {}, n = String(p.name || '').trim(); if (!n || n.indexOf('@') >= 0) n = String(u.displayName || '').trim(); if (!n || n.indexOf('@') >= 0) n = String(u.email || '').split('@')[0]; return n.slice(0, 60); }
-function revSection(pid) {
-  var l = (REV.by[pid] || []).slice().sort(function (a, b) { var x = a.at && a.at.toMillis ? a.at.toMillis() : +a.at || 0, y = b.at && b.at.toMillis ? b.at.toMillis() : +b.at || 0; return y - x; });
-  var a = revAgg(pid), mine = FB.user ? l.filter(function (r) { return r.uid === FB.user.uid; })[0] : null, val = mine ? mine.stars : 0;
+function svcPid(id) { return 'svc-' + String(id).replace(/^svc-/, ''); }
+function revTargets() { return [['company', t('rvCo')]].concat((CAT.services || []).map(function (x) { return [svcPid(x.id), L(x.name)]; })); }
+function tgtName(pid) { var x = revTargets().filter(function (a) { return a[0] === pid; })[0]; return x ? x[1] : ''; }
+function coList() { var out = []; Object.keys(REV.by).forEach(function (k) { if (k === 'company' || k.indexOf('svc-') === 0) out = out.concat(REV.by[k]); }); return out; }
+function revMs(r) { return r.at && r.at.toMillis ? r.at.toMillis() : +r.at || 0; }
+function revItem(r, tags) {
+  var del = isAdmin() || (FB.user && r.uid === FB.user.uid);
+  return '<article class="rvi"><div class="rv-h">' + avHtml(r.photo, r.name) + '<div class="who"><b>' + esc(r.name || t('client')) + '</b><small>' + revDate(r) + (tags && tgtName(r.pid) ? ' · <span class="rv-tag">' + esc(tgtName(r.pid)) + '</span>' : '') + '</small></div>' + starsHtml(r.stars, 'sm') + (del ? '<button class="rv-del" type="button" data-revdel="' + esc(r.id) + '" data-pid="' + esc(r.pid) + '" aria-label="' + esc(t('revDel')) + '" title="' + esc(t('revDel')) + '">' + ic('trash-2') + '</button>' : '') + '</div>' + (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '</article>';
+}
+function revUI(list, fpid, o) {
+  o = o || {};
+  var l = list.slice().sort(function (a, b) { return revMs(b) - revMs(a); }), sum = 0; l.forEach(function (r) { sum += r.stars; });
+  var a = { n: l.length, avg: l.length ? sum / l.length : 0 };
+  var mine = FB.user ? (REV.by[fpid] || []).filter(function (r) { return r.uid === FB.user.uid; })[0] : null, val = mine ? mine.stars : 0;
   var dist = [5, 4, 3, 2, 1].map(function (st) { var n = l.filter(function (r) { return r.stars === st; }).length; return '<div class="rv-bar"><span>' + st + ' <i>★</i></span><span class="tr"><b style="width:' + (a.n ? Math.round(n / a.n * 100) : 0) + '%"></b></span><small>' + n + '</small></div>'; }).join('');
-  var cta = !FB.cfg ? '' : FB.user ? '<form class="rv-form" id="revForm" data-pid="' + esc(pid) + '" data-v="' + val + '" novalidate><b>' + t(mine ? 'revEdit' : 'revWrite') + '</b><div class="rv-pick" role="radiogroup" aria-label="' + esc(t('revRate')) + '">' + [1, 2, 3, 4, 5].map(function (st) { return '<button type="button" role="radio" aria-checked="' + (st === val) + '" data-star="' + st + '" class="' + (st <= val ? 'on' : '') + '" aria-label="' + st + '">★</button>'; }).join('') + '</div><textarea id="revTxt" maxlength="600" rows="3" placeholder="' + esc(t('revPh')) + '">' + esc(mine ? mine.text || '' : '') + '</textarea><button class="btn primary sm" type="submit">' + ic('send') + t('revSend') + '</button></form>'
-    : '<div class="rv-login">' + ic('message-square-text') + '<p>' + t('revLogin') + '</p><button class="btn primary sm rv-in" type="button" data-acct>' + ic('log-in') + t('signIn') + '</button></div>';
-  var items = l.length ? l.map(function (r) {
-    var del = isAdmin() || (FB.user && r.uid === FB.user.uid);
-    return '<article class="rvi"><div class="rv-h">' + avHtml(r.photo, r.name) + '<div class="who"><b>' + esc(r.name || t('client')) + '</b><small>' + revDate(r) + '</small></div>' + starsHtml(r.stars, 'sm') + (del ? '<button class="rv-del" type="button" data-revdel="' + esc(r.id) + '" data-pid="' + esc(pid) + '" aria-label="' + esc(t('revDel')) + '" title="' + esc(t('revDel')) + '">' + ic('trash-2') + '</button>' : '') + '</div>' + (r.text ? '<p>' + esc(r.text) + '</p>' : '') + '</article>';
-  }).join('') : '<p class="rv-empty">' + ic('star') + t('revFirst') + '</p>';
+  var sel = o.select ? '<label class="rv-sel"><span>' + t('rvAbout') + '</span><select id="revTarget">' + revTargets().map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === fpid ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>' : '';
+  var cta = !FB.cfg ? '' : FB.user ? '<form class="rv-form" id="revForm" data-pid="' + esc(fpid) + '" data-v="' + val + '" novalidate><b>' + t(mine ? 'revEdit' : (o.select ? 'rvWriteCo' : 'revWrite')) + '</b>' + sel + '<div class="rv-pick" role="radiogroup" aria-label="' + esc(t('revRate')) + '">' + [1, 2, 3, 4, 5].map(function (st) { return '<button type="button" role="radio" aria-checked="' + (st === val) + '" data-star="' + st + '" class="' + (st <= val ? 'on' : '') + '" aria-label="' + st + '">★</button>'; }).join('') + '</div><textarea id="revTxt" maxlength="600" rows="3" placeholder="' + esc(t(o.select ? 'rvPhCo' : 'revPh')) + '">' + esc(mine ? mine.text || '' : '') + '</textarea><button class="btn primary sm" type="submit">' + ic('send') + t('revSend') + '</button></form>'
+    : '<div class="rv-login">' + ic('message-square-text') + '<p>' + t(o.select ? 'rvLoginCo' : 'revLogin') + '</p><button class="btn primary sm rv-in" type="button" data-acct>' + ic('log-in') + t('signIn') + '</button></div>';
+  var items = l.length ? l.map(function (r) { return revItem(r, o.tags); }).join('') : '<p class="rv-empty">' + ic('star') + t(o.select ? 'coFirst' : 'revFirst') + '</p>';
   var note = REV.err && isAdmin() ? '<p class="rv-note">' + t('revRules') + '</p>' : '';
-  return '<div class="sh"><h2>' + t('revTitle') + '</h2></div>' + note + '<div class="rv-top"><div class="rv-sum"><b class="rv-avg">' + (a.n ? a.avg.toFixed(1) : '0.0') + '</b>' + starsHtml(a.avg, 'big') + '<small>' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</small></div><div class="rv-dist">' + dist + '</div>' + (cta ? '<div class="rv-cta">' + cta + '</div>' : '') + '</div><div class="rv-list">' + items + '</div>';
+  return (o.noHead ? '' : '<div class="sh"><h2>' + (o.title || t('revTitle')) + '</h2></div>') + note + '<div class="rv-top"><div class="rv-sum"><b class="rv-avg">' + (a.n ? a.avg.toFixed(1) : '0.0') + '</b>' + starsHtml(a.avg, 'big') + '<small>' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</small></div><div class="rv-dist">' + dist + '</div>' + (cta ? '<div class="rv-cta">' + cta + '</div>' : '') + '</div><div class="rv-list">' + items + '</div>';
+}
+function revSection(pid) { return revUI(REV.by[pid] || [], pid, {}); }
+function revCoSection() { return revUI(coList(), REV.target || 'company', { select: true, tags: true, noHead: true }); }
+function coBand() {
+  var l = coList(), sum = 0; l.forEach(function (r) { sum += r.stars; }); var n = l.length, avg = n ? sum / n : 0;
+  var last = l.slice().sort(function (a, b) { return revMs(b) - revMs(a); }).filter(function (r) { return r.text; }).slice(0, 3);
+  return '<div class="wrap"><div class="sh"><div><h2>' + t('coRevTitle') + '</h2><p>' + t('coBandP') + '</p></div><a class="more" href="#reviews">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="coband"><div class="rv-sum"><b class="rv-avg">' + (n ? avg.toFixed(1) : '0.0') + '</b>' + starsHtml(avg, 'big') + '<small>' + (n ? n + ' ' + t(n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</small><a class="btn amber sm" href="#rate">' + ic('star') + t('rateUs') + '</a></div><div class="co-list">' + (last.length ? last.map(function (r) { return revItem(r, true); }).join('') : '<p class="rv-empty">' + ic('star') + t('coFirst') + '</p>') + '</div></div></div>';
+}
+function vReviews() {
+  var link = 'https://solvitaengineering.vercel.app/#rate';
+  return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('coRevTitle') + '</span></nav><h1>' + t('coRevH') + '</h1><p class="lead">' + t('coRevP') + '</p></div>' +
+    (isAdmin() ? '<div class="rv-share">' + ic('send') + '<div><b>' + t('shareH') + '</b><span class="ltr">' + link + '</span></div><button class="btn amber sm" type="button" data-copy="' + link + '">' + ic('copy') + t('copyL') + '</button><a class="btn wa sm" href="https://wa.me/?text=' + encodeURIComponent(t('shareMsg') + ' ' + link) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></div>' : '') +
+    '<section class="sec tight revs" id="revBox" data-co="1">' + revCoSection() + '</section><div style="height:30px"></div></div>';
 }
 function paintRatings() {
   document.querySelectorAll('[data-rs]').forEach(function (e) { e.innerHTML = rtLine(e.getAttribute('data-rs')); });
-  var box = $('revBox'); if (box) { var a = document.activeElement; if (!(a && a.id === 'revTxt')) box.innerHTML = revSection(box.getAttribute('data-pid')); }
+  var box = $('revBox'); if (box) { var a = document.activeElement; if (!(a && a.id === 'revTxt')) box.innerHTML = box.hasAttribute('data-co') ? revCoSection() : revSection(box.getAttribute('data-pid')); }
+  var band = $('co-reviews'); if (band) band.innerHTML = coBand();
 }
 function loadReviews() {
   if (!FB.db || REV.busy) return; REV.busy = true;
@@ -1875,6 +1924,12 @@ document.addEventListener('click', function (ev) {
     var id = dl.getAttribute('data-revdel'), pid = dl.getAttribute('data-pid');
     FB.db.collection('reviews').doc(id).delete().then(function () { REV.by[pid] = (REV.by[pid] || []).filter(function (r) { return r.id !== id; }); paintRatings(); toast(t('revDeleted'), true); }).catch(function () { toast(t('revErr')); });
   }
+});
+document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'revTarget') { REV.target = ev.target.value; var box = $('revBox'); if (box) box.innerHTML = revCoSection(); } });
+document.addEventListener('click', function (ev) {
+  var c = ev.target.closest('[data-copy]'); if (!c) return;
+  var v = c.getAttribute('data-copy'), done = function () { toast(t('copied'), true); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { prompt('', v); }); else prompt('', v);
 });
 document.addEventListener('submit', function (ev) {
   var f = ev.target; if (!f || f.id !== 'revForm') return; ev.preventDefault();
@@ -1898,6 +1953,15 @@ Object.assign(T, {
   revSend: ['انشر التقييم', 'Post review'], revLogin: ['سجّل دخول عشان تقيّم المنتج وتكتب رأيك.', 'Sign in to rate this product and write a review.'], revFirst: ['لسه مفيش تقييمات للمنتج ده. كن أول واحد يقيّمه.', 'No reviews yet. Be the first to review this product.'],
   revThanks: ['شكراً! تقييمك اتنشر', 'Thanks! Your review is posted'], revErr: ['حصلت مشكلة، جرّب تاني', 'Something went wrong, please try again'], revNeedStar: ['اختار عدد النجوم الأول', 'Choose a star rating first'],
   revDel: ['حذف التقييم', 'Delete review'], revDelQ: ['تحذف التقييم ده؟', 'Delete this review?'], revDeleted: ['التقييم اتحذف', 'Review deleted'], client: ['عميل', 'Customer'],
+  rvCo: ['سولفيتا بشكل عام', 'Solvita in general'], rvAbout: ['تقييمك عن', 'Your review is about'], rvWriteCo: ['قيّم سولفيتا', 'Rate Solvita'],
+  rvPhCo: ['احكي تجربتك مع سولفيتا: التعامل، المواعيد، جودة الشغل (اختياري)', 'Tell us about your experience: service, timing, quality of work (optional)'],
+  rvLoginCo: ['سجّل دخول بجوجل بضغطة واحدة، وقيّم سولفيتا والمصنعيات اللي عملناها لك.', 'Sign in with Google in one tap to rate Solvita and the work we did for you.'],
+  coFirst: ['لسه مفيش تقييمات. كن أول عميل يقيّم سولفيتا.', 'No reviews yet. Be the first customer to rate Solvita.'],
+  coRevTitle: ['آراء العملاء', 'Customer reviews'], coRevH: ['آراء عملاء سولفيتا', 'What our customers say'],
+  coRevP: ['تقييمك بيساعدنا نتحسن، وبيساعد غيرك يختار. قيّم الشركة أو أي مصنعية عملناها لك.', 'Your review helps us improve and helps others choose. Rate the company or any work we did for you.'],
+  coBandP: ['تقييمات عملائنا للشركة والمصنعيات والتركيب.', 'Our customers rate the company, the labour and the installation.'],
+  rateUs: ['قيّم سولفيتا', 'Rate Solvita'], rateSvc: ['قيّم', 'Rate'], shareH: ['ابعت اللينك ده لعملائك عشان يقيّموا:', 'Send this link to your customers to rate you:'],
+  copyL: ['نسخ اللينك', 'Copy link'], copied: ['اللينك اتنسخ', 'Link copied'], shareMsg: ['يسعدنا رأيك في سولفيتا الهندسية، قيّمنا من هنا:', 'We would love your feedback on Solvita Engineering. Rate us here:'],
   revRules: ['المراجعات لسه مش متفعلة في Firebase: انشر قواعد المراجعات في Firestore عشان العملاء يقدروا يقيّموا.', 'Reviews are not enabled in Firebase yet: publish the reviews rules in Firestore.']
 });
 
@@ -1905,7 +1969,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '6b11b9ff', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '6b11bf5e', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

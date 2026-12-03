@@ -1977,7 +1977,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '6b11c74e', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '6b11c8e9', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2657,7 +2657,7 @@ document.addEventListener('submit', function (ev) {
     /* the owner's own product photos (links from the sheet) are cut out of their background by /api/cut,
        then sit on the same white plate as every other product; if that fails or is slow, the old way runs */
     var cut = PROXY && !local(src) && /^https:\/\//.test(src) && im.closest('.pc-im,.pd-im,.ci .im,.ctile .im:not(.photo)');
-    var job = cut ? Promise.race([load('/api/cut?u=' + encodeURIComponent(src)), new Promise(function (ok, no) { setTimeout(no, 12000); })]).then(function (i) { return { k: 'ph-t', url: i.src }; }).catch(plain) : plain();
+    var job = cut ? Promise.race([load('/api/cut?v=2&u=' + encodeURIComponent(src)), new Promise(function (ok, no) { setTimeout(no, 12000); })]).then(function (i) { return { k: 'ph-t', url: i.src }; }).catch(plain) : plain();
     MEMO[src] = job; job.then(function (r) { MEMO[src] = r; apply(im, r); });
   }
   var SEL = '.pc-im,.pd-im,.ctile .im,.ci .im';

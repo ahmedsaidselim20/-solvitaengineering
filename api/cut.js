@@ -1,10 +1,10 @@
 // Cuts a product photo out of its background, so every product sits on the same white studio plate.
 // Model: u2netp (the small model from the open-source rembg project), run with onnxruntime-web (WebAssembly).
-// Input: ?u=<https image link>. Output: a transparent PNG trimmed to the product. JPEG and PNG photos only;
+// Input: ?u=<https image link>. Output: an 800x800 transparent PNG with the product centred at a fixed size. JPEG and PNG photos only;
 // anything else answers 415 and the shop falls back to the photo as it is. Each result is cached at the edge.
 const path = require('path'), fs = require('fs');
 const { jpeg, UPNG } = require('./_cut/pix.js');
-const MAX = 8 * 1024 * 1024, WORK = 900, S = 320, MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
+const MAX = 8 * 1024 * 1024, WORK = 900, OUT = 800, FILL = 0.8, S = 320, MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 let sessP = null, ORT = null;
 function session() {
   if (!sessP) sessP = (async () => {
@@ -62,13 +62,17 @@ async function cutout(buf) {
   let x0 = W, y0 = H, x1 = -1, y1 = -1;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (mask[y * W + x] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return null;
-  const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.06), L = Math.max(0, x0 - pad), T = Math.max(0, y0 - pad), R = Math.min(W - 1, x1 + pad), B = Math.min(H - 1, y1 + pad);
-  const ow = R - L + 1, oh = B - T + 1, out = new Uint8Array(ow * oh * 4);
+  // every product ends up the same size: centred on a square canvas, filling 80% of it
+  const ow = x1 - x0 + 1, oh = y1 - y0 + 1, obj = new Uint8Array(ow * oh * 4);
   for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) {
-    const si = (T + y) * W + (L + x), di = (y * ow + x) * 4;
-    out[di] = rgb[si * 4]; out[di + 1] = rgb[si * 4 + 1]; out[di + 2] = rgb[si * 4 + 2]; out[di + 3] = mask[si];
+    const si = (y0 + y) * W + (x0 + x), di = (y * ow + x) * 4;
+    obj[di] = rgb[si * 4]; obj[di + 1] = rgb[si * 4 + 1]; obj[di + 2] = rgb[si * 4 + 2]; obj[di + 3] = mask[si];
   }
-  return Buffer.from(UPNG.encode([out.buffer], ow, oh, 0));
+  const k2 = Math.min(OUT * FILL / ow, OUT * FILL / oh, 6), tw = Math.max(1, Math.round(ow * k2)), th = Math.max(1, Math.round(oh * k2));
+  let fit = { w: ow, h: oh, d: obj }; while (fit.w >= tw * 2 && fit.h >= th * 2) fit = half(fit); fit = bilinear(fit, tw, th, 4);
+  const out = new Uint8Array(OUT * OUT * 4), ox = (OUT - tw) >> 1, oy = (OUT - th) >> 1;
+  for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) { const si = (y * tw + x) * 4, di = ((oy + y) * OUT + ox + x) * 4; out[di] = fit.d[si]; out[di + 1] = fit.d[si + 1]; out[di + 2] = fit.d[si + 2]; out[di + 3] = fit.d[si + 3]; }
+  return Buffer.from(UPNG.encode([out.buffer], OUT, OUT, 0));
 }
 module.exports = async (req, res) => {
   let url;

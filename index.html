@@ -1317,8 +1317,15 @@ function applyTexts(o) {
     var b = T0[k] || ['', '']; T[k] = [v[0] || b[0] || v[1], v[1] || b[1] || v[0]];
   });
 }
+/* images tab: name in column A, the owner's own photo link in any later column replaces that picture everywhere */
+function sheetImages(rows) {
+  var o = {}; if (!rows.length || String(rows[0][0] || '').trim() !== 'اسم الصورة') return o;
+  rows.slice(1).forEach(function (r) { var n = String(r[0] || '').trim(); if (!n) return; for (var i = 1; i < r.length; i++) { var v = String(r[i] || '').trim(); if (/^https?:\/\//i.test(v) && v.indexOf('solvitaengineering.vercel.app') < 0) { o[n] = v.replace(/^http:/i, 'https:'); break; } } });
+  return o;
+}
 function applySheet(d) {
   if (!d) return;
+  if (d.images) IMGMAP = d.images;
   if (d.cats && d.cats.length) CAT.cats = d.cats;
   if (d.products && d.products.length) CAT.products = d.products;
   if (d.services) CAT.services = d.services;
@@ -1330,11 +1337,11 @@ function loadCached() { if (!CONFIG.sheetId) return; try { applySheet(JSON.parse
 function loadSheet() {
   if (!CONFIG.sheetId || !window.fetch) return;
   var get = function (n) { return fetch(gviz(n), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); };
-  Promise.all(['products', 'settings', 'categories', 'services', 'projects', 'texts'].map(get)).then(function (res) {
+  Promise.all(['products', 'settings', 'categories', 'services', 'projects', 'texts', 'images'].map(get)).then(function (res) {
     var rows = function (i) { return res[i] ? parseCSV(res[i]) : []; };
     var st = res[1] ? sheetSettings(rows(1)) : {}, v2 = num(st.ver) >= 2, d = { settings: st };
     if (!v2 && !Object.keys(st).length) return;
-    if (v2) { var cs = sheetCats(rows(2)); if (cs.length) d.cats = cs; d.services = sheetServices(rows(3)); d.projects = sheetProjects(rows(4)); d.texts = sheetTexts(rows(5)); }
+    if (v2) { var cs = sheetCats(rows(2)); if (cs.length) d.cats = cs; d.services = sheetServices(rows(3)); d.projects = sheetProjects(rows(4)); d.texts = sheetTexts(rows(5)); d.images = sheetImages(rows(6)); }
     var ps = v2 ? sheetProducts(rows(0)) : [];
     var js = JSON.stringify(ps.length ? Object.assign({}, d, { products: ps }) : d), old = ''; try { old = localStorage.getItem('solvita-sheet2') || ''; } catch (e) {}
     if (SHEET_DONE && js === old) return;
@@ -1501,7 +1508,8 @@ function L(o) { return o ? (o[LANG] || o.ar || o.en || '') : ''; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function ic(n, c) { return '<svg class="ico' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
-function img(src) { var s = String(src || '').trim(); if (s.indexOf('lib:') === 0) s = (CAT.lib || {})[s.slice(4)] || ''; var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
+var IMGMAP = {};
+function img(src) { var s = String(src || '').trim(); if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
 function $(id) { return document.getElementById(id); }
 function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
 function catOf(id) { for (var i = 0; i < CAT.cats.length; i++) if (CAT.cats[i].id === id) return CAT.cats[i]; return null; }
@@ -1969,7 +1977,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '6b11bf5e', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '6b11c44d', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

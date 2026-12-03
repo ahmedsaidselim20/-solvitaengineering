@@ -74,6 +74,12 @@ module.exports = async (req, res) => {
   let url;
   try { url = new URL(String((req.query && req.query.u) || '')); } catch (e) { url = null; }
   if (!url || url.protocol !== 'https:' || /^(localhost|\d+\.\d+\.\d+\.\d+|\[.*\])$/i.test(url.hostname)) { res.statusCode = 400; return res.end('bad url'); }
+  // Google image links (Drive photos) come back as WebP unless asked for JPEG with -rj
+  if (/(^|\.)googleusercontent\.com$/i.test(url.hostname)) {
+    let s2 = url.toString();
+    if (/=w\d+/.test(s2)) { if (!/-r[jpw]\b/.test(s2)) s2 = s2.replace(/(=w\d+(?:-h\d+)?)/, '$1-rj'); } else s2 += '=w1600-rj';
+    url = new URL(s2);
+  }
   try {
     const r = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (Solvita shop images)', accept: 'image/jpeg,image/png;q=0.9,*/*;q=0.5' } });
     const type = (r.headers.get('content-type') || '').split(';')[0].trim();

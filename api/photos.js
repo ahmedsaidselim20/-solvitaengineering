@@ -23,9 +23,7 @@ async function list(id) {
   return out;
 }
 
-module.exports = async (req, res) => {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  try {
+async function collect() {
     const photos = {}, pending = [], seen = {};
     // walk: root -> (section | code folder | other) -> one more level
     const walk = async (id, depth, cat, codeFolder) => {
@@ -44,6 +42,13 @@ module.exports = async (req, res) => {
       }));
     };
     await walk(FOLDER, 0, '', '');
+    return { photos, pending };
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  try {
+    const { photos, pending } = await collect();
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=3600');
     res.end(JSON.stringify({ photos, pending: pending.slice(0, 400), n: Object.keys(photos).length }));
   } catch (e) {
@@ -51,3 +56,5 @@ module.exports = async (req, res) => {
     res.end(JSON.stringify({ error: 'drive', photos: {}, pending: [] }));
   }
 };
+
+module.exports.collect = collect;

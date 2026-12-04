@@ -1543,6 +1543,13 @@ function applyPhotos() {
   });
   Object.keys(autos).forEach(function (k) { CAT.products.push(autos[k]); });
 }
+/* ask the server to write matched photos and new products into the sheet (it skips if it ran in the last minute) */
+function syncSheet(now) {
+  var last = 0; try { last = +localStorage.getItem('solvita-synced') || 0; } catch (e) {}
+  if (!now && Date.now() - last < 30 * 60000) return;
+  try { localStorage.setItem('solvita-synced', String(Date.now())); } catch (e) {}
+  fetch('/api/sync', { method: 'POST' }).catch(function () {});
+}
 function loadPhotos() {
   if (!window.fetch || location.protocol === 'file:') return;
   fetch('/api/photos').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -1553,12 +1560,12 @@ function loadPhotos() {
     var todo = PENDING.filter(function (x) { return !LABELS[x.id] || (LABELS[x.id].error && Date.now() - LABELS[x.id].at > 6e5); });
     var redraw = function () { applyPhotos(); if (!appBusy()) { CUR = ''; route({ keep: true, quiet: true }); } };
     if (changed && !todo.length) redraw();
-    if (!todo.length) return;
+    if (!todo.length) { if (PENDING.length || Object.keys(PHOTOS).length) syncSheet(false); return; }
     // one photo at a time (the free Gemini plan allows a few requests a minute); a busy answer waits and retries
     var i = 0, done = 0;
     var save = function () { try { localStorage.setItem('solvita-labels', JSON.stringify(LABELS)); } catch (e) {} };
     var next = function () {
-      if (i >= todo.length) { save(); redraw(); return; }
+      if (i >= todo.length) { save(); redraw(); syncSheet(true); return; }
       var x = todo[i++], tries = 0;
       var go = function () {
         fetch('/api/label?v=3&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name)).then(function (r) { return r.ok ? r.json() : { error: r.status }; }).catch(function () { return { error: 'net' }; }).then(function (l) {
@@ -2518,7 +2525,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '69c1fc16', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '5024c0e3', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

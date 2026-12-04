@@ -6,12 +6,9 @@
 // Two modes: customers (an honest sales assistant) and the owner (a business/growth advisor for the CEO).
 // Optional: CALLMEBOT_PHONE + CALLMEBOT_KEY (WhatsApp) and/or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID send the owner a
 // private note when a customer chat starts and when a customer's need is clear.
-const MODELS = [
-  [process.env.GEMINI_MODEL, null],
-  ['gemini-3.6-flash', 'minimal'],
-  ['gemini-3.5-flash-lite', 'minimal'],
-  ['gemini-3.8-flash', 'low']
-].filter(m => m[0]);
+// customers get the fastest model first; the owner's advisor gets the stronger one first
+const FAST = [[process.env.GEMINI_MODEL, null], ['gemini-3.5-flash-lite', 'minimal'], ['gemini-3.6-flash', 'minimal'], ['gemini-3.8-flash', 'low']].filter(m => m[0]);
+const SMART = [[process.env.GEMINI_MODEL, null], ['gemini-3.6-flash', 'minimal'], ['gemini-3.8-flash', 'low'], ['gemini-3.5-flash-lite', 'minimal']].filter(m => m[0]);
 const SEP = '@@@';
 const HITS = new Map();
 
@@ -57,13 +54,13 @@ function ownerPrompt(catalog, services, stats) {
 }
 
 const TRACE = [];
-async function openStream(key, sys, contents) {
+async function openStream(key, sys, contents, MODELS) {
   let last = null; TRACE.length = 0;
   for (const [m, level] of MODELS) {
     for (const think of level ? [level, null] : [null]) {
       const gen = { temperature: 0.6, maxOutputTokens: 1400 };
       if (think) gen.thinkingConfig = { thinkingLevel: think };
-      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 12000);
+      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 9000);
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':streamGenerateContent?alt=sse', {
           method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
@@ -125,7 +122,7 @@ module.exports = async (req, res) => {
 
   const T0 = Date.now();
   let up;
-  try { up = await openStream(key, sys, msgs); } catch (e) { return fail(502, 'ai'); }
+  try { up = await openStream(key, sys, msgs, owner ? SMART : FAST); } catch (e) { return fail(502, 'ai'); }
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');

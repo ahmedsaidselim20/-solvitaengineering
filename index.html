@@ -1344,6 +1344,18 @@ html[data-fam="dk"] .bnd{background:linear-gradient(180deg,rgba(var(--k-rgb),.07
 html[data-fam="dk"] .bnd-tag{background:rgba(var(--k-rgb),.14);color:var(--amber-ink)}
 .shop+#bundles,.phead+#bundles{margin-top:-8px}
 .sugg h2{display:flex;align-items:center;gap:8px}.sugg h2 .ico{width:22px;height:22px;color:var(--amber)}
+
+/* assistant chats log */
+#leadsSec h2{display:flex;align-items:center;gap:8px}#leadsSec h2 .ico{width:22px;height:22px;color:var(--amber)}
+.ld-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ld{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ld.hot{border-color:var(--amber)}
+.ld-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ld-h small{margin-inline-start:auto;color:var(--muted);font-size:.78rem}
+.ld-tag{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--amber);color:var(--on-amber,#111)}.ld-tag .ico{width:12px;height:12px}
+.ld-s{font-weight:600;font-size:.9rem}
+.ld-q{margin:0;padding-inline-start:18px;color:var(--muted);font-size:.85rem;display:grid;gap:2px}
+.ld-p{display:flex;gap:6px;align-items:flex-start;font-size:.84rem}.ld-p .ico{width:15px;height:15px;flex:0 0 auto;margin-top:3px}.ld-p a{color:inherit}
+.ld-c{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}.ld-c .btn{margin-inline-start:auto}
 </style>
 </head>
 <body>
@@ -1490,6 +1502,18 @@ function sheetImages(rows) {
   rows.slice(1).forEach(function (r) { var n = String(r[0] || '').trim(); if (!n) return; for (var i = 1; i < r.length; i++) { var v = String(r[i] || '').trim(); if (/^https?:\/\//i.test(v) && v.indexOf('solvitaengineering.vercel.app') < 0) { o[n] = v.replace(/^http:/i, 'https:'); break; } } });
   return o;
 }
+/* photos from the Drive folder "صور منتجات موقع سولفيتا": a file named after a product code is that product's photo */
+var PHOTOS = (function () { try { return JSON.parse(localStorage.getItem('solvita-photos') || '{}') || {}; } catch (e) { return {}; } })();
+function applyPhotos() { (CAT.products || []).forEach(function (p) { var id = PHOTOS[String(p.id).toLowerCase()]; if (id) p.img = 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; }); }
+function loadPhotos() {
+  if (!window.fetch || location.protocol === 'file:') return;
+  fetch('/api/photos').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.photos) return;
+    var js = JSON.stringify(j.photos); if (js === JSON.stringify(PHOTOS)) return;
+    PHOTOS = j.photos; try { localStorage.setItem('solvita-photos', js); } catch (e) {}
+    applyPhotos(); if (!appBusy()) { CUR = ''; route({ keep: true, quiet: true }); }
+  }).catch(function () {});
+}
 function applySheet(d) {
   if (!d) return;
   if (d.images) IMGMAP = d.images;
@@ -1499,6 +1523,7 @@ function applySheet(d) {
   if (d.projects) CAT.projects = d.projects;
   if (d.texts) applyTexts(d.texts);
   SET = Object.assign({}, SET, d.settings || {}); applySettings();
+  applyPhotos();
 }
 function loadCached() { if (!CONFIG.sheetId) return; try { applySheet(JSON.parse(localStorage.getItem('solvita-sheet2') || 'null')); } catch (e) {} }
 function loadSheet() {
@@ -1521,7 +1546,7 @@ function loadSheet() {
     if (SHEET_DONE && appBusy()) return;
     SHEET_DONE = true;
     applySheet(d);
-    if (ps.length) { d.products = ps; CAT.products = ps; }
+    if (ps.length) { d.products = ps; CAT.products = ps; applyPhotos(); }
     try { localStorage.setItem('solvita-sheet2', js); } catch (e) {}
     var open = !!$('cartPanel'); shell(); CUR = ''; route({ keep: true, quiet: true }); if (open) openCart();
   });
@@ -2143,7 +2168,7 @@ try { sessionStorage.removeItem('solvita-ai'); } catch (e) {}
 function aiWho() { return FB && FB.user ? 'u:' + FB.user.uid : 'guest'; }
 function aiLoad(who) { try { var o = JSON.parse(sessionStorage.getItem('solvita-ai:' + who) || 'null'); if (o && Array.isArray(o.msgs)) { o.who = who; o.busy = false; return o; } } catch (e) {} return { who: who, msgs: [], notified: false, leadSent: false, summary: '', busy: false }; }
 var AI = aiLoad('guest');
-function aiSave() { if (AI.who !== aiWho()) return; try { sessionStorage.setItem('solvita-ai:' + AI.who, JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary })); } catch (e) {} }
+function aiSave() { if (AI.who !== aiWho()) return; try { sessionStorage.setItem('solvita-ai:' + AI.who, JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary, lid: AI.lid || '', lead: !!AI.lead })); } catch (e) {} }
 function aiWipe() { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('solvita-ai:') === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
 function aiSwitch() {
   var who = aiWho(); if (AI.who === who) return;
@@ -2218,9 +2243,10 @@ function aiAsk(text) {
     if (!j || j.error) AI.msgs.push({ role: 'assistant', content: t(j && j.error === 'not_configured' ? 'aiSoon' : j && j.error === 'busy' ? 'aiBusy' : 'aiErr'), local: true });
     else {
       AI.msgs.push({ role: 'assistant', content: j.reply || '', products: (j.products || []).filter(prod), services: j.services || [], chips: j.chips || [] });
-      if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true;
+      if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true;
     }
     aiSave(); aiRender();
+    if (j && !j.error) aiLog();
   };
   fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
     var ct = r.headers.get('content-type') || '';
@@ -2253,6 +2279,9 @@ document.addEventListener('keydown', function (ev) {
   if (ev.key === 'Escape' && document.body.classList.contains('ai-on')) aiClose();
 });
 Object.assign(T, {
+  ldH: ['محادثات العملاء مع المساعد', 'Customer chats with the assistant'], ldP: ['كل عميل سأل إيه، احتياجه، والمنتجات اللي اتقترحت عليه، وبيانات التواصل لو مسجّل', 'What each customer asked, their need, suggested items and contact if signed in'],
+  ldNone: ['لسه مفيش محادثات', 'No chats yet'], ldErr: ['محتاج تفعّل صلاحية المحادثات في Firebase (Rules)', 'Enable the chats rule in Firebase (Rules)'], ldGuest: ['زائر (مش مسجّل)', 'Guest (not signed in)'], ldHot: ['احتياجه واضح', 'Clear need'],
+  ldSum: ['الاحتياج', 'Need'], ldAsks: ['سأل عن', 'Asked'], ldItems: ['منتجات مقترحة', 'Suggested items'], ldWhen: ['آخر تحديث', 'Updated'],
   bNav: ['باقات الكاميرات', 'CCTV kits'], bH: ['باقات كاميرات المراقبة الجاهزة', 'Ready-made CCTV kits'], bP: ['كل اللي محتاجه في باقة واحدة، والسعر محسوب من أسعار المتجر الحالية', 'Everything you need in one kit, priced from current shop prices'],
   bInst: ['أضف التركيب بفنيين سولفيتا', 'Add installation by Solvita technicians'], bTotal: ['إجمالي الباقة', 'Kit total'], bAdd: ['أضف الباقة للسلة', 'Add kit to cart'], bAdded: ['الباقة اتضافت للسلة', 'Kit added to cart'],
   suggH: ['مقترحات لك', 'Suggested for you'], suggP: ['منتجات بتكمّل بعض، عشان الشغل يخلص مرة واحدة', 'Items that complete each other'],
@@ -2400,7 +2429,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '9dec25b1', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '5b5ba69a', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2421,7 +2450,7 @@ document.addEventListener('visibilitychange', function () {
   if (Date.now() - UPD.last > 20000) checkUpdate();
   if (Date.now() - UPD.sheet > 60000) { UPD.sheet = Date.now(); loadSheet(); }
 });
-setInterval(function () { if (document.visibilityState === 'visible') { checkUpdate(); if (Date.now() - UPD.sheet > 4 * 60000) { UPD.sheet = Date.now(); loadSheet(); } } }, 3 * 60000);
+setInterval(function () { if (document.visibilityState === 'visible') { checkUpdate(); if (Date.now() - UPD.sheet > 4 * 60000) { UPD.sheet = Date.now(); loadSheet(); loadPhotos(); } } }, 3 * 60000);
 setTimeout(checkUpdate, 5000);
 
 /* ---------- motion: header shadow on scroll, sections fade up into view ---------- */
@@ -2939,7 +2968,8 @@ function vCustomers() {
   if (!FB.cfg) return head + '</div><div class="empty">' + ic('user-round') + '<h3>' + t('accNA') + '</h3></div></div>';
   if (!FB.ready) return head + '</div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!isAdmin()) return head + '</div><div class="empty">' + ic('lock') + '<h3>' + t('cusOnly') + '</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
-  return head + '<p>' + t('cusP') + '</p></div><div class="cus-bar"><span class="cus-stats" id="cusStats"></span><input id="cusQ" type="search" placeholder="' + t('cusQ') + '" value="' + esc(CUS.q) + '"><button class="btn line sm" type="button" data-cusreload>' + ic('refresh-cw') + t('cusReload') + '</button><button class="btn primary sm" type="button" data-cuscsv>' + ic('download') + t('cusCsv') + '</button></div><div id="cusList"><p class="hint">' + t('loading') + '</p></div></div>';
+  return head + '<p>' + t('cusP') + '</p></div><div class="cus-bar"><span class="cus-stats" id="cusStats"></span><input id="cusQ" type="search" placeholder="' + t('cusQ') + '" value="' + esc(CUS.q) + '"><button class="btn line sm" type="button" data-cusreload>' + ic('refresh-cw') + t('cusReload') + '</button><button class="btn primary sm" type="button" data-cuscsv>' + ic('download') + t('cusCsv') + '</button></div><div id="cusList"><p class="hint">' + t('loading') + '</p></div>' +
+    '<section class="sec tight" id="leadsSec"><div class="sh"><div><h2>' + ic('message-square-text') + t('ldH') + '</h2><p>' + t('ldP') + '</p></div><button class="btn line sm" type="button" data-ldcsv>' + ic('download') + t('cusCsv') + '</button></div><div id="leadList"><p class="hint">' + t('loading') + '</p></div></section></div>';
 }
 function drawCus() {
   var box = $('cusList'); if (!box) return;
@@ -2954,7 +2984,51 @@ function drawCus() {
       '<div><button class="btn line sm" type="button" data-cusord="' + esc(x.uid) + '">' + ic('receipt-text') + t('cusOrders') + '</button></div><div class="cus-o" id="co-' + esc(x.uid) + '"></div></div>';
   }).join('') + '</div>' : '<div class="empty">' + ic('users') + '<h3>' + t(CUS.list.length ? 'noRes' : 'cusNone') + '</h3></div>';
 }
+/* ---------- assistant conversations log (Firestore "leads"): every customer chat, readable by the owners only ---------- */
+var LEADS = { list: null, err: false };
+function fillLeads() {
+  if (!isAdmin() || !FB.db || !$('leadList')) return;
+  FB.db.collection('leads').orderBy('updated', 'desc').limit(200).get().then(function (qs) {
+    LEADS.list = []; LEADS.err = false; qs.forEach(function (d) { var x = d.data(); x.id = d.id; LEADS.list.push(x); }); drawLeads();
+  }, function () { LEADS.err = true; drawLeads(); });
+}
+function ldTime(x) { var s = x.updated && x.updated.seconds; if (!s) return ''; var d = new Date(s * 1000); return d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); }
+function drawLeads() {
+  var box = $('leadList'); if (!box) return;
+  if (LEADS.err) { box.innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>' + t('ldErr') + '</h3></div>'; return; }
+  if (!LEADS.list) return;
+  if (!LEADS.list.length) { box.innerHTML = '<div class="empty">' + ic('message-square-text') + '<h3>' + t('ldNone') + '</h3></div>'; return; }
+  box.innerHTML = '<div class="ld-g">' + LEADS.list.map(function (x) {
+    var ph = String(x.phone || '').replace(/[^\d+]/g, ''), wa = ph ? 'https://wa.me/' + ph.replace(/^\+/, '').replace(/^0/, '20') : '';
+    var items = (x.products || []).map(prod).filter(Boolean).map(function (p) { return '<a href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>'; }).join('، ');
+    return '<article class="ld' + (x.lead ? ' hot' : '') + '"><div class="ld-h"><b>' + esc(x.name || t('ldGuest')) + '</b>' + (x.lead ? '<span class="ld-tag">' + ic('star-f') + t('ldHot') + '</span>' : '') + '<small>' + ldTime(x) + '</small></div>' +
+      (x.summary ? '<p class="ld-s">' + esc(x.summary) + '</p>' : '') +
+      '<ul class="ld-q">' + (x.asks || []).slice(-5).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
+      (items ? '<p class="ld-p">' + ic('package') + items + '</p>' : '') +
+      '<div class="ld-c">' + (x.phone ? '<span dir="ltr">' + esc(x.phone) + '</span>' : '') + (x.email ? '<span dir="ltr">' + esc(x.email) + '</span>' : '') + (wa ? '<a class="btn wa sm" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a>' : '') + '</div></article>';
+  }).join('') + '</div>';
+}
+function leadsCsv() {
+  var rows = [[t('fName'), t('fPhone'), 'Email', t('ldSum'), t('ldAsks'), t('ldItems'), t('ldHot'), t('ldWhen')]];
+  (LEADS.list || []).forEach(function (x) { rows.push([x.name || '', x.phone || '', x.email || '', x.summary || '', (x.asks || []).join(' | '), (x.products || []).map(function (id) { var p = prod(id); return p ? L(p.name) : id; }).join(' | '), x.lead ? '✓' : '', ldTime(x)]); });
+  var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'solvita-assistant-chats.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ldcsv]')) { e.preventDefault(); leadsCsv(); } });
+/* the page writes the customer's chat to the log: what they asked, the need summary, the suggested items and their contact if signed in */
+function aiLog() {
+  if (!FB.db || aiOwner() || !AI.msgs.some(function (m) { return m.role === 'user'; })) return;
+  if (!AI.lid) { AI.lid = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); aiSave(); }
+  var asks = AI.msgs.filter(function (m) { return m.role === 'user'; }).map(function (m) { return String(m.content).slice(0, 300); }).slice(-12);
+  var ids = []; AI.msgs.forEach(function (m) { (m.products || []).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
+  var pf = FB.prof || {}, u = FB.user;
+  var doc = { asks: asks, summary: String(AI.summary || '').slice(0, 400), products: ids.slice(0, 12).map(function (x) { return String(x).slice(0, 60); }), lead: !!AI.leadSent || !!AI.lead,
+    name: String(pf.name || (u && u.displayName) || '').slice(0, 60), phone: String(pf.phone || '').slice(0, 30), email: String((u && u.email) || '').slice(0, 100), uid: u ? u.uid : '',
+    updated: firebase.firestore.FieldValue.serverTimestamp() };
+  FB.db.collection('leads').doc(AI.lid).set(doc, { merge: true }).catch(function () {});
+}
 function fillCustomers() {
+  fillLeads();
   if (!isAdmin() || !FB.db) return;
   if (CUS.list) return drawCus();
   CUS.err = false;
@@ -3129,7 +3203,7 @@ document.addEventListener('submit', function (ev) {
   }, { passive: true });
 })();
 
-applySettings(); loadCached(); setupInstall(); shell(); route({ init: true, quiet: true }); loadSheet(); initAccounts();
+applySettings(); loadCached(); setupInstall(); shell(); route({ init: true, quiet: true }); loadSheet(); loadPhotos(); initAccounts();
 try { if (sessionStorage.getItem('solvita-upd')) { sessionStorage.removeItem('solvita-upd'); setTimeout(function () { toast(t('updDone')); }, 600); } } catch (e) {}
 
 /* admin features light up only for editors inside the Claude viewer */

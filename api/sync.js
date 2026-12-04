@@ -55,20 +55,30 @@ module.exports = async (req, res) => {
     const col = String.fromCharCode(65 + cImg), updates = [], appended = [], taken = {};
     const fill = (code, fileId) => { const p = byCode[code]; if (!p || taken[code] || /^https?:/.test(p.img)) return; taken[code] = 1; updates.push({ range: TAB + '!' + col + p.row, values: [[link(fileId)]] }); };
     Object.keys(photos).forEach(c => fill(c, photos[c]));
-    // labels for the loose photos (cached answers from /api/label; a few new ones per run)
-    let asked = 0;
-    for (const x of pending.slice(0, 120)) {
-      if (asked > 25) break;
-      let l = null;
-      try { const r = await fetch(host + '/api/label?v=3&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name)); if (r.headers.get('x-vercel-cache') !== 'HIT') asked++; if (r.ok) l = await r.json(); } catch (e) {}
-      if (!l || l.error || (l.confidence || 0) < 0.5) continue;
-      if (l.code) { fill(l.code.toLowerCase(), x.id); continue; }
-      const sec = catName[x.cat]; if (!sec || !l.name_ar) continue;
+    // labels for the loose photos (cached answers from /api/label), fetched 8 at a time, stopping in time to write
+    const T0 = Date.now(), list = pending.slice(0, 200), labels = new Array(list.length);
+    let next = 0, asked = 0;
+    const worker = async () => {
+      while (next < list.length && Date.now() - T0 < 35000) {
+        const i = next++, x = list[i];
+        try {
+          const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 20000);
+          const r = await fetch(host + '/api/label?v=3&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name), { signal: ac.signal });
+          clearTimeout(tm); if (r.headers.get('x-vercel-cache') !== 'HIT') asked++; if (r.ok) labels[i] = await r.json();
+        } catch (e) {}
+      }
+    };
+    await Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(worker));
+    list.forEach((x, i) => {
+      const l = labels[i];
+      if (!l || l.error || (l.confidence || 0) < 0.5) return;
+      if (l.code) { fill(l.code.toLowerCase(), x.id); return; }
+      const sec = catName[x.cat]; if (!sec || !l.name_ar) return;
       const k = sec + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));
-      if (keys[k] !== undefined) { if (keys[k]) fill(keys[k], x.id); continue; }
+      if (keys[k] !== undefined) { if (keys[k]) fill(keys[k], x.id); return; }
       const code = slug(l.name_en, x.id); keys[k] = code;
       appended.push([code, sec, l.name_ar, l.name_en || l.name_ar, '', '', 'قطعة', 'piece', 'نعم', 'لا', link(x.id), l.desc_ar || '', '', l.specs || '']);
-    }
+    });
     if (updates.length) await api(tok, '/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: updates }) });
     if (appended.length) await api(tok, '/values/' + encodeURIComponent(TAB + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: appended }) });
     res.end(JSON.stringify({ ok: true, photosFilled: updates.length, newProducts: appended.map(r => r[2]), labelled: asked }));

@@ -1260,6 +1260,29 @@ html[data-fam="dk"] .ai-panel{background:linear-gradient(170deg,var(--k-c1),var(
 html[data-fam="dk"] .ai-m.bot .b,html[data-fam="dk"] .ai-p{background:rgba(255,255,255,.05);border-color:rgba(var(--k-rgb),.14)}
 html[data-fam="dk"] .ai-h{background:linear-gradient(135deg,#050b16,#0b1a33);border-bottom-color:rgba(var(--k-rgb),.2)}
 html[data-fam="dk"] .ai-fab,html[data-fam="dk"] .ai-panel .av{background:var(--k-hl,linear-gradient(135deg,#F6C453,#E39A12))}
+
+/* synced quantity controls */
+.qbox{display:flex;min-width:0}
+.qbox.q-card{margin-top:8px}
+.qbox.q-card .pc-add{margin-top:0}
+.qbox .qline{width:100%;justify-content:space-between;border-radius:10px}
+.q-card .qline{background:var(--primary-soft);border-color:transparent}
+.q-card .qline button{height:40px;width:44px;color:var(--primary-ink)}
+.q-card .qline .qn{font-size:.98rem}
+.qbox .qn{display:inline-block;min-width:34px;text-align:center;font:700 1rem var(--f-display);font-variant-numeric:tabular-nums}
+.qbox .qn.bump{animation:bump .4s cubic-bezier(.3,1.6,.5,1)}
+.qbox.q-pd{flex:1 1 300px;gap:10px;flex-wrap:nowrap}
+.qbox.q-pd>.btn{flex:1;min-width:0}
+.qbox.q-pd .qline{width:auto;flex:0 0 auto}
+.qbox.q-svc .qline{width:auto}
+.qbox.q-svc .qline button{width:34px;height:34px}
+.qbox.q-mini .qline{width:auto;border-radius:9px}
+.qbox.q-mini .qline button{width:28px;height:30px}
+.qbox.q-mini .qline .qn{min-width:22px;font-size:.85rem}
+html[data-fam="dk"] .q-card .qline{background:rgba(var(--k-rgb),.12);box-shadow:inset 0 0 0 1px rgba(var(--k-rgb),.3)}
+html[data-fam="dk"] .q-card .qline button{color:var(--amber-ink)}
+html[data-fam="lt"] .q-card .qline{background:var(--primary)}
+html[data-fam="lt"] .q-card .qline button,html[data-fam="lt"] .q-card .qline .qn{color:#fff}
 </style>
 </head>
 <body>
@@ -1307,33 +1330,54 @@ function num(v) { var n = parseFloat(String(v || '').replace(/[٠-٩]/g, functio
 function yes(v) { return /^(نعم|ايوه|أيوه|yes|y|true|1|✓)$/i.test(String(v || '').trim()); }
 function no(v) { return /^(لا|no|n|false|0|×)$/i.test(String(v || '').trim()); }
 var HMAP = { 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
-function sheetProducts(rows) {
+function catMatch(cats, cv, nar, nen) {
+  var norm = function (x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
+  cv = norm(cv); if (!cv) return null;
+  var hit = cats.filter(function (x) { return norm(x.id) === cv || norm(x.ar) === cv || norm(x.en) === cv; })[0];
+  if (hit) return hit;
+  // a merged or renamed name, for example "لوحات وقواطع" after the tab split it into "لوحات" and "قواطع"
+  var cand = cats.filter(function (x) { var a = norm(x.ar), e = norm(x.en); return (a.length > 2 && (cv.indexOf(a) >= 0 || a.indexOf(cv) >= 0)) || (e.length > 2 && (cv.indexOf(e) >= 0 || e.indexOf(cv) >= 0)); });
+  if (cand.length < 2) return cand[0] || null;
+  var name = norm(nar) + ' ' + norm(nen);
+  var score = function (x) { var n = 0; norm(x.ar).split(' ').concat(norm(x.en).split(' ')).forEach(function (w) { w = w.replace(/(ات|ة|s)$/, ''); if (w.length > 2 && name.indexOf(w) >= 0) n++; }); return n; };
+  return cand.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+}
+function sheetProducts(rows, cats) {
+  cats = cats && cats.length ? cats : CAT.cats;
   if (!rows.length) return [];
   var idx = {}; rows[0].forEach(function (h, i) { var k = HMAP[String(h).trim()]; if (k) idx[k] = i; });
   if (idx.nar == null || idx.price == null) return [];
-  var seen = {};
-  return rows.slice(1).map(function (r, n) {
+  var seen = {}, extra = [];
+  var out = rows.slice(1).map(function (r, n) {
     var g = function (k) { return idx[k] == null ? '' : String(r[idx[k]] || '').trim(); };
     var nar = g('nar'), nen = g('nen'); if (!nar && !nen) return null;
-    var cv = g('cat'), c = CAT.cats.filter(function (x) { return x.id === cv || x.ar === cv || x.en === cv; })[0] || CAT.cats[0];
+    var cv = g('cat'), c = catMatch(cats, cv, g('nar'), g('nen')) || catMatch(extra, cv);
+    if (!c && cv) { c = { id: 'x' + (extra.length + 1), dept: '', ar: cv, en: cv, icon: 'package', img: '', ord: 999 }; extra.push(c); }
+    c = c || cats[0];
     var id = (g('id') || 'r' + (n + 2)).replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id]) id += '-' + (n + 2); seen[id] = 1;
     var im = g('img');
     return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') } };
   }).filter(Boolean);
+  out.extra = extra;
+  return out;
 }
 var SMAP = { 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo', 'صورة خلفية الواجهة': 'heroBg', 'صورة المدير': 'ceoPhoto', 'صورة مربع الإضاءة': 'hLight', 'صورة مربع الكهرباء': 'hPower', 'صورة مربع التأسيس': 'hRough', 'صورة مربع التيار الخفيف': 'hLow' };
 function sheetSettings(rows) { var o = {}; rows.slice(1).forEach(function (r) { var k = SMAP[String(r[0] || '').trim()]; if (k) o[k] = String(r[1] || '').trim(); }); return o; }
+var PRODUCTS_GID = '717566397';
+function sheetExport(gid) { return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.sheetId) + '/export?format=csv&gid=' + gid; }
 function gviz(name) { return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.sheetId) + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(name); }
 function hIdx(rows, map) { var idx = {}; (rows[0] || []).forEach(function (h, i) { var k = map[String(h).trim()]; if (k) idx[k] = i; }); return idx; }
 function cellOf(r, idx, k) { return idx[k] == null ? '' : String(r[idx[k]] == null ? '' : r[idx[k]]).trim(); }
 var CMAP = { 'الكود': 'id', 'القسم الرئيسي': 'dept', 'الاسم بالعربي': 'ar', 'الاسم بالإنجليزي': 'en', 'الصورة': 'img', 'الترتيب': 'ord', 'يظهر': 'show' };
 function sheetCats(rows) {
   var idx = hIdx(rows, CMAP); if (idx.dept == null || idx.ar == null) return [];
+  if (idx.id == null && idx.dept !== 0 && idx.ar !== 0) idx.id = 0;
   var out = [], seen = {};
   rows.slice(1).forEach(function (r, n) {
     var g = function (k) { return cellOf(r, idx, k); };
     var ar = g('ar'), en = g('en'); if (!ar && !en) return;
-    var id = (g('id') || 'c' + (n + 2)).replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id] || no(g('show'))) return; seen[id] = 1;
+    if (no(g('show'))) return;
+    var id = (g('id') || 'c' + (n + 2)).replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id]) id += '-' + (n + 2); seen[id] = 1;
     var base = catOf(id) || {}, dv = g('dept'), d = (CAT.depts || []).filter(function (x) { return x.id === dv || x.ar === dv || x.en === dv; })[0];
     out.push({ id: id, dept: d ? d.id : (base.dept || ''), ar: ar || en, en: en || ar, icon: base.icon || 'package', img: g('img') || base.img || '', ord: num(g('ord')) || (n + 1) });
   });
@@ -1393,13 +1437,19 @@ function applySheet(d) {
 function loadCached() { if (!CONFIG.sheetId) return; try { applySheet(JSON.parse(localStorage.getItem('solvita-sheet2') || 'null')); } catch (e) {} }
 function loadSheet() {
   if (!CONFIG.sheetId || !window.fetch) return;
-  var get = function (n) { return fetch(gviz(n), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); };
+  var get = function (n) {
+    var gv = function () { return fetch(gviz(n), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }); };
+    // gviz only returns the rows a sheet filter leaves visible; the export link returns every row
+    if (n !== 'products') return gv();
+    return fetch(sheetExport(PRODUCTS_GID), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) { return /الاسم بالعربي/.test(x.slice(0, 2000)) ? x : gv(); }).catch(gv);
+  };
   Promise.all(['products', 'settings', 'categories', 'services', 'projects', 'texts', 'images'].map(get)).then(function (res) {
     var rows = function (i) { return res[i] ? parseCSV(res[i]) : []; };
     var st = res[1] ? sheetSettings(rows(1)) : {}, v2 = num(st.ver) >= 2, d = { settings: st };
     if (!v2 && !Object.keys(st).length) return;
     if (v2) { var cs = sheetCats(rows(2)); if (cs.length) d.cats = cs; d.services = sheetServices(rows(3)); d.projects = sheetProjects(rows(4)); d.texts = sheetTexts(rows(5)); d.images = sheetImages(rows(6)); }
-    var ps = v2 ? sheetProducts(rows(0)) : [];
+    var ps = v2 ? sheetProducts(rows(0), d.cats) : [];
+    if (ps.extra && ps.extra.length) d.cats = (d.cats || CAT.cats).concat(ps.extra);
     var js = JSON.stringify(ps.length ? Object.assign({}, d, { products: ps }) : d), old = ''; try { old = localStorage.getItem('solvita-sheet2') || ''; } catch (e) {}
     if (SHEET_DONE && js === old) return;
     if (SHEET_DONE && appBusy()) return;
@@ -1634,7 +1684,7 @@ function card(p) {
     '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a><span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
     (p.stock ? '<span class="pc-st">' + ic('check') + t('inS') + '</span>' : '') +
-    (p.price || !p.stock ? '<button class="pc-add" type="button" data-add="' + esc(p.id) + '"' + (p.stock ? '' : ' disabled') + '>' + ic(p.stock ? 'shopping-cart' : 'circle-alert') + (p.stock ? t('add') : t('out')) + '</button>' : '<a class="pc-add" href="' + waLink((LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('askBtn') + '</a>') + '</div></article>';
+    (p.price && p.stock ? qBox(p.id, 'card') : p.price || !p.stock ? '<button class="pc-add" type="button" disabled>' + ic('circle-alert') + t('out') + '</button>' : '<a class="pc-add" href="' + waLink((LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('askBtn') + '</a>') + '</div></article>';
 }
 
 /* ---------- shell ---------- */
@@ -1683,7 +1733,7 @@ function svcPrice(s) { return s.price ? '<span class="price">' + fmt(s.price) + 
 function svcCard(s) {
   var src = img(s.img), msg = (LANG === 'ar' ? 'أريد معاينة وعرض سعر لـ: ' : 'I would like a survey and quote for: ') + L(s.name);
   return '<article class="lcard"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="' + esc(L(s.name)) + '" loading="lazy"></div><div class="tx"><h3>' + esc(L(s.name)) + '</h3><a class="pc-rt" data-rs="' + esc(svcPid(s.id)) + '" href="#rate-' + esc(svcPid(s.id)) + '">' + rtLine(svcPid(s.id)) + '</a><p>' + esc(L(s.desc)) + '</p><div class="lp">' + svcPrice(s) + '</div>' +
-    '<div class="la">' + (s.price ? '<button class="btn primary sm" type="button" data-add="' + esc(s.id) + '">' + ic('shopping-cart') + t('add') + '</button>' : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + (s.price ? t('wa') : t('reqSurvey')) + '</a><a class="btn line sm" href="#rate-' + esc(svcPid(s.id)) + '">' + ic('star') + t('rateSvc') + '</a></div></div></article>';
+    '<div class="la">' + (s.price ? qBox(s.id, 'svc') : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + (s.price ? t('wa') : t('reqSurvey')) + '</a><a class="btn line sm" href="#rate-' + esc(svcPid(s.id)) + '">' + ic('star') + t('rateSvc') + '</a></div></div></article>';
 }
 function svcTile(s) { var src = img(s.img); return '<a class="ctile" href="#labor"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(L(s.name)) + '</h4><small>' + (s.price ? fmt(s.price) + ' ' + t('egp') + (L(s.unit) ? ' / ' + esc(L(s.unit)) : '') : '<span class="ask">' + t('afterSurvey') + '</span>') + '</small></div></a>'; }
 function pjCard(p, i) { var src = img(p.img); return '<button type="button" class="pj" data-pj="' + i + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' : '<span class="ph">' + ic('image') + '</span>') + '<span class="cap"><b>' + esc(L(p.name)) + '</b>' + (p.place ? '<small>' + ic('map-pin') + esc(p.place) + '</small>' : '') + '</span></button>'; }
@@ -1826,8 +1876,7 @@ function vProduct(id) {
     '<div class="pd-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' : '<span class="ask">' + t('askPrice') + '</span>') + (disc ? '<s>' + fmt(p.old) + '</s><span class="save">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + '<span class="unit">' + t('unitL') + ': ' + esc(L(p.unit)) + '</span></div>' +
     '<span class="stock' + (p.stock ? '' : ' no') + '">' + (p.stock ? t('inS') : t('out')) + '</span>' +
     '<p class="desc">' + esc(L(p.desc)) + '</p>' + ((p.specs || []).length ? '<div><h3 style="font-size:.95rem;margin-bottom:8px">' + t('specs') + '</h3><ul class="specs">' + p.specs.map(function (s) { return '<li class="ltr">' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
-    '<div class="buy"><span class="qty"><button type="button" data-pq="-1" aria-label="-">' + ic('minus') + '</button><span id="pq">1</span><button type="button" data-pq="1" aria-label="+">' + ic('plus') + '</button></span>' +
-    '<button class="btn primary" type="button" data-add="' + esc(p.id) + '" data-addq' + (p.stock && p.price ? '' : ' disabled') + '>' + ic('shopping-cart') + (p.stock ? t('add') : t('out')) + '</button>' +
+    '<div class="buy">' + (p.stock && p.price ? qBox(p.id, 'pd') : '<button class="btn primary" type="button" disabled>' + ic('shopping-cart') + (p.stock ? t('add') : t('out')) + '</button>') +
     '<a class="btn wa" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('orderWa') + '</a></div>' +
     '<div class="assure"><span>' + ic('wrench') + t('as1') + '</span><span>' + ic('package') + t('as2') + '</span><span>' + ic('shield-check') + t('as3') + '</span></div></div></div>' +
     '<section class="sec tight revs" id="revBox" data-pid="' + esc(p.id) + '">' + revSection(p.id) + '</section>' +
@@ -1917,7 +1966,7 @@ function aiText(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replac
 function aiMini(id) {
   var p = prod(id); if (!p) return '';
   return '<div class="ai-p"><a class="im" href="#p-' + esc(p.id) + '" data-aiclose><img src="' + esc(img(p.img)) + '" alt="" loading="lazy"></a><div class="tx"><a href="#p-' + esc(p.id) + '" data-aiclose>' + esc(L(p.name)) + '</a><small>' + (p.price ? fmt(p.price) + ' ' + t('egp') : t('askPrice')) + '</small></div>' +
-    (p.price && p.stock ? '<button type="button" class="ai-add" data-add="' + esc(p.id) + '" aria-label="' + esc(t('add')) + '">' + ic('shopping-cart') + '</button>' : '') + '</div>';
+    (p.price && p.stock ? qBox(p.id, 'mini') : '') + '</div>';
 }
 function aiSvc(id) { var x = (CAT.services || []).filter(function (v) { return v.id === id || 'svc-' + v.id === id || v.id === 'svc-' + id; })[0]; return x ? '<a class="ai-svc" href="#labor" data-aiclose>' + ic('hard-hat') + esc(L(x.name)) + '</a>' : ''; }
 function aiMsgHtml(m) {
@@ -1928,7 +1977,7 @@ function aiMsgHtml(m) {
 }
 function aiChips() {
   var last = AI.msgs.length ? AI.msgs[AI.msgs.length - 1] : null;
-  var chips = !AI.msgs.length ? [t('aiC1'), t('aiC2'), t('aiC3'), t('aiC4')] : (last && last.role === 'assistant' ? last.chips || [] : []);
+  var chips = !AI.msgs.length ? (aiOwner() ? [t('aiO1'), t('aiO2'), t('aiO3'), t('aiO4')] : [t('aiC1'), t('aiC2'), t('aiC3'), t('aiC4')]) : (last && last.role === 'assistant' ? last.chips || [] : []);
   return chips.length && !AI.busy ? '<div class="ai-chips">' + chips.map(function (c) { return '<button type="button" data-aichip>' + esc(c) + '</button>'; }).join('') + '</div>' : '';
 }
 function aiWaText() {
@@ -1939,34 +1988,66 @@ function aiWaText() {
 }
 function aiRender() {
   var box = $('aiBox'); if (!box) return;
-  var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(t('aiHello')) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
-    (AI.busy ? '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>' : '') + aiChips();
+  if (box.firstChild && box.getAttribute('data-own') !== String(aiOwner())) box.innerHTML = '';
+  box.setAttribute('data-own', String(aiOwner()));
+  var own = aiOwner();
+  var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(t(own ? 'aiOwnHello' : 'aiHello')) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
+    (AI.busy ? (AI.live ? '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(AI.live) + '</div></div>' : '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>') : '') + aiChips();
   var list = box.querySelector('.ai-list');
   if (list) { list.innerHTML = body; list.scrollTop = list.scrollHeight; var wa = box.querySelector('.ai-wa'); if (wa) wa.href = waLink(aiWaText()); return; }
-  box.innerHTML = '<div class="ai-panel" role="dialog" aria-label="' + esc(t('aiName')) + '"><div class="ai-h"><span class="av">' + ic('sparkles') + '</span><div><b>' + t('aiName') + '</b><small>' + t('aiSub') + '</small></div><button class="icon-btn" type="button" data-aix aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
+  box.innerHTML = '<div class="ai-panel" role="dialog" aria-label="' + esc(t('aiName')) + '"><div class="ai-h"><span class="av">' + ic('sparkles') + '</span><div><b>' + t(own ? 'aiOwnName' : 'aiName') + '</b><small>' + t(own ? 'aiOwnSub' : 'aiSub') + '</small></div><button class="icon-btn" type="button" data-aix aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
     '<div class="ai-list">' + body + '</div>' +
     '<a class="ai-wa" href="' + waLink(aiWaText()) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('aiWa') + '</a>' +
     '<form class="ai-in" id="aiForm"><textarea id="aiQ" rows="1" maxlength="600" placeholder="' + esc(t('aiPh')) + '"></textarea><button class="btn amber" type="submit" aria-label="' + esc(t('aiSend')) + '">' + ic('send') + '</button></form></div>';
   var l2 = box.querySelector('.ai-list'); l2.scrollTop = l2.scrollHeight;
 }
-function aiOpen() { document.body.classList.add('ai-on'); aiRender(); setTimeout(function () { var q = $('aiQ'); if (q && matchMedia('(hover:hover)').matches) q.focus(); }, 60); }
+function aiOpen() { document.body.classList.add('ai-on'); var b0 = $('aiBox'); if (b0) b0.innerHTML = ''; aiRender(); if (aiOwner() && !AI.msgs.length && !AI.busy) aiAsk(t('aiOwnStart')); setTimeout(function () { var q = $('aiQ'); if (q && matchMedia('(hover:hover)').matches) q.focus(); }, 60); }
 function aiClose() { document.body.classList.remove('ai-on'); var b = $('aiBox'); if (b) b.innerHTML = ''; }
+function aiOwner() { return typeof isAdmin === 'function' && isAdmin(); }
+function aiStats() {
+  var L2 = function (a, n) { return a.slice(0, n).join('، ') + (a.length > n ? ' … (+' + (a.length - n) + ')' : ''); };
+  var ps = CAT.products, noPrice = ps.filter(function (p) { return !p.price; }).map(function (p) { return p.name.ar; }), out = ps.filter(function (p) { return !p.stock; }).map(function (p) { return p.name.ar; });
+  var noPic = ps.filter(function (p) { return !p.img || /^lib:/.test(p.img) && p.img === libImg((catOf(p.cat) || {}).img || ''); }).map(function (p) { return p.name.ar; });
+  var perCat = CAT.cats.map(function (c) { return catName(c) + ': ' + ps.filter(function (p) { return p.cat === c.id; }).length; });
+  var rv = []; try { Object.keys(REV.by || {}).forEach(function (k) { var a = revAgg(k); if (a.n) rv.push(k + ' ' + a.avg.toFixed(1) + '★ (' + a.n + ')'); }); } catch (e) {}
+  return ['Products: ' + ps.length + ', services: ' + (CAT.services || []).length, 'Per category: ' + perCat.join(' | '), 'Without price (' + noPrice.length + '): ' + L2(noPrice, 25), 'Out of stock (' + out.length + '): ' + L2(out, 20), 'Using the default category photo (' + noPic.length + '): ' + L2(noPic, 20), 'Reviews: ' + (rv.length ? rv.join(' | ') : 'none yet')].join('\n');
+}
+function aiLive(txt) { var b = document.querySelector('#aiBox .ai-live .b'); if (!b) { aiRender(); b = document.querySelector('#aiBox .ai-live .b'); } if (b) { b.innerHTML = aiText(txt); var l = b.closest('.ai-list'); if (l) l.scrollTop = l.scrollHeight; } }
 function aiAsk(text) {
   text = String(text || '').trim().slice(0, 600); if (!text || AI.busy) return;
-  AI.msgs.push({ role: 'user', content: text }); AI.busy = true; aiSave(); aiRender();
+  var own = aiOwner();
+  AI.msgs.push({ role: 'user', content: text }); AI.busy = true; AI.live = ''; aiSave(); aiRender();
   var company = { phone: PHONE, pay: [SET.instapay ? 'InstaPay ' + SET.instapay : '', SET.wallet ? 'Vodafone Cash ' + SET.wallet : '', yes(SET.cod) ? (LANG === 'ar' ? 'الدفع عند الاستلام' : 'cash on delivery') : ''].filter(Boolean).join(', ') || 'InstaPay' };
   var p = FB.prof || {}, contact = FB.user ? [p.name || (FB.user.displayName || ''), p.phone || '', FB.user.email || ''].filter(Boolean).join(' - ') : '';
-  fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang: LANG, messages: AI.msgs.map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact }) })
-    .then(function (r) { return r.json().catch(function () { return { error: 'bad' }; }).then(function (j) { j._s = r.status; return j; }); })
-    .then(function (j) {
-      AI.busy = false;
-      if (j.error) { AI.msgs.push({ role: 'assistant', content: t(j.error === 'not_configured' ? 'aiSoon' : j.error === 'busy' ? 'aiBusy' : 'aiErr'), local: true }); }
-      else {
-        AI.msgs.push({ role: 'assistant', content: j.reply || '', products: (j.products || []).filter(prod), services: j.services || [], chips: j.chips || [] });
-        if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true;
-      }
-      aiSave(); aiRender();
-    }).catch(function () { AI.busy = false; AI.msgs.push({ role: 'assistant', content: t('aiErr'), local: true }); aiSave(); aiRender(); });
+  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact };
+  if (own) { body.owner = true; body.stats = aiStats(); }
+  var finish = function (j) {
+    AI.busy = false; AI.live = '';
+    if (!j || j.error) AI.msgs.push({ role: 'assistant', content: t(j && j.error === 'not_configured' ? 'aiSoon' : j && j.error === 'busy' ? 'aiBusy' : 'aiErr'), local: true });
+    else {
+      AI.msgs.push({ role: 'assistant', content: j.reply || '', products: (j.products || []).filter(prod), services: j.services || [], chips: j.chips || [] });
+      if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true;
+    }
+    aiSave(); aiRender();
+  };
+  fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+    var ct = r.headers.get('content-type') || '';
+    if (!r.ok || ct.indexOf('ndjson') < 0 || !r.body || !r.body.getReader) return r.json().catch(function () { return { error: 'bad' }; }).then(finish);
+    var rd = r.body.getReader(), dec = new TextDecoder(), buf = '', end = null;
+    var pump = function () {
+      return rd.read().then(function (x) {
+        if (x.value) buf += dec.decode(x.value, { stream: !x.done });
+        var i; while ((i = buf.indexOf('\n')) >= 0) {
+          var line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue;
+          var o; try { o = JSON.parse(line); } catch (e) { continue; }
+          if (o.t) { AI.live += o.t; aiLive(AI.live); } else if (o.done || o.error) end = o;
+        }
+        if (x.done) return finish(end || (AI.live ? { reply: AI.live } : { error: 'ai' }));
+        return pump();
+      });
+    };
+    return pump();
+  }).catch(function () { finish(AI.live ? { reply: AI.live } : { error: 'ai' }); });
 }
 document.addEventListener('click', function (ev) {
   if (ev.target.closest('[data-ai]')) { if (document.body.classList.contains('ai-on')) aiClose(); else aiOpen(); return; }
@@ -1980,6 +2061,11 @@ document.addEventListener('keydown', function (ev) {
   if (ev.key === 'Escape' && document.body.classList.contains('ai-on')) aiClose();
 });
 Object.assign(T, {
+  inCart: ['في السلة', 'In cart'],
+  aiOwnName: ['مستشارك الذكي', 'Your smart advisor'], aiOwnSub: ['اقتراحات لتطوير الموقع والمبيعات', 'Ideas to grow the shop and sales'],
+  aiOwnHello: ['أهلاً يا بشمهندس أحمد 👋\nأنا شغال على تطوير سولفيتا: منتجات جديدة، باقات، طرق بيع، مصنعيات، والناقص في الموقع.', 'Welcome, Eng. Ahmed 👋\nI work on growing Solvita: new products, bundles, ways to sell, services and what the site is missing.'],
+  aiOwnStart: ['اديني أهم اقتراحاتك النهارده لتطوير الموقع والمبيعات', 'Give me your top ideas today to grow the site and sales'],
+  aiO1: ['منتجات جديدة أضيفها', 'New products to add'], aiO2: ['باقات تزود قيمة الطلب', 'Bundles that raise order value'], aiO3: ['إيه الناقص في الموقع؟', 'What is the site missing?'], aiO4: ['باقات مصنعيات وتسعيرها', 'Service packages and pricing'],
   aiName: ['مساعد سولفيتا الذكي', 'Solvita smart assistant'], aiFab: ['اسأل المساعد', 'Ask the assistant'], aiSub: ['بيساعدك تختار المنتجات والمصنعيات', 'Helps you choose products and installation'],
   aiHello: ['أهلاً بيك في سولفيتا 👋\nقولي محتاج إيه، وأنا أساعدك تختار المنتجات والمصنعيات المناسبة لمكانك.', 'Welcome to Solvita 👋\nTell me what you need and I will help you pick the right products and installation.'],
   aiC1: ['عايز أركّب كاميرات مراقبة', 'I want security cameras'], aiC2: ['محتاج إضاءة لصالة وريسبشن', 'Lighting for a living room'], aiC3: ['إيه اللي محتاجه لتأسيس كهرباء شقة؟', 'What do I need to wire a flat?'], aiC4: ['عايز عرض سعر ومعاينة', 'I want a quote and a site survey'],
@@ -2116,7 +2202,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '41699b8e', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '64a14bac', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2168,7 +2254,34 @@ function cartItems() { return Object.keys(CART).map(function (id) { return { p: 
 function cartCount() { return cartItems().reduce(function (s, x) { return s + x.q; }, 0); }
 function cartTotal() { return cartItems().reduce(function (s, x) { return s + x.q * x.p.price; }, 0); }
 function updateCount() { var n = cartCount(), tt = $('cartT'); if (tt) tt.textContent = n ? fmt(cartTotal()) + ' ' + t('egp') : ''; ['cartN', 'cartN2'].forEach(function (id) { var e = $(id); if (e) { var was = e.textContent; e.textContent = n; e.hidden = !n; if (n && was !== String(n) && was !== '') { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } } }); }
-function addToCart(id, q) { var p = prod(id); if (!p || !p.stock || !p.price) return; CART[id] = (CART[id] || 0) + (q || 1); saveCart(); updateCount(); toast(t('added'), true); if ($('cartPanel')) openCart(); }
+function addToCart(id, q) { var p = prod(id); if (!p || !p.stock || !p.price) return; CART[id] = (CART[id] || 0) + (q || 1); cartChanged(id); toast(t('added'), true); }
+/* one quantity, shown in many places: product cards, product page, labour cards, the assistant and the cart.
+   Every change goes through cartChanged(), which repaints all of them in place (no page jump). */
+function qInner(id, k) {
+  var q = CART[id] || 0;
+  if (!q) {
+    if (k === 'card') return '<button class="pc-add" type="button" data-add="' + esc(id) + '">' + ic('shopping-cart') + t('add') + '</button>';
+    if (k === 'pd') return '<button class="btn primary" type="button" data-add="' + esc(id) + '">' + ic('shopping-cart') + t('add') + '</button>';
+    if (k === 'svc') return '<button class="btn primary sm" type="button" data-add="' + esc(id) + '">' + ic('shopping-cart') + t('add') + '</button>';
+    return '<button type="button" class="ai-add" data-add="' + esc(id) + '" aria-label="' + esc(t('add')) + '">' + ic('shopping-cart') + '</button>';
+  }
+  var st = '<span class="qty qline"><button type="button" data-cq="' + esc(id) + '" data-d="-1" aria-label="-">' + ic(q === 1 ? 'trash-2' : 'minus') + '</button><span class="qn">' + q + '</span><button type="button" data-cq="' + esc(id) + '" data-d="1" aria-label="+">' + ic('plus') + '</button></span>';
+  if (k === 'pd') return st + '<button class="btn line in-cart" type="button" data-cart>' + ic('shopping-cart') + t('inCart') + '</button>';
+  return st;
+}
+function qBox(id, k) { return '<div class="qbox q-' + k + '" data-qbox="' + esc(id) + '" data-k="' + k + '">' + qInner(id, k) + '</div>'; }
+function syncQ(changed) {
+  document.querySelectorAll('[data-qbox]').forEach(function (el) {
+    var id = el.getAttribute('data-qbox'), q = String(CART[id] || 0);
+    if (el.getAttribute('data-q') === q && el.firstChild) return;
+    var had = el.querySelector('.qn'); el.setAttribute('data-q', q);
+    if (had && +q > 0) { had.textContent = q; var mb = el.querySelector('[data-d="-1"]'); if (mb) mb.innerHTML = ic(q === '1' ? 'trash-2' : 'minus'); }
+    else el.innerHTML = qInner(id, el.getAttribute('data-k'));
+    if (id === changed) { var n = el.querySelector('.qn'); if (n) { n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); } }
+  });
+}
+function cartChanged(id) { saveCart(); updateCount(); syncQ(id); if ($('cartPanel')) openCart(id); }
+window.addEventListener('storage', function (e) { if (e.key !== 'solvita-cart') return; try { CART = JSON.parse(e.newValue || '{}') || {}; } catch (x) { CART = {}; } updateCount(); syncQ(); if ($('cartPanel')) openCart(); });
 var CF = { name: '', phone: '', addr: '', note: '' };
 function openCart(changed) {
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
@@ -2307,8 +2420,8 @@ document.addEventListener('click', function (ev) {
   if (!el) return;
   if (el.hasAttribute('data-add')) { ev.preventDefault(); addToCart(el.getAttribute('data-add'), el.hasAttribute('data-addq') ? PQ : 1); return; }
   if (el.hasAttribute('data-cart')) { ev.preventDefault(); $('toastBox').innerHTML = ''; openCart(); return; }
-  if (el.hasAttribute('data-cq')) { var id = el.getAttribute('data-cq'); CART[id] = Math.max(0, (CART[id] || 0) + (+el.getAttribute('data-d'))); if (!CART[id]) delete CART[id]; saveCart(); updateCount(); openCart(id); return; }
-  if (el.hasAttribute('data-rm')) { delete CART[el.getAttribute('data-rm')]; saveCart(); updateCount(); openCart(); return; }
+  if (el.hasAttribute('data-cq')) { var id = el.getAttribute('data-cq'); CART[id] = Math.max(0, (CART[id] || 0) + (+el.getAttribute('data-d'))); if (!CART[id]) delete CART[id]; cartChanged(id); return; }
+  if (el.hasAttribute('data-rm')) { var rid = el.getAttribute('data-rm'); delete CART[rid]; cartChanged(rid); return; }
   if (el.hasAttribute('data-pq')) { PQ = Math.max(1, PQ + (+el.getAttribute('data-pq'))); $('pq').textContent = PQ; return; }
   if (el.hasAttribute('data-pj')) { openProject(+el.getAttribute('data-pj')); return; }
   if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === SKIN) return; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); shell(); CUR = ''; route({ keep: true, quiet: true }); return; }

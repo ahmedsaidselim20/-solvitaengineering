@@ -2041,9 +2041,20 @@ function route(o) {
 }
 var PICK = '';
 /* ---------- AI shopping assistant ---------- */
-var AI = (function () { try { var o = JSON.parse(sessionStorage.getItem('solvita-ai') || 'null'); if (o && Array.isArray(o.msgs)) return o; } catch (e) {} return { msgs: [], notified: false, leadSent: false, summary: '' }; })();
-AI.busy = false;
-function aiSave() { try { sessionStorage.setItem('solvita-ai', JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary })); } catch (e) {} }
+/* each account has its own chat: the chat is stored under the signed-in user's id (or "guest"),
+   switching account loads that account's chat, and signing out wipes every stored chat on this device */
+try { sessionStorage.removeItem('solvita-ai'); } catch (e) {}
+function aiWho() { return FB && FB.user ? 'u:' + FB.user.uid : 'guest'; }
+function aiLoad(who) { try { var o = JSON.parse(sessionStorage.getItem('solvita-ai:' + who) || 'null'); if (o && Array.isArray(o.msgs)) { o.who = who; o.busy = false; return o; } } catch (e) {} return { who: who, msgs: [], notified: false, leadSent: false, summary: '', busy: false }; }
+var AI = aiLoad('guest');
+function aiSave() { if (AI.who !== aiWho()) return; try { sessionStorage.setItem('solvita-ai:' + AI.who, JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary })); } catch (e) {} }
+function aiWipe() { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('solvita-ai:') === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
+function aiSwitch() {
+  var who = aiWho(); if (AI.who === who) return;
+  if (who === 'guest') aiWipe();
+  AI = aiLoad(who); AI.gen = (AI.gen || 0) + 1;
+  if (document.body.classList.contains('ai-on')) { var b = $('aiBox'); if (b) b.innerHTML = ''; aiRender(); }
+}
 function aiCatalog() { return CAT.products.map(function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : ''), catName(catOf(p.cat)), p.price || 0, p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); }).join('\n'); }
 function aiServices() { return (CAT.services || []).map(function (x) { return [x.id, L(x.name), x.price || 0, L(x.unit)].join(' | '); }).join('\n'); }
 function aiText(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
@@ -2099,13 +2110,14 @@ function aiStats() {
 function aiLive(txt) { var b = document.querySelector('#aiBox .ai-live .b'); if (!b) { aiRender(); b = document.querySelector('#aiBox .ai-live .b'); } if (b) { b.innerHTML = aiText(txt); var l = b.closest('.ai-list'); if (l) l.scrollTop = l.scrollHeight; } }
 function aiAsk(text) {
   text = String(text || '').trim().slice(0, 600); if (!text || AI.busy) return;
-  var own = aiOwner();
+  var own = aiOwner(), mine = AI;
   AI.msgs.push({ role: 'user', content: text }); AI.busy = true; AI.live = ''; aiSave(); aiRender();
   var company = { phone: PHONE, pay: [SET.instapay ? 'InstaPay ' + SET.instapay : '', SET.wallet ? 'Vodafone Cash ' + SET.wallet : '', yes(SET.cod) ? (LANG === 'ar' ? 'الدفع عند الاستلام' : 'cash on delivery') : ''].filter(Boolean).join(', ') || 'InstaPay' };
   var p = FB.prof || {}, contact = FB.user ? [p.name || (FB.user.displayName || ''), p.phone || '', FB.user.email || ''].filter(Boolean).join(' - ') : '';
   var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact };
   if (own) { body.owner = true; body.stats = aiStats(); }
   var finish = function (j) {
+    if (AI !== mine) return;
     AI.busy = false; AI.live = '';
     if (!j || j.error) AI.msgs.push({ role: 'assistant', content: t(j && j.error === 'not_configured' ? 'aiSoon' : j && j.error === 'busy' ? 'aiBusy' : 'aiErr'), local: true });
     else {
@@ -2124,7 +2136,7 @@ function aiAsk(text) {
         var i; while ((i = buf.indexOf('\n')) >= 0) {
           var line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line.trim()) continue;
           var o; try { o = JSON.parse(line); } catch (e) { continue; }
-          if (o.t) { AI.live += o.t; aiLive(AI.live); } else if (o.done || o.error) end = o;
+          if (o.t) { if (AI !== mine) continue; AI.live += o.t; aiLive(AI.live); } else if (o.done || o.error) end = o;
         }
         if (x.done) return finish(end || (AI.live ? { reply: AI.live } : { error: 'ai' }));
         return pump();
@@ -2289,7 +2301,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'd6eb358f', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '11cdcc36', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2621,6 +2633,7 @@ function initAccounts() {
     FB.auth.onAuthStateChanged(function (u) {
       FB.user = u; FB.ready = true; FB.orders = null;
       if (u) loadProfile(); else FB.prof = null;
+      aiSwitch();
       refreshAcct();
     });
   }).catch(function () { FB.cfg = null; refreshAcct(); });

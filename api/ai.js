@@ -60,7 +60,7 @@ async function openStream(key, sys, contents, MODELS) {
     for (const think of level ? [level, null] : [null]) {
       const gen = { temperature: 0.6, maxOutputTokens: 1400 };
       if (think) gen.thinkingConfig = { thinkingLevel: think };
-      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 9000);
+      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 5000);
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':streamGenerateContent?alt=sse', {
           method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
@@ -122,7 +122,7 @@ module.exports = async (req, res) => {
 
   const T0 = Date.now();
   let up;
-  try { up = await openStream(key, sys, msgs, owner ? SMART : FAST); } catch (e) { return fail(502, 'ai'); }
+  try { up = await openStream(key, sys, msgs, FAST); } catch (e) { return fail(502, 'ai'); }
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');

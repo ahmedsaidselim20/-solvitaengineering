@@ -1356,6 +1356,12 @@ html[data-fam="dk"] .bnd-tag{background:rgba(var(--k-rgb),.14);color:var(--amber
 .ld-q{margin:0;padding-inline-start:18px;color:var(--muted);font-size:.85rem;display:grid;gap:2px}
 .ld-p{display:flex;gap:6px;align-items:flex-start;font-size:.84rem}.ld-p .ico{width:15px;height:15px;flex:0 0 auto;margin-top:3px}.ld-p a{color:inherit}
 .ld-c{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}.ld-c .btn{margin-inline-start:auto}
+
+#reqSec h2{display:flex;align-items:center;gap:8px}#reqSec h2 .ico{width:22px;height:22px;color:var(--amber)}
+.rq-l{display:grid;gap:8px}
+.rq{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.rq-n{font:700 1rem var(--f-display);color:var(--amber);min-width:34px}
+.rq b{display:block;font-size:.95rem}.rq small{color:var(--muted);font-size:.8rem}
 </style>
 </head>
 <body>
@@ -2170,10 +2176,37 @@ function aiLoad(who) { try { var o = JSON.parse(sessionStorage.getItem('solvita-
 var AI = aiLoad('guest');
 function aiSave() { if (AI.who !== aiWho()) return; try { sessionStorage.setItem('solvita-ai:' + AI.who, JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary, lid: AI.lid || '', lead: !!AI.lead })); } catch (e) {} }
 function aiWipe() { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('solvita-ai:') === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
+/* returning signed-in customers: a short memory of their earlier chats, kept in their own account (users/{uid}/memory/ai) */
+function aiMemLoad() {
+  var u = FB.user; AI.mem = null; if (!u || !FB.db || aiOwner()) return;
+  var mine = AI;
+  FB.db.collection('users').doc(u.uid).collection('memory').doc('ai').get().then(function (d) { if (AI === mine && d.exists) { AI.mem = d.data(); if (!AI.msgs.length && document.body.classList.contains('ai-on')) aiRender(); } }).catch(function () {});
+}
+function aiMemText() {
+  var m = AI.mem; if (!m) return '';
+  var when = m.updated && m.updated.seconds ? new Date(m.updated.seconds * 1000).toISOString().slice(0, 10) : '';
+  var items = (m.products || []).map(prod).filter(Boolean).map(function (p) { return p.name.ar; }).join('، ');
+  return [m.name ? 'Name: ' + m.name : '', when ? 'Last visit: ' + when : '', m.summary ? 'Earlier need: ' + m.summary : '', (m.asks || []).length ? 'They asked: ' + m.asks.join(' | ') : '', items ? 'Items suggested before: ' + items : ''].filter(Boolean).join('\n');
+}
+function aiMemSave() {
+  var u = FB.user; if (!u || !FB.db || aiOwner()) return;
+  var asks = AI.msgs.filter(function (m) { return m.role === 'user'; }).map(function (m) { return String(m.content).slice(0, 200); });
+  var prev = AI.mem || {}, ids = (prev.products || []).slice();
+  AI.msgs.forEach(function (m) { (m.products || []).forEach(function (id) { var i = ids.indexOf(id); if (i >= 0) ids.splice(i, 1); ids.push(id); }); });
+  var doc = { summary: String(AI.summary || prev.summary || '').slice(0, 400), asks: (prev.asks || []).concat(asks).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(-8), products: ids.slice(-10), name: String((FB.prof || {}).name || u.displayName || '').slice(0, 60), updated: firebase.firestore.FieldValue.serverTimestamp() };
+  FB.db.collection('users').doc(u.uid).collection('memory').doc('ai').set(doc).catch(function () {});
+}
+/* things customers asked for that the shop does not list: logged for the owners (Firestore "requests") */
+function aiMissing(what) {
+  if (!FB.db || !what) return;
+  var u = FB.user, pf = FB.prof || {}, last = AI.msgs.filter(function (m) { return m.role === 'user'; }).slice(-1)[0];
+  FB.db.collection('requests').add({ what: String(what).slice(0, 200), ask: String(last ? last.content : '').slice(0, 300), name: String(pf.name || (u && u.displayName) || '').slice(0, 60), phone: String(pf.phone || '').slice(0, 30), uid: u ? u.uid : '', at: firebase.firestore.FieldValue.serverTimestamp() }).catch(function () {});
+}
 function aiSwitch() {
   var who = aiWho(); if (AI.who === who) return;
   if (who === 'guest') aiWipe();
   AI = aiLoad(who); AI.gen = (AI.gen || 0) + 1;
+  aiMemLoad();
   if (document.body.classList.contains('ai-on')) { var b = $('aiBox'); if (b) b.innerHTML = ''; aiRender(); }
 }
 function aiCatalog() { return CAT.products.map(function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : ''), catName(catOf(p.cat)), p.price || 0, p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); }).join('\n'); }
@@ -2207,7 +2240,7 @@ function aiRender() {
   if (box.firstChild && box.getAttribute('data-own') !== String(aiOwner())) box.innerHTML = '';
   box.setAttribute('data-own', String(aiOwner()));
   var own = aiOwner();
-  var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(t(own ? 'aiOwnHello' : 'aiHello')) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
+  var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(own ? t('aiOwnHello') : AI.mem ? t('aiBack').replace('{n}', AI.mem.name ? ' ' + AI.mem.name.split(' ')[0] : '') : t('aiHello')) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
     (AI.busy ? (AI.live ? '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(AI.live) + '</div></div>' : '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>') : '') + aiChips();
   var list = box.querySelector('.ai-list');
   if (list) { list.innerHTML = body; list.scrollTop = list.scrollHeight; var wa = box.querySelector('.ai-wa'); if (wa) wa.href = waLink(aiWaText()); return; }
@@ -2236,7 +2269,7 @@ function aiAsk(text) {
   var company = { phone: PHONE, pay: [SET.instapay ? 'InstaPay ' + SET.instapay : '', SET.wallet ? 'Vodafone Cash ' + SET.wallet : '', yes(SET.cod) ? (LANG === 'ar' ? 'الدفع عند الاستلام' : 'cash on delivery') : ''].filter(Boolean).join(', ') || 'InstaPay' };
   var p = FB.prof || {}, contact = FB.user ? [p.name || (FB.user.displayName || ''), p.phone || '', FB.user.email || ''].filter(Boolean).join(' - ') : '';
   var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact };
-  if (own) { body.owner = true; body.stats = aiStats(); }
+  if (own) { body.owner = true; body.stats = aiStats(); } else if (AI.mem) body.memory = aiMemText();
   var finish = function (j) {
     if (AI !== mine) return;
     AI.busy = false; AI.live = '';
@@ -2246,7 +2279,7 @@ function aiAsk(text) {
       if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true;
     }
     aiSave(); aiRender();
-    if (j && !j.error) aiLog();
+    if (j && !j.error) { aiLog(); aiMemSave(); if (j.missing) aiMissing(j.missing); }
   };
   fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
     var ct = r.headers.get('content-type') || '';
@@ -2279,6 +2312,9 @@ document.addEventListener('keydown', function (ev) {
   if (ev.key === 'Escape' && document.body.classList.contains('ai-on')) aiClose();
 });
 Object.assign(T, {
+  aiBack: ['أهلاً بيك تاني{n} 👋\nمبسوطين إنك رجعتلنا. قولي محتاج إيه النهارده؟', 'Welcome back{n} 👋\nGood to see you again. What do you need today?'],
+  rqH: ['حاجات العملاء طلبوها ومش عندنا', 'Requested but not on the site'], rqP: ['المساعد بيسجّل أي منتج أو خدمة العميل سأل عليها ومش موجودة، مرتبة بالأكثر طلباً', 'Products or services customers asked for that we do not list, most requested first'],
+  rqNone: ['لسه محدش طلب حاجة مش موجودة', 'Nothing requested yet'], rqCopy: ['انسخ الطلبات وابعتها لتطوير الموقع', 'Copy requests for the site developer'], rqCopied: ['اتنسخت، الزقها في الشات مع Claude', 'Copied, paste it to Claude'],
   ldH: ['محادثات العملاء مع المساعد', 'Customer chats with the assistant'], ldP: ['كل عميل سأل إيه، احتياجه، والمنتجات اللي اتقترحت عليه، وبيانات التواصل لو مسجّل', 'What each customer asked, their need, suggested items and contact if signed in'],
   ldNone: ['لسه مفيش محادثات', 'No chats yet'], ldErr: ['محتاج تفعّل صلاحية المحادثات في Firebase (Rules)', 'Enable the chats rule in Firebase (Rules)'], ldGuest: ['زائر (مش مسجّل)', 'Guest (not signed in)'], ldHot: ['احتياجه واضح', 'Clear need'],
   ldSum: ['الاحتياج', 'Need'], ldAsks: ['سأل عن', 'Asked'], ldItems: ['منتجات مقترحة', 'Suggested items'], ldWhen: ['آخر تحديث', 'Updated'],
@@ -2429,7 +2465,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '5b5ba69a', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '1939e223', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2969,6 +3005,7 @@ function vCustomers() {
   if (!FB.ready) return head + '</div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!isAdmin()) return head + '</div><div class="empty">' + ic('lock') + '<h3>' + t('cusOnly') + '</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
   return head + '<p>' + t('cusP') + '</p></div><div class="cus-bar"><span class="cus-stats" id="cusStats"></span><input id="cusQ" type="search" placeholder="' + t('cusQ') + '" value="' + esc(CUS.q) + '"><button class="btn line sm" type="button" data-cusreload>' + ic('refresh-cw') + t('cusReload') + '</button><button class="btn primary sm" type="button" data-cuscsv>' + ic('download') + t('cusCsv') + '</button></div><div id="cusList"><p class="hint">' + t('loading') + '</p></div>' +
+    '<section class="sec tight" id="reqSec"><div class="sh"><div><h2>' + ic('search') + t('rqH') + '</h2><p>' + t('rqP') + '</p></div><button class="btn amber sm" type="button" data-rqcopy>' + ic('copy') + t('rqCopy') + '</button></div><div id="reqList"><p class="hint">' + t('loading') + '</p></div></section>' +
     '<section class="sec tight" id="leadsSec"><div class="sh"><div><h2>' + ic('message-square-text') + t('ldH') + '</h2><p>' + t('ldP') + '</p></div><button class="btn line sm" type="button" data-ldcsv>' + ic('download') + t('cusCsv') + '</button></div><div id="leadList"><p class="hint">' + t('loading') + '</p></div></section></div>';
 }
 function drawCus() {
@@ -3027,8 +3064,28 @@ function aiLog() {
     updated: firebase.firestore.FieldValue.serverTimestamp() };
   FB.db.collection('leads').doc(AI.lid).set(doc, { merge: true }).catch(function () {});
 }
+var REQS = { list: null };
+function fillReqs() {
+  if (!isAdmin() || !FB.db || !$('reqList')) return;
+  FB.db.collection('requests').orderBy('at', 'desc').limit(300).get().then(function (qs) { REQS.list = []; qs.forEach(function (d) { var x = d.data(); x.id = d.id; REQS.list.push(x); }); drawReqs(); }, function () { $('reqList').innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>' + t('ldErr') + '</h3></div>'; });
+}
+function reqGroups() {
+  var g = {}; (REQS.list || []).forEach(function (x) { var k = String(x.what || '').trim(); if (!k) return; var key = k.toLowerCase(); if (!g[key]) g[key] = { what: k, n: 0, last: x, who: [] }; g[key].n++; if (x.name || x.phone) g[key].who.push((x.name || '') + (x.phone ? ' ' + x.phone : '')); });
+  return Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return b.n - a.n; });
+}
+function drawReqs() {
+  var box = $('reqList'); if (!box) return; var gs = reqGroups();
+  if (!gs.length) { box.innerHTML = '<div class="empty">' + ic('search') + '<h3>' + t('rqNone') + '</h3></div>'; return; }
+  box.innerHTML = '<div class="rq-l">' + gs.map(function (x) { return '<div class="rq"><span class="rq-n">' + x.n + '×</span><div><b>' + esc(x.what) + '</b><small>' + esc(x.last.ask || '') + (x.who.length ? ' · ' + esc(x.who.slice(0, 3).join('، ')) : '') + ' · ' + ldTime({ updated: x.last.at }) + '</small></div></div>'; }).join('') + '</div>';
+}
+document.addEventListener('click', function (e) {
+  if (!(e.target.closest && e.target.closest('[data-rqcopy]'))) return; e.preventDefault();
+  var gs = reqGroups(); if (!gs.length) { toast(t('rqNone')); return; }
+  var txt = 'طلبات عملاء سولفيتا لمنتجات وخدمات مش موجودة على الموقع (من المساعد الذكي):\n' + gs.map(function (x, i) { return (i + 1) + ') ' + x.what + ' — طلبها ' + x.n + ' عميل' + (x.last.ask ? ' (مثال: "' + x.last.ask + '")' : ''); }).join('\n') + '\n\nعايز نطوّر الموقع ونضيف اللي يستاهل منهم.';
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(t('rqCopied'), true); }, function () { window.prompt('', txt); });
+});
 function fillCustomers() {
-  fillLeads();
+  fillLeads(); fillReqs();
   if (!isAdmin() || !FB.db) return;
   if (CUS.list) return drawCus();
   CUS.err = false;

@@ -19,9 +19,9 @@ function tooMany(ip) {
 }
 function clip(s, n) { return String(s == null ? '' : s).slice(0, n); }
 
-const FORMAT = 'OUTPUT FORMAT (strict): first write only the message text for the reader (plain text, you may use **bold** and short lines, no JSON, no code). Then on a new line write ' + SEP + ' and right after it one JSON object: {"products": [up to 4 product ids from the catalogue], "services": [up to 2 service ids], "chips": [up to 3 short follow-up replies the reader might tap, in the reader\'s language], "summary": string, "lead": boolean}. Nothing after the JSON.';
+const FORMAT = 'OUTPUT FORMAT (strict): first write only the message text for the reader (plain text, you may use **bold** and short lines, no JSON, no code). Then on a new line write ' + SEP + ' and right after it one JSON object: {"products": [up to 4 product ids from the catalogue], "services": [up to 2 service ids], "chips": [up to 3 short follow-up replies the reader might tap, in the reader\'s language], "summary": string, "lead": boolean, "missing": string}. Nothing after the JSON.';
 
-function customerPrompt(lang, catalog, services, company) {
+function customerPrompt(lang, catalog, services, company, memory) {
   const ar = lang !== 'en';
   return [
     'You are the online sales assistant of Solvita Engineering (سولفيتا الهندسية), an Egyptian company that supplies and installs electrical, lighting, low-current (CCTV, data, alarm, access, sound, smart home) and rough-in materials, and does the installation work (المصنعيات) with its own technicians.',
@@ -32,6 +32,8 @@ function customerPrompt(lang, catalog, services, company) {
     'Use ONLY products and services listed below, by their id. Prices are in EGP; price 0 means price on request. If something is not listed, say the engineer will quote it on WhatsApp.',
     'When the need is clear, invite the customer to tap the WhatsApp button to continue with the engineer, or to book a site survey (معاينة). Payment: ' + clip(company.pay, 200) + '. Phone/WhatsApp: ' + clip(company.phone, 40) + '.',
     'Never ask for passwords, card numbers or national ID. Name and area are optional.',
+    'If the customer asks for a product or a service that is NOT in the lists below, say honestly that it is not listed on the site right now, that the team will check if they can supply or do it and reply on WhatsApp, and suggest the closest items that are listed. Then set "missing" in the JSON to a short Arabic description of what they asked for (for example "كاميرا بطارية بالطاقة الشمسية"). Otherwise "missing" is an empty string.',
+    memory ? 'This is a returning, signed-in customer. What we know from their earlier visits (use it naturally: welcome them back, ask how the earlier need went, suggest what completes it; do not recite it): ' + memory : '',
     'In the JSON, "summary" is one or two Arabic lines for the engineer describing the customer\'s need, and "lead" is true when the need is clear enough for the engineer to follow up.',
     FORMAT,
     'Catalogue (id | name | category | price | unit | in stock):', catalog,
@@ -122,7 +124,7 @@ module.exports = async (req, res) => {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return fail(400, 'bad');
   const owner = !!b.owner;
   const catalog = clip(b.catalog, 16000), services = clip(b.services, 3000);
-  const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {});
+  const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {}, clip(b.memory, 1200));
 
   // the first customer message: tell the owner right away, in parallel with the answer
   const first = !owner && msgs.filter(m => m.role === 'user').length === 1 && !b.notified;
@@ -174,10 +176,11 @@ module.exports = async (req, res) => {
     products: (Array.isArray(tail.products) ? tail.products : []).map(x => clip(x, 60)).slice(0, 4),
     services: (Array.isArray(tail.services) ? tail.services : []).map(x => clip(x, 60)).slice(0, 2),
     chips: (Array.isArray(tail.chips) ? tail.chips : []).map(x => clip(x, 60)).filter(Boolean).slice(0, 3),
-    summary: owner ? '' : clip(tail.summary, 400), lead: !owner && !!tail.lead
+    summary: owner ? '' : clip(tail.summary, 400), lead: !owner && !!tail.lead, missing: owner ? '' : clip(tail.missing, 200)
   };
   ans.trace = TRACE.concat(['open ' + (T1 - T0) + 'ms', 'first text ' + (TF ? TF - T0 : -1) + 'ms', 'all ' + (Date.now() - T0) + 'ms']);
   if (hello) ans.notified = await hello;
+  if (ans.missing) await notify('🔎 عميل طلب حاجة مش موجودة على الموقع:\n' + ans.missing + '\nسؤاله: ' + clip(msgs[msgs.length - 1].parts[0].text, 200) + (b.contact ? '\nالعميل: ' + clip(b.contact, 120) : ''));
   if (ans.lead && !b.leadSent) ans.leadSent = await notify('⭐ عميل احتياجه واضح:\n' + ans.summary + (ans.products.length ? '\nمنتجات مقترحة: ' + ans.products.join('، ') : '') + (b.contact ? '\nبيانات العميل: ' + clip(b.contact, 120) : ''));
   send(ans);
   res.end();

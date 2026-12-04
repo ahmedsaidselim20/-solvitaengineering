@@ -83,6 +83,7 @@ module.exports = async (req, res) => {
     if (appended.length) await api(tok, '/values/' + encodeURIComponent(TAB + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: appended }) });
     res.end(JSON.stringify({ ok: true, photosFilled: updates.length, newProducts: appended.map(r => r[2]), labelled: asked }));
   } catch (e) {
-    LAST = 0; res.statusCode = 502; res.end(JSON.stringify({ error: 'sync', detail: String(e.message || e).slice(0, 200) }));
+    let who = ''; try { who = JSON.parse(raw).client_email || ''; } catch (x) {}
+    LAST = 0; res.statusCode = 502; res.end(JSON.stringify({ error: 'sync', as: who, detail: String(e.message || e).slice(0, 200) }));
   }
 };

@@ -80,6 +80,14 @@ async function openStream(key, sys, contents, MODELS) {
   throw new Error(last || 'no model');
 }
 
+// where the reply ends: the separator (the model sometimes writes "@@" or "@@@@"), or a bare JSON block, or a ```json fence
+function findCut(t) {
+  const r = /(?:^|\n)[ \t]*(?:@{2,}|```(?:json)?\s*\{|\{\s*"products"\s*:)/.exec(t);
+  if (r) return r.index;
+  const a = t.indexOf('@@'); return a;
+}
+// how much of the end to hold back while streaming, in case it is the start of the separator
+function holdBack(t) { const m = /(?:\n[ \t]*(?:@+|`{1,3}(?:j(?:s(?:o(?:n)?)?)?)?\s*|\{\s*"?[a-z]*"?\s*)?|@+)$/.exec(t); return m ? m[0].length : 0; }
 function parseTail(s) {
   const m = String(s || '').match(/\{[\s\S]*\}/);
   if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
@@ -134,8 +142,8 @@ module.exports = async (req, res) => {
   const reader = up.body.getReader(), dec = new TextDecoder();
   const flush = () => {
     // send the reply part (before the separator) as it grows; hold back a few characters in case they start the separator
-    const cut = all.indexOf(SEP);
-    const upto = cut >= 0 ? cut : Math.max(sent, all.length - SEP.length);
+    const cut = findCut(all);
+    const upto = cut >= 0 ? cut : Math.max(sent, all.length - holdBack(all));
     if (upto > sent) { if (!TF) TF = Date.now(); send({ t: all.slice(sent, upto) }); sent = upto; }
   };
   try {
@@ -156,9 +164,9 @@ module.exports = async (req, res) => {
       flush();
     }
   } catch (e) {}
-  const cut = all.indexOf(SEP);
+  const cut = findCut(all);
   let reply = (cut >= 0 ? all.slice(0, cut) : all).trim();
-  const tail = cut >= 0 ? parseTail(all.slice(cut + SEP.length)) : parseTail('');
+  const tail = cut >= 0 ? parseTail(all.slice(cut)) : parseTail('');
   if (cut < 0 && sent < all.length) send({ t: all.slice(sent) });
   if (!reply) { send({ error: 'ai' }); return res.end(); }
   const ans = {

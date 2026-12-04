@@ -1297,6 +1297,24 @@ html[data-fam="lt"] .q-card .qline button,html[data-fam="lt"] .q-card .qline .qn
 .lb-vlink .pl{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#E5484D;color:#fff;flex:0 0 auto}
 .lb-vlink .pl .ico{width:18px;height:18px;margin-inline-start:2px}
 .lb-vlink>.ico{width:18px;height:18px;margin-inline-start:auto;opacity:.6}
+
+/* installation next to products */
+.svc-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.svc-box .ib-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--amber);color:var(--on-amber, #111);flex:0 0 auto}
+.svc-box .ib-ic .ico{width:22px;height:22px}
+.svc-box .ib-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:180px}
+.svc-box .ib-tx b{font-family:var(--f-display);font-size:1rem}
+.svc-box .ib-tx span{font-weight:600;font-size:.92rem}
+.svc-box .ib-tx small{color:var(--muted);font-size:.82rem}
+.svc-box .ib-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+html[data-fam="dk"] .svc-box{background:rgba(var(--k-rgb),.06);border-color:rgba(var(--k-rgb),.22)}
+.cinst{margin-top:14px;padding:12px;border-radius:14px;border:1px dashed var(--line-2);display:grid;gap:8px}
+.cinst h4{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.cinst h4 .ico{width:18px;height:18px;color:var(--amber)}
+.ci-opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface-2);cursor:pointer}
+.ci-opt input{width:18px;height:18px;accent-color:var(--amber);flex:0 0 auto}
+.ci-opt span{display:flex;flex-direction:column}
+.ci-opt b{font-size:.9rem}.ci-opt small{color:var(--muted);font-size:.8rem}
 </style>
 </head>
 <body>
@@ -1749,6 +1767,30 @@ function heroLogo() {
 function projList() { return CAT.projects || []; }
 function isPhoto(src) { return /^https?:|\.jpe?g$/i.test(src); }
 function svcPrice(s) { return s.price ? '<span class="price">' + fmt(s.price) + '</span><span class="cur">' + t('egp') + (L(s.unit) ? ' / ' + esc(L(s.unit)) : '') + '</span>' : '<span class="ask">' + t('afterSurvey') + '</span>'; }
+/* which installation service goes with a product (by its category) */
+var SVC_FOR = [[/^(track|chandeliers|outdoor|led|light)/, 'light'], [/^(electrical|panel|breaker)/, 'panel'], [/^(earthing|earth)/, 'earth'], [/^(cables|conduits|trays|fixings)/, 'wiring'], [/^wiring/, 'finish'], [/^cameras|^cctv/, 'cctv'], [/^alarm|^fire/, 'fire'], [/^smart/, 'smart'], [/^(lcables|access|sound|low)/, 'low']];
+var SVC_WORDS = [['light', /إضاء|نجف|تراك|سبوت|ليد|led|light/i], ['panel', /لوح|قواطع|قاطع|panel|breaker|board/i], ['earth', /أرض|صواعق|earth/i], ['cctv', /كاميرا|مراقبة|cctv|camera/i], ['fire', /إنذار|حريق|دخان|alarm|fire|smoke/i], ['smart', /ذكي|smart/i], ['low', /تيار خفيف|نت|إنتركم|بصمة|صوت|data|intercom|access|sound/i], ['wiring', /سلك|كابل|ماسور|خرطوم|تري|مسمار|فيشر|wire|cable|conduit|tray|screw/i], ['finish', /مفتاح|بريزة|فيش|switch|socket/i]];
+function svcFor(p) {
+  if (!p || p.svc) return null;
+  var c = catOf(p.cat) || {}, key = '', i;
+  for (i = 0; i < SVC_FOR.length && !key; i++) if (SVC_FOR[i][0].test(String(c.id || ''))) key = SVC_FOR[i][1];
+  if (!key) { var nm = (c.ar || '') + ' ' + (c.en || '') + ' ' + p.name.ar + ' ' + p.name.en; for (i = 0; i < SVC_WORDS.length && !key; i++) if (SVC_WORDS[i][1].test(nm)) key = SVC_WORDS[i][0]; }
+  if (!key) return null;
+  return (CAT.services || []).filter(function (x) { return x.id === 'svc-' + key || x.id === key; })[0] || null;
+}
+function svcPrice(x) { return x.price ? fmt(x.price) + ' ' + t('egp') + (L(x.unit) ? ' / ' + esc(L(x.unit)) : '') : t('afterSurvey'); }
+function instBox(p) {
+  var x = svcFor(p); if (!x) return '';
+  var msg = t('instMsg') + ' ' + L(x.name) + '\n' + t('instFor') + ' ' + L(p.name);
+  return '<div class="svc-box"><span class="ib-ic">' + ic('hard-hat') + '</span><div class="ib-tx"><b>' + t('svcBoxH') + '</b><span>' + esc(L(x.name)) + ' · ' + svcPrice(x) + '</span><small>' + t('svcBoxP') + '</small></div>' +
+    '<div class="ib-a">' + (x.price ? qBox(x.id, 'svc') : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('reqSurvey') + '</a></div></div>';
+}
+var CINST = {};
+function cartSvcs() { var seen = {}, out = []; cartItems().forEach(function (x) { var v = svcFor(x.p); if (v && !seen[v.id] && !CART[v.id]) { seen[v.id] = 1; out.push(v); } }); return out; }
+function cartInstHtml() {
+  var l = cartSvcs(); if (!l.length) return '';
+  return '<div class="cinst"><h4>' + ic('hard-hat') + t('cInstH') + '</h4>' + l.map(function (x) { return '<label class="ci-opt"><input type="checkbox" data-inst="' + esc(x.id) + '"' + (CINST[x.id] ? ' checked' : '') + '><span><b>' + esc(L(x.name)) + '</b><small>' + svcPrice(x) + '</small></span></label>'; }).join('') + '</div>';
+}
 function svcCard(s) {
   var src = img(s.img), msg = (LANG === 'ar' ? 'أريد معاينة وعرض سعر لـ: ' : 'I would like a survey and quote for: ') + L(s.name);
   return '<article class="lcard"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="' + esc(L(s.name)) + '" loading="lazy"></div><div class="tx"><h3>' + esc(L(s.name)) + '</h3><a class="pc-rt" data-rs="' + esc(svcPid(s.id)) + '" href="#rate-' + esc(svcPid(s.id)) + '">' + rtLine(svcPid(s.id)) + '</a><p>' + esc(L(s.desc)) + '</p><div class="lp">' + svcPrice(s) + '</div>' +
@@ -1919,6 +1961,7 @@ function vProduct(id) {
     '<p class="desc">' + esc(L(p.desc)) + '</p>' + ((p.specs || []).length ? '<div><h3 style="font-size:.95rem;margin-bottom:8px">' + t('specs') + '</h3><ul class="specs">' + p.specs.map(function (s) { return '<li class="ltr">' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
     '<div class="buy">' + (p.stock && p.price ? qBox(p.id, 'pd') : '<button class="btn primary" type="button" disabled>' + ic('shopping-cart') + (p.stock ? t('add') : t('out')) + '</button>') +
     '<a class="btn wa" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('orderWa') + '</a></div>' +
+    instBox(p) +
     '<div class="assure"><span>' + ic('wrench') + t('as1') + '</span><span>' + ic('package') + t('as2') + '</span><span>' + ic('shield-check') + t('as3') + '</span></div></div></div>' +
     '<section class="sec tight revs" id="revBox" data-pid="' + esc(p.id) + '">' + revSection(p.id) + '</section>' +
     (rel.length ? '<div class="sec tight"><div class="sh"><h2>' + t('related') + '</h2><a class="more" href="#cat-' + esc(p.cat) + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + rel.map(card).join('') + '</div></div>' : '') + '</div>';
@@ -2102,6 +2145,8 @@ document.addEventListener('keydown', function (ev) {
   if (ev.key === 'Escape' && document.body.classList.contains('ai-on')) aiClose();
 });
 Object.assign(T, {
+  svcBoxH: ['التركيب مع سولفيتا', 'Installation by Solvita'], svcBoxP: ['فنيين الشركة بيركبوا ويجربوا ويسلّموك شغال', 'Our technicians install, test and hand it over working'], afterSurvey: ['السعر بعد المعاينة', 'Price after survey'],
+  instMsg: ['عايز أطلب:', 'I would like:'], instFor: ['للمنتج:', 'For:'], cInstH: ['تحب نركبلك كمان؟', 'Add installation?'], cInstLine: ['مطلوب تركيب:', 'Installation requested:'],
   watchVid: ['شاهد الفيديو', 'Watch the video'], on: ['على', 'on'],
   inCart: ['في السلة', 'In cart'],
   aiOwnName: ['مستشارك الذكي', 'Your smart advisor'], aiOwnSub: ['اقتراحات لتطوير الموقع والمبيعات', 'Ideas to grow the shop and sales'],
@@ -2244,7 +2289,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '88f0af78', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'd6eb358f', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2323,6 +2368,7 @@ function syncQ(changed) {
   });
 }
 function cartChanged(id) { saveCart(); updateCount(); syncQ(id); if ($('cartPanel')) openCart(id); }
+document.addEventListener('change', function (e) { var el = e.target; if (!el || !el.hasAttribute || !el.hasAttribute('data-inst')) return; CINST[el.getAttribute('data-inst')] = el.checked; updateOrder(); });
 window.addEventListener('storage', function (e) { if (e.key !== 'solvita-cart') return; try { CART = JSON.parse(e.newValue || '{}') || {}; } catch (x) { CART = {}; } updateCount(); syncQ(); if ($('cartPanel')) openCart(); });
 var CF = { name: '', phone: '', addr: '', note: '' };
 function openCart(changed) {
@@ -2332,7 +2378,7 @@ function openCart(changed) {
     return '<div class="ci"><a class="im" href="' + (x.p.svc ? '#labor' : '#p-' + esc(x.p.id)) + '" data-x>' + '<img src="' + esc(img(x.p.img)) + '" alt=""></a><div><h4>' + esc(L(x.p.name)) + '</h4><div class="p"><span class="price">' + fmt(x.p.price) + '</span> ' + t('egp') + '</div></div>' +
       '<div class="r"><span class="qty"><button type="button" data-cq="' + esc(x.p.id) + '" data-d="-1" aria-label="-">' + ic('minus') + '</button><span>' + x.q + '</span><button type="button" data-cq="' + esc(x.p.id) + '" data-d="1" aria-label="+">' + ic('plus') + '</button></span>' +
       '<button class="rm" type="button" data-rm="' + esc(x.p.id) + '" aria-label="' + esc(t('remove')) + '">' + ic('trash-2') + '</button></div></div>';
-  }).join('') : '<div class="empty" style="border:0;background:none;margin-top:30px">' + ic('shopping-cart') + '<h3>' + t('cartEmpty') + '</h3><p>' + t('cartEmptyP') + '</p><a class="btn primary sm" href="#shop" data-x>' + t('shopNow') + '</a></div>';
+  }).join('') + cartInstHtml() : '<div class="empty" style="border:0;background:none;margin-top:30px">' + ic('shopping-cart') + '<h3>' + t('cartEmpty') + '</h3><p>' + t('cartEmptyP') + '</p><a class="btn primary sm" href="#shop" data-x>' + t('shopNow') + '</a></div>';
   var foot = items.length ? '<div class="dr-f"><div class="tot"><span>' + t('total') + ' (' + cartCount() + ' ' + t('items') + ')</span><span><span class="price">' + fmt(cartTotal()) + '</span> ' + t('egp') + '</span></div>' +
     '<div class="row2"><label class="fld">' + t('fName') + '<input id="o-name" autocomplete="name" value="' + esc(CF.name) + '"></label><label class="fld">' + t('fPhone') + '<input id="o-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(CF.phone) + '"></label></div>' +
     '<label class="fld">' + t('fAddr') + '<input id="o-addr" autocomplete="street-address" value="' + esc(CF.addr) + '"></label><label class="fld">' + t('fNote') + '<input id="o-note" value="' + esc(CF.note) + '"></label>' +
@@ -2351,6 +2397,8 @@ function updateOrder() {
   var a = $('o-send'); if (!a) return;
   var lines = [t('orderHead'), ''];
   cartItems().forEach(function (x, i) { lines.push((i + 1) + ') ' + L(x.p.name) + ' × ' + x.q + ' = ' + fmt(x.q * x.p.price) + ' ' + t('egp')); });
+  var inst = cartSvcs().filter(function (x) { return CINST[x.id]; });
+  if (inst.length) lines.push('', t('cInstLine') + ' ' + inst.map(function (x) { return L(x.name); }).join('، '));
   lines.push('', t('total') + ': ' + fmt(cartTotal()) + ' ' + t('egp'), t('fName') + ': ' + CF.name, t('fPhone') + ': ' + CF.phone);
   if (CF.addr) lines.push(t('fAddr') + ': ' + CF.addr);
   if (CF.note) lines.push(t('fNote') + ': ' + CF.note);

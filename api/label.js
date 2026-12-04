@@ -17,12 +17,15 @@ async function sectionProducts(cat) {
   const cats = csv(cr), crow = cats.slice(1).find(r => norm(r[0]).toLowerCase() === cat);
   const catName = crow ? norm(crow[2]) : '';
   const rows = csv(pr), h = rows[0].map(norm), I = k => h.indexOf(k);
-  const list = rows.slice(1).filter(r => norm(r[I('الاسم بالعربي')]) && (!catName || norm(r[I('القسم')]) === catName));
-  return { catName, items: list.map(r => [norm(r[I('الكود')]), norm(r[I('الاسم بالعربي')]), norm(r[I('الاسم بالإنجليزي')]), norm(r[I('المواصفات')]).replace(/\n/g, ' | ')]) };
+  const all = rows.slice(1).filter(r => norm(r[I('الاسم بالعربي')]));
+  const mine = all.filter(r => !catName || norm(r[I('القسم')]) === catName), rest = all.filter(r => catName && norm(r[I('القسم')]) !== catName);
+  const line = r => [norm(r[I('الكود')]), norm(r[I('الاسم بالعربي')]), norm(r[I('الاسم بالإنجليزي')]), norm(r[I('المواصفات')]).replace(/\n/g, ' | ')];
+  return { catName, items: mine.map(line), others: rest.map(r => [norm(r[I('الكود')]), norm(r[I('القسم')]), norm(r[I('الاسم بالعربي')])]) };
 }
 
+let busy = false;
 async function ask(key, parts) {
-  let last = '';
+  let last = ''; busy = false;
   for (const [m, think] of MODELS) {
     for (const t of [think, null]) {
       const gen = { temperature: 0.1, maxOutputTokens: 500, responseMimeType: 'application/json' };
@@ -31,7 +34,7 @@ async function ask(key, parts) {
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', signal: ac.signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: gen }) });
         clearTimeout(timer);
-        if (!r.ok) { const b = await r.text(); last = r.status + ' ' + b.slice(0, 200); if (r.status === 400 && t && /thinking/i.test(b)) continue; break; }
+        if (!r.ok) { const b = await r.text(); last = r.status + ' ' + b.slice(0, 200); if (r.status === 429) { busy = true; continue; } if (r.status === 400 && t && /thinking/i.test(b)) continue; break; }
         const j = await r.json(), s = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
         if (s) return s;
       } catch (e) { clearTimeout(timer); last = String(e.name || e); break; }
@@ -57,15 +60,17 @@ module.exports = async (req, res) => {
       'The photo below was dropped into the shop folder for the section "' + (sec.catName || cat) + '". Its file name is "' + name + '" (the owner\'s note, often Arabic; it may hint at size, rating or brand).',
       'These are the products of that section (code | Arabic name | English name | specs):',
       sec.items.map(x => x.join(' | ')).join('\n') || '(none)',
+      'Products of the other sections, in case the photo was put in the wrong folder (code | section | Arabic name):',
+      (sec.others || []).map(x => x.join(' | ')).join('\n'),
       'Decide which ONE product the photo shows. Read any text on the product (ratings like 16A, sizes like 2.5 mm, number of ways/lines/channels, wattage, brand) and use the file name. Pick a code only if it really is that product type and size; if several products share the type, choose the matching size or rating; prefer an existing code whenever the photo is the same product even if colour, brand or packaging differ; leave code empty only when the product type or size is really not in the list.',
       'Reply as JSON: {"code": string (a code from the list, or ""), "confidence": number 0..1, "name_ar": string (short Egyptian Arabic product name as a shop would list it, with size/rating/brand if visible), "name_en": string, "specs": string (key specs separated by " | ", only what you can see or the file name says), "desc_ar": string (one honest sentence on what it is and where it is used)}.'
     ].join('\n');
     const out = JSON.parse((await ask(key, [{ text: prompt }, { inlineData: { mimeType: /^image\/(jpeg|png|webp)$/.test(im.type) ? im.type : 'image/jpeg', data: im.b64 } }])).replace(/^```json|```$/g, ''));
-    const codes = sec.items.map(x => x[0]);
+    const codes = sec.items.map(x => x[0]).concat((sec.others || []).map(x => x[0]));
     const ans = { code: codes.indexOf(out.code) >= 0 ? out.code : '', confidence: Math.max(0, Math.min(1, +out.confidence || 0)), name_ar: String(out.name_ar || '').slice(0, 90), name_en: String(out.name_en || '').slice(0, 90), specs: String(out.specs || '').slice(0, 200), desc_ar: String(out.desc_ar || '').slice(0, 300) };
     res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, stale-while-revalidate=31536000');
     res.end(JSON.stringify(ans));
   } catch (e) {
-    fail(502, 'label');
+    fail(busy ? 429 : 502, busy ? 'busy' : 'label');
   }
 };

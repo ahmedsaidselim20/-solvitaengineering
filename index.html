@@ -1510,7 +1510,8 @@ function sheetImages(rows) {
 }
 /* photos from the Drive folder "صور منتجات موقع سولفيتا": a file named after a product code is that product's photo */
 var PHOTOS = (function () { try { return JSON.parse(localStorage.getItem('solvita-photos') || '{}') || {}; } catch (e) { return {}; } })();
-function applyPhotos() { (CAT.products || []).forEach(function (p) { var id = PHOTOS[String(p.id).toLowerCase()]; if (id) p.img = 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; }); }
+// a photo link written in the sheet wins; the Drive folder fills in products that only have a stock picture
+function applyPhotos() { (CAT.products || []).forEach(function (p) { var id = PHOTOS[String(p.id).toLowerCase()]; if (id && !/^https?:/.test(String(p.img || ''))) p.img = 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; }); }
 function loadPhotos() {
   if (!window.fetch || location.protocol === 'file:') return;
   fetch('/api/photos').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -2465,7 +2466,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '1939e223', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'eb78db7a', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -31,7 +31,7 @@ function customerPrompt(lang, catalog, services, company) {
     ar ? 'Write in friendly, polite Egyptian Arabic (عامية مصرية مهذبة). If the customer writes in English, answer in English.'
        : 'Write in clear, friendly English. If the customer writes in Arabic, answer in Egyptian Arabic.',
     'Be quick and short: 2 to 4 short lines. Ask at most one short question at a time.',
-    'Your job: understand the need, recommend the right items from the catalogue and the matching installation service, and suggest sensible complementary items (cameras -> recorder, hard disk, cable, power supply, installation; lighting track -> rail, spots, installation). Show the value of buying from Solvita: supply plus installation by its own technicians, one place for everything, site survey, WhatsApp follow-up. Be persuasive but honest: never push things they do not need, never invent products, prices, stock, discounts, delivery times or guarantees.',
+    'Your job: understand the need, recommend the right items from the catalogue and the matching installation service, and suggest sensible complementary items (cameras -> recorder, hard disk, cable, power supply, installation; lighting track -> rail, spots, installation). Show the value of buying from Solvita: supply plus installation by its own technicians, one place for everything, site survey, WhatsApp follow-up. Be persuasive but honest: never push things they do not need, never invent products, prices, stock, discounts, delivery times, warranties or guarantees (do not mention a warranty unless the catalogue says so).',
     'Use ONLY products and services listed below, by their id. Prices are in EGP; price 0 means price on request. If something is not listed, say the engineer will quote it on WhatsApp.',
     'When the need is clear, invite the customer to tap the WhatsApp button to continue with the engineer, or to book a site survey (معاينة). Payment: ' + clip(company.pay, 200) + '. Phone/WhatsApp: ' + clip(company.phone, 40) + '.',
     'Never ask for passwords, card numbers or national ID. Name and area are optional.',
@@ -56,24 +56,28 @@ function ownerPrompt(catalog, services, stats) {
   ].join('\n');
 }
 
+const TRACE = [];
 async function openStream(key, sys, contents) {
-  let last = null;
+  let last = null; TRACE.length = 0;
   for (const [m, level] of MODELS) {
     for (const think of level ? [level, null] : [null]) {
       const gen = { temperature: 0.6, maxOutputTokens: 1400 };
       if (think) gen.thinkingConfig = { thinkingLevel: think };
+      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 12000);
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':streamGenerateContent?alt=sse', {
           method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gen })
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gen }), signal: ac.signal
         });
+        clearTimeout(timer);
+        TRACE.push(m + (think ? ':' + think : '') + ' ' + r.status + ' ' + (Date.now() - t0) + 'ms');
         if (r.ok && r.body) return r;
         const body = (await r.text()).slice(0, 300);
         last = r.status + ' ' + body;
         if (r.status === 400 && think && /thinking/i.test(body)) continue; // this model does not take that level: retry without
         if (r.status === 401 || r.status === 403) throw new Error(last);
         break; // try the next model
-      } catch (e) { last = String(e.message || e); if (/^40[13] /.test(last)) throw e; break; }
+      } catch (e) { clearTimeout(timer); TRACE.push(m + ' ' + String(e.name || e).slice(0, 40) + ' ' + (Date.now() - t0) + 'ms'); last = String(e.message || e); if (/^40[13] /.test(last)) throw e; break; }
     }
   }
   throw new Error(last || 'no model');
@@ -119,6 +123,7 @@ module.exports = async (req, res) => {
   const first = !owner && msgs.filter(m => m.role === 'user').length === 1 && !b.notified;
   const hello = first ? notify('🟢 عميل جديد بيتكلم مع مساعد موقع سولفيتا:\n' + clip(msgs[msgs.length - 1].parts[0].text, 300) + (b.contact ? '\nالعميل: ' + clip(b.contact, 120) : '')) : null;
 
+  const T0 = Date.now();
   let up;
   try { up = await openStream(key, sys, msgs); } catch (e) { return fail(502, 'ai'); }
 
@@ -127,13 +132,14 @@ module.exports = async (req, res) => {
   res.setHeader('X-Accel-Buffering', 'no');
   const send = o => res.write(JSON.stringify(o) + '\n');
 
+  const T1 = Date.now(); let TF = 0;
   let all = '', sent = 0, buf = '';
   const reader = up.body.getReader(), dec = new TextDecoder();
   const flush = () => {
     // send the reply part (before the separator) as it grows; hold back a few characters in case they start the separator
     const cut = all.indexOf(SEP);
     const upto = cut >= 0 ? cut : Math.max(sent, all.length - SEP.length);
-    if (upto > sent) { send({ t: all.slice(sent, upto) }); sent = upto; }
+    if (upto > sent) { if (!TF) TF = Date.now(); send({ t: all.slice(sent, upto) }); sent = upto; }
   };
   try {
     for (;;) {
@@ -165,6 +171,7 @@ module.exports = async (req, res) => {
     chips: (Array.isArray(tail.chips) ? tail.chips : []).map(x => clip(x, 60)).filter(Boolean).slice(0, 3),
     summary: owner ? '' : clip(tail.summary, 400), lead: !owner && !!tail.lead
   };
+  ans.trace = TRACE.concat(['open ' + (T1 - T0) + 'ms', 'first text ' + (TF ? TF - T0 : -1) + 'ms', 'all ' + (Date.now() - T0) + 'ms']);
   if (hello) ans.notified = await hello;
   if (ans.lead && !b.leadSent) ans.leadSent = await notify('⭐ عميل احتياجه واضح:\n' + ans.summary + (ans.products.length ? '\nمنتجات مقترحة: ' + ans.products.join('، ') : '') + (b.contact ? '\nبيانات العميل: ' + clip(b.contact, 120) : ''));
   send(ans);

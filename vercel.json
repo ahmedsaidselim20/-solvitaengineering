@@ -46,6 +46,12 @@
     "api/cut.js": {
       "maxDuration": 30,
       "includeFiles": "api/_cut/**"
+    },
+    "api/label.js": {
+      "maxDuration": 30
+    },
+    "api/photos.js": {
+      "maxDuration": 30
     }
   }
 }

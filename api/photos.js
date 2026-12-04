@@ -1,10 +1,14 @@
-// Product photos from the owner's shared Google Drive folder "صور منتجات سولفيتا الهندسية". Two ways work:
-//  - a subfolder named after a product code (for example wire-2-5): its first photo (or one named main/1) is that product's photo
-//  - a photo named after a product code (for example pvc-20.jpg), in the folder or in any subfolder
-// The folder must be shared as "Anyone with the link". Returns {"photos": {"pvc-20": "<drive file id>", ...}}.
+// Product photos from the owner's shared Google Drive folder "صور منتجات سولفيتا الهندسية".
+//  - a photo named after a product code (pvc-20.jpg), anywhere in the tree, is that product's photo
+//  - a folder named after a product code (wire-2-5): its first photo (or one named main/1) is that product's photo
+//  - any other photo inside a section folder ("06 breakers - قواطع", and its subfolders) is returned in "pending",
+//    and the page asks /api/label (Gemini) which product it shows
+// The folder must be shared as "Anyone with the link".
+// Returns {"photos": {"pvc-20": "<file id>"}, "pending": [{"id", "name", "cat"}]}.
 const FOLDER = process.env.PHOTOS_FOLDER || '1c6o6cQ0SnzLcU2Tpvidk4Um_ZNAJoiTd';
 const CODE = /^[a-z0-9][a-z0-9-]*$/;
-const isPic = n => /\.(jpe?g|png|webp)$/i.test(n);
+const SECTION = /^\d{1,2}\s+([a-z][a-z0-9-]*)\b/i;   // "06 breakers - قواطع" -> breakers
+const isPic = n => /\.(jpe?g|png|webp|avif|gif)$/i.test(n);
 const codeOf = n => n.replace(/\.[^.]+$/, '').trim().toLowerCase().replace(/\s+/g, '-');
 
 function unhtml(s) { return String(s).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)); }
@@ -22,22 +26,28 @@ async function list(id) {
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
-    const top = await list(FOLDER), photos = {};
-    const subs = top.filter(x => x.folder).slice(0, 150);
-    const inner = await Promise.all(subs.map(f => list(f.id).catch(() => [])));
-    // 1) a photo named after a code wins
-    top.concat(...inner).forEach(x => { if (!x.folder && isPic(x.name)) { const c = codeOf(x.name); if (CODE.test(c) && !photos[c]) photos[c] = x.id; } });
-    // 2) a folder named after a code: its main photo
-    subs.forEach((f, i) => {
-      const c = codeOf(f.name); if (!CODE.test(c) || photos[c]) return;
-      const pics = inner[i].filter(x => !x.folder && isPic(x.name)); if (!pics.length) return;
-      const main = pics.find(x => /^(main|1|01|cover|رئيسية)\./i.test(x.name)) || pics[0];
-      photos[c] = main.id;
-    });
-    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
-    res.end(JSON.stringify({ photos, n: Object.keys(photos).length }));
+    const photos = {}, pending = [], seen = {};
+    // walk: root -> (section | code folder | other) -> one more level
+    const walk = async (id, depth, cat, codeFolder) => {
+      const items = await list(id);
+      const pics = items.filter(x => !x.folder && isPic(x.name));
+      pics.forEach(x => { const c = codeOf(x.name); if (CODE.test(c) && c.indexOf('-') > 0 && !photos[c]) { photos[c] = x.id; seen[x.id] = 1; } });
+      if (codeFolder && !photos[codeFolder] && pics.length) { const main = pics.find(x => /^(main|1|01|cover|رئيسية)\./i.test(x.name)) || pics[0]; photos[codeFolder] = main.id; pics.forEach(x => { seen[x.id] = 1; }); }
+      if (cat && !codeFolder) pics.forEach(x => { if (!seen[x.id]) pending.push({ id: x.id, name: x.name, cat }); });
+      if (depth >= 2) return;
+      const subs = items.filter(x => x.folder).slice(0, 60);
+      await Promise.all(subs.map(f => {
+        const sec = SECTION.exec(f.name), c = codeOf(f.name);
+        const nextCat = depth === 0 && sec ? sec[1].toLowerCase() : cat;
+        const nextCode = !sec && CODE.test(c) && c.indexOf('-') > 0 ? c : '';
+        return walk(f.id, depth + 1, nextCat, nextCode).catch(() => {});
+      }));
+    };
+    await walk(FOLDER, 0, '', '');
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=3600');
+    res.end(JSON.stringify({ photos, pending: pending.slice(0, 400), n: Object.keys(photos).length }));
   } catch (e) {
     res.statusCode = 502; res.setHeader('Cache-Control', 'no-store');
-    res.end(JSON.stringify({ error: 'drive', photos: {} }));
+    res.end(JSON.stringify({ error: 'drive', photos: {}, pending: [] }));
   }
 };

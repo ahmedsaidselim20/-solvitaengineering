@@ -1510,15 +1510,52 @@ function sheetImages(rows) {
 }
 /* photos from the Drive folder "صور منتجات موقع سولفيتا": a file named after a product code is that product's photo */
 var PHOTOS = (function () { try { return JSON.parse(localStorage.getItem('solvita-photos') || '{}') || {}; } catch (e) { return {}; } })();
-// a photo link written in the sheet wins; the Drive folder fills in products that only have a stock picture
-function applyPhotos() { (CAT.products || []).forEach(function (p) { var id = PHOTOS[String(p.id).toLowerCase()]; if (id && !/^https?:/.test(String(p.img || ''))) p.img = 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; }); }
+/* photos dropped into a section folder without a code name: Gemini tells which product each one shows (/api/label),
+   the answer is remembered here; a photo of something the shop does not list yet becomes a new product */
+var LABELS = (function () { try { return JSON.parse(localStorage.getItem('solvita-labels') || '{}') || {}; } catch (e) { return {}; } })();
+var PENDING = (function () { try { return JSON.parse(localStorage.getItem('solvita-pending') || '[]') || []; } catch (e) { return []; } })();
+function lh3(id) { return 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; }
+function applyPhotos() {
+  if (!CAT.products) return;
+  CAT.products = CAT.products.filter(function (p) { return !p.auto; });
+  var byId = {}; CAT.products.forEach(function (p) { byId[String(p.id).toLowerCase()] = p; });
+  var free = function (p) { return p && !/^https?:/.test(String(p.img || '')); };
+  Object.keys(PHOTOS).forEach(function (c) { var p = byId[c]; if (free(p)) { p.img = lh3(PHOTOS[c]); p.photo = 1; } });
+  var autos = {};
+  PENDING.forEach(function (x) {
+    var l = LABELS[x.id]; if (!l || l.error) return;
+    var p = l.code ? byId[l.code.toLowerCase()] : null;
+    if (p && l.confidence >= 0.5) { if (free(p) && !p.photo) { p.img = lh3(x.id); p.photo = 1; } return; }
+    if (l.code || !l.name_ar || l.confidence < 0.5 || !catOf(x.cat)) return;
+    var k = x.cat + '|' + l.name_ar; if (autos[k]) return;
+    autos[k] = { id: 'auto-' + x.id.slice(0, 12).toLowerCase().replace(/[^a-z0-9]/g, 'x'), auto: true, cat: x.cat, img: lh3(x.id), name: { ar: l.name_ar, en: l.name_en || l.name_ar }, price: 0, old: 0, unit: { ar: 'قطعة', en: 'piece' }, stock: true, featured: false, specs: String(l.specs || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean), desc: { ar: l.desc_ar || '', en: '' } };
+  });
+  Object.keys(autos).forEach(function (k) { CAT.products.push(autos[k]); });
+}
 function loadPhotos() {
   if (!window.fetch || location.protocol === 'file:') return;
   fetch('/api/photos').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.photos) return;
-    var js = JSON.stringify(j.photos); if (js === JSON.stringify(PHOTOS)) return;
-    PHOTOS = j.photos; try { localStorage.setItem('solvita-photos', js); } catch (e) {}
-    applyPhotos(); if (!appBusy()) { CUR = ''; route({ keep: true, quiet: true }); }
+    var changed = JSON.stringify(j.photos) !== JSON.stringify(PHOTOS) || JSON.stringify(j.pending || []) !== JSON.stringify(PENDING);
+    PHOTOS = j.photos; PENDING = j.pending || [];
+    try { localStorage.setItem('solvita-photos', JSON.stringify(PHOTOS)); localStorage.setItem('solvita-pending', JSON.stringify(PENDING)); } catch (e) {}
+    var todo = PENDING.filter(function (x) { return !LABELS[x.id] || (LABELS[x.id].error && Date.now() - LABELS[x.id].at > 6e5); });
+    var redraw = function () { applyPhotos(); if (!appBusy()) { CUR = ''; route({ keep: true, quiet: true }); } };
+    if (changed && !todo.length) redraw();
+    if (!todo.length) return;
+    var i = 0, running = 0, done = 0;
+    var next = function () {
+      while (running < 3 && i < todo.length) {
+        var x = todo[i++]; running++;
+        (function (x) {
+          fetch('/api/label?v=1&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name)).then(function (r) { return r.ok ? r.json() : { error: r.status }; }).catch(function () { return { error: 'net' }; }).then(function (l) {
+            if (l.error) l.at = Date.now(); LABELS[x.id] = l; running--; done++;
+            if (done === todo.length) { try { localStorage.setItem('solvita-labels', JSON.stringify(LABELS)); } catch (e) {} redraw(); } else next();
+          });
+        })(x);
+      }
+    };
+    next();
   }).catch(function () {});
 }
 function applySheet(d) {
@@ -2466,7 +2503,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'eb78db7a', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'd80395e2', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

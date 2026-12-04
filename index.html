@@ -1515,6 +1515,13 @@ var PHOTOS = (function () { try { return JSON.parse(localStorage.getItem('solvit
 var LABELS = (function () { try { return JSON.parse(localStorage.getItem('solvita-labels') || '{}') || {}; } catch (e) { return {}; } })();
 var PENDING = (function () { try { return JSON.parse(localStorage.getItem('solvita-pending') || '[]') || []; } catch (e) { return []; } })();
 function lh3(id) { return 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; }
+function prodKey(t) {
+  t = String(t || '').toLowerCase().replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+  var nums = (t.match(/\d+(?:[.,]\d+)?/g) || []).map(function (n) { return n.replace(',', '.'); }).filter(function (n, i, a) { return a.indexOf(n) === i; }).sort().join(',');
+  var kind = (t.match(/[\u0600-\u06ff]{3,}/) || [''])[0].replace(/^ال/, '');
+  var poles = /ثنائي|2p|double/.test(t) ? '2p' : /ثلاثي|3p|three/.test(t) ? '3p' : /رباعي|4p/.test(t) ? '4p' : '';
+  return kind + '|' + nums + '|' + poles;
+}
 function applyPhotos() {
   if (!CAT.products) return;
   CAT.products = CAT.products.filter(function (p) { return !p.auto; });
@@ -1527,7 +1534,11 @@ function applyPhotos() {
     var p = l.code ? byId[l.code.toLowerCase()] : null;
     if (p && l.confidence >= 0.5) { if (free(p) && !p.photo) { p.img = lh3(x.id); p.photo = 1; } return; }
     if (l.code || !l.name_ar || l.confidence < 0.5 || !catOf(x.cat)) return;
-    var k = x.cat + '|' + l.name_ar; if (autos[k]) return;
+    // one product per item: photos of the same thing (same type, size and poles) share one key; if the shop already lists it, the photo goes there
+    var k = x.cat + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));
+    if (autos[k]) return;
+    var same = CAT.products.filter(function (q) { return q.cat === x.cat && x.cat + '|' + prodKey(q.name.ar + ' ' + q.name.en) === k; })[0];
+    if (same) { if (free(same) && !same.photo) { same.img = lh3(x.id); same.photo = 1; } return; }
     autos[k] = { id: 'auto-' + x.id.slice(0, 12).toLowerCase().replace(/[^a-z0-9]/g, 'x'), auto: true, cat: x.cat, img: lh3(x.id), name: { ar: l.name_ar, en: l.name_en || l.name_ar }, price: 0, old: 0, unit: { ar: 'قطعة', en: 'piece' }, stock: true, featured: false, specs: String(l.specs || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean), desc: { ar: l.desc_ar || '', en: '' } };
   });
   Object.keys(autos).forEach(function (k) { CAT.products.push(autos[k]); });
@@ -1548,7 +1559,7 @@ function loadPhotos() {
       while (running < 3 && i < todo.length) {
         var x = todo[i++]; running++;
         (function (x) {
-          fetch('/api/label?v=1&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name)).then(function (r) { return r.ok ? r.json() : { error: r.status }; }).catch(function () { return { error: 'net' }; }).then(function (l) {
+          fetch('/api/label?v=2&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name)).then(function (r) { return r.ok ? r.json() : { error: r.status }; }).catch(function () { return { error: 'net' }; }).then(function (l) {
             if (l.error) l.at = Date.now(); LABELS[x.id] = l; running--; done++;
             if (done === todo.length) { try { localStorage.setItem('solvita-labels', JSON.stringify(LABELS)); } catch (e) {} redraw(); } else next();
           });
@@ -2503,7 +2514,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'd80395e2', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '507396e2', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

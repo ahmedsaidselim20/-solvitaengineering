@@ -951,7 +951,7 @@ html{-webkit-tap-highlight-color:transparent}
 .stat b{font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat small{color:var(--muted);font-size:.78rem}
 .stat::after{content:"";position:absolute;inset:auto 20% 0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:1.3rem}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}.stat{padding:12px 2px 10px;border:0;border-radius:0;gap:2px;background:none}.stat+.stat{border-inline-start:1px solid var(--line)}.stat .ico{width:16px;height:16px}.stat b{font-size:1.15rem}.stat small{font-size:.66rem;line-height:1.2}.stat::after{inset:auto 30% 0;height:2px}}
 
 .sht-l{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid rgba(246,196,83,.28);background:linear-gradient(120deg,#0b1830,#11284d 60%,#173566);color:#fff;cursor:pointer;text-align:start;font:inherit;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .sht-l:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(246,196,83,.45)}
@@ -3292,7 +3292,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'sv7smart', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'e2689a5', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -953,7 +953,7 @@ html{-webkit-tap-highlight-color:transparent}
 .stat::after{content:"";position:absolute;inset:auto 20% 0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
 @media (max-width:760px){.stats{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}.stat{padding:12px 2px 10px;border:0;border-radius:0;gap:2px;background:none}.stat+.stat{border-inline-start:1px solid var(--line)}.stat .ico{width:16px;height:16px}.stat b{font-size:1.15rem}.stat small{font-size:.66rem;line-height:1.2}.stat::after{inset:auto 30% 0;height:2px}}
 
-.sht-l{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid rgba(246,196,83,.28);background:linear-gradient(120deg,#0b1830,#11284d 60%,#173566);color:#fff;cursor:pointer;text-align:start;font:inherit;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sht-l{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid rgba(246,196,83,.3);background:radial-gradient(120% 140% at 100% 0%,rgba(246,196,83,.18),transparent 55%),linear-gradient(120deg,#0b1830,#11284d 60%,#173566);color:#fff;cursor:pointer;text-align:start;font:inherit;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .sht-l:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(246,196,83,.45)}
 .sht-ic{position:relative;flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(246,196,83,.14);color:#f6c453;border:1px solid rgba(246,196,83,.3)}
 .sht-ic .ico{width:20px;height:20px}
@@ -966,8 +966,8 @@ html{-webkit-tap-highlight-color:transparent}
 .sht-go{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#f6c453,#e39a12);color:#1b1405;font-weight:700;font-size:.85rem}
 .sht-go .ico{width:15px;height:15px}
 @media (max-width:520px){.sht-go span{display:none}.sht-go{padding:10px}.sht-tx small{font-size:.74rem}}
-#shPanel .scrim{background:rgba(2,6,14,.84)}
-.shx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#070d18;color:#e8edf4;border:1px solid #1d2a40;border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);animation:pop .25s ease;outline:0}
+#shPanel .scrim{background:radial-gradient(80% 70% at 50% 40%,rgba(30,40,70,.75),rgba(2,6,14,.92))}
+.shx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1220px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:linear-gradient(180deg,#0a1222,#060b16);color:#e8edf4;border:1px solid rgba(246,196,83,.18);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.03) inset;animation:pop .25s ease;outline:0}
 .shx-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #16223a}
 .shx-h h2{margin:0;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:8px}
 .shx-h h2 .ico{color:#f6c453}
@@ -975,45 +975,77 @@ html{-webkit-tap-highlight-color:transparent}
 .shx-b{background:none;border:1px solid #233149;color:#c9d3e0;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;transition:all .2s}
 .shx-b:hover{border-color:#f6c453;color:#f6c453}
 .shx-b .ico{width:18px;height:18px}
-.shx-in{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:'st ph' 'ft ph';gap:16px 18px;padding:16px;align-items:start}
+.shx-in{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:'st ph' 'ft ph';gap:16px 18px;padding:16px;align-items:start}
 .shx-st{grid-area:st}.shp{grid-area:ph}.shx-f{grid-area:ft}
-.shx-st{position:relative;border-radius:20px;overflow:hidden;border:1px solid #1d2a40;background:#0b1322}
-.shx-st svg{display:block;width:100%;height:auto}
+.shx-st{position:relative;border-radius:20px;overflow:hidden;border:1px solid #1d2a40;background:#0b1322;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.shx-st>svg{display:block;width:100%;height:auto}
 .sh-cap{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 14px;border-radius:14px;background:rgba(5,10,20,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(246,196,83,.3);color:#ffe3a3;font-size:.86rem;line-height:1.5;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
 .sh-cap.on{opacity:1;transform:none}
 .sh-cap .ico{width:17px;height:17px;flex:none;color:#f6c453}
+.sh-say{position:absolute;z-index:3;max-width:40%;padding:7px 12px;border-radius:14px 14px 14px 4px;background:#fff;color:#0b1220;font-size:.82rem;font-weight:700;line-height:1.4;box-shadow:0 10px 24px -8px rgba(0,0,0,.55);transform:translate(0,-100%) scale(.6);transform-origin:0 100%;opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;white-space:nowrap}
+.sh-say.on{opacity:1;transform:translate(0,-100%) scale(1)}
+.sh-say.rep{background:linear-gradient(135deg,#f6c453,#e39a12);color:#1b1405;border-radius:14px 14px 4px 14px;transform-origin:100% 100%}
 .shx-f{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .shx-lg{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 .shx-lg span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0f192c;border:1px solid #1f2c44;color:#c9d3e0;font-size:.78rem}
 .shx-lg .ico{width:14px;height:14px;color:#f6c453}
 .shx-f p{margin:0;flex:1;min-width:220px;color:#98a6b9;font-size:.84rem;line-height:1.6}
-.shp{position:relative;border-radius:40px;padding:9px;background:linear-gradient(160deg,#2c3548,#0d121c);box-shadow:0 30px 60px -25px rgba(0,0,0,.9),inset 0 0 0 1px #3a4458}
-.shp-scr{position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#0f1a33,#0a1222);padding:10px 12px 14px}
+.shp{position:relative;border-radius:42px;padding:9px;background:linear-gradient(160deg,#3a4152,#11151d 40%,#0b0e14);box-shadow:0 30px 60px -25px rgba(0,0,0,.9),inset 0 0 0 1px #4a5264,inset 0 0 0 3px #161a22}
+.shp-scr{position:relative;border-radius:34px;overflow:hidden;background:radial-gradient(120% 50% at 50% 0%,#1c2d57,#0b1324 70%);padding:10px 12px 14px}
 .shp-bar{display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:700;color:#dfe6f0;padding:2px 10px 10px;direction:ltr}
-.shp-notch{width:80px;height:22px;border-radius:12px;background:#000}
+.shp-notch{width:84px;height:24px;border-radius:14px;background:#000}
 .shp-bar .ico{width:14px;height:14px}
-.shp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 4px 12px}
+.shp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px}
 .shp-hd small{display:block;color:#8d9bb0;font-size:.72rem}
 .shp-hd b{font-size:.98rem;color:#fff}
 .shp-wx{display:flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;color:#ffd98a;background:rgba(246,196,83,.12);padding:5px 9px;border-radius:999px;white-space:nowrap}
 .shp-wx .ico{width:14px;height:14px}
-.shp-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.shp-t{display:grid;gap:7px;justify-items:start;text-align:start;padding:10px;border-radius:18px;border:1px solid #223049;background:#111c30;color:#c9d3e0;font:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .12s,box-shadow .25s,opacity .25s}
+.shcam{position:relative;height:122px;border-radius:16px;overflow:hidden;margin-bottom:10px;border:1px solid #22314d;background:#000}
+.shcam svg{position:absolute;left:50%;top:50%;width:190%;transform:translate(-50%,-50%);transition:filter .6s;filter:saturate(.85) contrast(1.05)}
+.shcam.ir svg{filter:grayscale(1) brightness(1.9) contrast(1.2) sepia(.35) hue-rotate(55deg)}
+.shcam::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6));pointer-events:none}
+.shcam .cm-l,.shcam .cm-ir{position:absolute;top:7px;z-index:1;display:flex;align-items:center;gap:5px;font:800 .6rem/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:4px 7px;border-radius:999px;direction:ltr}
+.shcam .cm-l{left:8px}
+.shcam .cm-l i{width:6px;height:6px;border-radius:50%;background:#ff3b30;animation:shblink 1.2s steps(1) infinite}
+.shcam .cm-ir{right:8px;color:#b6ffb0;display:none}
+.shcam.ir .cm-ir{display:flex}
+.shcam .cm-t{position:absolute;bottom:6px;right:8px;z-index:1;font:600 .58rem ui-monospace,Menlo,monospace;color:#e8edf4;direction:ltr;text-shadow:0 1px 2px #000}
+.shp-g{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.shp-t{display:flex;align-items:center;gap:8px;min-width:0;text-align:start;padding:8px;border-radius:15px;border:1px solid #223049;background:rgba(17,28,48,.85);color:#c9d3e0;font:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .12s,box-shadow .25s,opacity .25s}
 .shp-t:active{transform:scale(.95)}
-.shp-t .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#1a2741;color:#9fb0c8;transition:background .25s,color .25s}
+.shp-t .ti{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#1a2741;color:#9fb0c8;transition:background .25s,color .25s}
 .shp-t .ti .ico{width:16px;height:16px}
-.shp-t b{font-size:.84rem;color:#e8edf4;font-weight:700;line-height:1.2}
-.shp-t small{font-size:.7rem;color:#8191a8;margin-top:-5px}
-.shp-t.on{background:linear-gradient(150deg,#f6c453,#e39a12);border-color:transparent;box-shadow:0 10px 22px -10px rgba(246,196,83,.8)}
+.shp-t .tt{display:grid;min-width:0}
+.shp-t b{font-size:.8rem;color:#e8edf4;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-t small{font-size:.68rem;color:#8191a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-t.on{background:linear-gradient(150deg,#f6c453,#e39a12);border-color:transparent;box-shadow:0 10px 22px -12px rgba(246,196,83,.9)}
 .shp-t.on .ti{background:rgba(27,20,5,.15);color:#1b1405}
 .shp-t.on b,.shp-t.on small{color:#1b1405}
-.shp-s{margin:12px 4px 8px;font-size:.74rem;color:#8d9bb0;font-weight:700}
-.shp-sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.shp-c{display:flex;align-items:center;gap:7px;padding:10px;border-radius:14px;border:1px solid #223049;background:#0f192c;color:#d5dde8;font:600 .78rem/1.3 inherit;font-family:inherit;cursor:pointer;transition:all .2s;text-align:start}
+.shp-ctl{margin-top:8px;padding:9px 10px;border-radius:15px;background:rgba(15,25,44,.85);border:1px solid #1f2c44;display:grid;gap:9px}
+.shp-row{display:flex;align-items:center;gap:8px;font-size:.72rem;color:#9fb0c8;margin:0}
+.shp-row>.ico{width:15px;height:15px;color:#f6c453;flex:none}
+.shp-row>span:not(.shp-sw){white-space:nowrap}
+.shp-row input[type=range]{flex:1;min-width:0;accent-color:#f6c453;height:4px;cursor:pointer}
+.shp-row output{min-width:34px;text-align:end;color:#ffe3a3;font-weight:700}
+.shp-sw{display:flex;gap:7px;flex:1;justify-content:flex-end}
+.shp-sw button{width:21px;height:21px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.18);transition:transform .15s}
+.shp-sw button:hover{transform:scale(1.12)}
+.shp-sw button.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 0 12px currentColor}
+.shp-s{margin:11px 4px 7px;font-size:.74rem;color:#8d9bb0;font-weight:700}
+.shp-sc{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.shp-c{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:14px;border:1px solid #223049;background:rgba(15,25,44,.85);color:#d5dde8;font:600 .78rem/1.3 inherit;font-family:inherit;cursor:pointer;transition:all .2s;text-align:start}
 .shp-c .ico{width:16px;height:16px;flex:none;color:#f6c453}
 .shp-c:active{transform:scale(.95)}
 .shp-c.on{border-color:#f6c453;background:rgba(246,196,83,.12);color:#ffe3a3}
-.shp-toast{position:absolute;top:40px;left:8px;right:8px;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(238,242,248,.97);color:#0b1220;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transform:translateY(-150%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none}
+.shp-act{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.shp-a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:14px;font:700 .78rem/1.2 inherit;font-family:inherit;cursor:pointer;border:0;transition:transform .12s,opacity .25s}
+.shp-a .ico{width:16px;height:16px}
+.shp-a:active{transform:scale(.95)}
+.shp-a.mic{background:linear-gradient(135deg,#7b61ff,#3d7bff);color:#fff;box-shadow:0 10px 22px -12px #6b5cff}
+.shp-a.mic.on{animation:shmic .7s ease-in-out infinite alternate}
+@keyframes shmic{to{box-shadow:0 0 0 6px rgba(123,97,255,.25),0 0 22px #7b61ff}}
+.shp-a.bell{background:#17233b;color:#ffe3a3;border:1px solid #2c3d5e}
+.shp-toast{position:absolute;top:42px;left:8px;right:8px;z-index:4;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(238,242,248,.97);color:#0b1220;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transform:translateY(-160%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none}
 .shp-toast.on{transform:none;opacity:1}
 .shp-toast.al{background:#fff1f0;box-shadow:0 0 0 2px #ff6b5f,0 14px 30px -10px rgba(0,0,0,.6)}
 .shp-toast .ti{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#0b1220;color:#f6c453}
@@ -1021,72 +1053,103 @@ html{-webkit-tap-highlight-color:transparent}
 .shp-toast .ti .ico{width:16px;height:16px}
 .shp-toast b{display:block;font-size:.78rem}
 .shp-toast .tx span{display:block;font-size:.74rem;color:#3c4a5e;line-height:1.45}
-.shp-hint{margin:12px 4px 0;font-size:.72rem;color:#7f8ea5;text-align:center}
-.shx.busy .shp-t,.shx.busy .shp-c{opacity:.5;pointer-events:none}
-@media (max-width:860px){
+.shp-call{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,#0d1a36,#050a16);display:flex;flex-direction:column;gap:14px;padding:48px 16px 20px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.shp-call.on{transform:none}
+.cl-h{text-align:center;display:grid;justify-items:center;gap:3px}
+.cl-h b{font-size:1.05rem;color:#fff}
+.cl-h small{color:#98a6b9;font-size:.76rem}
+.cl-bell{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(246,196,83,.15);color:#f6c453;margin-bottom:6px;animation:shbell 1s ease-in-out infinite}
+.cl-bell .ico{width:24px;height:24px}
+@keyframes shbell{0%,100%{box-shadow:0 0 0 0 rgba(246,196,83,.45)}50%{box-shadow:0 0 0 12px rgba(246,196,83,0)}}
+.cl-v{border-radius:16px;overflow:hidden;border:1px solid #2a3b5c}
+.cl-v svg{display:block;width:100%;height:auto}
+.cl-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.cl-b button{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;border-radius:16px;border:0;font:700 .86rem/1.2 inherit;font-family:inherit;color:#fff;cursor:pointer}
+.cl-b button .ico{width:17px;height:17px}
+.cl-b .g{background:#1fbf6a}.cl-b .r{background:#e5484d}
+.shdv .armWave{display:none}
+.shp-hint{margin:10px 4px 0;font-size:.72rem;color:#7f8ea5;text-align:center}
+.shx.busy .shp-t,.shx.busy .shp-c,.shx.busy .shp-a,.shx.busy .shp-ctl{opacity:.5;pointer-events:none}
+@media (max-width:900px){
 .shx{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border-radius:0;border:0;animation:fade .2s ease}
 .shx-h{padding:10px 12px}
 .shx-in{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:'st' 'ph' 'ft';padding:0;gap:10px}
 .shx-st{position:sticky;top:0;z-index:2;border-radius:0;border-width:0 0 1px}
 .shp{margin:0 10px;border-radius:24px;padding:0;background:none;box-shadow:none}
 .shp-scr{border-radius:22px;border:1px solid #1d2a40;padding:12px}
-.shp-bar{display:none}
+.shp-bar,.shcam,.shp-hint{display:none}
 .shp-toast{top:8px}
-.shp-g{grid-template-columns:repeat(3,1fr);gap:6px}
-.shp-t{padding:9px}
-.shp-hint{display:none}
-.shx-f{position:sticky;bottom:0;z-index:2;background:#070d18;padding:10px 12px;border-top:1px solid #16223a}
+.shp-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.shp-t{flex-direction:column;text-align:center;padding:8px 4px;gap:5px}
+.shp-t .tt{justify-items:center}
+.shp-t b{font-size:.72rem}
+.shp-t small{font-size:.62rem}
+.shx-f{position:sticky;bottom:0;z-index:2;background:#060b16;padding:10px 12px;border-top:1px solid #16223a}
 .shx-f p,.shx-lg{display:none}
 .shx-f .btn{flex:1;justify-content:center}
 .sh-cap{position:static;opacity:1;transform:none;border-radius:0;border-width:1px 0 0;font-size:.76rem;padding:8px 12px;min-height:38px;-webkit-backdrop-filter:none;backdrop-filter:none;background:#0a1222}
+.sh-say{font-size:.7rem;padding:5px 9px;max-width:60%}
+.shp-call{padding:20px 14px 16px}
 }
+.shs{--lv:0;--cove:#ffcf86;--pg:.3;--dkm:.72}
 .shs .dk{transition:opacity .9s}
-.shs .sky-d{opacity:0;transition:opacity 1.4s}
+.shs .cv{stop-color:var(--cove)}
+.shs .cvs{stroke:var(--cove);transition:stroke .6s}
+.shs .cvf{fill:var(--cove);transition:fill .6s}
+.shs .sky-d{opacity:0;transition:opacity 1.6s}
 .shs.day .sky-d{opacity:1}
-.shs .cu-l,.shs .cu-r{transform-box:fill-box;transition:transform 1.5s cubic-bezier(.65,0,.35,1)}
-.shs .cu-l{transform-origin:0 50%;transform:scaleX(.16)}
-.shs .cu-r{transform-origin:100% 50%;transform:scaleX(.16)}
+.shs .cu-l,.shs .cu-r{transform-box:fill-box;transition:transform 1.8s cubic-bezier(.65,0,.35,1)}
+.shs .cu-l{transform-origin:0 50%;transform:scaleX(.13)}
+.shs .cu-r{transform-origin:100% 50%;transform:scaleX(.13)}
 .shs.cu .cu-l,.shs.cu .cu-r{transform:scaleX(1)}
-.shs .city{transition:opacity 1s}
-.shs.cu .city,.shs.day .city{opacity:0}
-.shs .beam{opacity:0;transition:opacity 1.4s}
+.shs .city{transition:opacity 1.2s}
+.shs.day .city,.shs.cu .city{opacity:0}
+.shs .nref rect{animation:shnref 2.6s ease-in-out infinite alternate}
+.shs .nref rect:nth-child(2n){animation-delay:-1.3s}
+@keyframes shnref{from{opacity:.25}to{opacity:.75}}
+.shs .blink{animation:shblink 1.6s steps(1) infinite}
+.shs .beam{opacity:0;transition:opacity 1.6s}
 .shs.day:not(.cu) .beam{opacity:1}
-.shs .bulb{fill:#56627c;transition:fill .4s}
-.shs.lt .bulb{fill:#fff6d8}
-.shs .lglow,.shs .lcone,.shs .bulbg{opacity:0;transition:opacity .7s}
-.shs.lt .lglow,.shs.lt .bulbg{opacity:1}
-.shs.lt .lcone{opacity:.85}
-.shs.lt.dim .lglow{opacity:.4}
-.shs.lt.dim .lcone{opacity:.3}
-.shs.lt.dim .bulbg{opacity:.5}
-.shs .cove{opacity:0;transition:opacity .9s}
-.shs.cove .cove{opacity:1}
-.shs .acflap{transition:transform .6s}
-.shs.ac .acflap{transform:translateY(6px)}
-.shs .acled{opacity:0;transition:opacity .4s}
-.shs.ac .acled{opacity:1}
+.shs .lvl{opacity:var(--lv);transition:opacity .6s}
+.shs .cove,.shs .ucl{opacity:0;transition:opacity .9s}
+.shs.cove .cove,.shs.cove .ucl{opacity:1}
 .shs .air path{opacity:0}
-.shs.ac .air path{animation:shair 2s linear infinite}
-.shs.ac .air path:nth-child(2){animation-delay:.6s}
-.shs.ac .air path:nth-child(3){animation-delay:1.2s}
-@keyframes shair{0%{opacity:0;transform:translateY(-6px)}25%{opacity:.85}100%{opacity:0;transform:translateY(46px)}}
-.shs .tvs,.shs .tvglow{opacity:0;transition:opacity .6s}
-.shs.tv .tvs{opacity:1}
-.shs.tv .tvglow{opacity:.9}
+.shs.ac .air path{animation:shair 2.4s linear infinite}
+.shs.ac .air path:nth-child(2){animation-delay:.5s}
+.shs.ac .air path:nth-child(3){animation-delay:1s}
+.shs.ac .air path:nth-child(4){animation-delay:1.5s}
+.shs.ac .air path:nth-child(5){animation-delay:1.9s}
+@keyframes shair{0%{opacity:0;transform:translateY(0)}25%{opacity:.75}100%{opacity:0;transform:translateY(70px)}}
+.shs .tvon{opacity:0;transition:opacity .6s}
+.shs.tv .tvon{opacity:1}
 .shs .tvpic{animation:shtv 10s ease-in-out infinite}
 @keyframes shtv{50%{transform:translateX(-40px)}}
 .shs .tvbar{transform-box:fill-box;transform-origin:0 50%;animation:shbar 24s linear infinite}
 @keyframes shbar{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
-.shs .door{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s}
-.shs.open .door{transform:scaleX(.12)}
-.shs .spill{opacity:0;transition:opacity .6s}
-.shs.open .spill{opacity:1}
+.shs .rings circle{opacity:0;transform-box:fill-box;transform-origin:center}
+.shs.music .rings circle{animation:shring 1.6s ease-out infinite}
+.shs.music .rings circle:nth-child(2){animation-delay:.8s}
+@keyframes shring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+.shs .door{transform-box:fill-box;transform-origin:0 50%;transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.shs.open .door{transform:scaleX(.16)}
+.shs .hallE,.shs .spill{opacity:0;transition:opacity .6s}
+.shs.open .hallE,.shs.open .spill{opacity:1}
+.shs .cour{opacity:0;transition:opacity .3s}
+.shs.deliv .cour{opacity:1}
+.shs .armWave{display:none}
+.shs.boxed .armsBox{display:none}
+.shs.boxed .armWave{display:inline}
+.shs .wave{transform-box:fill-box;transform-origin:0 100%}
+.shs.waving .wave{animation:shwave .35s ease-in-out 6 alternate}
+@keyframes shwave{to{transform:rotate(-22deg)}}
+.shs .pbox{opacity:0;transform:translateX(-26px);transition:opacity .5s,transform .7s}
+.shs.boxed .pbox{opacity:1;transform:none}
 .shs .lockled{fill:#3ddc84;transition:fill .3s,opacity .3s}
 .shs.lock .lockled{fill:#ff5252}
 .shs.open .lockled{opacity:0}
 .shs .pircone{opacity:0;transition:opacity .4s}
-.shs.pir .pircone{opacity:.1}
-.shs.pir.det .pircone{opacity:.5}
+.shs.pir .pircone{opacity:.07}
+.shs.pir.det .pircone{opacity:.45}
 .shs .pirled{fill:#3b475e;transition:fill .3s}
 .shs.pir .pirled{fill:#3ddc84}
 .shs.pir.armed .pirled{fill:#ff5252}
@@ -1094,34 +1157,33 @@ html{-webkit-tap-highlight-color:transparent}
 @keyframes shblink{50%{opacity:.15}}
 .shs .alarm{opacity:0}
 .shs.alert .alarm{animation:shalarm .7s 3}
-@keyframes shalarm{50%{opacity:.32}}
-.shs .rings circle{opacity:0;transform-box:fill-box;transform-origin:center}
-.shs.music .rings circle{animation:shring 1.6s ease-out infinite}
-.shs.music .rings circle:nth-child(2){animation-delay:.8s}
-@keyframes shring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
-.shs .man,.shs .mglow{transition:transform 1.8s linear,opacity .5s}
+@keyframes shalarm{50%{opacity:.3}}
+.shs .man{transition:transform 1.8s linear,opacity .5s}
+.shs .mdk{opacity:var(--dkm,.7);transition:opacity .9s}
 .shs .lg{transform-box:fill-box;transform-origin:50% 0}
-.shs.walk .lg1{animation:shleg .46s ease-in-out infinite alternate}
-.shs.walk .lg2{animation:shleg .46s ease-in-out infinite alternate-reverse}
-@keyframes shleg{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
-.shs.walk .man .bd,.shs.walk .mglow .bd{animation:shbob .23s ease-in-out infinite alternate}
+.shs.walk .man .lg1{animation:shleg .46s ease-in-out infinite alternate}
+.shs.walk .man .lg2{animation:shleg .46s ease-in-out infinite alternate-reverse}
+@keyframes shleg{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
+.shs.walk .man .bd{animation:shbob .23s ease-in-out infinite alternate}
 @keyframes shbob{to{transform:translateY(-3px)}}
 .shs .hnd{transition:transform .12s}
 .shs.tap .hnd{transform:translateY(-5px)}
 .shs .pscr{fill:#3b7bff;transition:fill .15s}
 .shs.tap .pscr{fill:#ffd36b}
-.shs .pglow{opacity:.28;transition:opacity .3s}
-.shs.lt:not(.dim) .pglow,.shs.day:not(.cu) .pglow{opacity:.12}
-.shs.tap .pglow{opacity:.7}
-.shs .sig{fill:none;stroke:#f6c453;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;animation:shsig .6s ease-out forwards}
-.shs .sig.net{stroke:#7cc4ff;stroke-dasharray:4 6;animation:shnet .8s ease-out forwards}
+.shs .pglow{opacity:var(--pg);transition:opacity .4s}
+.shs.tap .pglow{opacity:.8}
+.shs .sig{fill:none;stroke:#f6c453;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;animation:shsig .6s ease-out forwards;filter:drop-shadow(0 0 4px rgba(246,196,83,.8))}
+.shs .sig.net{stroke:#7cc4ff;stroke-dasharray:4 6;animation:shnet .8s ease-out forwards;filter:none}
 @keyframes shsig{0%{stroke-dashoffset:100;opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes shnet{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 .shs .rip{fill:none;stroke:#f6c453;stroke-width:2.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:shrip .7s ease-out forwards}
 @keyframes shrip{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .shs .cat{transition:transform 5.5s linear}
 .shs.catw .cat .cb{animation:shbob .18s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){.shs .air path,.shs .tvpic,.shs .tvbar,.shs .rings circle,.sht-ic::before,.sht-ic::after{animation:none!important}}
+.shs .vac{transform:translate(726px,446px)}
+.shs.cleaning .vac{animation:shvac 10s ease-in-out}
+@keyframes shvac{0%{transform:translate(726px,446px)}12%{transform:translate(640px,488px) scale(1.08)}30%{transform:translate(440px,510px) scale(1.14)}48%{transform:translate(262px,498px) scale(1.12)}62%{transform:translate(300px,458px)}78%{transform:translate(560px,466px) scale(1.04)}100%{transform:translate(726px,446px)}}
+@media (prefers-reduced-motion:reduce){.shs .air path,.shs .tvpic,.shs .tvbar,.shs .rings circle,.shs .nref rect,.shs .blink,.shs.cleaning .vac,.sht-ic::before,.sht-ic::after{animation:none!important}}
 
 .clients{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .cl-k{flex:none;font-weight:700;color:var(--muted)}
@@ -1625,6 +1687,35 @@ html[data-fam="dk"] .svc-box{background:rgba(var(--k-rgb),.06);border-color:rgba
 .ci-opt b{font-size:.9rem}.ci-opt small{color:var(--muted);font-size:.8rem}
 
 /* bundles */
+.pkh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pkh-t{display:grid;justify-items:center;align-content:start;gap:7px;padding:16px 8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pkh-t:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 16px 30px -20px rgba(0,0,0,.55)}
+.pkh-ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink);transition:transform .25s}
+.pkh-t:hover .pkh-ic{transform:scale(1.08) rotate(-4deg)}
+.pkh-ic .ico{width:23px;height:23px}
+.pkh-t b{font:700 .9rem/1.3 var(--f-display)}
+.pkh-t small{color:var(--muted);font-size:.72rem;line-height:1.5}
+@media (max-width:900px){.pkh{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:440px){.pkh{gap:8px}.pkh-t{padding:12px 5px 11px;border-radius:16px}.pkh-ic{width:40px;height:40px;border-radius:13px}.pkh-ic .ico{width:20px;height:20px}.pkh-t b{font-size:.8rem}.pkh-t small{font-size:.66rem}}
+.pkb{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin:6px 0 18px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;text-align:start;transition:border-color .2s,transform .2s}
+.pkb:hover{border-color:var(--amber);transform:translateY(-2px)}
+.pkb-ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink)}
+.pkb-ic .ico{width:20px;height:20px}
+.pkb-tx{flex:1;min-width:0;display:grid;gap:2px}
+.pkb-tx b{font:700 .95rem/1.35 var(--f-display)}
+.pkb-tx small{color:var(--muted);font-size:.78rem}
+.pkb-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;color:var(--amber-ink)}
+.pkb-go .ico{width:16px;height:16px}
+@media (max-width:520px){.pkb-go span,.pkb-go{font-size:0;gap:0}.pkb-go .ico{width:18px;height:18px}}
+.modal.pkg-m{width:min(1060px,calc(100% - 32px))}
+.pkt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.pkt::-webkit-scrollbar{display:none}
+.pkt button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:600 .84rem/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.pkt button .ico{width:16px;height:16px;color:var(--amber-ink)}
+.pkt button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
+.pkt button.on .ico{color:inherit}
+.pkg-pg .pkt{margin-bottom:14px}
+.pkg-m .bnd-g{margin-top:10px}
 .bnd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .bnd{display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .bnd-h{position:relative;display:flex;gap:12px;padding:16px 16px 12px;align-items:flex-start;min-height:118px}
@@ -2184,7 +2275,7 @@ function shell() {
   var app = $('app'); app.dir = LANG === 'ar' ? 'rtl' : 'ltr'; app.lang = LANG;
   document.documentElement.lang = LANG; document.documentElement.dir = app.dir;
   var nav = '<a href="#shop" data-nav="shop">' + ic('store') + t('all') + '</a>' + (CAT.depts || []).map(function (d) { return '<a href="#d-' + esc(d.id) + '" data-nav="d-' + esc(d.id) + '">' + ic(d.icon || 'package') + esc(catName(d)) + '</a>'; }).join('') + loneCats().map(function (c) { return '<a href="#cat-' + esc(c.id) + '" data-nav="cat-' + esc(c.id) + '">' + ic(c.icon || 'package') + esc(catName(c)) + '</a>'; }).join('') +
-    '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('cctv') + t('bNav') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
+    '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('package') + t('bNav') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
   app.innerHTML = SPRITE + offerBar() +
     '<div class="utility"><div class="wrap"><a href="tel:' + TEL + '">' + ic('phone') + '<span class="ltr">' + PHONE + '</span></a><a class="hide-sm" href="mailto:' + EMAIL + '">' + ic('mail') + '<span class="ltr">' + EMAIL + '</span></a>' +
     '<span class="sp"></span><a class="hide-sm" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><button class="langb" type="button" data-install aria-label="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="hide-sm">' + t('install') + '</span></button>' + skinSw() + langSw() + '</div></div>' +
@@ -2241,38 +2332,103 @@ function instBox(p) {
     '<div class="ib-a">' + (x.price ? qBox(x.id, 'svc') : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('reqSurvey') + '</a></div></div>';
 }
 
-/* ---------- ready-made CCTV bundles: prices are always summed from the live catalogue ---------- */
-var BUNDLES = [
-  { id: 'home4', icon: 'house', cams: 4, tag: ['الأكثر طلباً', 'Most popular'], name: ['باقة منزلية · 4 كاميرات', 'Home kit · 4 cameras'], sub: ['للفيلات والشقق: مداخل، جراج، وصالة', 'Villas and apartments: entrances, garage and living room'],
-    items: [['cam-bullet-2mp', 2], ['cam-turret-2mp', 2], ['dvr-8', 1], ['hdd-2tb', 1], ['coax-rg59', 1]], extra: [['باور سابلاي للكاميرات (بيتحدد مع المهندس حسب المسافات)', 'Camera power supply (set with the engineer by distances)']] },
-  { id: 'shop8', icon: 'store', cams: 8, tag: ['للمحلات والشركات', 'For shops and offices'], name: ['باقة تجارية · 8 كاميرات', 'Business kit · 8 cameras'], sub: ['للمحلات والمخازن والمكاتب: تغطية كاملة', 'Shops, stores and offices: full coverage'],
-    items: [['cam-bullet-2mp', 4], ['cam-turret-2mp', 4], ['dvr-8', 1], ['hdd-2tb', 1], ['coax-rg59', 2]], extra: [['باور سابلاي وتوصيلات كاملة (بتتحدد مع المهندس)', 'Power supply and full connectors (set with the engineer)'], ['ممكن ترقية الهارد لمساحة أكبر حسب مدة التسجيل اللي محتاجها', 'Hard disk can be upgraded for longer recording']] },
-  { id: 'wifi2', icon: 'smartphone', cams: 2, tag: ['بدون أسلاك', 'No wiring'], name: ['باقة اقتصادية · 2 كاميرا واي فاي', 'Budget kit · 2 Wi-Fi cameras'], sub: ['للشقق الصغيرة والمداخل، بتتابعها من الموبايل', 'Small flats and entrances, watched from your phone'],
-    items: [['cam-wifi-360', 2]], extra: [['كارت ذاكرة للتسجيل (اختياري)', 'Memory card for recording (optional)']] }
+/* ---------- ready-made packages for every system: prices are always summed from the live catalogue ---------- */
+var PKG_SYS = [
+  { id: 'cctv', icon: 'cctv', page: 'cctv', t: ['كاميرات المراقبة', 'CCTV'] },
+  { id: 'smart', icon: 'house-plug', page: 'smart-home', t: ['المنزل الذكي', 'Smart home'] },
+  { id: 'sound', icon: 'speaker', page: 'sound', t: ['الصوتيات', 'Sound'] },
+  { id: 'alarm', icon: 'siren', page: 'alarm', t: ['الإنذار والحريق', 'Alarm & fire'] },
+  { id: 'access', icon: 'fingerprint', page: 'access', t: ['البصمة والإنتركم', 'Access & intercom'] },
+  { id: 'light', icon: 'lamp-ceiling', page: 'lighting', t: ['الإضاءة', 'Lighting'] }
 ];
-var BINST = {};
+var PKG_CAT = { cameras: 'cctv', smart: 'smart', sound: 'sound', alarm: 'alarm', access: 'access', track: 'light', chandeliers: 'light', outdoor: 'light', led: 'light' };
+var BUNDLES = [
+  { id: 'home4', sys: 'cctv', svc: 'svc-cctv', n: 4, icon: 'house', tag: ['الأكثر طلباً', 'Most popular'], name: ['باقة منزلية · 4 كاميرات', 'Home kit · 4 cameras'], sub: ['للفيلات والشقق: مداخل، جراج، وصالة', 'Villas and apartments: entrances, garage and living room'],
+    items: [['cam-bullet-2mp', 2], ['cam-turret-2mp', 2], ['dvr-8', 1], ['hdd-2tb', 1], ['coax-rg59', 1]], extra: [['باور سابلاي للكاميرات (بيتحدد مع المهندس حسب المسافات)', 'Camera power supply (set with the engineer by distances)']] },
+  { id: 'shop8', sys: 'cctv', svc: 'svc-cctv', n: 8, icon: 'store', tag: ['للمحلات والشركات', 'For shops and offices'], name: ['باقة تجارية · 8 كاميرات', 'Business kit · 8 cameras'], sub: ['للمحلات والمخازن والمكاتب: تغطية كاملة', 'Shops, stores and offices: full coverage'],
+    items: [['cam-bullet-2mp', 4], ['cam-turret-2mp', 4], ['dvr-8', 1], ['hdd-2tb', 1], ['coax-rg59', 2]], extra: [['باور سابلاي وتوصيلات كاملة (بتتحدد مع المهندس)', 'Power supply and full connectors (set with the engineer)'], ['ممكن ترقية الهارد لمساحة أكبر حسب مدة التسجيل اللي محتاجها', 'Hard disk can be upgraded for longer recording']] },
+  { id: 'wifi2', sys: 'cctv', svc: 'svc-cctv', n: 2, icon: 'smartphone', tag: ['بدون أسلاك', 'No wiring'], name: ['باقة اقتصادية · 2 كاميرا واي فاي', 'Budget kit · 2 Wi-Fi cameras'], sub: ['للشقق الصغيرة والمداخل، بتتابعها من الموبايل', 'Small flats and entrances, watched from your phone'],
+    items: [['cam-wifi-360', 2]], extra: [['كارت ذاكرة للتسجيل (اختياري)', 'Memory card for recording (optional)']] },
+  { id: 'smart-start', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'smartphone', pic: 'sw-2g', tag: ['بداية ذكية', 'Smart start'], name: ['باقة البداية · شقة صغيرة', 'Starter · small flat'], sub: ['تحكم في النور والأجهزة من الموبايل وبصوتك', 'Control lights and appliances from your phone and by voice'],
+    items: [['zigbee-hub', 1], ['sw-2g', 4], ['sw-1g', 2], ['smart-plug', 2], ['smart-pir', 1]], extra: [['تقدر تزوّد مفاتيح وأجهزة بعدين على نفس الجيتواي', 'Add more switches and devices later on the same hub']] },
+  { id: 'smart-flat', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'house-plug', pic: 'curtain-motor', tag: ['الأكثر طلباً', 'Most popular'], name: ['الشقة الذكية الكاملة', 'Full smart flat'], sub: ['نور وستاير وقفل بالبصمة وحساسات حركة', 'Lights, curtains, a fingerprint lock and motion sensors'],
+    items: [['zigbee-hub', 1], ['sw-3g', 4], ['sw-2g', 4], ['smart-plug', 3], ['smart-pir', 2], ['curtain-motor', 2], ['smart-lock', 1]], extra: [['سيناريوهات زي صباح الخير والسهرة والخروج بتتبرمج على التطبيق', 'Scenes such as morning, movie night and leaving set up in the app']] },
+  { id: 'smart-villa', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'building-2', pic: 'sw-3g', tag: ['للفيلات', 'For villas'], name: ['باقة الفيلا الذكية', 'Smart villa'], sub: ['تحكم في كل الأدوار من تطبيق واحد', 'Every floor controlled from one app'],
+    items: [['zigbee-hub', 2], ['sw-3g', 10], ['sw-2g', 8], ['smart-plug', 6], ['smart-pir', 6], ['curtain-motor', 4], ['smart-lock', 2]], extra: [['عدد المفاتيح بيتظبط على نقاط الفيلا بعد المعاينة', 'Switch count is matched to the villa after a survey']] },
+  { id: 'snd-shop', sys: 'sound', svc: 'svc-low', n: 6, icon: 'store', pic: 'ceil-spk-6w', tag: ['للمحلات والكافيهات', 'Shops and cafés'], name: ['صوت خلفي لمحل أو كافيه', 'Background music · shop or café'], sub: ['6 سماعات سقف وأمبليفاير بميكسر', '6 ceiling speakers and a mixer amplifier'],
+    items: [['mixer-amp-120', 1], ['ceil-spk-6w', 6], ['spk-cable', 1]] },
+  { id: 'snd-home', sys: 'sound', svc: 'svc-low', n: 10, icon: 'music', pic: 'wall-spk-20w', tag: ['للبيوت', 'For homes'], name: ['صوت للشقة أو الفيلا', 'Home audio'], sub: ['موسيقى موزّعة في كل الأوض', 'Music spread through every room'],
+    items: [['mixer-amp-120', 1], ['ceil-spk-6w', 8], ['wall-spk-20w', 2], ['spk-cable', 1]] },
+  { id: 'snd-hall', sys: 'sound', svc: 'svc-low', n: 8, icon: 'mic', pic: 'horn-spk-30w', tag: ['للقاعات والمساجد', 'Halls and mosques'], name: ['صوت قاعة أو مسجد', 'Hall or mosque sound'], sub: ['سماعات حائط وهورن خارجي وميكروفون', 'Wall speakers, outdoor horns and a microphone'],
+    items: [['mixer-amp-120', 1], ['wall-spk-20w', 6], ['horn-spk-30w', 2], ['gooseneck-mic', 1], ['spk-cable', 2]] },
+  { id: 'alm-home', sys: 'alarm', svc: 'svc-fire', n: 5, icon: 'shield-check', pic: 'alarm-gsm', tag: ['ضد السرقة', 'Anti-theft'], name: ['إنذار سرقة للشقة أو المحل', 'Burglar alarm · flat or shop'], sub: ['لوحة GSM بتتصل بيك وحساسات وسارينة', 'A GSM panel that calls you, sensors and a siren'],
+    items: [['alarm-gsm', 1], ['pir-wired', 4], ['siren-out', 1], ['alarm-cable', 1]] },
+  { id: 'alm-fire', sys: 'alarm', svc: 'svc-fire', n: 11, icon: 'flame', pic: 'fire-4z', tag: ['حماية مدنية', 'Fire safety'], name: ['إنذار حريق لمكتب أو محل', 'Fire alarm · office or shop'], sub: ['لوحة 4 زون وكواشف دخان وحرارة', 'A 4-zone panel with smoke and heat detectors'],
+    items: [['fire-4z', 1], ['smoke-det', 8], ['heat-det', 2], ['siren-out', 1], ['alarm-cable', 1]], extra: [['عدد الكواشف بيتحدد حسب المساحة بعد المعاينة', 'Detector count is set by the area after a survey']] },
+  { id: 'acc-intercom', sys: 'access', svc: 'svc-low', n: 3, icon: 'door-open', pic: 'intercom-monitor', tag: ['للبيوت', 'For homes'], name: ['إنتركم مرئي', 'Video intercom'], sub: ['تشوف وتكلم اللي على الباب وتفتحله', 'See, talk to and open for whoever is at the door'],
+    items: [['intercom-monitor', 1], ['door-station', 1], ['maglock-280', 1]] },
+  { id: 'acc-fp', sys: 'access', svc: 'svc-low', n: 2, icon: 'fingerprint', pic: 'fp-terminal', tag: ['للشركات', 'For offices'], name: ['بصمة حضور وانصراف وفتح باب', 'Fingerprint attendance and door'], sub: ['جهاز بصمة وقفل مغناطيسي للمكتب', 'A fingerprint terminal and a magnetic lock'],
+    items: [['fp-terminal', 1], ['maglock-280', 1]] },
+  { id: 'acc-face', sys: 'access', svc: 'svc-low', n: 2, icon: 'scan-face', pic: 'face-terminal', tag: ['من غير لمس', 'Touch-free'], name: ['دخول بالتعرف على الوجه', 'Face recognition entry'], sub: ['مناسب للشركات والعمارات', 'For offices and buildings'],
+    items: [['face-terminal', 1], ['maglock-280', 1]] },
+  { id: 'lt-living', sys: 'light', svc: 'svc-light', n: 10, icon: 'lamp-wall-down', pic: 'mag-spot-12', tag: ['مودرن', 'Modern'], name: ['إضاءة صالة ماجنتك', 'Magnetic-track living room'], sub: ['مجرى ماجنتك بسبوتات ولينير وشريط مخفي', 'A magnetic rail with spots, linears and hidden strips'],
+    items: [['mag-rail-2m', 2], ['mag-spot-12', 6], ['mag-linear-24', 2], ['ledstrip-5m', 2]] },
+  { id: 'lt-flat', sys: 'light', svc: 'svc-light', n: 44, icon: 'lightbulb', pic: 'downlight-12', tag: ['شقة كاملة', 'Whole flat'], name: ['إضاءة LED لشقة كاملة', 'LED lighting for a whole flat'], sub: ['سبوتات سقف وشرايط مخفية وأباليك', 'Ceiling spots, hidden strips and wall lights'],
+    items: [['downlight-12', 30], ['downlight-18', 10], ['ledstrip-5m', 6], ['sconce-1', 4]] },
+  { id: 'lt-garden', sys: 'light', svc: 'svc-light', n: 20, icon: 'trees', pic: 'updown-10', tag: ['واجهات وحدائق', 'Façades and gardens'], name: ['إضاءة حديقة وواجهة', 'Garden and façade lighting'], sub: ['أبليك أب داون وسبايكات وأعمدة وكشافات', 'Up/down lights, spikes, bollards and floodlights'],
+    items: [['updown-10', 6], ['spike-7', 8], ['pole-60', 4], ['flood-50', 2]] }
+];
+var BINST = {}, PKG = { sel: 'cctv' };
 function bundleItems(b) { return b.items.map(function (x) { return { p: prod(x[0]), q: x[1] }; }).filter(function (x) { return x.p && x.p.price; }); }
-function bundleSvc() { return (CAT.services || []).filter(function (x) { return x.id === 'svc-cctv'; })[0] || null; }
-function bundleTotal(b) { var t0 = bundleItems(b).reduce(function (s, x) { return s + x.p.price * x.q; }, 0), sv = bundleSvc(); if (BINST[b.id] && sv && sv.price) t0 += sv.price * b.cams; return t0; }
+function bundleSvc(b) { return (CAT.services || []).filter(function (x) { return x.id === (b && b.svc || 'svc-cctv'); })[0] || null; }
+function bundleBase(b) { return bundleItems(b).reduce(function (s, x) { return s + x.p.price * x.q; }, 0); }
+function bundleTotal(b) { var t0 = bundleBase(b), sv = bundleSvc(b); if (BINST[b.id] && sv && sv.price) t0 += sv.price * b.n; return t0; }
 function bundleCard(b) {
   var its = bundleItems(b); if (!its.length) return '';
-  var sv = bundleSvc(), pic = its[0].p;
+  var sv = bundleSvc(b), pic = (b.pic && prod(b.pic)) || its[0].p;
   return '<article class="bnd" data-bnd="' + b.id + '"><div class="bnd-h"><span class="bnd-ic">' + ic(b.icon) + '</span><div><span class="bnd-tag">' + A(b.tag) + '</span><h3>' + A(b.name) + '</h3><p>' + A(b.sub) + '</p></div><img src="' + esc(img(pic.img)) + '" alt="" loading="lazy"></div>' +
     '<ul class="bnd-l">' + its.map(function (x) { return '<li><a href="#p-' + esc(x.p.id) + '"><b>' + x.q + '×</b> ' + esc(L(x.p.name)) + '</a><span>' + fmt(x.p.price * x.q) + '</span></li>'; }).join('') +
     (b.extra || []).map(function (e) { return '<li class="ex">' + ic('check') + A(e) + '</li>'; }).join('') + '</ul>' +
-    (sv ? '<label class="bnd-inst"><input type="checkbox" data-binst="' + b.id + '"' + (BINST[b.id] ? ' checked' : '') + '><span><b>' + t('bInst') + '</b><small>' + esc(L(sv.name)) + ' · ' + (sv.price ? fmt(sv.price) + ' ' + t('egp') + ' × ' + b.cams + ' = ' + fmt(sv.price * b.cams) + ' ' + t('egp') : t('afterSurvey')) + '</small></span></label>' : '') +
+    (sv ? '<label class="bnd-inst"><input type="checkbox" data-binst="' + b.id + '"' + (BINST[b.id] ? ' checked' : '') + '><span><b>' + t('bInst') + '</b><small>' + esc(L(sv.name)) + ' · ' + (sv.price ? fmt(sv.price) + ' ' + t('egp') + ' × ' + b.n + ' = ' + fmt(sv.price * b.n) + ' ' + t('egp') : t('afterSurvey')) + '</small></span></label>' : '') +
     '<div class="bnd-f"><div class="bnd-t"><small>' + t('bTotal') + '</small><span><b class="price" data-btot="' + b.id + '">' + fmt(bundleTotal(b)) + '</b> ' + t('egp') + '</span></div><button class="btn amber" type="button" data-badd="' + b.id + '">' + ic('shopping-cart') + t('bAdd') + '</button></div></article>';
 }
-function bundlesSec(small) {
-  var cards = BUNDLES.map(bundleCard).join(''); if (!cards) return '';
-  return '<section class="sec tight" id="bundles"><div class="' + (small ? '' : 'wrap') + '"><div class="sh"><div><h2>' + t('bH') + '</h2><p>' + t('bP') + '</p></div>' + (small ? '' : '<a class="more" href="#packages">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a>') + '</div><div class="bnd-g">' + cards + '</div></div></section>';
+function pkgList(sys) { return BUNDLES.filter(function (b) { return b.sys === sys && bundleItems(b).length; }); }
+function pkgSysOf(id) { return PKG_SYS.filter(function (s) { return s.id === id; })[0]; }
+function pkgCount(n) { return n === 1 ? A2('باقة واحدة', '1 package') : n === 2 ? A2('باقتين', '2 packages') : n + ' ' + A2('باقات', 'packages'); }
+function pkgFrom(l) { return A2('من', 'from') + ' ' + fmt(Math.min.apply(null, l.map(bundleBase))) + ' ' + t('egp'); }
+function pkgTabs(sys) {
+  return '<div class="pkt" role="tablist">' + PKG_SYS.filter(function (s) { return pkgList(s.id).length; }).map(function (s) { var on = s.id === sys; return '<button type="button" role="tab" aria-selected="' + on + '"' + (on ? ' class="on"' : '') + ' data-pkgt="' + s.id + '">' + ic(s.icon) + A(s.t) + '</button>'; }).join('') + '</div>';
 }
-function vPackages() { return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('bH') + '</span></nav><h1>' + t('bH') + '</h1><p>' + t('bP') + '</p></div>' + bundlesSec(true).replace('<div class="sh">', '<div class="sh" hidden>') + ctaBand() + '</div>'; }
+function pkgBody(sys, inLayer) { var c = '<div class="bnd-g">' + pkgList(sys).map(bundleCard).join('') + '</div>'; return pkgTabs(sys) + (inLayer ? c.replace(/<a href="#p-/g, '<a data-x href="#p-') : c); }
+// home page: one icon per system; its packages open only when tapped
+function pkgHub() {
+  var tl = PKG_SYS.map(function (s) { var l = pkgList(s.id); if (!l.length) return ''; return '<button type="button" class="pkh-t" data-pkg="' + s.id + '"><span class="pkh-ic">' + ic(s.icon) + '</span><b>' + A(s.t) + '</b><small>' + pkgCount(l.length) + '<br>' + pkgFrom(l) + '</small></button>'; }).join('');
+  if (!tl) return '';
+  return '<section class="sec tight" id="bundles"><div class="wrap"><div class="sh"><div><h2>' + t('bH') + '</h2><p>' + t('bP') + '</p></div><a class="more" href="#packages">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pkh">' + tl + '</div></div></section>';
+}
+// a slim bar on a system, category or product page
+function pkgBar(sys) {
+  var s = pkgSysOf(sys), l = s ? pkgList(sys) : []; if (!l.length) return '';
+  return '<button type="button" class="pkb" data-pkg="' + sys + '"><span class="pkb-ic">' + ic(s.icon) + '</span><span class="pkb-tx"><b>' + A2('باقات ' + s.t[0] + ' الجاهزة', s.t[1] + ' packages') + '</b><small>' + pkgCount(l.length) + ' · ' + pkgFrom(l) + '</small></span><span class="pkb-go">' + A2('شوف الباقات', 'View') + ic('arrow-right', 'fwd') + '</span></button>';
+}
+function pkgFor(pid) { var b = BUNDLES.filter(function (x) { return x.items.some(function (i) { return i[0] === pid; }); })[0]; return b ? b.sys : ''; }
+function pkgOpen(sys) {
+  PKG.sel = sys;
+  $('layer').innerHTML = '<div class="layer" id="pkgPanel"><div class="scrim" data-x></div><div class="modal pkg-m" role="dialog" aria-modal="true" aria-label="' + esc(t('bH')) + '"><div class="dr-h"><h2>' + t('bH') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd" data-pkgbox="1">' + pkgBody(sys, true) + '</div></div></div>';
+  document.body.style.overflow = 'hidden';
+}
+function vPackages() { var s0 = pkgList(PKG.sel).length ? PKG.sel : 'cctv'; return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('bH') + '</span></nav><h1>' + t('bH') + '</h1><p>' + t('bP') + '</p></div><div class="pkg-pg" data-pkgbox="1">' + pkgBody(s0, false) + '</div>' + ctaBand() + '</div>'; }
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('[data-pkg],[data-pkgt]'); if (!el) return;
+  if (el.hasAttribute('data-pkg')) { pkgOpen(el.getAttribute('data-pkg')); return; }
+  var box = el.closest('[data-pkgbox]'); if (!box) return;
+  PKG.sel = el.getAttribute('data-pkgt'); box.innerHTML = pkgBody(PKG.sel, !!box.closest('#pkgPanel'));
+});
 function addBundle(id) {
   var b = BUNDLES.filter(function (x) { return x.id === id; })[0]; if (!b) return;
   bundleItems(b).forEach(function (x) { CART[x.p.id] = (CART[x.p.id] || 0) + x.q; });
-  var sv = bundleSvc();
-  if (BINST[id] && sv) { if (sv.price) CART[sv.id] = (CART[sv.id] || 0) + b.cams; else CINST[sv.id] = true; }
+  var sv = bundleSvc(b);
+  if (BINST[id] && sv) { if (sv.price) CART[sv.id] = (CART[sv.id] || 0) + b.n; else CINST[sv.id] = true; }
   cartChanged(); toast(t('bAdded'), true);
 }
 document.addEventListener('change', function (e) { var el = e.target; if (!el || !el.hasAttribute || !el.hasAttribute('data-binst')) return; var id = el.getAttribute('data-binst'); BINST[id] = el.checked; var b = BUNDLES.filter(function (x) { return x.id === id; })[0]; document.querySelectorAll('[data-btot="' + id + '"]').forEach(function (n) { n.textContent = fmt(bundleTotal(b)); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }); });
@@ -2406,7 +2562,7 @@ function vHome() {
     '<section class="sec tight"><div class="wrap promos">' +
     '<a class="promo a" href="#cctv"><div><span class="k">' + t('p1k') + '</span><h3>' + t('p1h') + '</h3><p>' + t('p1p') + '</p><span class="btn primary sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:bullet')) + '" alt="" loading="lazy"></a>' +
     '<a class="promo b" href="#lighting"><div><span class="k">' + t('p2k') + '</span><h3>' + t('p2h') + '</h3><p>' + t('p2p') + '</p><span class="btn amber sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:magspot')) + '" alt="" loading="lazy"></a></div></section>' +
-    bundlesSec(false) + smartTour() +
+    pkgHub() + smartTour() +
     '<section class="sec" id="services"><div class="wrap"><div class="sh"><div><h2>' + t('svcH') + '</h2><p>' + t('svcP') + '</p></div></div><div class="svc-grid">' +
     SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(img('lib:' + s.img)) + '" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
     '</div></div></section>' +
@@ -2468,7 +2624,7 @@ function vShop(catId, deptId) {
   var chips = '<div class="chips"><a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + t('all') + '</a>' + (CAT.depts || []).map(function (x) { return '<a href="#d-' + esc(x.id) + '" class="' + (d && d.id === x.id ? 'on' : '') + '">' + esc(catName(x)) + '</a>'; }).join('') +
     lone.map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' +
     (d ? '<div class="chips sub"><a href="#d-' + esc(d.id) + '" class="' + (!c ? 'on' : '') + '">' + t('allIn') + '</a>' + catsIn(d.id).map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' : '');
-  return '<div class="wrap"><div class="phead"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1></div>' + (c && /^(cameras|cctv)/.test(c.id) ? bundlesSec(true) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
+  return '<div class="wrap"><div class="phead"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1></div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
     '<div class="toolbar"><span class="n" id="shopN"></span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="dens" role="group" aria-label="' + esc(t('dens')) + '">' + [['l', 'grid-2x2'], ['m', 'layout-grid'], ['s', 'grid-3x3']].map(function (o) { return '<button type="button" data-dens="' + o[0] + '" class="' + (DENS === o[0] ? 'on' : '') + '" aria-label="' + esc(t('dens_' + o[0])) + '" title="' + esc(t('dens_' + o[0])) + '">' + ic(o[1]) + '</button>'; }).join('') + '</span><label class="chk"><input type="checkbox" id="inStock"' + (ST.inStock ? ' checked' : '') + '>' + t('inStock') + '</label><label class="sr" for="sortSel">' + t('sort') + '</label><select id="sortSel">' +
     [['featured', 'sFeat'], ['low', 'sLow'], ['high', 'sHigh'], ['name', 'sName']].map(function (o) { return '<option value="' + o[0] + '"' + (ST.sort === o[0] ? ' selected' : '') + '>' + t(o[1]) + '</option>'; }).join('') + '</select></span></div>' +
     '<div id="shopGrid"></div></div></div></div>';
@@ -2508,7 +2664,7 @@ function vProduct(id) {
     '<div class="assure"><span>' + ic('wrench') + t('as1') + '</span><span>' + ic('package') + t('as2') + '</span><span>' + ic('shield-check') + t('as3') + '</span></div></div></div>' +
     '<section class="sec tight revs" id="revBox" data-pid="' + esc(p.id) + '">' + revSection(p.id) + '</section>' +
     (goesWith(p).length ? '<div class="sec tight sugg"><div class="sh"><div><h2>' + ic('sparkles') + t('suggH') + '</h2><p>' + t('suggP') + '</p></div></div><div class="pgrid">' + goesWith(p).map(card).join('') + '</div></div>' : '') +
-    (/^(cam-|dvr|nvr|hdd|poe)/.test(p.id) ? bundlesSec(true) : '') +
+    (pkgFor(p.id) ? pkgBar(pkgFor(p.id)) : '') +
     (rel.length ? '<div class="sec tight"><div class="sh"><h2>' + t('related') + '</h2><a class="more" href="#cat-' + esc(p.cat) + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + rel.map(card).join('') + '</div></div>' : '') + '</div>';
 }
 function vSystem(s) {
@@ -2519,7 +2675,7 @@ function vSystem(s) {
     '<div class="btns" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn amber" href="#contact" data-pick="' + s.id + '">' + ic('clipboard-list') + t('reqThis') + '</a><a class="btn glass" href="' + waLink((LANG === 'ar' ? 'أريد الاستفسار عن: ' : 'I would like to ask about: ') + A(s.t)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></div></div>' +
     '<img src="' + esc(img('lib:' + s.img)) + '" alt=""></div>' +
     '<section class="sec tight"><div class="sh"><h2>' + t('included') + '</h2></div><div class="feats">' + s.f.map(function (f) { return '<div class="feat"><span class="ic">' + ic(f[0]) + '</span><div><h3>' + (LANG === 'ar' ? f[1] : f[2]) + '</h3><p>' + (LANG === 'ar' ? f[3] : f[4]) + '</p></div></div>'; }).join('') + '</div></section>' +
-    (s.id === 'cctv' ? bundlesSec(true) : '') + (s.id === 'smart-home' ? smartTour() : '') +
+    pkgBar((PKG_SYS.filter(function (x) { return x.page === s.id; })[0] || {}).id) + (s.id === 'smart-home' ? smartTour() : '') +
     (prods.length ? '<section class="sec tight"><div class="sh"><h2>' + t('sysProducts') + '</h2><a class="more" href="#cat-' + s.cats[0] + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + prods.map(card).join('') + '</div></section>' : '') + '</div>';
 }
 var AF = { q: '', cat: '' };
@@ -2667,122 +2823,187 @@ var CNT_IO = 'IntersectionObserver' in window ? new IntersectionObserver(functio
 function countUp(el) { var n = +el.getAttribute('data-count') || 0, t0 = performance.now(), d = 1300; (function f(tm) { var k = Math.min(1, (tm - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(n * e)); if (k < 1) requestAnimationFrame(f); })(t0); }
 function watchCounts() { if (!CNT_IO) return; document.querySelectorAll('.stats [data-count]:not([data-cw])').forEach(function (el) { el.setAttribute('data-cw', '1'); el.textContent = '0'; CNT_IO.observe(el); }); }
 
-/* ---------- 4) smart-home demo: a small launcher that opens a live scene ---------- */
+/* ---------- 4) smart-home demo: a slim launcher that opens a live, luxurious flat ---------- */
 var SH = null;
-var SH_PT = { light: [500, 141], cu: [270, 58], ac: [790, 64], tv: [790, 216], spk: [871, 350], lock: [112, 292], pir: [200, 12] };
+var SH_Y = 536, SH_PHY = 320;
+var SH_PT = { light: [480, 150], cove: [480, 24], cu: [320, 90], ac: [480, 34], tv: [620, 216], spk: [695, 330], lock: [88, 322], pir: [120, 30], vac: [726, 440] };
+var SH_COL = { warm: ['#ffcf86', 'دافي', 'Warm'], white: ['#eef3ff', 'أبيض', 'White'], violet: ['#a57bff', 'بنفسجي', 'Violet'], blue: ['#56b2ff', 'أزرق', 'Blue'], rose: ['#ff6fa3', 'وردي', 'Rose'] };
+var SH_SAY = [['يا سولفيتا، شغّلي وضع السهرة', 'Hey Solvita, movie night', 'movie'], ['افتحي الستارة', 'Open the curtains', 'curtain'], ['نضّفي الصالة', 'Clean the living room', 'clean'], ['خلّي التكييف على 22', 'Set the AC to 22', 'ac'], ['نوّري الصالة', 'Lights on, please', 'light']];
+var SH_RES = { skin: '#d9a07a', skinD: '#c48a66', hair: '#231a15', top: '#1f2d4a', topD: '#121b2f', inner: '#eef1f5', pants: '#cdb48e', pantsD: '#b89d76', shoe: '#f3f2ee', beard: 1 };
+var SH_COUR = { skin: '#c68b62', skinD: '#ad7752', hair: '#1b1410', top: '#e8762d', topD: '#b9541a', pants: '#2a2f3a', pantsD: '#20242d', shoe: '#141820', cap: '#e8762d' };
 function smartTour() {
-  return '<section class="sec tight" id="smart-tour"><div class="wrap"><button type="button" class="sht-l" data-shopen><span class="sht-ic">' + ic('house-plug') + '</span><span class="sht-tx"><b>' + A2('جرّب البيت الذكي بنفسك', 'Try the smart home yourself') + '</b><small>' + A2('شقة سمارت بتشتغل قدامك: نور وستاير وتكييف وحساس حركة من الموبايل', 'A live smart flat: lights, curtains, AC and a motion sensor, all from the phone') + '</small></span><span class="sht-go">' + ic('play') + '<span>' + A2('شغّل التجربة', 'Start') + '</span></span></button></div></section>';
+  return '<section class="sec tight" id="smart-tour"><div class="wrap"><button type="button" class="sht-l" data-shopen><span class="sht-ic">' + ic('house-plug') + '</span><span class="sht-tx"><b>' + A2('جرّب البيت الذكي بنفسك', 'Try the smart home yourself') + '</b><small>' + A2('شقة فاخرة بتشتغل قدامك: نجفة وإضاءة مخفية، ستاير، تكييف، جرس بكاميرا، وأوامر بصوتك', 'A luxury flat that runs in front of you: chandelier, hidden lights, curtains, AC, video doorbell and voice control') + '</small></span><span class="sht-go">' + ic('play') + '<span>' + A2('شغّل التجربة', 'Start') + '</span></span></button></div></section>';
 }
-function shSvg() {
-  var man = '<g transform="scale(.92)"><ellipse cx="0" cy="1" rx="38" ry="7" fill="#000" opacity=".3"/>' +
-    '<g class="lg lg1"><rect x="-19" y="-104" width="16" height="98" rx="7" fill="#263752"/><rect x="-24" y="-12" width="22" height="12" rx="5" fill="#10151e"/></g>' +
-    '<g class="lg lg2"><rect x="3" y="-104" width="16" height="98" rx="7" fill="#263752"/><rect x="2" y="-12" width="22" height="12" rx="5" fill="#10151e"/></g>' +
-    '<g class="bd"><rect x="-6" y="-202" width="12" height="16" fill="#c48a66"/><path d="M-36 -112V-168Q-36 -190 -14 -192H14Q36 -190 36 -168V-112Q36 -100 24 -100H-24Q-36 -100 -36 -112Z" fill="#f0b43c"/><path d="M-10 -192L0 -180L10 -192" stroke="#d99a26" stroke-width="3" fill="none"/>' +
-    '<path d="M-30 -180L-40 -136L-10 -150" stroke="#e4a634" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-10" cy="-150" r="7" fill="#d9a07a"/><rect x="-12" y="-178" width="24" height="36" rx="4" fill="#121a26"/>' +
-    '<g class="hnd"><path d="M30 -180L40 -136L10 -150" stroke="#e4a634" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="-150" r="7" fill="#d9a07a"/></g>' +
-    '<circle cx="-22" cy="-218" r="4" fill="#cf946f"/><circle cx="22" cy="-218" r="4" fill="#cf946f"/><circle cx="0" cy="-220" r="22" fill="#d9a07a"/><path d="M-23 -222Q-24 -246 0 -246Q25 -246 23 -220Q16 -234 -2 -232Q-16 -231 -23 -222Z" fill="#2a201b"/>' +
-    '<circle cx="-8" cy="-213" r="2.3" fill="#2a201b"/><circle cx="8" cy="-213" r="2.3" fill="#2a201b"/><path d="M-5 -205Q0 -201 5 -205" stroke="#8a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>';
-  var lights = [[187, 270], [194, 282], [207, 252], [213, 266], [226, 284], [241, 244], [250, 258], [244, 274], [263, 292], [277, 270], [285, 284], [316, 278], [324, 292], [338, 292], [346, 300]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="3" height="4" fill="#ffd36b"/>'; }).join('');
-  var stars = [[200, 100], [232, 130], [288, 96], [352, 150], [262, 162], [205, 172], [300, 140]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.3" fill="#fff" opacity=".85"/>'; }).join('');
-  var air = [752, 790, 828].map(function (x) { return '<path d="M' + x + ' 98q7 9 0 18q-7 9 0 18" stroke="#a9e2ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'; }).join('');
-  var ln = function (id, a, b, x1, y1, x2, y2) { return '<linearGradient id="' + id + '"' + (x1 != null ? ' gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' : ' x1="0" y1="0" x2="0" y2="1"') + '><stop offset="0" stop-color="' + a[0] + '" stop-opacity="' + (a[1] == null ? 1 : a[1]) + '"/><stop offset="1" stop-color="' + b[0] + '" stop-opacity="' + (b[1] == null ? 1 : b[1]) + '"/></linearGradient>'; };
-  return '<svg class="shs" viewBox="0 0 960 560" role="img" aria-label="' + esc(A2('صالة بيت ذكي فيها شخص ماسك موبايل', 'A smart living room with a person holding a phone')) + '"><defs>' +
-    ln('szW', ['#26354f'], ['#31415f']) + ln('szF', ['#6a4a30'], ['#47301f']) + ln('szSN', ['#081430'], ['#1c3263']) + ln('szSD', ['#63bdfd'], ['#d6efff']) + ln('szHa', ['#ffd68e'], ['#c48c45']) +
-    ln('szCn', ['#ffe6b0', .6], ['#ffe6b0', 0]) + ln('szCo', ['#a879ff', .5], ['#a879ff', 0]) + ln('szBe', ['#fff2c2', .55], ['#fff2c2', 0], 270, 82, 430, 560) + ln('szSp', ['#ffcf7a', .5], ['#ffcf7a', 0], 82, 422, 82, 540) + ln('szPc', ['#ffb74a', .9], ['#ffb74a', 0], 200, 16, 200, 474) +
+// one figure drawing, used for the resident (phone in hand) and the courier (box in hand)
+function shFig(c, mode) {
+  var arm = function (d) { return '<path d="' + d + '" stroke="' + c.top + '" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; };
+  var hand = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + c.skin + '"/>'; };
+  var leg = function (cl, x, col) { return '<g class="lg ' + cl + '"><rect x="' + x + '" y="-122" width="14" height="114" rx="7" fill="' + col + '"/><rect x="' + (x - (x < 0 ? 4 : 1)) + '" y="-11" width="19" height="10" rx="4" fill="' + c.shoe + '"/><rect x="' + (x - (x < 0 ? 4 : 1)) + '" y="-3" width="19" height="2.5" rx="1" fill="#000" opacity=".2"/></g>'; };
+  var s = '<ellipse cx="0" cy="0" rx="32" ry="6" fill="#000" opacity=".3" filter="url(#szSh)"/>' + leg('lg1', -16, c.pants) + leg('lg2', 2, c.pantsD) +
+    '<g class="bd"><path d="M-29 -196Q-30 -208 -15 -210H15Q30 -208 29 -196L26 -122Q25 -116 19 -116H-19Q-25 -116 -26 -122Z" fill="' + c.top + '"/><path d="M0 -210H15Q30 -208 29 -196L26 -122Q25 -116 19 -116H0Z" fill="#000" opacity=".14"/>' +
+    (c.inner ? '<path d="M-9 -209L0 -190L9 -209L8 -118H-8Z" fill="' + c.inner + '"/><path d="M-10 -209L-3 -176L-11 -156M10 -209L3 -176L11 -156" stroke="' + c.topD + '" stroke-width="2.2" fill="none" stroke-linejoin="round"/>' : '<path d="M-8 -209Q0 -200 8 -209" stroke="' + c.topD + '" stroke-width="2.5" fill="none"/><rect x="-22" y="-178" width="13" height="7" rx="1.5" fill="#fff" opacity=".85"/>') +
+    '<rect x="-5.5" y="-222" width="11" height="14" rx="3" fill="' + c.skinD + '"/><circle cx="-16" cy="-237" r="3.5" fill="' + c.skinD + '"/><circle cx="16" cy="-237" r="3.5" fill="' + c.skinD + '"/><ellipse cx="0" cy="-238" rx="15.5" ry="18.5" fill="' + c.skin + '"/>' +
+    (c.beard ? '<path d="M-15 -238Q-15 -219 0 -218Q15 -219 15 -238Q12 -227 0 -226Q-12 -227 -15 -238Z" fill="' + c.hair + '" opacity=".9"/>' : '<path d="M-4 -226Q0 -223 4 -226" stroke="#7a3f30" stroke-width="1.6" fill="none" stroke-linecap="round"/>') +
+    (c.cap ? '<path d="M-16.5 -244Q-16 -261 0 -261Q16 -261 16.5 -244Z" fill="' + c.cap + '"/><ellipse cx="0" cy="-244" rx="19" ry="3.6" fill="' + c.topD + '"/>' : '<path d="M-16 -241Q-18 -262 0 -261Q19 -261 16 -239Q14 -250 3 -251Q-9 -252 -16 -241Z" fill="' + c.hair + '"/>') +
+    '<ellipse cx="-5.5" cy="-237" rx="1.7" ry="1.3" fill="#22180f"/><ellipse cx="5.5" cy="-237" rx="1.7" ry="1.3" fill="#22180f"/><path d="M-9 -242.5h6M3 -242.5h6" stroke="' + c.hair + '" stroke-width="1.7" stroke-linecap="round"/><path d="M0 -235v5" stroke="' + c.skinD + '" stroke-width="1.4" stroke-linecap="round"/>';
+  if (mode === 'box') s += '<g class="armsBox">' + arm('M-26 -200L-31 -162L-21 -152') + arm('M26 -200L31 -162L21 -152') + '<rect x="-25" y="-178" width="50" height="36" rx="3" fill="#c8955a"/><rect x="-25" y="-178" width="50" height="6" fill="#b07d44"/><rect x="-4" y="-178" width="8" height="36" fill="#e6c48f"/>' + hand(-21, -152) + hand(21, -152) + '</g>' +
+    '<g class="armWave">' + arm('M-26 -200L-29 -150') + hand(-29, -146) + '<g class="wave">' + arm('M26 -200L40 -228L46 -262') + hand(46, -265) + '</g></g>';
+  else s += arm('M-26 -200L-31 -160L-9 -168') + hand(-9, -168) + '<rect x="-19" y="-170" width="6" height="6" rx="1.5" fill="#d4af37"/><rect x="-10" y="-192" width="20" height="32" rx="4" fill="#0f141c"/><g class="hnd">' + arm('M26 -200L31 -160L9 -168') + hand(9, -168) + '</g>';
+  return s + '</g>';
+}
+function shSvg(cam) {
+  var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  var blds = [[202, 216, 336], [216, 228, 314], [228, 246, 344], [246, 266, 292], [266, 280, 330], [280, 294, 350], [294, 306, 336], [336, 352, 326], [352, 370, 296], [370, 384, 340], [384, 406, 282], [406, 418, 322], [418, 438, 340]];
+  var wins = '', refl = '';
+  blds.forEach(function (b) { for (var y = b[2] + 6; y < 386; y += 9) for (var x = b[0] + 3; x < b[1] - 3; x += 6) if (rnd() < .42) wins += '<rect x="' + x + '" y="' + y + '" width="2.6" height="3.6" fill="' + (rnd() < .8 ? '#ffd27a' : '#cfe6ff') + '"/>'; if (rnd() < .8) refl += '<rect x="' + (b[0] + 4) + '" y="' + (398 + Math.floor(rnd() * 3) * 8) + '" width="' + (b[1] - b[0] - 8) + '" height="1.6" fill="#ffc76b"/>'; });
+  var stars = ''; for (var i = 0; i < 16; i++) stars += '<circle cx="' + (206 + rnd() * 228).toFixed(0) + '" cy="' + (100 + rnd() * 150).toFixed(0) + '" r="' + (.6 + rnd() * .9).toFixed(1) + '" fill="#fff" opacity="' + (.5 + rnd() * .5).toFixed(2) + '"/>';
+  var tiles = ''; [-480, -240, 0, 240, 480, 720, 960, 1200, 1440].forEach(function (x0) { tiles += 'M' + (480 + .62 * (x0 - 480)).toFixed(1) + ' 427L' + x0 + ' 560'; });
+  var lin = function (id, a, b, x1, y1, x2, y2) { return '<linearGradient id="' + id + '"' + (x1 != null ? ' gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' : ' x1="0" y1="0" x2="0" y2="1"') + '><stop offset="0" stop-color="' + a[0] + '" stop-opacity="' + (a[1] == null ? 1 : a[1]) + '"/><stop offset="1" stop-color="' + b[0] + '" stop-opacity="' + (b[1] == null ? 1 : b[1]) + '"/></linearGradient>'; };
+  var rad = function (id, col, a, extra) { return '<radialGradient id="' + id + '"' + (extra || '') + '><stop offset="0" stop-color="' + col + '" stop-opacity="' + a + '"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient>'; };
+  var door = '28.8,539 28.8,160 96,167.4 96,490';
+  var ring = function (cy, rx, ry, rot) { return '<ellipse cx="480" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + rot + ' 480 ' + cy + ')"/>'; };
+  var rings = ring(138, 74, 15, 0) + ring(156, 54, 11, -6) + ring(171, 34, 7, 5);
+  var sky = function (day) {
+    return '<path d="M202 392V336h14v-22h12v30h18v-52h20v38h14v20h14v-14h12V392ZM336 392V326h16v-30h18v44h14v-58h22v40h12v18h20V392Z" fill="' + (day ? '#7f95b2' : '#0a1326') + '"/>' +
+      '<path d="M318 392L320 228L314 226L313 214L318 206L326 206L331 214L330 226L324 228L326 392ZM321.5 206V184h1V206Z" fill="' + (day ? '#6c84a4' : '#0a1326') + '"/><rect x="202" y="392" width="236" height="35" fill="' + (day ? '#3f7fb0' : '#081530') + '"/>';
+  };
+  return '<svg class="shs' + (cam ? ' cam' : '') + '" viewBox="0 0 960 560"' + (cam ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(A2('صالة شقة فاخرة ذكية فيها شخص ماسك موبايل', 'A luxury smart living room with a person holding a phone')) + '"') + '>' + (cam ? '' : '<defs>' +
+    lin('szCe', ['#eee9e1'], ['#d7d0c4']) + lin('szBw', ['#ddd5c9'], ['#cdc4b6']) + lin('szLw', ['#cfc6b9'], ['#c3baad'], 0, 0, 182, 0) + lin('szRw', ['#cfc6b9'], ['#c3baad'], 960, 0, 778, 0) + lin('szFl', ['#d2c6b5'], ['#f0e9de']) +
+    '<linearGradient id="szSN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1d"/><stop offset=".7" stop-color="#14274f"/><stop offset="1" stop-color="#2b3c6b"/></linearGradient>' +
+    '<linearGradient id="szSD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b0f2"/><stop offset=".75" stop-color="#bfe2fa"/><stop offset="1" stop-color="#f6e7c8"/></linearGradient>' +
     '<linearGradient id="szTv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b69"/><stop offset=".6" stop-color="#c2457a"/><stop offset="1" stop-color="#ff9a4a"/></linearGradient>' +
-    '<radialGradient id="szLa" gradientUnits="userSpaceOnUse" cx="500" cy="160" r="470"><stop offset="0" stop-color="#ffd48a" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd48a" stop-opacity=".14"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient>' +
-    '<radialGradient id="szBg"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>' +
-    '<radialGradient id="szTg" gradientUnits="userSpaceOnUse" cx="790" cy="220" r="220"><stop offset="0" stop-color="#8a5cff" stop-opacity=".38"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></radialGradient>' +
-    '<pattern id="szPl" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#c8a674"/><rect width="5" height="10" fill="#a7865a"/><rect x="5" width="2" height="10" fill="#dcc193"/></pattern>' +
-    '<clipPath id="szWinC"><rect x="182" y="82" width="176" height="226"/></clipPath><clipPath id="szTvC"><rect x="688" y="158" width="204" height="118" rx="3"/></clipPath>' +
-    '<filter id="szBl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
-    // room
-    '<rect width="960" height="430" fill="url(#szW)"/><rect width="960" height="6" fill="#141e31"/><rect y="420" width="960" height="140" fill="url(#szF)"/>' +
-    '<path d="M0 452H960M0 492H960M0 534H960M120 420V452M380 420V452M700 420V452M240 452V492M560 452V492M860 452V492M90 492V534M450 492V534M780 492V534M300 534V560M640 534V560" stroke="#2f2014" stroke-width="2" opacity=".45"/><rect y="414" width="960" height="8" fill="#1a2439"/>' +
-    // window, sky and curtains
-    '<rect x="170" y="70" width="200" height="250" rx="6" fill="#18223a"/><g clip-path="url(#szWinC)"><rect x="182" y="82" width="176" height="226" fill="url(#szSN)"/><g class="sky-d"><rect x="182" y="82" width="176" height="226" fill="url(#szSD)"/><circle cx="210" cy="116" r="26" fill="#fff6c8" opacity=".45"/><circle cx="210" cy="116" r="15" fill="#fff3b0"/><ellipse cx="300" cy="120" rx="26" ry="9" fill="#fff" opacity=".9"/><ellipse cx="318" cy="112" rx="16" ry="9" fill="#fff" opacity=".9"/><ellipse cx="250" cy="152" rx="18" ry="6" fill="#fff" opacity=".7"/></g>' +
-    '<path d="M182 308V262h20v-18h18v30h16v-40h22v48h14v-22h20v36h18v-28h22v14h30v26z" fill="#142037"/></g><path d="M270 82V308M182 196H358" stroke="#18223a" stroke-width="6"/><rect x="160" y="316" width="220" height="10" rx="3" fill="#1e293f"/>' +
-    '<rect x="148" y="54" width="244" height="6" rx="3" fill="#8a94a8"/><circle cx="148" cy="57" r="6" fill="#8a94a8"/><circle cx="392" cy="57" r="6" fill="#8a94a8"/><rect class="cu-l" x="156" y="60" width="114" height="272" fill="url(#szPl)"/><rect class="cu-r" x="270" y="60" width="114" height="272" fill="url(#szPl)"/>' +
-    // door with a smart lock
-    '<rect x="28" y="168" width="108" height="256" rx="3" fill="#16202f"/><rect x="36" y="176" width="92" height="246" fill="url(#szHa)"/><g class="door"><rect x="36" y="176" width="92" height="246" fill="#5b4030"/><rect x="46" y="188" width="72" height="96" rx="3" fill="none" stroke="#47301f" stroke-width="3"/><rect x="46" y="296" width="72" height="112" rx="3" fill="none" stroke="#47301f" stroke-width="3"/><rect x="104" y="282" width="16" height="32" rx="4" fill="#1b2230"/><rect x="100" y="320" width="22" height="5" rx="2.5" fill="#c9cfd8"/></g>' +
-    // motion sensor, AC, TV, pendant
-    '<rect x="194" y="3" width="12" height="4" fill="#c9d0db"/><path d="M188 6h24v3a12 12 0 0 1 -24 0z" fill="#e6ebf2"/>' +
-    '<rect x="700" y="38" width="180" height="52" rx="12" fill="#eef2f7"/><rect x="714" y="82" width="152" height="5" rx="2.5" fill="#5d6779"/><rect class="acflap" x="714" y="82" width="152" height="5" rx="2.5" fill="#dfe5ee"/><circle cx="716" cy="52" r="2" fill="#9aa5b6"/>' +
-    '<rect x="680" y="150" width="220" height="134" rx="6" fill="#0a0e16" stroke="#2b3447" stroke-width="2"/><rect x="688" y="158" width="204" height="118" rx="3" fill="#04060b"/><path d="M688 158H752L700 276H688Z" fill="#fff" opacity=".05"/>' +
-    '<path d="M500 6V108" stroke="#8a93a6" stroke-width="2"/><path d="M466 140Q468 108 500 106Q532 108 534 140Z" fill="#3b4762"/><ellipse cx="500" cy="140" rx="34" ry="4" fill="#2a3349"/>' +
-    // rug, TV unit, speaker, plant, sofa
-    '<ellipse cx="510" cy="472" rx="230" ry="30" fill="#22314f" opacity=".85"/><ellipse cx="510" cy="472" rx="200" ry="23" fill="none" stroke="#3a4d74" stroke-width="2" opacity=".6"/>' +
-    '<rect x="680" y="410" width="8" height="10" fill="#141b28"/><rect x="892" y="410" width="8" height="10" fill="#141b28"/><rect x="670" y="370" width="240" height="42" rx="6" fill="#1f2839"/><path d="M750 376V406M830 376V406" stroke="#151c29" stroke-width="2"/>' +
-    '<rect x="856" y="332" width="30" height="40" rx="10" fill="#2d384e"/><ellipse cx="871" cy="334" rx="15" ry="4" fill="#3a4762"/>' +
-    '<path d="M931 392C912 372 906 346 916 330C926 346 932 368 931 392Z" fill="#2f7a4f"/><path d="M931 392C928 360 934 332 944 318C948 344 942 372 931 392Z" fill="#3c9460"/><path d="M931 392C940 366 952 350 962 344C958 366 946 384 931 392Z" fill="#2f7a4f"/><path d="M914 392h34l-5 30h-24z" fill="#b8653a"/>' +
-    '<rect x="392" y="410" width="8" height="12" fill="#1a2232"/><rect x="620" y="410" width="8" height="12" fill="#1a2232"/><rect x="396" y="316" width="228" height="66" rx="18" fill="#3e5a8c"/><rect x="408" y="324" width="100" height="48" rx="14" fill="#47659a"/><rect x="512" y="324" width="100" height="48" rx="14" fill="#47659a"/><rect x="384" y="366" width="252" height="46" rx="14" fill="#4b6ba1"/><rect x="372" y="338" width="36" height="78" rx="15" fill="#36507f"/><rect x="612" y="338" width="36" height="78" rx="15" fill="#36507f"/><rect x="424" y="342" width="40" height="30" rx="10" fill="#e3a83a" transform="rotate(-8 444 357)"/>' +
-    // the person and the cat
-    '<g class="man" style="transform:translate(80px,482px);opacity:0">' + man + '</g>' +
-    '<g class="cat" style="transform:translate(1010px,476px)"><g class="cb"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#000" opacity=".25"/><rect x="-14" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="-5" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="6" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="13" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><path d="M-20 -6Q-22 -24 -2 -25Q18 -25 20 -12Q21 -4 16 -2H-16Q-20 -2 -20 -6Z" fill="#e0913f"/><path d="M18 -14Q34 -18 32 -36" stroke="#e0913f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-26" r="10" fill="#e0913f"/><path d="M-29 -31L-27 -42L-21 -34ZM-19 -35L-14 -43L-12 -32Z" fill="#e0913f"/><path d="M-4 -24V-14M4 -24V-14M12 -21V-13" stroke="#c06e25" stroke-width="2.5" stroke-linecap="round"/><circle cx="-24" cy="-27" r="1.6" fill="#1b2a12"/></g></g>' +
+    '<linearGradient id="szGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset=".5" stop-color="#c9a24f"/><stop offset="1" stop-color="#8f6b22"/></linearGradient>' +
+    lin('szVel', ['#2c6a5c'], ['#173f36']) + lin('szMar', ['#fdfbf7'], ['#e4ddd2']) + lin('szHa', ['#ffdc9c'], ['#b8843e']) +
+    lin('szBe', ['#fff3c9', .55], ['#fff3c9', 0], 320, 427, 340, 560) + lin('szSp', ['#ffcf7a', .5], ['#ffcf7a', 0], 60, 500, 120, 560) + lin('szPc', ['#ffb74a', .85], ['#ffb74a', 0], 120, 32, 120, 560) +
+    '<linearGradient id="szCoV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cv" stop-opacity=".6"/><stop offset="1" class="cv" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="szUc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cv" stop-opacity=".55"/><stop offset="1" class="cv" stop-opacity="0"/></linearGradient>' +
+    rad('szCh', '#ffdca0', .5, ' gradientUnits="userSpaceOnUse" cx="480" cy="160" r="520"') + rad('szWw', '#fff1cf', .55, ' cx=".5" cy="0" r=".95"') + rad('szFr', '#ffe2a8', .4) + rad('szTvB', '#7a5cff', .55) + rad('szSun', '#fff4c4', .6) +
+    '<pattern id="szSl" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#2c1d12"/><rect x="1" width="9" height="10" fill="#6a4a31"/><rect x="1" width="2" height="10" fill="#87603f"/></pattern>' +
+    '<pattern id="szCu" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#b7a58c"/><rect width="6" height="10" fill="#9c8a71"/><rect x="6" width="3" height="10" fill="#cdbda5"/></pattern>' +
+    '<clipPath id="szWinC"><rect x="202" y="94" width="236" height="333"/></clipPath><clipPath id="szTvC"><rect x="544" y="174" width="152" height="84"/></clipPath><clipPath id="szDoorC"><polygon points="' + door + '"/></clipPath><clipPath id="szFlC"><polygon points="182,427 778,427 960,560 0,560"/></clipPath><clipPath id="szArtC"><polygon points="896,180 822,187 822,292 896,313"/></clipPath>' +
+    '<filter id="szBl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><filter id="szSh" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter><filter id="szGl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter><filter id="szBk" x="-20%" y="-10%" width="140%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 .01  0 0 0 0 .03  0 0 0 0 .07  0 0 0 1 0"/></filter></defs>') +
+    // ceiling, walls, floor
+    '<polygon points="0,0 960,0 778,80 182,80" fill="url(#szCe)"/><polygon points="120,18 840,18 712,66 248,66" fill="#cdc5b8" stroke="#bab1a3" stroke-width="2"/>' +
+    '<polygon points="300,30 660,30 656,36 304,36" fill="#3b4049"/><path d="M320 33h320" stroke="#5c626d" stroke-width="1" stroke-dasharray="3 3"/>' +
+    [[260, 74], [400, 74], [560, 74], [700, 74], [70, 9], [890, 9]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="7" ry="2.2" fill="#a59d91"/>'; }).join('') +
+    '<polygon points="0,0 182,80 182,427 0,560" fill="url(#szLw)"/><polygon points="960,0 778,80 778,427 960,560" fill="url(#szRw)"/><rect x="182" y="80" width="596" height="347" fill="url(#szBw)"/>' +
+    '<path d="M0 0L182 80H778L960 0M182 80V427M778 80V427" stroke="#b3a999" stroke-width="1.2" fill="none"/>' +
+    '<polygon points="182,427 778,427 960,560 0,560" fill="url(#szFl)"/><g clip-path="url(#szFlC)" stroke="#a89a85" stroke-width="1" opacity=".4" fill="none"><path d="' + tiles + 'M0 440H960M0 458H960M0 484H960M0 520H960"/><path d="M250 470c40-6 70 8 110 2s60-14 100-6M560 510c30-10 60 4 90-2s50-8 80 0M120 540c40-4 60 6 100 0" stroke="#bcae98" stroke-width="1.2"/></g>' +
+    '<rect x="182" y="420" width="596" height="7" fill="#efe9df"/><polygon points="0,551 182,421 182,427 0,560" fill="#efe9df"/><polygon points="960,551 778,421 778,427 960,560" fill="#efe9df"/>' +
+    // floor-to-ceiling window over the Nile with Cairo Tower, curtains on a ceiling track
+    '<rect x="198" y="90" width="244" height="337" fill="#1c1e22"/><g clip-path="url(#szWinC)"><rect x="202" y="94" width="236" height="333" fill="url(#szSN)"/>' + sky(false) +
+    '<g class="sky-d"><rect x="202" y="94" width="236" height="333" fill="url(#szSD)"/><circle cx="412" cy="140" r="38" fill="url(#szSun)"/><circle cx="412" cy="140" r="15" fill="#fff6cf"/><ellipse cx="270" cy="138" rx="28" ry="9" fill="#fff" opacity=".9"/><ellipse cx="290" cy="130" rx="17" ry="9" fill="#fff" opacity=".9"/><ellipse cx="360" cy="190" rx="22" ry="6" fill="#fff" opacity=".7"/>' + sky(true) + '<path d="M210 404h40M280 412h50M360 402h60" stroke="#cfe7ff" stroke-width="1.5" opacity=".7"/></g>' +
+    '<polygon points="202,94 262,94 202,210" fill="#fff" opacity=".05"/></g><path d="M281 90V427M360 90V427" stroke="#1c1e22" stroke-width="4"/>' +
+    '<rect x="188" y="84" width="264" height="5" rx="2" fill="#3b3d42"/><rect x="190" y="88" width="20" height="339" fill="#f4f0e9" opacity=".55"/><rect x="430" y="88" width="20" height="339" fill="#f4f0e9" opacity=".55"/><rect class="cu-l" x="192" y="88" width="128" height="339" fill="url(#szCu)"/><rect class="cu-r" x="320" y="88" width="128" height="339" fill="url(#szCu)"/>' +
+    // walnut TV wall, TV, floating console, speaker, vase, security camera
+    '<rect x="470" y="80" width="300" height="347" fill="url(#szSl)"/><rect x="466" y="80" width="4" height="347" fill="#000" opacity=".15"/>' +
+    '<rect x="540" y="170" width="160" height="92" rx="3" fill="#0b0c0f"/><rect x="544" y="174" width="152" height="84" fill="#050608"/><polygon points="544,174 600,174 556,258 544,258" fill="#fff" opacity=".04"/>' +
+    '<rect x="524" y="378" width="192" height="8" fill="#000" opacity=".25" filter="url(#szSh)"/><rect x="520" y="352" width="200" height="26" rx="3" fill="#1d1a17"/><rect x="520" y="352" width="200" height="2" fill="#c9a24f"/><path d="M586 366h20M634 366h20" stroke="#c9a24f" stroke-width="1.5"/>' +
+    '<rect x="684" y="326" width="22" height="26" rx="8" fill="#2a2d33"/><ellipse cx="695" cy="327" rx="11" ry="3" fill="#3a3e46"/><path d="M548 352c-6-10-4-22 4-26c8 4 10 16 4 26z" fill="#ece5d9"/><path d="M552 327c-4-14 2-26 10-34M552 329c6-10 14-14 22-14" stroke="#6b5a45" stroke-width="1.5" fill="none"/>' +
+    '<rect x="752" y="86" width="14" height="4" fill="#e9ecf0"/><path d="M751 90h16v2a8 8 0 0 1 -16 0z" fill="#f1f3f6"/><circle cx="759" cy="93" r="3" fill="#1b1f27"/>' +
+    // artwork with a picture light on the right wall
+    '<polygon points="902,173 816,181 816,298 902,321" fill="url(#szGold)"/><g clip-path="url(#szArtC)"><rect x="816" y="175" width="90" height="145" fill="#1d2741"/><circle cx="852" cy="236" r="24" fill="#d6a845"/><path d="M822 280c20-26 46-34 76-30M822 214c26 6 46 2 76-16" stroke="#efe6d8" stroke-width="3" fill="none"/><rect x="866" y="250" width="40" height="70" fill="#8a3d2f" opacity=".85"/></g><polygon points="896,164 824,171 824,175 896,169" fill="url(#szGold)"/>' +
+    // plants, robot dock, sofa, rug, coffee table
+    '<path d="M174 404h32l-4 30h-24z" fill="#ece5d9"/><path d="M190 404c-2-30 4-60-2-92" stroke="#5a4632" stroke-width="3" fill="none"/>' + [[176, 300, 20], [202, 286, 18], [188, 322, 17], [212, 312, 15], [170, 330, 14], [194, 272, 14]].map(function (p, k) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="' + p[2] + '" ry="' + (p[2] * .65).toFixed(1) + '" fill="' + (k % 2 ? '#4f7048' : '#3d5a3a') + '"/>'; }).join('') +
+    '<path d="M742 404h30l-4 28h-22z" fill="#2a2d33"/>' + [[748, 352, -18], [760, 340, 4], [770, 356, 22], [754, 372, -36]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="7" ry="34" fill="#2f6b45" transform="rotate(' + p[2] + ' ' + p[0] + ' ' + p[1] + ')"/>'; }).join('') +
+    '<rect x="716" y="432" width="22" height="9" rx="3" fill="#202329"/>' +
+    '<ellipse cx="330" cy="438" rx="132" ry="8" fill="#000" opacity=".25" filter="url(#szSh)"/><rect x="216" y="430" width="5" height="8" fill="#c9a24f"/><rect x="440" y="430" width="5" height="8" fill="#c9a24f"/><rect x="222" y="366" width="216" height="40" rx="12" fill="#173f36"/><rect x="212" y="398" width="236" height="34" rx="10" fill="url(#szVel)"/><rect x="204" y="378" width="22" height="56" rx="10" fill="#1f5246"/><rect x="434" y="378" width="22" height="56" rx="10" fill="#1f5246"/><rect x="236" y="374" width="34" height="28" rx="8" fill="#d6a845" transform="rotate(-10 253 388)"/><rect x="392" y="374" width="34" height="28" rx="8" fill="#efe6d8" transform="rotate(8 409 388)"/>' +
+    '<polygon points="290,448 670,448 740,528 220,528" fill="#1d2741"/><polygon points="304,452 656,452 718,522 242,522" fill="none" stroke="#b8913f" stroke-width="1.5"/>' +
+    '<ellipse cx="500" cy="510" rx="50" ry="6" fill="#000" opacity=".25" filter="url(#szSh)"/><path d="M492 480L486 506H514L508 480Z" fill="url(#szGold)"/><ellipse cx="500" cy="507" rx="18" ry="4" fill="#a8812f"/><ellipse cx="500" cy="479" rx="64" ry="13" fill="#b8913f"/><ellipse cx="500" cy="476" rx="64" ry="13" fill="url(#szMar)"/><ellipse cx="482" cy="472" rx="12" ry="4" fill="#1d2741"/><rect x="508" y="466" width="22" height="5" rx="1" fill="#c94f3a"/><rect x="510" y="462" width="19" height="4" rx="1" fill="#efe6d8"/>' +
+    // chandelier: three gold rings
+    '<path d="M480 40V124M444 32L454 132M516 32L506 132" stroke="#9a8a6a" stroke-width="1"/><g fill="none" stroke="url(#szGold)" stroke-width="5">' + rings + '</g>' +
+    // door with a smart lock, motion sensor, delivered parcel
+    '<polygon points="24,543 24,154 101,162 101,488" fill="#efe9df"/><polygon points="' + door + '" fill="#6d5034"/><g class="door"><polygon points="' + door + '" fill="#3b2a1e"/><path d="M38 200L88 205M38 330L88 333M38 470L88 466" stroke="#2b1e15" stroke-width="2"/><polygon points="82,300 91,301 91,345 82,343" fill="#15181d"/><path d="M76 352L92 353" stroke="#c9a24f" stroke-width="3" stroke-linecap="round"/></g>' +
+    '<path d="M111 30a9 5 0 0 0 18 0z" fill="#e6e9ee"/><ellipse cx="120" cy="30" rx="10" ry="3" fill="#f3f5f8"/>' +
+    '<g class="pbox"><polygon points="112,516 146,516 154,510 120,510" fill="#d9a86b"/><rect x="112" y="516" width="34" height="22" fill="#c8955a"/><polygon points="146,516 154,510 154,532 146,538" fill="#a8763f"/><rect x="126" y="516" width="6" height="22" fill="#e6c48f"/></g>' +
+    // the resident and the cat
+    '<g class="cat" style="transform:translate(1010px,548px)"><g transform="scale(1.3)"><g class="cb"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#000" opacity=".25"/><rect x="-14" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="-5" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="6" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="13" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><path d="M-20 -6Q-22 -24 -2 -25Q18 -25 20 -12Q21 -4 16 -2H-16Q-20 -2 -20 -6Z" fill="#e0913f"/><path d="M18 -14Q34 -18 32 -36" stroke="#e0913f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-26" r="10" fill="#e0913f"/><path d="M-29 -31L-27 -42L-21 -34ZM-19 -35L-14 -43L-12 -32Z" fill="#e0913f"/><path d="M-4 -24V-14M4 -24V-14M12 -21V-13" stroke="#c06e25" stroke-width="2.5" stroke-linecap="round"/><circle cx="-24" cy="-27" r="1.6" fill="#1b2a12"/></g></g></g>' +
     // darkness, then everything that gives off light
-    '<rect class="dk" width="960" height="560" fill="#020611" style="opacity:.66"/>' +
-    '<polygon class="beam" points="182,82 358,82 600,560 300,560" fill="url(#szBe)"/>' +
-    '<g class="city" clip-path="url(#szWinC)"><circle cx="326" cy="112" r="24" fill="#f6f1d6" opacity=".12"/><circle cx="326" cy="112" r="12" fill="#f6f1d6"/>' + stars + lights + '</g>' +
-    '<g class="cove"><rect y="6" width="960" height="120" fill="url(#szCo)"/><rect y="6" width="960" height="3" fill="#c7a6ff"/></g>' +
-    '<rect class="lglow" width="960" height="560" fill="url(#szLa)"/><polygon class="lcone" points="470,140 530,140 660,430 340,430" fill="url(#szCn)"/><circle class="bulbg" cx="500" cy="142" r="26" fill="url(#szBg)"/><circle class="bulb" cx="500" cy="141" r="7"/>' +
-    '<rect class="tvglow" x="560" y="30" width="400" height="400" fill="url(#szTg)"/>' +
-    '<g class="tvs" clip-path="url(#szTvC)"><rect x="688" y="158" width="204" height="118" fill="url(#szTv)"/><circle cx="776" cy="232" r="20" fill="#ffd36b" opacity=".95"/><g class="tvpic"><path d="M688 276L732 226L772 258L814 216L862 258L904 232L950 262V276Z" fill="#3a1a5c" opacity=".9"/><path d="M688 276L722 252L762 270L804 246L854 272L900 254L950 268V276Z" fill="#1d0d33"/></g><rect x="696" y="266" width="188" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect class="tvbar" x="696" y="266" width="188" height="3" rx="1.5" fill="#f6c453"/></g>' +
-    '<text class="acled" x="866" y="61" text-anchor="end" font-size="12" font-weight="700" fill="#6fd0ff" font-family="system-ui,sans-serif">22°</text><g class="air">' + air + '</g>' +
-    '<g class="rings"><circle cx="871" cy="350" r="14" fill="none" stroke="#c7a6ff" stroke-width="2"/><circle cx="871" cy="350" r="14" fill="none" stroke="#c7a6ff" stroke-width="2"/></g>' +
-    '<polygon class="spill" points="36,422 128,422 230,540 -20,540" fill="url(#szSp)"/><polygon class="pircone" points="200,16 20,474 360,474" fill="url(#szPc)"/><circle class="pirled" cx="200" cy="12" r="2.6"/><circle class="lockled" cx="112" cy="290" r="2.6"/>' +
-    '<g class="mglow" style="transform:translate(80px,482px);opacity:0"><g transform="scale(.92)"><g class="bd"><ellipse class="pglow" cx="0" cy="-186" rx="20" ry="24" fill="#8fb2ff" filter="url(#szBl)"/><rect class="pscr" x="-10" y="-176" width="20" height="24" rx="3"/></g></g></g>' +
+    '<rect class="dk" width="960" height="560" fill="#030712" style="opacity:.72"/>' +
+    '<g class="city" clip-path="url(#szWinC)"><circle cx="238" cy="128" r="22" fill="#f6f1d6" opacity=".12"/><circle cx="238" cy="128" r="9" fill="#f6f1d6"/>' + stars + wins + '<ellipse cx="322" cy="214" rx="12" ry="17" fill="#6fc3ff" opacity=".35"/><path d="M322 228V390" stroke="#9fd6ff" stroke-width="1.4" opacity=".45"/><circle class="blink" cx="322" cy="184" r="1.8" fill="#ff4b4b"/><g class="nref">' + refl + '</g></g>' +
+    '<polygon class="beam" points="202,427 438,427 600,560 60,560" fill="url(#szBe)"/>' +
+    '<g class="cove"><polygon points="120,18 840,18 712,66 248,66" fill="none" class="cvs" stroke-width="8" filter="url(#szGl)"/><polygon points="120,18 840,18 712,66 248,66" fill="none" class="cvs" stroke-width="2"/><rect x="182" y="80" width="596" height="80" fill="url(#szCoV)"/><polygon points="0,0 182,80 182,150 0,80" fill="url(#szCoV)" opacity=".7"/><polygon points="960,0 778,80 778,150 960,80" fill="url(#szCoV)" opacity=".7"/></g>' +
+    '<g class="lvl">' + [[260, 74], [400, 74], [560, 74], [700, 74], [70, 9], [890, 9]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6" ry="2" fill="#fffaf0"/>'; }).join('') + '<ellipse cx="560" cy="175" rx="60" ry="100" fill="url(#szWw)"/><ellipse cx="700" cy="175" rx="60" ry="100" fill="url(#szWw)"/>' +
+    '<rect width="960" height="560" fill="url(#szCh)"/><ellipse cx="480" cy="486" rx="160" ry="22" fill="url(#szFr)"/><g fill="none" stroke="#ffd98a" stroke-width="9" opacity=".75" filter="url(#szGl)">' + rings + '</g><g fill="none" stroke="#fff6dc" stroke-width="2.2">' + rings + '</g><polygon points="896,169 824,175 822,250 898,262" fill="#fff3d6" opacity=".2"/></g>' +
+    '<g class="tvon"><ellipse cx="620" cy="216" rx="150" ry="100" fill="url(#szTvB)"/><rect x="540" y="170" width="160" height="92" rx="3" fill="#0b0c0f"/><g clip-path="url(#szTvC)"><rect x="544" y="174" width="152" height="84" fill="url(#szTv)"/><circle cx="604" cy="232" r="16" fill="#ffd36b" opacity=".95"/><g class="tvpic"><path d="M544 258L582 222L612 246L648 212L690 246L726 226L760 250V258Z" fill="#3a1a5c" opacity=".9"/><path d="M544 258L572 240L606 254L642 236L684 256L726 244L760 254V258Z" fill="#1d0d33"/></g><rect x="552" y="250" width="136" height="2.5" rx="1.2" fill="#fff" opacity=".25"/><rect class="tvbar" x="552" y="250" width="136" height="2.5" rx="1.2" fill="#f6c453"/></g><ellipse cx="620" cy="446" rx="120" ry="10" fill="#8a6bff" opacity=".22"/></g>' +
+    '<g class="ucl"><rect x="522" y="377" width="196" height="2.5" class="cvf"/><rect x="522" y="379" width="196" height="46" fill="url(#szUc)"/></g>' +
+    '<g class="air">' + [340, 410, 480, 550, 620].map(function (x) { return '<path d="M' + x + ' 38q8 10 0 20q-8 10 0 20" stroke="#bfe8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; }).join('') + '</g>' +
+    '<g class="rings"><circle cx="695" cy="330" r="14" fill="none" class="cvs" stroke-width="2"/><circle cx="695" cy="330" r="14" fill="none" class="cvs" stroke-width="2"/></g>' +
+    '<polygon class="pircone" points="120,33 0,560 300,560" fill="url(#szPc)"/><circle class="pirled" cx="120" cy="31" r="2.2"/><circle class="lockled" cx="86" cy="308" r="2.2"/><circle class="blink" cx="764" cy="89" r="1.8" fill="#ff3b30"/>' +
+    '<g class="man" style="transform:translate(70px,' + SH_Y + 'px);opacity:0"><g transform="scale(1.2)">' + shFig(SH_RES, 'phone') + '</g><g transform="scale(1.2)" class="mdk" filter="url(#szBk)">' + shFig(SH_RES, 'phone') + '</g><g transform="scale(1.2)"><g class="bd"><ellipse class="pglow" cx="0" cy="-230" rx="13" ry="16" fill="#a9c4ff" filter="url(#szBl)"/><rect class="pscr" x="-8" y="-189" width="16" height="20" rx="2.5"/></g></g></g>' +
+    '<polygon class="spill" points="28.8,539 96,490 260,560 0,560" fill="url(#szSp)"/>' +
+    '<g class="hallE" clip-path="url(#szDoorC)"><polygon points="' + door + '" fill="url(#szHa)"/><rect x="20" y="440" width="90" height="110" fill="#8a6640" opacity=".45"/><circle cx="62" cy="214" r="6" fill="#fff6dc"/><circle cx="62" cy="214" r="18" fill="#fff1c8" opacity=".25"/><g class="cour" transform="translate(64 522)">' + shFig(SH_COUR, 'box') + '</g></g>' +
+    '<g class="vac"><ellipse cx="0" cy="4" rx="18" ry="5" fill="#000" opacity=".3"/><ellipse cx="0" cy="0" rx="17" ry="6" fill="#1e2127"/><ellipse cx="0" cy="-2.5" rx="15" ry="4.5" fill="#2e333c"/><ellipse cx="-3" cy="-3" rx="5" ry="1.5" fill="#454b56"/><circle cx="7" cy="-3" r="1.4" fill="#4fd1ff"/></g>' +
     '<rect class="alarm" width="960" height="560" fill="#ff2a2a"/><g class="sigs"></g></svg>';
+}
+function shDoorCam() {
+  return '<svg class="shdv" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#2a2219"/><rect y="94" width="160" height="26" fill="#3a2d1f"/><circle cx="132" cy="22" r="22" fill="#ffd38a" opacity=".22"/><circle cx="132" cy="22" r="4" fill="#fff1c8"/><g transform="translate(80 210) scale(.62)">' + shFig(SH_COUR, 'box') + '</g><rect width="160" height="120" fill="url(#szVg)"/><defs><radialGradient id="szVg" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs><text x="8" y="14" font-size="8" font-weight="700" fill="#fff" font-family="system-ui,sans-serif" direction="ltr" text-anchor="start" style="direction:ltr;unicode-bidi:plaintext">● DOOR · LIVE</text></svg>';
 }
 function shOpen() {
   shStop();
-  var tile = function (k, icn, ar, en) { return '<button type="button" class="shp-t" data-sh="' + k + '" aria-pressed="false"><span class="ti">' + ic(icn) + '</span><b>' + A2(ar, en) + '</b><small></small></button>'; };
+  var tile = function (k, icn, ar, en) { return '<button type="button" class="shp-t" data-sh="' + k + '" aria-pressed="false"><span class="ti">' + ic(icn) + '</span><span class="tt"><b>' + A2(ar, en) + '</b><small></small></span></button>'; };
   var sc = function (k, icn, ar, en) { return '<button type="button" class="shp-c" data-shs="' + k + '">' + ic(icn) + A2(ar, en) + '</button>'; };
-  var d = new Date(), tm = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+  var chips = [['lamp-ceiling', 'نجفة بمفتاح ذكي', 'Smart chandelier'], ['sparkles', 'إضاءة مخفية ملوّنة', 'Colour hidden LEDs'], ['blinds', 'موتور ستارة', 'Curtain motor'], ['thermometer', 'تحكم تكييف', 'AC control'], ['lock', 'قفل ذكي', 'Smart lock'], ['bell-ring', 'جرس بكاميرا', 'Video doorbell'], ['cctv', 'كاميرا مراقبة', 'Security camera'], ['radar', 'حساس حركة', 'Motion sensor'], ['mic', 'أوامر صوتية', 'Voice control']];
   $('layer').innerHTML = '<div class="layer" id="shPanel"><div class="scrim" data-x></div><div class="shx" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(A2('تجربة البيت الذكي', 'Smart home demo')) + '">' +
     '<div class="shx-h"><h2>' + ic('house-plug') + A2('جرّب البيت الذكي بنفسك', 'Try the smart home yourself') + '</h2><span class="sp"></span><button type="button" class="shx-b" data-shreplay aria-label="' + esc(A2('أعد التجربة', 'Replay')) + '" title="' + esc(A2('أعد التجربة', 'Replay')) + '">' + ic('rotate-ccw') + '</button><button type="button" class="shx-b" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
-    '<div class="shx-in"><div class="shx-st">' + shSvg() + '<div class="sh-cap" id="shCap" aria-live="polite">' + ic('sparkles') + '<span></span></div></div>' +
-    '<div class="shp"><div class="shp-scr"><div class="shp-bar"><span>' + tm + '</span><span class="shp-notch"></span><span>' + ic('network') + '</span></div>' +
+    '<div class="shx-in"><div class="shx-st">' + shSvg(false) + '<div class="sh-say" id="shSay"></div><div class="sh-say rep" id="shRep"></div><div class="sh-cap" id="shCap" aria-live="polite">' + ic('sparkles') + '<span></span></div></div>' +
+    '<div class="shp"><div class="shp-scr"><div class="shp-bar"><span id="shClock"></span><span class="shp-notch"></span><span>' + ic('network') + '</span></div>' +
     '<div class="shp-toast" id="shToast" role="status"><span class="ti"></span><div class="tx"><b></b><span></span></div></div>' +
-    '<div class="shp-hd"><div><small>' + A2('أهلاً بيك', 'Welcome home') + '</small><b>' + A2('بيتي · الصالة', 'My home · Living room') + '</b></div><span class="shp-wx" title="' + esc(A2('حرارة الأوضة', 'Room temperature')) + '">' + ic('thermometer') + '<span id="shTemp">27°</span></span></div>' +
-    '<div class="shp-g">' + tile('light', 'lightbulb', 'النور', 'Lights') + tile('cu', 'blinds', 'الستارة', 'Curtains') + tile('ac', 'thermometer', 'التكييف', 'AC') + tile('tv', 'video', 'الشاشة', 'TV') + tile('lock', 'lock', 'باب الشقة', 'Front door') + tile('pir', 'radar', 'حساس الحركة', 'Motion sensor') + '</div>' +
+    '<div class="shp-call" id="shCall" role="alertdialog" aria-label="' + esc(A2('حد على الباب', 'Someone at the door')) + '"><div class="cl-h"><span class="cl-bell">' + ic('bell-ring') + '</span><b>' + A2('حد على الباب', 'Someone at the door') + '</b><small>' + A2('جرس الباب · كاميرا مباشرة', 'Doorbell · live camera') + '</small></div><div class="cl-v">' + shDoorCam() + '</div><div class="cl-b"><button type="button" class="r" data-shcall="no">' + ic('x') + A2('تجاهل', 'Ignore') + '</button><button type="button" class="g" data-shcall="open">' + ic('key-round') + A2('افتح الباب', 'Open door') + '</button></div></div>' +
+    '<div class="shp-hd"><div><small id="shHi"></small><b>' + A2('بيتي · الصالة', 'My home · Living room') + '</b></div><span class="shp-wx" title="' + esc(A2('حرارة الأوضة', 'Room temperature')) + '">' + ic('thermometer') + '<span id="shTemp">27°</span></span></div>' +
+    '<div class="shcam" id="shCam">' + shSvg(true) + '<span class="cm-l"><i></i>LIVE · CAM 1</span><span class="cm-ir">IR</span><span class="cm-t" id="shCamT"></span></div>' +
+    '<div class="shp-g">' + tile('light', 'lamp-ceiling', 'النجفة', 'Chandelier') + tile('cove', 'sparkles', 'إضاءة مخفية', 'Hidden LEDs') + tile('cu', 'blinds', 'الستارة', 'Curtains') + tile('ac', 'thermometer', 'التكييف', 'AC') + tile('tv', 'video', 'الشاشة', 'TV') + tile('lock', 'lock', 'باب الشقة', 'Front door') + tile('pir', 'radar', 'حساس الحركة', 'Motion sensor') + tile('vac', 'refresh-cw', 'المكنسة', 'Robot vacuum') + '</div>' +
+    '<div class="shp-ctl"><label class="shp-row">' + ic('sun-medium') + '<span>' + A2('السطوع', 'Brightness') + '</span><input type="range" min="0" max="100" step="5" value="0" data-shdim aria-label="' + esc(A2('سطوع النجفة', 'Chandelier brightness')) + '"><output id="shDimV">0%</output></label>' +
+    '<div class="shp-row">' + ic('sparkles') + '<span>' + A2('لون المخفية', 'LED colour') + '</span><span class="shp-sw">' + Object.keys(SH_COL).map(function (k) { return '<button type="button" data-shcol="' + k + '" style="background:' + SH_COL[k][0] + '" aria-label="' + esc(A2(SH_COL[k][1], SH_COL[k][2])) + '" title="' + esc(A2(SH_COL[k][1], SH_COL[k][2])) + '"></button>'; }).join('') + '</span></div></div>' +
     '<div class="shp-s">' + A2('سيناريوهات بلمسة واحدة', 'One-tap scenes') + '</div><div class="shp-sc">' + sc('morning', 'sun', 'صباح الخير', 'Good morning') + sc('movie', 'clapperboard', 'سهرة وفيلم', 'Movie night') + sc('home', 'house', 'راجع البيت', 'Coming home') + sc('away', 'log-out', 'خارج', 'Leaving') + '</div>' +
+    '<div class="shp-act"><button type="button" class="shp-a mic" data-shmic>' + ic('mic') + A2('كلّم البيت', 'Talk to home') + '</button><button type="button" class="shp-a bell" data-shbell>' + ic('bell-ring') + A2('جرّب الجرس', 'Ring the bell') + '</button></div>' +
     '<p class="shp-hint">' + A2('الموبايل ده هو اللي في إيده، دوس وشوف', 'This is the phone in his hand. Tap and watch') + '</p></div></div>' +
-    '<div class="shx-f"><div class="shx-lg">' + [['lightbulb', 'مفاتيح ذكية', 'Smart switches'], ['blinds', 'موتور ستارة', 'Curtain motor'], ['thermometer', 'تحكم تكييف', 'AC control'], ['video', 'تحكم شاشة', 'TV control'], ['lock', 'قفل ذكي', 'Smart lock'], ['radar', 'حساس حركة', 'Motion sensor'], ['speaker', 'سماعة', 'Speaker']].map(function (x) { return '<span>' + ic(x[0]) + A2(x[1], x[2]) + '</span>'; }).join('') + '</div><p>' + A2('ده مثال من اللي بنركّبه: مفاتيح ذكية، موتور ستارة، تحكم في التكييف والشاشة، قفل ذكي، وحساسات حركة، وكله من تطبيق واحد على موبايلك.', 'An example of what we install: smart switches, curtain motors, AC and TV control, a smart lock and motion sensors, all in one app on your phone.') + '</p><a class="btn amber" href="' + waLink(A2('السلام عليكم، جربت البيت الذكي على الموقع وعايز أعرف التفاصيل والأسعار.', 'Hello, I tried the smart home demo and would like details and prices.')) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز بيتي يبقى كده', 'I want this at home') + '</a></div></div></div></div>';
+    '<div class="shx-f"><div class="shx-lg">' + chips.map(function (x) { return '<span>' + ic(x[0]) + A2(x[1], x[2]) + '</span>'; }).join('') + '</div><p>' + A2('ده مثال من اللي بنركّبه في الشقق والفيلات، وكله بيشتغل من تطبيق واحد على موبايلك وبصوتك.', 'An example of what we install in flats and villas, all run from one app on your phone and by voice.') + '</p><a class="btn amber" href="' + waLink(A2('السلام عليكم، جربت البيت الذكي على الموقع وعايز أعرف التفاصيل والأسعار.', 'Hello, I tried the smart home demo and would like details and prices.')) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز بيتي يبقى كده', 'I want this at home') + '</a></div></div></div></div>';
   document.body.style.overflow = 'hidden';
-  SH = { light: 0, cu: false, ac: false, tv: false, cove: false, day: false, lock: true, open: false, pir: true, home: false, x: 80, temp: 27, scene: '', busy: true, tm: [] };
-  SH.iv = setInterval(function () { if (!SH || !$('shPanel')) return; var tg = SH.ac ? 22 : 27; if (SH.temp !== tg) { SH.temp += SH.temp > tg ? -1 : 1; var e = $('shTemp'); if (e) e.textContent = SH.temp + '°'; } }, 900);
+  SH = { lv: 0, last: 100, cove: false, col: 'warm', cu: false, ac: false, tv: false, music: false, day: false, lock: true, open: false, pir: true, home: false, deliv: false, boxed: false, cleaning: false, call: false, x: 70, temp: 27, scene: '', say: 0, busy: true, tm: [] };
+  var tick = function () { if (!SH || !$('shPanel')) return; var tg = SH.ac ? 22 : 27; if (SH.temp !== tg) { SH.temp += SH.temp > tg ? -1 : 1; var e = $('shTemp'); if (e) e.textContent = SH.temp + '°'; } var d = new Date(), p2 = function (n) { return ('0' + n).slice(-2); }, c = $('shClock'), ct = $('shCamT'); if (c) c.textContent = d.getHours() + ':' + p2(d.getMinutes()); if (ct) ct.textContent = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); };
+  SH.iv = setInterval(tick, 1000); tick();
   shRender();
   var bx = document.querySelector('#shPanel .shx'); if (bx) try { bx.focus({ preventScroll: true }); } catch (x) {}
   shLater(700, function () { shComeHome(true); });
 }
 function shStop() { if (!SH) return; SH.tm.forEach(clearTimeout); clearInterval(SH.iv); SH = null; }
 function shEl(s) { var p = $('shPanel'); return p ? p.querySelector(s) : null; }
+function shAll(s) { var p = $('shPanel'); return p ? Array.prototype.slice.call(p.querySelectorAll(s)) : []; }
 function shLater(ms, fn) { var me = SH; var id = setTimeout(function () { if (SH && SH === me && $('shPanel')) fn(); }, ms); if (SH) SH.tm.push(id); return id; }
+function shCls(c, on) { shAll('.shs').forEach(function (r) { r.classList.toggle(c, on); }); }
 function shRender() {
-  var r = shEl('.shs'); if (!r || !SH) return;
-  var c = { lt: SH.light > 0, dim: SH.light === 2, cu: SH.cu, ac: SH.ac, tv: SH.tv, music: SH.tv && SH.cove, cove: SH.cove, day: SH.day, lock: SH.lock, open: SH.open, pir: SH.pir, armed: SH.pir && !SH.home };
-  Object.keys(c).forEach(function (k) { r.classList.toggle(k, !!c[k]); });
-  var dk = SH.day ? (SH.cu ? .5 : .05) : .66;
-  if (SH.light === 1) dk = Math.min(dk, .04); else if (SH.light === 2) dk = Math.min(dk, .34);
-  if (SH.tv) dk = Math.min(dk, .5);
-  if (SH.cove) dk = Math.min(dk, .3);
-  r.querySelector('.dk').style.opacity = dk;
-  var on = { light: SH.light > 0, cu: SH.cu, ac: SH.ac, tv: SH.tv, lock: SH.lock, pir: SH.pir };
-  var st = { light: SH.light === 2 ? A2('خافت', 'Dimmed') : SH.light ? A2('شغال', 'On') : A2('مطفي', 'Off'), cu: SH.cu ? A2('مقفولة', 'Closed') : A2('مفتوحة', 'Open'), ac: SH.ac ? '22° · ' + A2('شغال', 'On') : A2('مقفول', 'Off'), tv: SH.tv ? A2('شغالة', 'On') : A2('مقفولة', 'Off'), lock: SH.lock ? A2('مقفول', 'Locked') : A2('مفتوح', 'Unlocked'), pir: SH.pir ? (SH.home ? A2('تلقائي', 'Auto') : A2('حماية', 'Armed')) : A2('موقّف', 'Off') };
-  var p = $('shPanel');
+  var p = $('shPanel'); if (!p || !SH) return;
+  var f = SH.lv / 100, dk = SH.day ? (SH.cu ? .46 : .03) : .72;
+  if (f > 0) dk = Math.min(dk, .04 + .68 * (1 - f));
+  if (SH.cove) dk = Math.min(dk, .42);
+  if (SH.tv) dk = Math.min(dk, .52);
+  var c = { lt: f > 0, cove: SH.cove, cu: SH.cu, ac: SH.ac, tv: SH.tv, music: SH.music, day: SH.day, lock: SH.lock, open: SH.open, pir: SH.pir, armed: SH.pir && !SH.home, deliv: SH.deliv, boxed: SH.boxed, cleaning: SH.cleaning };
+  shAll('.shs').forEach(function (r) {
+    Object.keys(c).forEach(function (k) { r.classList.toggle(k, !!c[k]); });
+    r.style.setProperty('--lv', f); r.style.setProperty('--cove', SH_COL[SH.col][0]); var dd = r.classList.contains('cam') ? (dk > .45 ? .1 : dk * .7) : dk; r.style.setProperty('--pg', (.06 + dk * .4).toFixed(2)); r.style.setProperty('--dkm', dd.toFixed(2));
+    r.querySelector('.dk').style.opacity = dd;
+  });
+  var cam = $('shCam'); if (cam) cam.classList.toggle('ir', dk > .45);
+  var on = { light: f > 0, cove: SH.cove, cu: SH.cu, ac: SH.ac, tv: SH.tv, lock: SH.lock, pir: SH.pir, vac: SH.cleaning };
+  var st = { light: f > 0 ? SH.lv + '%' : A2('مطفية', 'Off'), cove: SH.cove ? A2(SH_COL[SH.col][1], SH_COL[SH.col][2]) : A2('مطفية', 'Off'), cu: SH.cu ? A2('مقفولة', 'Closed') : A2('مفتوحة', 'Open'), ac: SH.ac ? '22° · ' + A2('شغال', 'On') : A2('مقفول', 'Off'), tv: SH.tv ? A2('شغالة', 'On') : A2('مقفولة', 'Off'), lock: SH.lock ? A2('مقفول', 'Locked') : A2('مفتوح', 'Unlocked'), pir: SH.pir ? (SH.home ? A2('تلقائي', 'Auto') : A2('حماية', 'Armed')) : A2('موقّف', 'Off'), vac: SH.cleaning ? A2('بتنضّف…', 'Cleaning…') : A2('في الشاحن', 'Docked') };
   p.querySelectorAll('[data-sh]').forEach(function (b) { var k = b.getAttribute('data-sh'); b.classList.toggle('on', !!on[k]); b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); b.querySelector('small').textContent = st[k]; });
   p.querySelectorAll('[data-shs]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-shs') === SH.scene); });
+  p.querySelectorAll('[data-shcol]').forEach(function (b) { b.classList.toggle('on', SH.cove && b.getAttribute('data-shcol') === SH.col); });
+  var rg = p.querySelector('[data-shdim]'); if (rg && +rg.value !== SH.lv) rg.value = SH.lv; var dv = $('shDimV'); if (dv) dv.textContent = SH.lv + '%';
+  var hi = $('shHi'); if (hi) hi.textContent = SH.day ? A2('صباح الخير', 'Good morning') : A2('مساء الخير', 'Good evening');
   p.querySelector('.shx').classList.toggle('busy', !!SH.busy);
 }
-function shCap(txt) { var c = $('shCap'); if (!c || !SH) return; c.querySelector('span').textContent = txt; c.classList.add('on'); clearTimeout(SH.ct); SH.ct = setTimeout(function () { c.classList.remove('on'); }, 4600); SH.tm.push(SH.ct); }
+function shCap(txt) { var c = $('shCap'); if (!c || !SH) return; c.querySelector('span').textContent = txt; c.classList.add('on'); clearTimeout(SH.ct); SH.ct = setTimeout(function () { c.classList.remove('on'); }, 4800); SH.tm.push(SH.ct); }
 function shToast(icn, title, txt, alarm) {
   var el = $('shToast'); if (!el || !SH) return;
   el.querySelector('.ti').innerHTML = ic(icn); el.querySelector('.tx b').textContent = title; el.querySelector('.tx span').textContent = txt;
   el.classList.toggle('al', !!alarm); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-  clearTimeout(SH.tt); SH.tt = setTimeout(function () { el.classList.remove('on'); }, 3400); SH.tm.push(SH.tt);
+  clearTimeout(SH.tt); SH.tt = setTimeout(function () { el.classList.remove('on'); }, 3600); SH.tm.push(SH.tt);
 }
+function shBubble(id, txt, x, y, ms) { var b = $(id); if (!b) return; b.textContent = txt; b.style.left = (x / 9.6) + '%'; b.style.top = (y / 5.6) + '%'; b.classList.add('on'); shLater(ms || 2200, function () { b.classList.remove('on'); }); }
 function shSig(from, to, net) {
-  var g = shEl('.sigs'); if (!g) return;
+  var g = shEl('.shx-st .sigs'); if (!g) return;
   var ns = 'http://www.w3.org/2000/svg', mx = (from[0] + to[0]) / 2, my = Math.max(20, Math.min(from[1], to[1]) - 70);
   var p = document.createElementNS(ns, 'path'); p.setAttribute('d', 'M' + from[0] + ' ' + from[1] + ' Q' + mx + ' ' + my + ' ' + to[0] + ' ' + to[1]); p.setAttribute('pathLength', '100'); p.setAttribute('class', 'sig' + (net ? ' net' : '')); g.appendChild(p);
   var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', to[0]); c.setAttribute('cy', to[1]); c.setAttribute('r', '14'); c.setAttribute('class', 'rip'); c.style.animationDelay = net ? '.5s' : '.4s'; g.appendChild(c);
@@ -2791,57 +3012,118 @@ function shSig(from, to, net) {
 function shRM() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 function shMan(x, ms, vis) {
   SH.x = x;
-  ['.man', '.mglow'].forEach(function (s) { var g = shEl(s); if (!g) return; g.style.transitionDuration = (ms / 1000) + 's, .5s'; g.style.transform = 'translate(' + x + 'px,482px)'; if (vis != null) g.style.opacity = vis ? 1 : 0; });
+  shAll('.man').forEach(function (g) { g.style.transitionDuration = (ms / 1000) + 's, .5s'; g.style.transform = 'translate(' + x + 'px,' + SH_Y + 'px)'; if (vis != null) g.style.opacity = vis ? 1 : 0; });
 }
 function shWalk(x, done) {
-  var r = shEl('.shs'), ms = shRM() ? 0 : Math.round(Math.abs(x - SH.x) / 125 * 1000);
-  r.classList.add('walk'); shMan(x, ms);
-  shLater(ms, function () { r.classList.remove('walk'); if (done) done(); });
+  var ms = shRM() ? 0 : Math.round(Math.abs(x - SH.x) / 120 * 1000);
+  shCls('walk', true); shMan(x, ms);
+  shLater(ms, function () { shCls('walk', false); if (done) done(); });
 }
-// the person taps his phone and the command flies to each device; from outside it goes over the internet
-function shTap(keys, fn) {
-  var r = shEl('.shs');
+// a command flies to each device: from the phone in his hand, from the speaker for voice, or over the internet when he is out
+function shTap(keys, fn, from) {
+  if (from) { keys.forEach(function (k, i) { shLater(i * 90, function () { shSig(from, SH_PT[k]); }); }); shLater(560 + keys.length * 60, fn); return; }
   if (SH.home) {
-    r.classList.add('tap'); shLater(280, function () { r.classList.remove('tap'); });
-    keys.forEach(function (k, i) { shLater(140 + i * 90, function () { shSig([SH.x, 482 - 150], SH_PT[k]); }); });
+    shCls('tap', true); shLater(280, function () { shCls('tap', false); });
+    keys.forEach(function (k, i) { shLater(140 + i * 90, function () { shSig([SH.x, SH_PHY], SH_PT[k]); }); });
     shLater(600 + keys.length * 60, fn);
   } else {
     keys.forEach(function (k, i) { shLater(i * 90, function () { shSig([950, 14], SH_PT[k], true); }); });
-    shLater(700, fn);
+    shLater(720, fn);
   }
 }
+function shOut() { if (!SH.home) shCap(A2('انت برا البيت، والأمر وصل من موبايلك عن طريق الإنترنت', 'You are out, so the command reached home over the internet')); }
 function shToggle(k) {
   if (!SH || SH.busy) return;
-  SH.scene = '';
-  if (!SH.home) shCap(A2('انت برا البيت، والأمر وصل من الموبايل عن طريق الإنترنت', 'You are out, so the command reached home over the internet'));
-  shTap([k], function () {
+  if (k === 'vac') { SH.scene = ''; shOut(); return shTap(['vac'], shClean); }
+  SH.scene = ''; shOut();
+  shTap([k === 'light' ? 'light' : k], function () {
     var m = '';
-    if (k === 'light') { SH.light = SH.light ? 0 : 1; SH.cove = false; m = SH.light ? A2('النور اشتغل من الموبايل', 'Lights on from the phone') : A2('النور اتطفى', 'Lights off'); }
-    else if (k === 'cu') { SH.cu = !SH.cu; m = SH.cu ? A2('موتور الستارة قفلها لوحده', 'The curtain motor closed it') : A2('الستارة اتفتحت', 'Curtains open'); }
-    else if (k === 'ac') { SH.ac = !SH.ac; m = SH.ac ? A2('التكييف اشتغل على 22°، بص على حرارة الأوضة في الموبايل', 'AC on at 22°; watch the room temperature on the phone') : A2('التكييف اتقفل', 'AC off'); }
-    else if (k === 'tv') { SH.tv = !SH.tv; m = SH.tv ? A2('الشاشة اشتغلت', 'TV on') : A2('الشاشة اتقفلت', 'TV off'); }
+    if (k === 'light') { SH.lv = SH.lv ? 0 : (SH.last || 100); m = SH.lv ? A2('النجفة نوّرت من الموبايل', 'Chandelier on from the phone') : A2('النجفة اتطفت', 'Chandelier off'); }
+    else if (k === 'cove') { SH.cove = !SH.cove; m = SH.cove ? A2('الإضاءة المخفية في السقف وتحت الشاشة اشتغلت، جرّب تغيّر لونها', 'Hidden LEDs in the ceiling and under the TV are on. Try a colour') : A2('الإضاءة المخفية اتطفت', 'Hidden LEDs off'); }
+    else if (k === 'cu') { SH.cu = !SH.cu; m = SH.cu ? A2('موتور الستارة قفلها بهدوء', 'The curtain motor closed it quietly') : A2('الستارة اتفتحت على المنظر', 'Curtains open to the view'); }
+    else if (k === 'ac') { SH.ac = !SH.ac; m = SH.ac ? A2('التكييف المخفي في السقف اشتغل على 22°، بص على حرارة الأوضة في الموبايل', 'The concealed AC is on at 22°; watch the room temperature on the phone') : A2('التكييف اتقفل', 'AC off'); }
+    else if (k === 'tv') { SH.tv = !SH.tv; if (!SH.tv) SH.music = false; m = SH.tv ? A2('الشاشة اشتغلت', 'TV on') : A2('الشاشة اتقفلت', 'TV off'); }
     else if (k === 'lock') { SH.lock = !SH.lock; m = SH.lock ? A2('الباب اتقفل', 'Door locked') : A2('قفل الباب اتفتح', 'Door unlocked'); }
     else if (k === 'pir') { SH.pir = !SH.pir; m = SH.pir ? A2('حساس الحركة شغال: أول ما حد يدخل، النور يفتح لوحده', 'Motion sensor on: lights switch on when someone walks in') : A2('حساس الحركة اتوقف', 'Motion sensor off'); }
     shRender(); if (SH.home) shCap(m);
   });
 }
-function shScene(s) {
+function shDim(v) {
+  if (!SH || SH.busy) return;
+  SH.lv = v; if (v) SH.last = v; SH.scene = ''; shRender();
+  if (!SH.dimT) { shSig(SH.home ? [SH.x, SH_PHY] : [950, 14], SH_PT.light, !SH.home); SH.dimT = setTimeout(function () { if (SH) SH.dimT = null; }, 650); }
+  shCap(A2('سطوع النجفة ', 'Chandelier brightness ') + v + '%');
+}
+function shColor(k) {
+  if (!SH || SH.busy) return;
+  SH.scene = ''; shOut();
+  shTap(['cove'], function () { SH.col = k; SH.cove = true; shRender(); if (SH.home) shCap(A2('الإضاءة المخفية بقت ' + SH_COL[k][1], 'Hidden LEDs set to ' + SH_COL[k][2].toLowerCase())); });
+}
+function shClean() {
+  if (SH.cleaning) return;
+  SH.cleaning = true; shRender();
+  shCap(A2('المكنسة الروبوت طلعت تنضّف الصالة لوحدها وهترجع للشاحن', 'The robot vacuum is cleaning the living room and will dock itself'));
+  shLater(shRM() ? 600 : 10200, function () { SH.cleaning = false; shRender(); shToast('sparkles', A2('المكنسة', 'Robot vacuum'), A2('خلّصت تنضيف ورجعت للشاحن', 'Finished and back on the dock')); });
+}
+function shScene(s, from) {
   if (!SH || SH.busy) return;
   if (s === 'away') return shAway();
   if (s === 'home') {
     if (!SH.home) return shComeHome(false);
     SH.scene = 'home';
-    return shTap(['light', 'ac'], function () { SH.light = 1; SH.cove = false; SH.ac = true; shRender(); shCap(A2('أهلاً بيك: النور اشتغل والتكييف على 22°', 'Welcome home: lights on and AC at 22°')); });
+    return shTap(['light', 'cove', 'ac'], function () { SH.lv = 100; SH.last = 100; SH.cove = true; SH.col = 'warm'; SH.ac = true; shRender(); shCap(A2('أهلاً بيك: النجفة والإضاءة المخفية نوّروا والتكييف على 22°', 'Welcome home: chandelier and hidden LEDs on, AC at 22°')); }, from);
   }
-  SH.scene = s;
-  if (!SH.home) shCap(A2('انت برا البيت، والسيناريو اشتغل عن طريق الإنترنت', 'You are out, so the scene ran over the internet'));
-  shTap(s === 'morning' ? ['cu', 'light', 'tv'] : ['light', 'cu', 'tv', 'spk'], function () {
-    if (s === 'morning') { SH.day = true; SH.cu = false; SH.light = 0; SH.cove = false; SH.tv = false; shToast('sun', A2('صباح الخير', 'Good morning'), A2('الستارة اتفتحت والنور اتطفى توفيراً', 'Curtains open, lights off to save power')); if (SH.home) shCap(A2('صباح الخير: الستارة اتفتحت على مهلها ونور الشمس دخل، والنور اتطفى لوحده', 'Good morning: curtains open slowly, the sun comes in and the lights switch off')); }
-    else { SH.day = false; SH.cu = true; SH.light = 2; SH.cove = true; SH.tv = true; if (SH.home) shCap(A2('وضع السهرة: النور هدي، الإضاءة المخفية اشتغلت، الستارة اتقفلت، والشاشة والسماعة اشتغلوا', 'Movie night: lights dim, hidden LEDs on, curtains closed, TV and speaker on')); }
+  SH.scene = s; if (!from) shOut();
+  shTap(s === 'morning' ? ['cu', 'light', 'tv'] : ['light', 'cove', 'cu', 'tv', 'spk'], function () {
+    if (s === 'morning') { SH.day = true; SH.cu = false; SH.lv = 0; SH.cove = false; SH.tv = false; SH.music = false; shToast('sun', A2('صباح الخير', 'Good morning'), A2('الستارة اتفتحت والنور اتطفى توفيراً', 'Curtains open, lights off to save power')); shCap(A2('صباح الخير: الستارة بتتفتح على مهلها على النيل، ونور الشمس دخل والنجفة اتطفت لوحدها', 'Good morning: curtains open slowly onto the Nile, the sun comes in and the chandelier switches off')); }
+    else { SH.day = false; SH.cu = true; SH.lv = 25; SH.cove = true; SH.col = 'violet'; SH.tv = true; SH.music = true; shCap(A2('وضع السهرة: النجفة هديت 25%، الإضاءة المخفية بنفسجي، الستارة اتقفلت، والشاشة والسماعة اشتغلوا', 'Movie night: chandelier at 25%, violet hidden LEDs, curtains closed, TV and speaker on')); }
     shRender();
+  }, from);
+}
+// voice: he speaks, the speaker answers and sends the command
+function shVoice() {
+  if (!SH || SH.busy) return;
+  var v = SH_SAY[SH.say % SH_SAY.length]; SH.say++;
+  var mic = shEl('[data-shmic]'); if (mic) { mic.classList.add('on'); shLater(1300, function () { mic.classList.remove('on'); }); }
+  if (SH.home) shBubble('shSay', A2(v[0], v[1]), SH.x + 26, 214, 2400);
+  else shCap(A2('قلت للموبايل: «' + v[0] + '»، والأمر وصل البيت عن طريق الإنترنت', 'You told the phone "' + v[1] + '" and the command reached home'));
+  shLater(1100, function () {
+    if (SH.home) shBubble('shRep', A2('حاضر', 'Sure'), 600, 312, 1600);
+    var from = SH.home ? SH_PT.spk : null;
+    if (v[2] === 'movie') return shScene('movie', from);
+    if (v[2] === 'clean') return shTap(['vac'], shClean, from);
+    var keys = v[2] === 'curtain' ? ['cu'] : v[2] === 'ac' ? ['ac'] : ['light'];
+    shTap(keys, function () {
+      if (v[2] === 'curtain') { SH.cu = false; shCap(A2('الستارة اتفتحت بأمر صوتي', 'Curtains opened by voice')); }
+      else if (v[2] === 'ac') { SH.ac = true; shCap(A2('التكييف اشتغل على 22° بأمر صوتي', 'AC on at 22° by voice')); }
+      else { SH.lv = 100; SH.last = 100; shCap(A2('النجفة نوّرت 100% بأمر صوتي', 'Chandelier at 100% by voice')); }
+      SH.scene = ''; shRender();
+    }, from);
   });
 }
-// walking in through the door: the lock opens, the motion sensor sees him and switches the lights on
+// doorbell: the courier rings, you see him on the phone and open from anywhere
+function shBell() {
+  if (!SH || SH.busy || SH.call) return;
+  SH.deliv = true; SH.boxed = false; SH.call = true; SH.busy = true; shRender();
+  var cl = $('shCall'); if (cl) cl.classList.add('on');
+  shCap(A2('حد بيرن جرس الباب، وكاميرا الباب بتوريك مين على موبايلك', 'Someone rang the doorbell; the door camera shows you who on your phone'));
+  shLater(16000, function () { if (SH.call) shAnswer('no'); });
+}
+function shAnswer(a) {
+  if (!SH || !SH.call) return;
+  SH.call = false; var cl = $('shCall'); if (cl) cl.classList.remove('on');
+  if (a !== 'open') { SH.deliv = false; SH.busy = false; shRender(); shCap(A2('تجاهلت الجرس، والكاميرا سجّلت الزيارة وتقدر تشوفها بعدين', 'You ignored it; the camera recorded the visit for later')); return; }
+  shTap(['lock'], function () {
+    SH.lock = false; SH.open = true; shRender();
+    shCap(SH.home ? A2('فتحت للمندوب من الموبايل', 'You opened for the courier from the phone') : A2('فتحت للمندوب من الموبايل وانت برا البيت', 'You opened for the courier from your phone while out'));
+    shLater(1100, function () { SH.boxed = true; shRender(); shCls('waving', true); shCap(A2('المندوب ساب الطرد جوه وسلّم', 'The courier left the parcel inside and waved')); });
+    shLater(3000, function () {
+      shCls('waving', false); SH.open = false; shRender();
+      shLater(800, function () { SH.lock = true; SH.deliv = false; SH.busy = false; shRender(); shToast('package', A2('الطرد وصل', 'Parcel delivered'), A2('الباب اتقفل لوحده بعد ما المندوب مشي', 'The door locked itself after the courier left')); });
+    });
+  });
+}
+// walking in: the lock opens, the motion sensor sees him and switches the lights on
 function shComeHome(intro) {
   SH.busy = true; SH.scene = intro ? '' : 'home'; shRender();
   var wait = 0;
@@ -2854,47 +3136,47 @@ function shComeHome(intro) {
   shLater(wait, function () {
     SH.lock = false; SH.open = true; shRender();
     shCap(A2('القفل الذكي عرف موبايلك وفتح الباب لوحده', 'The smart lock recognised your phone and opened the door'));
-    shMan(80, 0, true);
+    shMan(70, 0, true);
     shLater(500, function () {
       shLater(450, function () { SH.home = true; shDetect(); });
-      shLater(1300, function () { SH.open = false; shRender(); shLater(800, function () { SH.lock = true; shRender(); }); });
-      shWalk(300, function () {
+      shLater(1500, function () { SH.open = false; shRender(); shLater(800, function () { SH.lock = true; shRender(); }); });
+      shWalk(330, function () {
         SH.busy = false; shRender();
-        shLater(2600, function () { if (intro) shCap(A2('دلوقتي جرّب انت: دوس على أي زرار في الموبايل', 'Your turn: tap any button on the phone')); });
+        if (intro) shLater(2400, function () { shCap(A2('دلوقتي جرّب انت: دوس على أي حاجة في الموبايل، أو كلّم البيت بصوتك', 'Your turn: tap anything on the phone, or talk to the house')); });
       });
     });
   });
 }
 function shDetect() {
-  var r = shEl('.shs'); shRender();
+  shRender();
   if (!SH.pir) return;
-  r.classList.add('det'); shLater(1200, function () { r.classList.remove('det'); });
+  shCls('det', true); shLater(1200, function () { shCls('det', false); });
   if (SH.day && !SH.cu) { shCap(A2('الحساس شاف حد داخل، بس الدنيا نهار ومنورة، فساب النور مطفي توفيراً', 'The sensor saw you, but it is daytime and bright, so the lights stay off')); return; }
-  if (!SH.light) {
+  if (!SH.lv) {
     shLater(250, function () { shSig(SH_PT.pir, SH_PT.light); });
-    shLater(700, function () { SH.light = 1; SH.cove = false; shRender(); });
+    shLater(700, function () { SH.lv = SH.last || 100; shRender(); });
   }
-  shCap(A2('حساس الحركة شاف حد داخل، ففتح النور لوحده من غير ما تلمس حاجة', 'The motion sensor saw someone come in and switched the lights on by itself'));
+  shCap(A2('حساس الحركة شاف حد داخل، ففتح النجفة لوحده من غير ما تلمس حاجة', 'The motion sensor saw someone come in and switched the chandelier on by itself'));
   shToast('radar', A2('حساس الحركة', 'Motion sensor'), A2('حد دخل الصالة، النور اشتغل تلقائي', 'Someone came in; lights on automatically'));
 }
 // leaving: everything switches off, he walks out, the door locks and the sensor guards the flat
 function shAway() {
   if (!SH.home) { shCap(A2('انت برا أصلاً، والبيت في وضع الحماية', 'You are already out and the flat is guarded')); return; }
   SH.busy = true; SH.scene = 'away'; shRender();
-  shTap(['tv', 'ac', 'cu'], function () {
-    SH.tv = false; SH.ac = false; SH.cu = true; SH.cove = false; shRender();
-    shCap(A2('وضع الخروج: الشاشة والتكييف اتقفلوا والستارة اتقفلت', 'Leaving: TV and AC off, curtains closed'));
+  shTap(['tv', 'ac', 'cu', 'cove'], function () {
+    SH.tv = false; SH.music = false; SH.ac = false; SH.cu = true; SH.cove = false; shRender();
+    shCap(A2('وضع الخروج: الشاشة والتكييف والإضاءة المخفية اتقفلوا، والستارة اتقفلت', 'Leaving: TV, AC and hidden LEDs off, curtains closed'));
     shLater(600, function () {
-      shWalk(80, function () {
+      shWalk(78, function () {
         SH.lock = false; SH.open = true; shRender();
-        shLater(450, function () { shMan(80, 0, false); SH.home = false; });
-        shLater(1200, function () {
+        shLater(350, function () { shMan(64, 300, false); SH.home = false; });
+        shLater(1300, function () {
           SH.open = false; shRender();
           shLater(600, function () {
-            SH.lock = true; SH.light = 0; SH.busy = false; shRender();
+            SH.lock = true; SH.lv = 0; SH.busy = false; shRender();
             shCap(A2('الحساس مالقاش حد: النور اتطفى، الباب اتقفل، ووضع الحماية اشتغل', 'No one left inside: lights off, door locked and guard mode on'));
             shToast('shield-check', A2('البيت في أمان', 'Home secured'), A2('كله اتقفل ووضع الحماية شغال', 'Everything is off and guard mode is on'));
-            shLater(3200, shCat);
+            shLater(3400, shCat);
           });
         });
       });
@@ -2903,25 +3185,30 @@ function shAway() {
 }
 function shCat() {
   if (!SH || SH.home || !SH.pir) return;
-  var c = shEl('.cat'), r = shEl('.shs'), rm = shRM(); if (!c) return;
-  c.style.transition = 'none'; c.style.transform = 'translate(1010px,476px)'; void c.getBoundingClientRect();
-  c.style.transition = rm ? 'none' : ''; r.classList.add('catw'); c.style.transform = 'translate(-60px,476px)';
+  var rm = shRM();
+  shAll('.cat').forEach(function (c) { c.style.transition = 'none'; c.style.transform = 'translate(1010px,548px)'; void c.getBoundingClientRect(); c.style.transition = rm ? 'none' : ''; c.style.transform = 'translate(-60px,548px)'; });
+  shCls('catw', true);
   shCap(A2('استنى… فيه حاجة بتتحرك في الصالة وانت برا', 'Wait… something is moving in the living room while you are out'));
-  shLater(rm ? 300 : 3600, function () {
+  shLater(rm ? 300 : 3650, function () {
     if (SH.home) return;
-    r.classList.add('det', 'alert');
-    shToast('siren', A2('تنبيه أمني', 'Security alert'), A2('حركة في الصالة وانت برا! اتبعتلك صورة من الكاميرا', 'Motion in the living room while you are out. Camera snapshot sent'), true);
-    shCap(A2('الحساس رصد الحركة وبعتلك إشعار على الموبايل في نفس الثانية… طلعت القطة!', 'The sensor caught it and alerted your phone instantly… it was the cat!'));
-    shLater(2300, function () { r.classList.remove('det', 'alert'); });
+    shCls('det', true); shCls('alert', true);
+    shToast('siren', A2('تنبيه أمني', 'Security alert'), A2('حركة في الصالة وانت برا! بص على الكاميرا', 'Motion in the living room while you are out. Check the camera'), true);
+    shCap(A2('الحساس رصد الحركة، وبعتلك إشعار وصورة من الكاميرا في نفس الثانية… طلعت القطة!', 'The sensor caught it and sent you an alert and a camera shot instantly… it was the cat!'));
+    shLater(2300, function () { shCls('det', false); shCls('alert', false); });
   });
-  shLater(rm ? 400 : 5600, function () { r.classList.remove('catw'); });
+  shLater(rm ? 400 : 5600, function () { shCls('catw', false); });
 }
 document.addEventListener('click', function (e) {
-  var el = e.target.closest && e.target.closest('[data-shopen],[data-shreplay],[data-sh],[data-shs]'); if (!el) return;
-  if (el.hasAttribute('data-shopen') || el.hasAttribute('data-shreplay')) { shOpen(); return; }
-  if (el.hasAttribute('data-sh')) { shToggle(el.getAttribute('data-sh')); return; }
-  shScene(el.getAttribute('data-shs'));
+  var el = e.target.closest && e.target.closest('[data-shopen],[data-shreplay],[data-sh],[data-shs],[data-shcol],[data-shmic],[data-shbell],[data-shcall]'); if (!el) return;
+  if (el.hasAttribute('data-shopen') || el.hasAttribute('data-shreplay')) return shOpen();
+  if (el.hasAttribute('data-sh')) return shToggle(el.getAttribute('data-sh'));
+  if (el.hasAttribute('data-shs')) return shScene(el.getAttribute('data-shs'));
+  if (el.hasAttribute('data-shcol')) return shColor(el.getAttribute('data-shcol'));
+  if (el.hasAttribute('data-shmic')) return shVoice();
+  if (el.hasAttribute('data-shbell')) return shBell();
+  shAnswer(el.getAttribute('data-shcall'));
 });
+document.addEventListener('input', function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-shdim')) shDim(+el.value); });
 
 /* ---------- 5) clients strip, service areas, "send a photo of the problem" ---------- */
 function clientsStrip() {
@@ -3145,8 +3432,8 @@ Object.assign(T, {
   ldH: ['محادثات العملاء مع المساعد', 'Customer chats with the assistant'], ldP: ['كل عميل سأل إيه، احتياجه، والمنتجات اللي اتقترحت عليه، وبيانات التواصل لو مسجّل', 'What each customer asked, their need, suggested items and contact if signed in'],
   ldNone: ['لسه مفيش محادثات', 'No chats yet'], ldErr: ['محتاج تفعّل صلاحية المحادثات في Firebase (Rules)', 'Enable the chats rule in Firebase (Rules)'], ldGuest: ['زائر (مش مسجّل)', 'Guest (not signed in)'], ldHot: ['احتياجه واضح', 'Clear need'],
   ldSum: ['الاحتياج', 'Need'], ldAsks: ['سأل عن', 'Asked'], ldItems: ['منتجات مقترحة', 'Suggested items'], ldWhen: ['آخر تحديث', 'Updated'],
-  bNav: ['باقات الكاميرات', 'CCTV kits'], bH: ['باقات كاميرات المراقبة الجاهزة', 'Ready-made CCTV kits'], bP: ['كل اللي محتاجه في باقة واحدة، والسعر محسوب من أسعار المتجر الحالية', 'Everything you need in one kit, priced from current shop prices'],
-  bInst: ['أضف التركيب بفنيين سولفيتا', 'Add installation by Solvita technicians'], bTotal: ['إجمالي الباقة', 'Kit total'], bAdd: ['أضف الباقة للسلة', 'Add kit to cart'], bAdded: ['الباقة اتضافت للسلة', 'Kit added to cart'],
+  bNav: ['الباقات', 'Packages'], bH: ['الباقات الجاهزة', 'Ready-made packages'], bP: ['اختار النظام وشوف باقاته، والسعر محسوب من أسعار المتجر الحالية', 'Pick a system to see its packages, priced from current shop prices'],
+  bInst: ['أضف التركيب بفنيين سولفيتا', 'Add installation by Solvita technicians'], bTotal: ['إجمالي الباقة', 'Kit total'], bAdd: ['أضف الباقة للسلة', 'Add to cart'], bAdded: ['الباقة اتضافت للسلة', 'Package added to cart'],
   suggH: ['مقترحات لك', 'Suggested for you'], suggP: ['منتجات بتكمّل بعض، عشان الشغل يخلص مرة واحدة', 'Items that complete each other'],
   svcBoxH: ['التركيب مع سولفيتا', 'Installation by Solvita'], svcBoxP: ['فنيين الشركة بيركبوا ويجربوا ويسلّموك شغال', 'Our technicians install, test and hand it over working'], afterSurvey: ['السعر بعد المعاينة', 'Price after survey'],
   instMsg: ['عايز أطلب:', 'I would like:'], instFor: ['للمنتج:', 'For:'], cInstH: ['تحب نركبلك كمان؟', 'Add installation?'], cInstLine: ['مطلوب تركيب:', 'Installation requested:'],
@@ -3292,7 +3579,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'e2689a5', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'sv8luxe', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

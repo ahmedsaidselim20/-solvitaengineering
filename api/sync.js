@@ -69,7 +69,7 @@ module.exports = async (req, res) => {
     const T0 = Date.now(), secs = {}; let asked = 0;
     for (const x of pending.slice(0, 400)) {
       if (logged[x.id]) continue;
-      if (Date.now() - T0 > 30000 || asked >= 12) break;
+      if (Date.now() - T0 > 30000 || asked >= 6) break;
       try {
         secs[x.cat] = secs[x.cat] || await sectionProducts(x.cat);
         const l = await labelPhoto(x.id, x.cat, x.name, secs[x.cat]); asked++;

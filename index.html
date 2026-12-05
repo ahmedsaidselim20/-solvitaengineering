@@ -1558,7 +1558,7 @@ function syncSheet(now) {
   if (!now && Date.now() - last < 30 * 60000) return;
   try { localStorage.setItem('solvita-synced', String(Date.now())); } catch (e) {}
   var tries = 0;
-  var go = function () { fetch('/api/sync', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.left > 0 && ++tries < 12) setTimeout(go, 75000); }).catch(function () {}); };
+  var go = function () { fetch('/api/sync', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.left > 0 && j.labelled > 0 && ++tries < 5) setTimeout(go, 90000); }).catch(function () {}); };
   go();
 }
 function loadPhotos() {
@@ -1568,27 +1568,16 @@ function loadPhotos() {
     var changed = JSON.stringify(j.photos) !== JSON.stringify(PHOTOS) || JSON.stringify(j.pending || []) !== JSON.stringify(PENDING);
     PHOTOS = j.photos; PENDING = j.pending || [];
     try { localStorage.setItem('solvita-photos', JSON.stringify(PHOTOS)); localStorage.setItem('solvita-pending', JSON.stringify(PENDING)); } catch (e) {}
-    var todo = PENDING.filter(function (x) { return !LABELS[x.id] || (LABELS[x.id].error && Date.now() - LABELS[x.id].at > 6e5); });
     var redraw = function () { applyPhotos(); if (!appBusy()) { CUR = ''; route({ keep: true, quiet: true }); } };
-    if (changed && !todo.length) redraw();
-    if (!todo.length) { if (PENDING.length || Object.keys(PHOTOS).length) syncSheet(false); return; }
-    // one photo at a time (the free Gemini plan allows a few requests a minute); a busy answer waits and retries
-    var i = 0, done = 0;
-    var save = function () { try { localStorage.setItem('solvita-labels', JSON.stringify(LABELS)); } catch (e) {} };
-    var next = function () {
-      if (i >= todo.length) { save(); redraw(); syncSheet(true); return; }
-      var x = todo[i++], tries = 0;
-      var go = function () {
-        fetch('/api/label?v=3&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name)).then(function (r) { return r.ok ? r.json() : { error: r.status }; }).catch(function () { return { error: 'net' }; }).then(function (l) {
-          if (l.error === 429 && tries++ < 4) { setTimeout(go, 9000 * tries); return; }
-          if (l.error) l.at = Date.now(); LABELS[x.id] = l; done++;
-          if (done % 6 === 0) { save(); redraw(); }
-          setTimeout(next, l.error ? 2000 : 300);
-        });
-      };
-      go();
-    };
-    next();
+    // what each photo shows is written by the server into the sheet's photos-log tab (one Gemini look per photo, ever);
+    // the page only reads that tab, so visitors never spend the assistant's Gemini quota
+    fetch(gviz('photos-log'), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; }).then(function (txt) {
+      var n0 = Object.keys(LABELS).length;
+      (txt && !/<(html|!doctype)/i.test(txt.slice(0, 300)) ? parseCSV(txt).slice(1) : []).forEach(function (r) { if (r[0]) LABELS[r[0]] = { code: String(r[3] || '').trim(), confidence: +r[4] || 0, name_ar: r[5] || '', name_en: r[6] || '', specs: r[7] || '', desc_ar: r[8] || '' }; });
+      try { localStorage.setItem('solvita-labels', JSON.stringify(LABELS)); } catch (e) {}
+      if (changed || Object.keys(LABELS).length !== n0) redraw();
+      if (PENDING.some(function (x) { return !LABELS[x.id]; })) syncSheet(false);
+    });
   }).catch(function () {});
 }
 function applySheet(d) {
@@ -2540,7 +2529,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '20902af9', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '3bef3b42', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -945,13 +945,13 @@ html{-webkit-tap-highlight-color:transparent}
 .tcard .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#f6c453}
 @media (max-width:760px){.tools2{grid-template-columns:1fr}.tcard{min-height:0;padding:18px}}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{position:relative;overflow:hidden;text-align:center;padding:22px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:4px;justify-items:center}
-.stat .ico{width:20px;height:20px;color:var(--amber)}
-.stat b{font-size:2.2rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.stat small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{position:relative;overflow:hidden;text-align:center;padding:12px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:4px;justify-items:center}
+.stat .ico{width:16px;height:16px;color:var(--amber)}
+.stat b{font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:.78rem}
 .stat::after{content:"";position:absolute;inset:auto 20% 0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:1.8rem}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:1.3rem}}
 
 .room-w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center}
 .room{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#0d1626;border:1px solid var(--line);transition:background .6s}
@@ -1058,14 +1058,14 @@ img.fb-ph{object-fit:contain!important;background:linear-gradient(160deg,#0e1f3d
 /* trust strip under the hero */
 .trust{padding-top:18px}
 .trust-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
-.tr-i{display:flex;align-items:center;gap:12px;padding:18px 20px;min-width:0}
+.tr-i{display:flex;align-items:center;gap:10px;padding:11px 16px;min-width:0}
 .tr-i+.tr-i{border-inline-start:1px solid var(--line)}
-.tr-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink);flex:none}
-.tr-ic .ico{width:18px;height:18px}
-.tr-i b{display:block;font:700 .95rem/1.35 var(--f-display)}
-.tr-i small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.tr-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink);flex:none}
+.tr-ic .ico{width:15px;height:15px}
+.tr-i b{display:block;font:700 .86rem/1.35 var(--f-display)}
+.tr-i small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
 @media (max-width:900px){.trust-in{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-i:nth-child(3){border-inline-start:0}.tr-i:nth-child(n+3){border-top:1px solid var(--line)}}
-@media (max-width:440px){.tr-i{padding:14px 11px;gap:9px}.tr-ic{width:32px;height:32px;border-radius:9px}.tr-ic .ico{width:16px;height:16px}.tr-i b{font-size:.84rem}.tr-i small{font-size:.73rem}}
+@media (max-width:440px){.tr-i{padding:10px 9px;gap:8px}.tr-ic{width:28px;height:28px;border-radius:8px}.tr-ic .ico{width:14px;height:14px}.tr-i b{font-size:.84rem}.tr-i small{font-size:.73rem}}
 
 /* DIALux lighting-design band */
 .dx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:var(--navy);color:var(--navy-ink);border:1px solid var(--navy-line);box-shadow:var(--shadow-lg)}
@@ -2140,7 +2140,7 @@ function bundlesSec(small) {
   var cards = BUNDLES.map(bundleCard).join(''); if (!cards) return '';
   return '<section class="sec tight" id="bundles"><div class="' + (small ? '' : 'wrap') + '"><div class="sh"><div><h2>' + t('bH') + '</h2><p>' + t('bP') + '</p></div>' + (small ? '' : '<a class="more" href="#packages">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a>') + '</div><div class="bnd-g">' + cards + '</div></div></section>';
 }
-function vPackages() { return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('bH') + '</span></nav><h1>' + t('bH') + '</h1><p>' + t('bP') + '</p></div>' + bundlesSec(true).replace('<div class="sh">', '<div class="sh" hidden>') + '<a class="tcard t2" style="margin:0 0 22px" href="#cams"><span class="tc-ic">' + ic('cctv') + '</span><div><span class="k">' + A2('مش لاقي الباقة المناسبة؟', 'No kit fits?') + '</span><h3>' + A2('صمّم نظامك بنفسك', 'Build your own system') + '</h3><p>' + A2('حدد عدد الكاميرات ومدة التسجيل وخد السعر على طول', 'Choose cameras and recording days, get the price') + '</p></div></a>' + ctaBand() + '</div>'; }
+function vPackages() { return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('bH') + '</span></nav><h1>' + t('bH') + '</h1><p>' + t('bP') + '</p></div>' + bundlesSec(true).replace('<div class="sh">', '<div class="sh" hidden>') + ctaBand() + '</div>'; }
 function addBundle(id) {
   var b = BUNDLES.filter(function (x) { return x.id === id; })[0]; if (!b) return;
   bundleItems(b).forEach(function (x) { CART[x.p.id] = (CART[x.p.id] || 0) + x.q; });
@@ -2269,7 +2269,7 @@ function vHome() {
   if (feat.length < 4) feat = CAT.products.slice(0, 8);
   return '<section class="hero"><div class="wrap"><div class="hero-card solo"' + (img(SET.heroBg) ? (SKIN === 'blue' ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.82)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : ' style="--hero-img:url(&quot;' + esc(img(SET.heroBg)) + '&quot;);--hero-img-m:url(&quot;' + esc(img(SET.heroBg)) + '&quot;)"') : '') + '>' + heroVid() + heroLogo() +
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
-    '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + statsBand() + toolsBand() +
+    '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + statsBand() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="depts">' +
     (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="shelf">' + cs.map(ctile).join('') + '</div></div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
@@ -2392,7 +2392,7 @@ function vSystem(s) {
     '<div class="btns" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn amber" href="#contact" data-pick="' + s.id + '">' + ic('clipboard-list') + t('reqThis') + '</a><a class="btn glass" href="' + waLink((LANG === 'ar' ? 'أريد الاستفسار عن: ' : 'I would like to ask about: ') + A(s.t)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></div></div>' +
     '<img src="' + esc(img('lib:' + s.img)) + '" alt=""></div>' +
     '<section class="sec tight"><div class="sh"><h2>' + t('included') + '</h2></div><div class="feats">' + s.f.map(function (f) { return '<div class="feat"><span class="ic">' + ic(f[0]) + '</span><div><h3>' + (LANG === 'ar' ? f[1] : f[2]) + '</h3><p>' + (LANG === 'ar' ? f[3] : f[4]) + '</p></div></div>'; }).join('') + '</div></section>' +
-    (s.id === 'cctv' ? '<a class="tcard t2" style="margin:8px 0 18px" href="#cams"><span class="tc-ic">' + ic('cctv') + '</span><div><h3>' + A2('صمّم نظام كاميراتك', 'Build your CCTV system') + '</h3><p>' + A2('اختار المكان والعدد وخد النظام كامل بالسعر', 'Pick the place and count, get the full kit priced') + '</p></div></a>' + bundlesSec(true) : '') + (s.id === 'smart-home' ? smartTour() : '') +
+    (s.id === 'cctv' ? bundlesSec(true) : '') + (s.id === 'smart-home' ? smartTour() : '') +
     (prods.length ? '<section class="sec tight"><div class="sh"><h2>' + t('sysProducts') + '</h2><a class="more" href="#cat-' + s.cats[0] + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + prods.map(card).join('') + '</div></section>' : '') + '</div>';
 }
 var AF = { q: '', cat: '' };
@@ -2527,12 +2527,6 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('change', function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-cinst')) { CAMS.inst = el.checked; camsRun(); } });
 
-/* ---------- tools band on the home page ---------- */
-function toolsBand() {
-  return '<section class="sec tight"><div class="wrap tools2">' +
-    '<a class="tcard t2" href="#cams"><span class="tc-ic">' + ic('cctv') + '</span><div><span class="k">' + A2('3 خطوات', '3 steps') + '</span><h3>' + A2('صمّم نظام كاميراتك', 'Build your CCTV system') + '</h3><p>' + A2('اختار المكان والعدد، وخد النظام كامل بالسعر', 'Pick the place and count, get the full kit priced') + '</p><span class="go">' + A2('صمّم الآن', 'Build now') + ic('arrow-right', 'fwd') + '</span></div></a></div></section>';
-}
-
 /* ---------- 3) counters (only real numbers: the live catalogue, the projects sheet, and owner-entered settings) ---------- */
 function statsBand() {
   var it = [];
@@ -2603,7 +2597,6 @@ function route(o) {
   else if (h === 'labor') { html = vLabor(); tab = ''; }
   else if (h === 'projects') { html = vProjects(); tab = ''; }
   else if (h === 'packages') { html = vPackages(); tab = ''; }
-  else if (h === 'cams') { html = vCams(); after = camsRun; tab = ''; }
   else if (h === 'customers') { html = vCustomers(); after = fillCustomers; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
@@ -2930,7 +2923,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'sv5ic2rm', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'sv6nocam', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

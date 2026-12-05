@@ -1781,6 +1781,17 @@ html[data-fam="dk"] .pc-brand{background:rgba(var(--k-rgb),.14);color:var(--ambe
 .chips.brands{margin:0 0 12px}
 .chips.brands button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:inherit;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
 .chips.brands button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
+
+/* side menu: each main section has its own colour */
+.side .sg[style*="--dc"]{position:relative;padding-inline-start:4px}
+.side .sg[style*="--dc"]::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--dc),transparent);opacity:.7}
+.side .sg[style*="--dc"] .dh{color:var(--dc);font-weight:800;font-size:1rem}
+.side .sg[style*="--dc"] .dh .ico{color:var(--dc);background:color-mix(in srgb,var(--dc) 16%,transparent);border-radius:9px;padding:4px;width:26px;height:26px;box-sizing:border-box}
+.side .sg[style*="--dc"] .dh small{color:var(--dc);background:color-mix(in srgb,var(--dc) 14%,transparent);padding:1px 8px;border-radius:999px;font-weight:700}
+.side .sg[style*="--dc"] .dh.on,.side .sg[style*="--dc"] .dh:hover{background:color-mix(in srgb,var(--dc) 12%,transparent)}
+.side .sg[style*="--dc"] a:not(.dh).on{color:var(--dc);background:color-mix(in srgb,var(--dc) 10%,transparent)}
+.side .sg[style*="--dc"] a:not(.dh)::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dc);opacity:.55;margin-inline-end:6px;flex:none}
+html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side .sg[style*="--dc"] .dh{filter:brightness(.72) saturate(1.3)}
 /* premium menus: the top category bar and the section / sub-section / brand chips */
 .catnav{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--surface);border-bottom:1px solid rgba(242,193,78,.18);box-shadow:0 12px 30px -24px rgba(0,0,0,.7)}
 .catnav .wrap{gap:6px;padding-block:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
@@ -2646,13 +2657,15 @@ function sorted(list) {
   return l;
 }
 function matches(p, q) { if (!q) return true; q = q.toLowerCase(); return (p.name.ar + ' ' + p.name.en + ' ' + (p.brand || '') + ' ' + (p.specs || []).join(' ') + ' ' + (catName(catOf(p.cat)))).toLowerCase().indexOf(q) >= 0; }
+// one colour per main section in the shop side menu (lighting gold, electricity blue, infrastructure copper, low current teal)
+var DEPC = ['#f6c453', '#4da3ff', '#f08a4b', '#2ec4a5', '#b48cff', '#ff7aa8'];
 function vShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats();
   var cr = '<a href="#home">' + t('home') + '</a><span class="s">/</span>' + (c || d ? '<a href="#shop">' + t('shop') + '</a><span class="s">/</span>' : '<span>' + t('shop') + '</span>') +
     (d ? (c ? '<a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a><span class="s">/</span>' : '<span>' + esc(catName(d)) + '</span>') : '') + (c ? '<span>' + esc(catName(c)) + '</span>' : '');
   var cnt = function (y) { return '<small>' + nIn(function (p) { return p.cat === y.id; }) + '</small>'; };
   var side = '<a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + ic('store') + t('all') + '<small>' + CAT.products.length + '</small></a>' +
-    (CAT.depts || []).map(function (x) { return '<div class="sg"><a class="dh' + (d && d.id === x.id && !c ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + nIn(function (p) { return inDept(p, x.id); }) + '</small></a>' +
+    (CAT.depts || []).map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && !c ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + nIn(function (p) { return inDept(p, x.id); }) + '</small></a>' +
       catsIn(x.id).map(function (y) { return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>'; }).join('') +
     (lone.length ? '<div class="sg">' + lone.map(function (y) { return '<a class="' + (c && c.id === y.id ? 'on' : '') + '" href="#cat-' + esc(y.id) + '">' + ic(y.icon || 'package') + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>' : '');
   var chips = '<div class="chips"><a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + t('all') + '</a>' + (CAT.depts || []).map(function (x) { return '<a href="#d-' + esc(x.id) + '" class="' + (d && d.id === x.id ? 'on' : '') + '">' + esc(catName(x)) + '</a>'; }).join('') +
@@ -3622,7 +3635,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'g906868', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'h7d3707', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

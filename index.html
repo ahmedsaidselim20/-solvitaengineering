@@ -931,14 +931,14 @@ html{-webkit-tap-highlight-color:transparent}
 .tl-b .btn{flex:1 1 200px;justify-content:center}
 @media (max-width:900px){.tool-in{grid-template-columns:1fr}.tool-r{position:static}.kpis{grid-template-columns:repeat(2,1fr)}.kpis.three{grid-template-columns:repeat(3,1fr)}}
 
-.tools2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tcard{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:24px;border-radius:24px;text-decoration:none;color:#fff;min-height:170px;isolation:isolate;transition:transform .25s}
+.tools2{display:grid;grid-template-columns:1fr;gap:18px}
+.tcard{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;padding:22px 24px;border-radius:24px;text-decoration:none;color:#fff;min-height:0;isolation:isolate;transition:transform .25s}
 .tcard:hover{transform:translateY(-4px)}
 .tcard.t1{background:linear-gradient(135deg,#0b2545 0%,#123a73 60%,#1d4f99 100%)}
 .tcard.t2{background:linear-gradient(135deg,#1b1405 0%,#5a3d06 55%,#b07812 100%)}
 .tcard::before{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,83,.35),transparent 70%);z-index:-1}
-.tc-ic{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#f6c453}
-.tc-ic .ico{width:32px;height:32px}
+.tc-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#f6c453}
+.tc-ic .ico{width:22px;height:22px}
 .tcard .k{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;background:rgba(246,196,83,.18);color:#ffd98a;margin-bottom:6px}
 .tcard h3{margin:0 0 4px;font-size:1.25rem;color:#fff}
 .tcard p{margin:0 0 10px;opacity:.85;font-size:.92rem}
@@ -947,7 +947,7 @@ html{-webkit-tap-highlight-color:transparent}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{position:relative;overflow:hidden;text-align:center;padding:22px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:4px;justify-items:center}
-.stat .ico{width:26px;height:26px;color:var(--amber)}
+.stat .ico{width:20px;height:20px;color:var(--amber)}
 .stat b{font-size:2.2rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat small{color:var(--muted)}
 .stat::after{content:"";position:absolute;inset:auto 20% 0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
@@ -1060,12 +1060,12 @@ img.fb-ph{object-fit:contain!important;background:linear-gradient(160deg,#0e1f3d
 .trust-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
 .tr-i{display:flex;align-items:center;gap:12px;padding:18px 20px;min-width:0}
 .tr-i+.tr-i{border-inline-start:1px solid var(--line)}
-.tr-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink);flex:none}
-.tr-ic .ico{width:23px;height:23px}
+.tr-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink);flex:none}
+.tr-ic .ico{width:18px;height:18px}
 .tr-i b{display:block;font:700 .95rem/1.35 var(--f-display)}
 .tr-i small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
 @media (max-width:900px){.trust-in{grid-template-columns:repeat(2,minmax(0,1fr))}.tr-i:nth-child(3){border-inline-start:0}.tr-i:nth-child(n+3){border-top:1px solid var(--line)}}
-@media (max-width:440px){.tr-i{padding:14px 11px;gap:9px}.tr-ic{width:38px;height:38px;border-radius:11px}.tr-ic .ico{width:20px;height:20px}.tr-i b{font-size:.84rem}.tr-i small{font-size:.73rem}}
+@media (max-width:440px){.tr-i{padding:14px 11px;gap:9px}.tr-ic{width:32px;height:32px;border-radius:9px}.tr-ic .ico{width:16px;height:16px}.tr-i b{font-size:.84rem}.tr-i small{font-size:.73rem}}
 
 /* DIALux lighting-design band */
 .dx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:var(--navy);color:var(--navy-ink);border:1px solid var(--navy-line);box-shadow:var(--shadow-lg)}
@@ -2057,7 +2057,7 @@ function shell() {
   var app = $('app'); app.dir = LANG === 'ar' ? 'rtl' : 'ltr'; app.lang = LANG;
   document.documentElement.lang = LANG; document.documentElement.dir = app.dir;
   var nav = '<a href="#shop" data-nav="shop">' + ic('store') + t('all') + '</a>' + (CAT.depts || []).map(function (d) { return '<a href="#d-' + esc(d.id) + '" data-nav="d-' + esc(d.id) + '">' + ic(d.icon || 'package') + esc(catName(d)) + '</a>'; }).join('') + loneCats().map(function (c) { return '<a href="#cat-' + esc(c.id) + '" data-nav="cat-' + esc(c.id) + '">' + ic(c.icon || 'package') + esc(catName(c)) + '</a>'; }).join('') +
-    '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('cctv') + t('bNav') + '</a><a href="#calc" data-nav="calc">' + ic('zap') + A2('احسب تكلفتك', 'Cost calculator') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
+    '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('cctv') + t('bNav') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
   app.innerHTML = SPRITE + offerBar() +
     '<div class="utility"><div class="wrap"><a href="tel:' + TEL + '">' + ic('phone') + '<span class="ltr">' + PHONE + '</span></a><a class="hide-sm" href="mailto:' + EMAIL + '">' + ic('mail') + '<span class="ltr">' + EMAIL + '</span></a>' +
     '<span class="sp"></span><a class="hide-sm" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><button class="langb" type="button" data-install aria-label="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="hide-sm">' + t('install') + '</span></button>' + skinSw() + langSw() + '</div></div>' +
@@ -2392,7 +2392,7 @@ function vSystem(s) {
     '<div class="btns" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn amber" href="#contact" data-pick="' + s.id + '">' + ic('clipboard-list') + t('reqThis') + '</a><a class="btn glass" href="' + waLink((LANG === 'ar' ? 'أريد الاستفسار عن: ' : 'I would like to ask about: ') + A(s.t)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></div></div>' +
     '<img src="' + esc(img('lib:' + s.img)) + '" alt=""></div>' +
     '<section class="sec tight"><div class="sh"><h2>' + t('included') + '</h2></div><div class="feats">' + s.f.map(function (f) { return '<div class="feat"><span class="ic">' + ic(f[0]) + '</span><div><h3>' + (LANG === 'ar' ? f[1] : f[2]) + '</h3><p>' + (LANG === 'ar' ? f[3] : f[4]) + '</p></div></div>'; }).join('') + '</div></section>' +
-    (s.id === 'cctv' ? '<a class="tcard t2" style="margin:8px 0 18px" href="#cams"><span class="tc-ic">' + ic('cctv') + '</span><div><h3>' + A2('صمّم نظام كاميراتك', 'Build your CCTV system') + '</h3><p>' + A2('اختار المكان والعدد وخد النظام كامل بالسعر', 'Pick the place and count, get the full kit priced') + '</p></div></a>' + bundlesSec(true) : '') + (s.id === 'smart-home' ? smartTour() : '') + (s.id === 'power' ? toolsBand() : '') +
+    (s.id === 'cctv' ? '<a class="tcard t2" style="margin:8px 0 18px" href="#cams"><span class="tc-ic">' + ic('cctv') + '</span><div><h3>' + A2('صمّم نظام كاميراتك', 'Build your CCTV system') + '</h3><p>' + A2('اختار المكان والعدد وخد النظام كامل بالسعر', 'Pick the place and count, get the full kit priced') + '</p></div></a>' + bundlesSec(true) : '') + (s.id === 'smart-home' ? smartTour() : '') +
     (prods.length ? '<section class="sec tight"><div class="sh"><h2>' + t('sysProducts') + '</h2><a class="more" href="#cat-' + s.cats[0] + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + prods.map(card).join('') + '</div></section>' : '') + '</div>';
 }
 var AF = { q: '', cat: '' };
@@ -2530,7 +2530,6 @@ document.addEventListener('change', function (e) { var el = e.target; if (el && 
 /* ---------- tools band on the home page ---------- */
 function toolsBand() {
   return '<section class="sec tight"><div class="wrap tools2">' +
-    '<a class="tcard t1" href="#calc"><span class="tc-ic">' + ic('zap') + '</span><div><span class="k">' + A2('أداة مجانية', 'Free tool') + '</span><h3>' + A2('احسب تكلفة تأسيس شقتك', 'Estimate your wiring cost') + '</h3><p>' + A2('عدد النقط والخامات والتكلفة في ثواني', 'Points, materials and cost in seconds') + '</p><span class="go">' + A2('ابدأ الحسبة', 'Start') + ic('arrow-right', 'fwd') + '</span></div></a>' +
     '<a class="tcard t2" href="#cams"><span class="tc-ic">' + ic('cctv') + '</span><div><span class="k">' + A2('3 خطوات', '3 steps') + '</span><h3>' + A2('صمّم نظام كاميراتك', 'Build your CCTV system') + '</h3><p>' + A2('اختار المكان والعدد، وخد النظام كامل بالسعر', 'Pick the place and count, get the full kit priced') + '</p><span class="go">' + A2('صمّم الآن', 'Build now') + ic('arrow-right', 'fwd') + '</span></div></a></div></section>';
 }
 
@@ -2604,7 +2603,6 @@ function route(o) {
   else if (h === 'labor') { html = vLabor(); tab = ''; }
   else if (h === 'projects') { html = vProjects(); tab = ''; }
   else if (h === 'packages') { html = vPackages(); tab = ''; }
-  else if (h === 'calc') { html = vCalc(); after = calcRun; tab = ''; }
   else if (h === 'cams') { html = vCams(); after = camsRun; tab = ''; }
   else if (h === 'customers') { html = vCustomers(); after = fillCustomers; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
@@ -2932,7 +2930,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'd888d94', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'sv5ic2rm', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -2720,8 +2720,8 @@ var PTYPES = [
   [/knx/i, 'KNX', 'KNX'], [/شاشة|شاشات|panel تحكم|بانل تحكم/i, 'شاشات التحكم', 'Control screens'],
   [/(مفتاح|مفاتيح).*(ذكي|سمارت|تاتش)|(ذكي|سمارت|تاتش).*(مفتاح|مفاتيح)/i, 'مفاتيح التاتش الذكية', 'Smart touch switches'],
   [/(بريزة|برايز).*(ذكي|سمارت)|(ذكي|سمارت).*(بريزة|برايز)/i, 'برايز سمارت', 'Smart sockets'],
-  [/قفل|أقفال/i, 'أقفال', 'Locks'], [/ستارة|ستائر|موتور/i, 'ستائر ومواتير', 'Curtains & motors'],
-  [/جيتواي|gateway|zigbee|حساس/i, 'حساسات وجيتواي', 'Sensors & gateways'], [/ريموت|أليكسا|اليكسا|مساعد صوتي|echo/i, 'ريموت ومساعد صوتي', 'Remotes & voice'],
+  [/قفل|أقفال/i, 'أقفال', 'Locks'], [/^(?!.*مفتاح).*(ستارة|ستائر|موتور)/i, 'ستائر ومواتير', 'Curtains & motors'],
+  [/جيتواي|gateway|zigbee|^(?!.*مفتاح).*حساس/i, 'حساسات وجيتواي', 'Sensors & gateways'], [/ريموت|أليكسا|اليكسا|مساعد صوتي|echo/i, 'ريموت ومساعد صوتي', 'Remotes & voice'],
   [/كاميرا.*(دوم|داخلي)|دوم/i, 'كاميرات داخلية', 'Indoor cameras'], [/كاميرا.*(بوليت|خارجي)|بوليت/i, 'كاميرات خارجية', 'Outdoor cameras'],
   [/ptz|واي فاي|wifi/i, 'كاميرات PTZ وواي فاي', 'PTZ & Wi-Fi cameras'], [/dvr|nvr|جهاز تسجيل/i, 'أجهزة التسجيل', 'Recorders'], [/هارد/i, 'هاردات', 'Hard drives'],
   [/سويتش|poe/i, 'سويتشات', 'Switches (network)'], [/باور سبلاي|باور سابلاي|bnc|محول/i, 'باور ومحولات وإكسسوارات', 'Power & accessories'],
@@ -3721,7 +3721,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i501265', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i501343', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

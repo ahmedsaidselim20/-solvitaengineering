@@ -874,6 +874,23 @@ html{-webkit-tap-highlight-color:transparent}
 .sk-lux{background:linear-gradient(135deg,#060606 50%,#f2c14e 50%)}
 .sk-intl{background:linear-gradient(135deg,#ffffff 50%,#0a2348 50%)}
 .sk-blue{background:linear-gradient(135deg,#1758E8 50%,#0A2348 50%)}
+.skbtn{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;padding:0;cursor:pointer;flex:none;border:1px solid rgba(242,193,78,.45);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.18),rgba(255,255,255,.04));color:#f2c14e;box-shadow:0 0 0 0 rgba(242,193,78,.0);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .25s}
+.skbtn .ico{width:19px;height:19px}
+.skbtn:hover{transform:rotate(-18deg) scale(1.08);box-shadow:0 0 18px rgba(242,193,78,.45)}
+.skbtn:active{transform:scale(.9)}
+.skbtn.sk-sand{color:#a8641f;border-color:rgba(168,100,31,.45)}
+.skbtn.sk-intl{color:#0a2348;border-color:rgba(10,35,72,.3);background:#fff}
+.skbtn.sk-blue{color:#ffd166;border-color:rgba(255,209,102,.5)}
+@keyframes skpop{0%{transform:rotate(-90deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.skbtn .ico{animation:skpop .45s cubic-bezier(.3,1.6,.5,1)}
+/* polish: a light sweep across the main gold buttons, a soft gold edge on cards in the dark looks */
+.btn.primary,.btn.amber,.cart-btn{position:relative;overflow:hidden;isolation:isolate}
+.btn.primary::after,.btn.amber::after,.cart-btn::after{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);animation:goldsweep 5.5s ease-in-out infinite}
+@keyframes goldsweep{0%,62%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}
+html[data-fam="dk"] .pc:hover,html[data-fam="dk"] .lcard:hover,html[data-fam="dk"] .pj:hover{box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(var(--k-rgb),.35),0 0 28px -6px rgba(var(--k-rgb),.35)}
+img.fb-ph{object-fit:contain!important;background:linear-gradient(160deg,#0e1f3d,#07111f)}
+@media (max-width:760px){.ai-fab{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}.ai-fab span{display:none}.ai-fab .ico{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.btn.primary::after,.btn.amber::after,.cart-btn::after,.skbtn .ico{animation:none}}
 
 /* trust strip under the hero */
 .trust{padding-top:18px}
@@ -1684,7 +1701,9 @@ var SKIN = 'navy'; try { var sk0 = localStorage.getItem('solvita-skin'); if (/^(
 function skDark() { return SKIN === 'navy' || SKIN === 'lux'; }
 var THEME = skDark() ? 'dark' : 'light';
 function applyTheme() { THEME = skDark() ? 'dark' : 'light'; var d = document.documentElement; d.setAttribute('data-skin', SKIN); d.setAttribute('data-theme', THEME); if (SKIN === 'blue') d.removeAttribute('data-fam'); else d.setAttribute('data-fam', skDark() ? 'dk' : 'lt'); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', { navy: '#060d1a', sand: '#faf6ef', lux: '#060606', intl: '#ffffff', blue: '#0A2348' }[SKIN]); }
-function skinSw() { return '<span class="skins" role="group" aria-label="' + esc(t('skinL')) + '"><span class="skl hide-sm">' + t('skinL') + '</span>' + [['navy', 'skNavy'], ['sand', 'skSand'], ['lux', 'skLux'], ['intl', 'skIntl'], ['blue', 'skBlue']].map(function (x) { return '<button type="button" class="sk sk-' + x[0] + (SKIN === x[0] ? ' on' : '') + '" data-sk="' + x[0] + '" aria-pressed="' + (SKIN === x[0]) + '" title="' + esc(t(x[1])) + '" aria-label="' + esc(t(x[1])) + '"></button>'; }).join('') + '</span>'; }
+var SKINS = [['navy', 'skNavy', 'moon'], ['lux', 'skLux', 'sparkles'], ['sand', 'skSand', 'sun-medium'], ['intl', 'skIntl', 'sun'], ['blue', 'skBlue', 'lightbulb']];
+// one button: shows the current look's icon (moon, sparkles, sun...) and moves to the next look on each press
+function skinSw() { var cur = SKINS.filter(function (x) { return x[0] === SKIN; })[0] || SKINS[0], nx = SKINS[(SKINS.indexOf(cur) + 1) % SKINS.length], lbl = t('skinL') + ': ' + t(cur[1]) + ' · ' + (LANG === 'ar' ? 'اضغط للتغيير إلى ' : 'tap for ') + t(nx[1]); return '<button type="button" class="skbtn sk-' + cur[0] + '" data-sk="next" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '">' + ic(cur[2]) + '</button>'; }
 applyTheme();
 var LANG = 'ar';
 try { var sl = localStorage.getItem('solvita-lang'); if (sl === 'en' || sl === 'ar') LANG = sl; } catch (e) {}
@@ -2574,7 +2593,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'b0d0a0d', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'c7369c8', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2799,7 +2818,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-rm')) { var rid = el.getAttribute('data-rm'); delete CART[rid]; cartChanged(rid); return; }
   if (el.hasAttribute('data-pq')) { PQ = Math.max(1, PQ + (+el.getAttribute('data-pq'))); $('pq').textContent = PQ; return; }
   if (el.hasAttribute('data-pj')) { openProject(+el.getAttribute('data-pj')); return; }
-  if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === SKIN) return; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
+  if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === 'next') { var si = SKINS.map(function (x) { return x[0]; }).indexOf(SKIN); ns = SKINS[(si + 1) % SKINS.length][0]; } if (ns === SKIN) return; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
   if (el.hasAttribute('data-themet')) { THEME = THEME === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('solvita-theme2', THEME); } catch (e) {} applyTheme(); el.setAttribute('aria-label', t(THEME === 'dark' ? 'toLight' : 'toDark')); el.innerHTML = ic(THEME === 'dark' ? 'sun' : 'moon') + '<span class="hide-sm">' + t(THEME === 'dark' ? 'toLight' : 'toDark') + '</span>'; return; }
   if (el.hasAttribute('data-lang')) { var nl = el.getAttribute('data-lang') || (LANG === 'ar' ? 'en' : 'ar'); if (nl === LANG) return; LANG = nl; try { localStorage.setItem('solvita-lang', LANG); } catch (e) {} shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
   if (el.hasAttribute('data-clearq')) { ST.q = ''; $('q').value = ''; route({ keep: true, quiet: true, force: true }); return; }
@@ -3365,8 +3384,9 @@ document.addEventListener('submit', function (ev) {
     MEMO[src] = job; job.then(function (r) { MEMO[src] = r; apply(im, r); });
   }
   var SEL = '.pc-im,.pd-im,.ctile .im,.ci .im';
-  document.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.closest && im.closest(SEL)) handle(im); }, true);
-  document.addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.closest && im.closest(SEL)) im.classList.add('ph-ok'); }, true);
+  document.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && !im.getAttribute('data-fb') && im.closest && im.closest(SEL)) handle(im); }, true);
+  var FB = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0b1a33"/><path transform="translate(60 60) scale(.4)" d="M128 62H86a24 24 0 0 0 0 48h28a10 10 0 0 1 0 20H72" fill="none" stroke="#f2c14e" stroke-width="14" stroke-linecap="round" opacity=".85"/></svg>');
+  document.addEventListener('error', function (e) { var im = e.target; if (!im || im.tagName !== 'IMG' || im.getAttribute('data-fb')) return; im.setAttribute('data-fb', '1'); im.alt = ''; im.classList.add('fb-ph', 'ph-ok'); im.src = FB; }, true);
   var mq = function (q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
   if (!mq('(hover:hover) and (pointer:fine)') || mq('(prefers-reduced-motion: reduce)')) return;
   var cur = null;

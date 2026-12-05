@@ -100,3 +100,10 @@
 - النسخة الأصلية دايماً على GitHub. بعد أي تعديل، خد نسخة جديدة: افتح الريبو واضغط Code ثم Download ZIP، وارفعها على درايف مكان القديمة.
 - شيتات جوجل نفسها موجودة على درايف. ولو عايز نسخة Excel منها: File ثم Download ثم Microsoft Excel.
 - العروض المحفوظة في برنامج التسعير: من الإعدادات اضغط «تحميل نسخة احتياطية»، وارفع الملف على درايف.
+
+## Product photos, automatic (Dec 2026)
+- `api/photos.js` walks the shared Drive folder «صور منتجات سولفيتا الهندسية». Section folders are named `NN code - name` (e.g. `06 breakers - قواطع`, code = the categories-tab code). A photo named after a product code, or a folder named after a code, maps directly; any other photo in a section folder is "pending".
+- `api/label.js` shows a pending photo to Gemini with the catalogue and returns the product code (or a suggested new product). CDN-cached per photo.
+- `api/sync.js` (service account in `GOOGLE_SA_JSON`, shared on the sheet as Editor) writes the matches into the sheet: empty photo cells get the Drive link, new products are appended (no price), and every photo is recorded in the `photos-log` tab so it is labelled once. Runs from the page after labelling and daily via Vercel Cron.
+- The page also applies photos/new products itself, and never shows the same product twice (same section + name + price).
+- `sheet-backup.json` is a snapshot of all sheet tabs; the page falls back to it if the sheet cannot be read. Refresh it when the catalogue changes a lot (export the sheet as xlsx and regenerate).

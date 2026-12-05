@@ -953,48 +953,175 @@ html{-webkit-tap-highlight-color:transparent}
 .stat::after{content:"";position:absolute;inset:auto 20% 0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:1.3rem}}
 
-.room-w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center}
-.room{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#0d1626;border:1px solid var(--line);transition:background .6s}
-.room .r-wall{position:absolute;inset:0 0 28%;background:linear-gradient(180deg,#1a2436,#232f45);transition:filter .6s}
-.room .r-floor{position:absolute;inset:72% 0 0;background:linear-gradient(180deg,#3a2c1f,#2a2017)}
-.room .r-win{position:absolute;top:12%;inset-inline-start:8%;width:28%;height:46%;border-radius:8px;overflow:hidden;border:4px solid #3a4660}
-.room .r-win .sky{position:absolute;inset:0;background:linear-gradient(180deg,#7ec8ff,#cdeaff)}
-.room .r-win .cl{position:absolute;top:0;bottom:0;width:8%;background:repeating-linear-gradient(90deg,#c9b38a 0 6px,#b59c70 6px 12px);transition:width .9s cubic-bezier(.6,0,.3,1)}
-.room .r-win .cl.l{left:0}.room .r-win .cl.r{right:0}
-.room.cu .r-win .cl{width:51%}
-.room .r-lamp{position:absolute;top:0;left:50%;width:2px;height:16%;background:#556}
-.room .r-lamp i{position:absolute;bottom:-14px;left:-22px;width:46px;height:18px;border-radius:46px 46px 6px 6px;background:#3d4860;transition:all .4s}
-.room .r-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 20%,rgba(255,214,140,.55),transparent 70%);opacity:0;transition:opacity .6s}
-.room.lt .r-glow{opacity:1}
-.room.lt .r-lamp i{background:#ffe2a6;box-shadow:0 0 30px 10px rgba(255,214,140,.7)}
-.room.lt .r-wall{filter:brightness(1.6) saturate(1.1)}
-.room.lt.dim .r-glow{opacity:.45}
-.room.lt.dim .r-wall{filter:brightness(1.15)}
-.room .r-ac{position:absolute;top:10%;inset-inline-end:8%;width:22%;height:9%;border-radius:8px;background:#e9eef5}
-.room .r-ac i{position:absolute;bottom:3px;left:10%;right:10%;height:3px;border-radius:2px;background:#aab4c3}
-.room .r-ac em{position:absolute;top:120%;width:3px;height:0;border-radius:3px;background:linear-gradient(#9fdcff,transparent);opacity:0}
-.room .r-ac em:nth-of-type(1){left:25%}.room .r-ac em:nth-of-type(2){left:50%}.room .r-ac em:nth-of-type(3){left:75%}
-.room.ac .r-ac em{animation:acflow 1.6s ease-in infinite}
-.room.ac .r-ac em:nth-of-type(2){animation-delay:.4s}.room.ac .r-ac em:nth-of-type(3){animation-delay:.8s}
-@keyframes acflow{0%{height:0;opacity:0}30%{opacity:.9}100%{height:60px;opacity:0}}
-.room .r-tv{position:absolute;top:30%;inset-inline-end:12%;width:30%;height:24%;border-radius:6px;background:#05080e;border:4px solid #1d2433}
-.room .r-tv i{position:absolute;inset:0;background:linear-gradient(135deg,#1758e8,#9b51e0,#f2994a);opacity:0;transition:opacity .5s;animation:tvshift 6s linear infinite;background-size:300% 300%}
-.room.tv .r-tv i{opacity:.9}
-@keyframes tvshift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
-.room .r-sofa{position:absolute;z-index:2;bottom:14%;inset-inline-start:22%;width:46%;height:20%;border-radius:18px 18px 10px 10px;background:linear-gradient(180deg,#3f5a86,#2c4266);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18)}
-.room-c{display:grid;gap:14px}
-.phone{background:#0b1220;color:#e8edf4;border:1px solid #233149;border-radius:26px;padding:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
-.ph-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px}
-.ph-h .ico{color:#f6c453}
-.ph-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ph-g button,.ph-sc button{display:flex;align-items:center;gap:8px;padding:12px;border-radius:16px;border:1px solid #233149;background:#121c2e;color:#c9d3e0;font:600 .88rem inherit;cursor:pointer;transition:all .2s}
-.ph-g button .ico,.ph-sc button .ico{width:18px;height:18px}
-.ph-g button.on{background:linear-gradient(135deg,#f6c453,#e39a12);color:#1b1405;border-color:transparent;box-shadow:0 8px 20px -8px rgba(246,196,83,.7)}
-.ph-s{margin:12px 0 8px;font-size:.8rem;color:#98a6b9}
-.ph-sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ph-sc button:active{transform:scale(.96)}
-.room-n{margin-top:12px;font-size:.82rem;color:#f6c453;min-height:1.2em}
-@media (max-width:860px){.room-w{grid-template-columns:1fr}}
+.sht-l{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid rgba(246,196,83,.28);background:linear-gradient(120deg,#0b1830,#11284d 60%,#173566);color:#fff;cursor:pointer;text-align:start;font:inherit;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sht-l:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(246,196,83,.45)}
+.sht-ic{position:relative;flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(246,196,83,.14);color:#f6c453;border:1px solid rgba(246,196,83,.3)}
+.sht-ic .ico{width:20px;height:20px}
+.sht-ic::before,.sht-ic::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(246,196,83,.55);animation:shtp 2.4s ease-out infinite}
+.sht-ic::after{animation-delay:1.2s}
+@keyframes shtp{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.sht-tx{flex:1;min-width:0;display:grid;gap:2px}
+.sht-tx b{font:700 .98rem/1.35 var(--f-display)}
+.sht-tx small{color:#b9c6d8;font-size:.8rem;line-height:1.5}
+.sht-go{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#f6c453,#e39a12);color:#1b1405;font-weight:700;font-size:.85rem}
+.sht-go .ico{width:15px;height:15px}
+@media (max-width:520px){.sht-go span{display:none}.sht-go{padding:10px}.sht-tx small{font-size:.74rem}}
+#shPanel .scrim{background:rgba(2,6,14,.84)}
+.shx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#070d18;color:#e8edf4;border:1px solid #1d2a40;border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);animation:pop .25s ease;outline:0}
+.shx-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #16223a}
+.shx-h h2{margin:0;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:8px}
+.shx-h h2 .ico{color:#f6c453}
+.shx-h .sp{flex:1}
+.shx-b{background:none;border:1px solid #233149;color:#c9d3e0;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;transition:all .2s}
+.shx-b:hover{border-color:#f6c453;color:#f6c453}
+.shx-b .ico{width:18px;height:18px}
+.shx-in{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:'st ph' 'ft ph';gap:16px 18px;padding:16px;align-items:start}
+.shx-st{grid-area:st}.shp{grid-area:ph}.shx-f{grid-area:ft}
+.shx-st{position:relative;border-radius:20px;overflow:hidden;border:1px solid #1d2a40;background:#0b1322}
+.shx-st svg{display:block;width:100%;height:auto}
+.sh-cap{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 14px;border-radius:14px;background:rgba(5,10,20,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(246,196,83,.3);color:#ffe3a3;font-size:.86rem;line-height:1.5;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.sh-cap.on{opacity:1;transform:none}
+.sh-cap .ico{width:17px;height:17px;flex:none;color:#f6c453}
+.shx-f{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.shx-lg{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.shx-lg span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0f192c;border:1px solid #1f2c44;color:#c9d3e0;font-size:.78rem}
+.shx-lg .ico{width:14px;height:14px;color:#f6c453}
+.shx-f p{margin:0;flex:1;min-width:220px;color:#98a6b9;font-size:.84rem;line-height:1.6}
+.shp{position:relative;border-radius:40px;padding:9px;background:linear-gradient(160deg,#2c3548,#0d121c);box-shadow:0 30px 60px -25px rgba(0,0,0,.9),inset 0 0 0 1px #3a4458}
+.shp-scr{position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#0f1a33,#0a1222);padding:10px 12px 14px}
+.shp-bar{display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:700;color:#dfe6f0;padding:2px 10px 10px;direction:ltr}
+.shp-notch{width:80px;height:22px;border-radius:12px;background:#000}
+.shp-bar .ico{width:14px;height:14px}
+.shp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 4px 12px}
+.shp-hd small{display:block;color:#8d9bb0;font-size:.72rem}
+.shp-hd b{font-size:.98rem;color:#fff}
+.shp-wx{display:flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;color:#ffd98a;background:rgba(246,196,83,.12);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.shp-wx .ico{width:14px;height:14px}
+.shp-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shp-t{display:grid;gap:7px;justify-items:start;text-align:start;padding:10px;border-radius:18px;border:1px solid #223049;background:#111c30;color:#c9d3e0;font:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .12s,box-shadow .25s,opacity .25s}
+.shp-t:active{transform:scale(.95)}
+.shp-t .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#1a2741;color:#9fb0c8;transition:background .25s,color .25s}
+.shp-t .ti .ico{width:16px;height:16px}
+.shp-t b{font-size:.84rem;color:#e8edf4;font-weight:700;line-height:1.2}
+.shp-t small{font-size:.7rem;color:#8191a8;margin-top:-5px}
+.shp-t.on{background:linear-gradient(150deg,#f6c453,#e39a12);border-color:transparent;box-shadow:0 10px 22px -10px rgba(246,196,83,.8)}
+.shp-t.on .ti{background:rgba(27,20,5,.15);color:#1b1405}
+.shp-t.on b,.shp-t.on small{color:#1b1405}
+.shp-s{margin:12px 4px 8px;font-size:.74rem;color:#8d9bb0;font-weight:700}
+.shp-sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shp-c{display:flex;align-items:center;gap:7px;padding:10px;border-radius:14px;border:1px solid #223049;background:#0f192c;color:#d5dde8;font:600 .78rem/1.3 inherit;font-family:inherit;cursor:pointer;transition:all .2s;text-align:start}
+.shp-c .ico{width:16px;height:16px;flex:none;color:#f6c453}
+.shp-c:active{transform:scale(.95)}
+.shp-c.on{border-color:#f6c453;background:rgba(246,196,83,.12);color:#ffe3a3}
+.shp-toast{position:absolute;top:40px;left:8px;right:8px;z-index:3;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(238,242,248,.97);color:#0b1220;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transform:translateY(-150%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none}
+.shp-toast.on{transform:none;opacity:1}
+.shp-toast.al{background:#fff1f0;box-shadow:0 0 0 2px #ff6b5f,0 14px 30px -10px rgba(0,0,0,.6)}
+.shp-toast .ti{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#0b1220;color:#f6c453}
+.shp-toast.al .ti{background:#d93025;color:#fff}
+.shp-toast .ti .ico{width:16px;height:16px}
+.shp-toast b{display:block;font-size:.78rem}
+.shp-toast .tx span{display:block;font-size:.74rem;color:#3c4a5e;line-height:1.45}
+.shp-hint{margin:12px 4px 0;font-size:.72rem;color:#7f8ea5;text-align:center}
+.shx.busy .shp-t,.shx.busy .shp-c{opacity:.5;pointer-events:none}
+@media (max-width:860px){
+.shx{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border-radius:0;border:0;animation:fade .2s ease}
+.shx-h{padding:10px 12px}
+.shx-in{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:'st' 'ph' 'ft';padding:0;gap:10px}
+.shx-st{position:sticky;top:0;z-index:2;border-radius:0;border-width:0 0 1px}
+.shp{margin:0 10px;border-radius:24px;padding:0;background:none;box-shadow:none}
+.shp-scr{border-radius:22px;border:1px solid #1d2a40;padding:12px}
+.shp-bar{display:none}
+.shp-toast{top:8px}
+.shp-g{grid-template-columns:repeat(3,1fr);gap:6px}
+.shp-t{padding:9px}
+.shp-hint{display:none}
+.shx-f{position:sticky;bottom:0;z-index:2;background:#070d18;padding:10px 12px;border-top:1px solid #16223a}
+.shx-f p,.shx-lg{display:none}
+.shx-f .btn{flex:1;justify-content:center}
+.sh-cap{position:static;opacity:1;transform:none;border-radius:0;border-width:1px 0 0;font-size:.76rem;padding:8px 12px;min-height:38px;-webkit-backdrop-filter:none;backdrop-filter:none;background:#0a1222}
+}
+.shs .dk{transition:opacity .9s}
+.shs .sky-d{opacity:0;transition:opacity 1.4s}
+.shs.day .sky-d{opacity:1}
+.shs .cu-l,.shs .cu-r{transform-box:fill-box;transition:transform 1.5s cubic-bezier(.65,0,.35,1)}
+.shs .cu-l{transform-origin:0 50%;transform:scaleX(.16)}
+.shs .cu-r{transform-origin:100% 50%;transform:scaleX(.16)}
+.shs.cu .cu-l,.shs.cu .cu-r{transform:scaleX(1)}
+.shs .city{transition:opacity 1s}
+.shs.cu .city,.shs.day .city{opacity:0}
+.shs .beam{opacity:0;transition:opacity 1.4s}
+.shs.day:not(.cu) .beam{opacity:1}
+.shs .bulb{fill:#56627c;transition:fill .4s}
+.shs.lt .bulb{fill:#fff6d8}
+.shs .lglow,.shs .lcone,.shs .bulbg{opacity:0;transition:opacity .7s}
+.shs.lt .lglow,.shs.lt .bulbg{opacity:1}
+.shs.lt .lcone{opacity:.85}
+.shs.lt.dim .lglow{opacity:.4}
+.shs.lt.dim .lcone{opacity:.3}
+.shs.lt.dim .bulbg{opacity:.5}
+.shs .cove{opacity:0;transition:opacity .9s}
+.shs.cove .cove{opacity:1}
+.shs .acflap{transition:transform .6s}
+.shs.ac .acflap{transform:translateY(6px)}
+.shs .acled{opacity:0;transition:opacity .4s}
+.shs.ac .acled{opacity:1}
+.shs .air path{opacity:0}
+.shs.ac .air path{animation:shair 2s linear infinite}
+.shs.ac .air path:nth-child(2){animation-delay:.6s}
+.shs.ac .air path:nth-child(3){animation-delay:1.2s}
+@keyframes shair{0%{opacity:0;transform:translateY(-6px)}25%{opacity:.85}100%{opacity:0;transform:translateY(46px)}}
+.shs .tvs,.shs .tvglow{opacity:0;transition:opacity .6s}
+.shs.tv .tvs{opacity:1}
+.shs.tv .tvglow{opacity:.9}
+.shs .tvpic{animation:shtv 10s ease-in-out infinite}
+@keyframes shtv{50%{transform:translateX(-40px)}}
+.shs .tvbar{transform-box:fill-box;transform-origin:0 50%;animation:shbar 24s linear infinite}
+@keyframes shbar{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+.shs .door{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s}
+.shs.open .door{transform:scaleX(.12)}
+.shs .spill{opacity:0;transition:opacity .6s}
+.shs.open .spill{opacity:1}
+.shs .lockled{fill:#3ddc84;transition:fill .3s,opacity .3s}
+.shs.lock .lockled{fill:#ff5252}
+.shs.open .lockled{opacity:0}
+.shs .pircone{opacity:0;transition:opacity .4s}
+.shs.pir .pircone{opacity:.1}
+.shs.pir.det .pircone{opacity:.5}
+.shs .pirled{fill:#3b475e;transition:fill .3s}
+.shs.pir .pirled{fill:#3ddc84}
+.shs.pir.armed .pirled{fill:#ff5252}
+.shs.det .pirled{animation:shblink .22s 5}
+@keyframes shblink{50%{opacity:.15}}
+.shs .alarm{opacity:0}
+.shs.alert .alarm{animation:shalarm .7s 3}
+@keyframes shalarm{50%{opacity:.32}}
+.shs .rings circle{opacity:0;transform-box:fill-box;transform-origin:center}
+.shs.music .rings circle{animation:shring 1.6s ease-out infinite}
+.shs.music .rings circle:nth-child(2){animation-delay:.8s}
+@keyframes shring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+.shs .man,.shs .mglow{transition:transform 1.8s linear,opacity .5s}
+.shs .lg{transform-box:fill-box;transform-origin:50% 0}
+.shs.walk .lg1{animation:shleg .46s ease-in-out infinite alternate}
+.shs.walk .lg2{animation:shleg .46s ease-in-out infinite alternate-reverse}
+@keyframes shleg{from{transform:rotate(13deg)}to{transform:rotate(-13deg)}}
+.shs.walk .man .bd,.shs.walk .mglow .bd{animation:shbob .23s ease-in-out infinite alternate}
+@keyframes shbob{to{transform:translateY(-3px)}}
+.shs .hnd{transition:transform .12s}
+.shs.tap .hnd{transform:translateY(-5px)}
+.shs .pscr{fill:#3b7bff;transition:fill .15s}
+.shs.tap .pscr{fill:#ffd36b}
+.shs .pglow{opacity:.28;transition:opacity .3s}
+.shs.lt:not(.dim) .pglow,.shs.day:not(.cu) .pglow{opacity:.12}
+.shs.tap .pglow{opacity:.7}
+.shs .sig{fill:none;stroke:#f6c453;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;animation:shsig .6s ease-out forwards}
+.shs .sig.net{stroke:#7cc4ff;stroke-dasharray:4 6;animation:shnet .8s ease-out forwards}
+@keyframes shsig{0%{stroke-dashoffset:100;opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes shnet{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.shs .rip{fill:none;stroke:#f6c453;stroke-width:2.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:shrip .7s ease-out forwards}
+@keyframes shrip{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.shs .cat{transition:transform 5.5s linear}
+.shs.catw .cat .cb{animation:shbob .18s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.shs .air path,.shs .tvpic,.shs .tvbar,.shs .rings circle,.sht-ic::before,.sht-ic::after{animation:none!important}}
 
 .clients{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .cl-k{flex:none;font-weight:700;color:var(--muted)}
@@ -1044,7 +1171,7 @@ html{-webkit-tap-highlight-color:transparent}
 .ba-l.b{left:12px}.ba-l.a{right:12px}
 .ba-r{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .pj-ba{position:absolute;bottom:10px;inset-inline-start:10px;z-index:2;padding:4px 10px;border-radius:999px;background:#f6c453;color:#1b1405;font-size:.75rem;font-weight:700}
-@media (prefers-reduced-motion:reduce){.cl-m.run .cl-t,.offer,.pb-ic,.room.ac .r-ac em,.room .r-tv i{animation:none}}
+@media (prefers-reduced-motion:reduce){.cl-m.run .cl-t,.offer,.pb-ic{animation:none}}
 
 /* polish: a light sweep across the main gold buttons, a soft gold edge on cards in the dark looks */
 .btn.primary,.btn.amber,.cart-btn{position:relative;overflow:hidden;isolation:isolate}
@@ -2508,7 +2635,7 @@ function camsRun() {
     : '<div class="empty">' + ic('cctv') + '<h3>' + A2('زوّد كاميرا واحدة على الأقل', 'Add at least one camera') + '</h3></div>') + '</div></div>';
 }
 document.addEventListener('click', function (e) {
-  var el = e.target.closest && e.target.closest('[data-stp],[data-ctype],[data-cplace],[data-cq],[data-cdays],[data-calcadd],[data-camsadd],[data-st],[data-scene],[data-offx]'); if (!el) return;
+  var el = e.target.closest && e.target.closest('[data-stp],[data-ctype],[data-cplace],[data-cq],[data-cdays],[data-calcadd],[data-camsadd],[data-offx]'); if (!el) return;
   if (el.hasAttribute('data-stp')) { var k = el.getAttribute('data-stp'), d = +el.getAttribute('data-d'), g = el.parentNode.getAttribute('data-grp'); if (g === 'calc') { CALC[k] = Math.max(CALC_LIM[k][0], Math.min(CALC_LIM[k][1], CALC[k] + d)); calcRun(); } else { CAMS[k] = Math.max(0, Math.min(32, CAMS[k] + d)); camsRun(); } return; }
   if (el.hasAttribute('data-ctype')) { CALC.type = el.getAttribute('data-ctype'); calcRun(); return; }
   if (el.hasAttribute('data-cplace')) { var pl = CAM_PLACES.filter(function (x) { return x[0] === el.getAttribute('data-cplace'); })[0]; CAMS.place = pl[0]; CAMS.out = pl[4]; CAMS.inn = pl[5]; camsRun(); return; }
@@ -2516,8 +2643,6 @@ document.addEventListener('click', function (e) {
   if (el.hasAttribute('data-cdays')) { CAMS.days = +el.getAttribute('data-cdays'); camsRun(); return; }
   if (el.hasAttribute('data-calcadd')) { addLines(calcCompute(CALC).ls); return; }
   if (el.hasAttribute('data-camsadd')) { var r = camsCompute(CAMS), sv = svcById('cctv'); addLines(r.ls, function () { if (CAMS.inst && sv) { if (sv.price) CART[sv.id] = (CART[sv.id] || 0) + r.n; else CINST[sv.id] = true; } }); return; }
-  if (el.hasAttribute('data-st')) { var room = el.closest('.room-w').querySelector('.room'), c = el.getAttribute('data-st'); room.classList.toggle(c); el.classList.toggle('on', room.classList.contains(c)); tourNote(room); return; }
-  if (el.hasAttribute('data-scene')) { var w = el.closest('.room-w'), rm = w.querySelector('.room'), sc = SCENES[el.getAttribute('data-scene')]; ['lt', 'cu', 'ac', 'tv', 'dim'].forEach(function (x) { rm.classList.toggle(x, sc.indexOf(x) >= 0); }); w.querySelectorAll('[data-st]').forEach(function (b) { b.classList.toggle('on', rm.classList.contains(b.getAttribute('data-st'))); }); tourNote(rm, el.textContent); return; }
   if (el.hasAttribute('data-offx')) { try { localStorage.setItem('solvita-offx', SET.offer || ''); } catch (x) {} var ob = $('offerBar'); if (ob) ob.remove(); return; }
 });
 document.addEventListener('input', function (e) {
@@ -2542,17 +2667,261 @@ var CNT_IO = 'IntersectionObserver' in window ? new IntersectionObserver(functio
 function countUp(el) { var n = +el.getAttribute('data-count') || 0, t0 = performance.now(), d = 1300; (function f(tm) { var k = Math.min(1, (tm - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(n * e)); if (k < 1) requestAnimationFrame(f); })(t0); }
 function watchCounts() { if (!CNT_IO) return; document.querySelectorAll('.stats [data-count]:not([data-cw])').forEach(function (el) { el.setAttribute('data-cw', '1'); el.textContent = '0'; CNT_IO.observe(el); }); }
 
-/* ---------- 4) smart-home tour ---------- */
-var SCENES = { morning: ['lt'], night: ['lt', 'dim', 'cu', 'tv'], away: ['cu'], cool: ['ac', 'lt'] };
-function tourNote(room, txt) { var n = room.parentNode.querySelector('.room-n'); if (!n) return; var on = []; if (room.classList.contains('lt')) on.push(A2('النور', 'lights')); if (room.classList.contains('cu')) on.push(A2('الستارة مقفولة', 'curtain closed')); if (room.classList.contains('ac')) on.push(A2('التكييف 22°', 'AC 22°')); if (room.classList.contains('tv')) on.push(A2('الشاشة', 'TV')); n.textContent = (txt ? txt.trim() + ' · ' : '') + (on.length ? on.join(' · ') : A2('كل حاجة مقفولة', 'everything off')); }
+/* ---------- 4) smart-home demo: a small launcher that opens a live scene ---------- */
+var SH = null;
+var SH_PT = { light: [500, 141], cu: [270, 58], ac: [790, 64], tv: [790, 216], spk: [871, 350], lock: [112, 292], pir: [200, 12] };
 function smartTour() {
-  var b = function (k, icn, ar, en) { return '<button type="button" data-st="' + k + '">' + ic(icn) + A2(ar, en) + '</button>'; };
-  return '<section class="sec tight" id="smart-tour"><div class="wrap"><div class="sh"><div><h2>' + A2('جرّب البيت الذكي بنفسك', 'Try the smart home yourself') + '</h2><p>' + A2('دوس على الأزرار وشوف إزاي بتتحكم في البيت كله من الموبايل.', 'Tap the buttons to see how you control the whole home from your phone.') + '</p></div></div>' +
-    '<div class="room-w"><div class="room"><div class="r-wall"></div><div class="r-win"><i class="sky"></i><i class="cl l"></i><i class="cl r"></i></div><div class="r-lamp"><i></i></div><div class="r-glow"></div><div class="r-ac"><i></i><em></em><em></em><em></em></div><div class="r-tv"><i></i></div><div class="r-sofa"></div><div class="r-floor"></div></div>' +
-    '<div class="room-c"><div class="phone"><div class="ph-h">' + ic('house') + A2('بيتي', 'My home') + '</div><div class="ph-g">' + b('lt', 'lightbulb', 'النور', 'Lights') + b('cu', 'blinds', 'الستارة', 'Curtain') + b('ac', 'thermometer', 'التكييف', 'AC') + b('tv', 'video', 'الشاشة', 'TV') + '</div><div class="ph-s">' + A2('سيناريوهات', 'Scenes') + '</div><div class="ph-sc">' +
-    '<button type="button" data-scene="morning">' + ic('sun') + A2('صباح الخير', 'Morning') + '</button><button type="button" data-scene="night">' + ic('moon') + A2('سهرة', 'Movie night') + '</button><button type="button" data-scene="cool">' + ic('thermometer') + A2('راجع البيت', 'Coming home') + '</button><button type="button" data-scene="away">' + ic('lock') + A2('خارج', 'Away') + '</button></div><div class="room-n">' + A2('كل حاجة مقفولة', 'everything off') + '</div></div>' +
-    '<a class="btn amber" href="' + waLink(A2('السلام عليكم، عايز أعرف تفاصيل وأسعار المنزل الذكي.', 'Hello, I would like details and prices for a smart home.')) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز بيتي يبقى كده', 'I want this at home') + '</a></div></div></div></section>';
+  return '<section class="sec tight" id="smart-tour"><div class="wrap"><button type="button" class="sht-l" data-shopen><span class="sht-ic">' + ic('house-plug') + '</span><span class="sht-tx"><b>' + A2('جرّب البيت الذكي بنفسك', 'Try the smart home yourself') + '</b><small>' + A2('شقة سمارت بتشتغل قدامك: نور وستاير وتكييف وحساس حركة من الموبايل', 'A live smart flat: lights, curtains, AC and a motion sensor, all from the phone') + '</small></span><span class="sht-go">' + ic('play') + '<span>' + A2('شغّل التجربة', 'Start') + '</span></span></button></div></section>';
 }
+function shSvg() {
+  var man = '<g transform="scale(.92)"><ellipse cx="0" cy="1" rx="38" ry="7" fill="#000" opacity=".3"/>' +
+    '<g class="lg lg1"><rect x="-19" y="-104" width="16" height="98" rx="7" fill="#263752"/><rect x="-24" y="-12" width="22" height="12" rx="5" fill="#10151e"/></g>' +
+    '<g class="lg lg2"><rect x="3" y="-104" width="16" height="98" rx="7" fill="#263752"/><rect x="2" y="-12" width="22" height="12" rx="5" fill="#10151e"/></g>' +
+    '<g class="bd"><rect x="-6" y="-202" width="12" height="16" fill="#c48a66"/><path d="M-36 -112V-168Q-36 -190 -14 -192H14Q36 -190 36 -168V-112Q36 -100 24 -100H-24Q-36 -100 -36 -112Z" fill="#f0b43c"/><path d="M-10 -192L0 -180L10 -192" stroke="#d99a26" stroke-width="3" fill="none"/>' +
+    '<path d="M-30 -180L-40 -136L-10 -150" stroke="#e4a634" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-10" cy="-150" r="7" fill="#d9a07a"/><rect x="-12" y="-178" width="24" height="36" rx="4" fill="#121a26"/>' +
+    '<g class="hnd"><path d="M30 -180L40 -136L10 -150" stroke="#e4a634" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="-150" r="7" fill="#d9a07a"/></g>' +
+    '<circle cx="-22" cy="-218" r="4" fill="#cf946f"/><circle cx="22" cy="-218" r="4" fill="#cf946f"/><circle cx="0" cy="-220" r="22" fill="#d9a07a"/><path d="M-23 -222Q-24 -246 0 -246Q25 -246 23 -220Q16 -234 -2 -232Q-16 -231 -23 -222Z" fill="#2a201b"/>' +
+    '<circle cx="-8" cy="-213" r="2.3" fill="#2a201b"/><circle cx="8" cy="-213" r="2.3" fill="#2a201b"/><path d="M-5 -205Q0 -201 5 -205" stroke="#8a4b3a" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>';
+  var lights = [[187, 270], [194, 282], [207, 252], [213, 266], [226, 284], [241, 244], [250, 258], [244, 274], [263, 292], [277, 270], [285, 284], [316, 278], [324, 292], [338, 292], [346, 300]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="3" height="4" fill="#ffd36b"/>'; }).join('');
+  var stars = [[200, 100], [232, 130], [288, 96], [352, 150], [262, 162], [205, 172], [300, 140]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.3" fill="#fff" opacity=".85"/>'; }).join('');
+  var air = [752, 790, 828].map(function (x) { return '<path d="M' + x + ' 98q7 9 0 18q-7 9 0 18" stroke="#a9e2ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'; }).join('');
+  var ln = function (id, a, b, x1, y1, x2, y2) { return '<linearGradient id="' + id + '"' + (x1 != null ? ' gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' : ' x1="0" y1="0" x2="0" y2="1"') + '><stop offset="0" stop-color="' + a[0] + '" stop-opacity="' + (a[1] == null ? 1 : a[1]) + '"/><stop offset="1" stop-color="' + b[0] + '" stop-opacity="' + (b[1] == null ? 1 : b[1]) + '"/></linearGradient>'; };
+  return '<svg class="shs" viewBox="0 0 960 560" role="img" aria-label="' + esc(A2('صالة بيت ذكي فيها شخص ماسك موبايل', 'A smart living room with a person holding a phone')) + '"><defs>' +
+    ln('szW', ['#26354f'], ['#31415f']) + ln('szF', ['#6a4a30'], ['#47301f']) + ln('szSN', ['#081430'], ['#1c3263']) + ln('szSD', ['#63bdfd'], ['#d6efff']) + ln('szHa', ['#ffd68e'], ['#c48c45']) +
+    ln('szCn', ['#ffe6b0', .6], ['#ffe6b0', 0]) + ln('szCo', ['#a879ff', .5], ['#a879ff', 0]) + ln('szBe', ['#fff2c2', .55], ['#fff2c2', 0], 270, 82, 430, 560) + ln('szSp', ['#ffcf7a', .5], ['#ffcf7a', 0], 82, 422, 82, 540) + ln('szPc', ['#ffb74a', .9], ['#ffb74a', 0], 200, 16, 200, 474) +
+    '<linearGradient id="szTv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b69"/><stop offset=".6" stop-color="#c2457a"/><stop offset="1" stop-color="#ff9a4a"/></linearGradient>' +
+    '<radialGradient id="szLa" gradientUnits="userSpaceOnUse" cx="500" cy="160" r="470"><stop offset="0" stop-color="#ffd48a" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd48a" stop-opacity=".14"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="szBg"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="szTg" gradientUnits="userSpaceOnUse" cx="790" cy="220" r="220"><stop offset="0" stop-color="#8a5cff" stop-opacity=".38"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></radialGradient>' +
+    '<pattern id="szPl" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#c8a674"/><rect width="5" height="10" fill="#a7865a"/><rect x="5" width="2" height="10" fill="#dcc193"/></pattern>' +
+    '<clipPath id="szWinC"><rect x="182" y="82" width="176" height="226"/></clipPath><clipPath id="szTvC"><rect x="688" y="158" width="204" height="118" rx="3"/></clipPath>' +
+    '<filter id="szBl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
+    // room
+    '<rect width="960" height="430" fill="url(#szW)"/><rect width="960" height="6" fill="#141e31"/><rect y="420" width="960" height="140" fill="url(#szF)"/>' +
+    '<path d="M0 452H960M0 492H960M0 534H960M120 420V452M380 420V452M700 420V452M240 452V492M560 452V492M860 452V492M90 492V534M450 492V534M780 492V534M300 534V560M640 534V560" stroke="#2f2014" stroke-width="2" opacity=".45"/><rect y="414" width="960" height="8" fill="#1a2439"/>' +
+    // window, sky and curtains
+    '<rect x="170" y="70" width="200" height="250" rx="6" fill="#18223a"/><g clip-path="url(#szWinC)"><rect x="182" y="82" width="176" height="226" fill="url(#szSN)"/><g class="sky-d"><rect x="182" y="82" width="176" height="226" fill="url(#szSD)"/><circle cx="210" cy="116" r="26" fill="#fff6c8" opacity=".45"/><circle cx="210" cy="116" r="15" fill="#fff3b0"/><ellipse cx="300" cy="120" rx="26" ry="9" fill="#fff" opacity=".9"/><ellipse cx="318" cy="112" rx="16" ry="9" fill="#fff" opacity=".9"/><ellipse cx="250" cy="152" rx="18" ry="6" fill="#fff" opacity=".7"/></g>' +
+    '<path d="M182 308V262h20v-18h18v30h16v-40h22v48h14v-22h20v36h18v-28h22v14h30v26z" fill="#142037"/></g><path d="M270 82V308M182 196H358" stroke="#18223a" stroke-width="6"/><rect x="160" y="316" width="220" height="10" rx="3" fill="#1e293f"/>' +
+    '<rect x="148" y="54" width="244" height="6" rx="3" fill="#8a94a8"/><circle cx="148" cy="57" r="6" fill="#8a94a8"/><circle cx="392" cy="57" r="6" fill="#8a94a8"/><rect class="cu-l" x="156" y="60" width="114" height="272" fill="url(#szPl)"/><rect class="cu-r" x="270" y="60" width="114" height="272" fill="url(#szPl)"/>' +
+    // door with a smart lock
+    '<rect x="28" y="168" width="108" height="256" rx="3" fill="#16202f"/><rect x="36" y="176" width="92" height="246" fill="url(#szHa)"/><g class="door"><rect x="36" y="176" width="92" height="246" fill="#5b4030"/><rect x="46" y="188" width="72" height="96" rx="3" fill="none" stroke="#47301f" stroke-width="3"/><rect x="46" y="296" width="72" height="112" rx="3" fill="none" stroke="#47301f" stroke-width="3"/><rect x="104" y="282" width="16" height="32" rx="4" fill="#1b2230"/><rect x="100" y="320" width="22" height="5" rx="2.5" fill="#c9cfd8"/></g>' +
+    // motion sensor, AC, TV, pendant
+    '<rect x="194" y="3" width="12" height="4" fill="#c9d0db"/><path d="M188 6h24v3a12 12 0 0 1 -24 0z" fill="#e6ebf2"/>' +
+    '<rect x="700" y="38" width="180" height="52" rx="12" fill="#eef2f7"/><rect x="714" y="82" width="152" height="5" rx="2.5" fill="#5d6779"/><rect class="acflap" x="714" y="82" width="152" height="5" rx="2.5" fill="#dfe5ee"/><circle cx="716" cy="52" r="2" fill="#9aa5b6"/>' +
+    '<rect x="680" y="150" width="220" height="134" rx="6" fill="#0a0e16" stroke="#2b3447" stroke-width="2"/><rect x="688" y="158" width="204" height="118" rx="3" fill="#04060b"/><path d="M688 158H752L700 276H688Z" fill="#fff" opacity=".05"/>' +
+    '<path d="M500 6V108" stroke="#8a93a6" stroke-width="2"/><path d="M466 140Q468 108 500 106Q532 108 534 140Z" fill="#3b4762"/><ellipse cx="500" cy="140" rx="34" ry="4" fill="#2a3349"/>' +
+    // rug, TV unit, speaker, plant, sofa
+    '<ellipse cx="510" cy="472" rx="230" ry="30" fill="#22314f" opacity=".85"/><ellipse cx="510" cy="472" rx="200" ry="23" fill="none" stroke="#3a4d74" stroke-width="2" opacity=".6"/>' +
+    '<rect x="680" y="410" width="8" height="10" fill="#141b28"/><rect x="892" y="410" width="8" height="10" fill="#141b28"/><rect x="670" y="370" width="240" height="42" rx="6" fill="#1f2839"/><path d="M750 376V406M830 376V406" stroke="#151c29" stroke-width="2"/>' +
+    '<rect x="856" y="332" width="30" height="40" rx="10" fill="#2d384e"/><ellipse cx="871" cy="334" rx="15" ry="4" fill="#3a4762"/>' +
+    '<path d="M931 392C912 372 906 346 916 330C926 346 932 368 931 392Z" fill="#2f7a4f"/><path d="M931 392C928 360 934 332 944 318C948 344 942 372 931 392Z" fill="#3c9460"/><path d="M931 392C940 366 952 350 962 344C958 366 946 384 931 392Z" fill="#2f7a4f"/><path d="M914 392h34l-5 30h-24z" fill="#b8653a"/>' +
+    '<rect x="392" y="410" width="8" height="12" fill="#1a2232"/><rect x="620" y="410" width="8" height="12" fill="#1a2232"/><rect x="396" y="316" width="228" height="66" rx="18" fill="#3e5a8c"/><rect x="408" y="324" width="100" height="48" rx="14" fill="#47659a"/><rect x="512" y="324" width="100" height="48" rx="14" fill="#47659a"/><rect x="384" y="366" width="252" height="46" rx="14" fill="#4b6ba1"/><rect x="372" y="338" width="36" height="78" rx="15" fill="#36507f"/><rect x="612" y="338" width="36" height="78" rx="15" fill="#36507f"/><rect x="424" y="342" width="40" height="30" rx="10" fill="#e3a83a" transform="rotate(-8 444 357)"/>' +
+    // the person and the cat
+    '<g class="man" style="transform:translate(80px,482px);opacity:0">' + man + '</g>' +
+    '<g class="cat" style="transform:translate(1010px,476px)"><g class="cb"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#000" opacity=".25"/><rect x="-14" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="-5" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="6" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><rect x="13" y="-10" width="5" height="11" rx="2" fill="#c47a2f"/><path d="M-20 -6Q-22 -24 -2 -25Q18 -25 20 -12Q21 -4 16 -2H-16Q-20 -2 -20 -6Z" fill="#e0913f"/><path d="M18 -14Q34 -18 32 -36" stroke="#e0913f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-26" r="10" fill="#e0913f"/><path d="M-29 -31L-27 -42L-21 -34ZM-19 -35L-14 -43L-12 -32Z" fill="#e0913f"/><path d="M-4 -24V-14M4 -24V-14M12 -21V-13" stroke="#c06e25" stroke-width="2.5" stroke-linecap="round"/><circle cx="-24" cy="-27" r="1.6" fill="#1b2a12"/></g></g>' +
+    // darkness, then everything that gives off light
+    '<rect class="dk" width="960" height="560" fill="#020611" style="opacity:.66"/>' +
+    '<polygon class="beam" points="182,82 358,82 600,560 300,560" fill="url(#szBe)"/>' +
+    '<g class="city" clip-path="url(#szWinC)"><circle cx="326" cy="112" r="24" fill="#f6f1d6" opacity=".12"/><circle cx="326" cy="112" r="12" fill="#f6f1d6"/>' + stars + lights + '</g>' +
+    '<g class="cove"><rect y="6" width="960" height="120" fill="url(#szCo)"/><rect y="6" width="960" height="3" fill="#c7a6ff"/></g>' +
+    '<rect class="lglow" width="960" height="560" fill="url(#szLa)"/><polygon class="lcone" points="470,140 530,140 660,430 340,430" fill="url(#szCn)"/><circle class="bulbg" cx="500" cy="142" r="26" fill="url(#szBg)"/><circle class="bulb" cx="500" cy="141" r="7"/>' +
+    '<rect class="tvglow" x="560" y="30" width="400" height="400" fill="url(#szTg)"/>' +
+    '<g class="tvs" clip-path="url(#szTvC)"><rect x="688" y="158" width="204" height="118" fill="url(#szTv)"/><circle cx="776" cy="232" r="20" fill="#ffd36b" opacity=".95"/><g class="tvpic"><path d="M688 276L732 226L772 258L814 216L862 258L904 232L950 262V276Z" fill="#3a1a5c" opacity=".9"/><path d="M688 276L722 252L762 270L804 246L854 272L900 254L950 268V276Z" fill="#1d0d33"/></g><rect x="696" y="266" width="188" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect class="tvbar" x="696" y="266" width="188" height="3" rx="1.5" fill="#f6c453"/></g>' +
+    '<text class="acled" x="866" y="61" text-anchor="end" font-size="12" font-weight="700" fill="#6fd0ff" font-family="system-ui,sans-serif">22°</text><g class="air">' + air + '</g>' +
+    '<g class="rings"><circle cx="871" cy="350" r="14" fill="none" stroke="#c7a6ff" stroke-width="2"/><circle cx="871" cy="350" r="14" fill="none" stroke="#c7a6ff" stroke-width="2"/></g>' +
+    '<polygon class="spill" points="36,422 128,422 230,540 -20,540" fill="url(#szSp)"/><polygon class="pircone" points="200,16 20,474 360,474" fill="url(#szPc)"/><circle class="pirled" cx="200" cy="12" r="2.6"/><circle class="lockled" cx="112" cy="290" r="2.6"/>' +
+    '<g class="mglow" style="transform:translate(80px,482px);opacity:0"><g transform="scale(.92)"><g class="bd"><ellipse class="pglow" cx="0" cy="-186" rx="20" ry="24" fill="#8fb2ff" filter="url(#szBl)"/><rect class="pscr" x="-10" y="-176" width="20" height="24" rx="3"/></g></g></g>' +
+    '<rect class="alarm" width="960" height="560" fill="#ff2a2a"/><g class="sigs"></g></svg>';
+}
+function shOpen() {
+  shStop();
+  var tile = function (k, icn, ar, en) { return '<button type="button" class="shp-t" data-sh="' + k + '" aria-pressed="false"><span class="ti">' + ic(icn) + '</span><b>' + A2(ar, en) + '</b><small></small></button>'; };
+  var sc = function (k, icn, ar, en) { return '<button type="button" class="shp-c" data-shs="' + k + '">' + ic(icn) + A2(ar, en) + '</button>'; };
+  var d = new Date(), tm = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+  $('layer').innerHTML = '<div class="layer" id="shPanel"><div class="scrim" data-x></div><div class="shx" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(A2('تجربة البيت الذكي', 'Smart home demo')) + '">' +
+    '<div class="shx-h"><h2>' + ic('house-plug') + A2('جرّب البيت الذكي بنفسك', 'Try the smart home yourself') + '</h2><span class="sp"></span><button type="button" class="shx-b" data-shreplay aria-label="' + esc(A2('أعد التجربة', 'Replay')) + '" title="' + esc(A2('أعد التجربة', 'Replay')) + '">' + ic('rotate-ccw') + '</button><button type="button" class="shx-b" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
+    '<div class="shx-in"><div class="shx-st">' + shSvg() + '<div class="sh-cap" id="shCap" aria-live="polite">' + ic('sparkles') + '<span></span></div></div>' +
+    '<div class="shp"><div class="shp-scr"><div class="shp-bar"><span>' + tm + '</span><span class="shp-notch"></span><span>' + ic('network') + '</span></div>' +
+    '<div class="shp-toast" id="shToast" role="status"><span class="ti"></span><div class="tx"><b></b><span></span></div></div>' +
+    '<div class="shp-hd"><div><small>' + A2('أهلاً بيك', 'Welcome home') + '</small><b>' + A2('بيتي · الصالة', 'My home · Living room') + '</b></div><span class="shp-wx" title="' + esc(A2('حرارة الأوضة', 'Room temperature')) + '">' + ic('thermometer') + '<span id="shTemp">27°</span></span></div>' +
+    '<div class="shp-g">' + tile('light', 'lightbulb', 'النور', 'Lights') + tile('cu', 'blinds', 'الستارة', 'Curtains') + tile('ac', 'thermometer', 'التكييف', 'AC') + tile('tv', 'video', 'الشاشة', 'TV') + tile('lock', 'lock', 'باب الشقة', 'Front door') + tile('pir', 'radar', 'حساس الحركة', 'Motion sensor') + '</div>' +
+    '<div class="shp-s">' + A2('سيناريوهات بلمسة واحدة', 'One-tap scenes') + '</div><div class="shp-sc">' + sc('morning', 'sun', 'صباح الخير', 'Good morning') + sc('movie', 'clapperboard', 'سهرة وفيلم', 'Movie night') + sc('home', 'house', 'راجع البيت', 'Coming home') + sc('away', 'log-out', 'خارج', 'Leaving') + '</div>' +
+    '<p class="shp-hint">' + A2('الموبايل ده هو اللي في إيده، دوس وشوف', 'This is the phone in his hand. Tap and watch') + '</p></div></div>' +
+    '<div class="shx-f"><div class="shx-lg">' + [['lightbulb', 'مفاتيح ذكية', 'Smart switches'], ['blinds', 'موتور ستارة', 'Curtain motor'], ['thermometer', 'تحكم تكييف', 'AC control'], ['video', 'تحكم شاشة', 'TV control'], ['lock', 'قفل ذكي', 'Smart lock'], ['radar', 'حساس حركة', 'Motion sensor'], ['speaker', 'سماعة', 'Speaker']].map(function (x) { return '<span>' + ic(x[0]) + A2(x[1], x[2]) + '</span>'; }).join('') + '</div><p>' + A2('ده مثال من اللي بنركّبه: مفاتيح ذكية، موتور ستارة، تحكم في التكييف والشاشة، قفل ذكي، وحساسات حركة، وكله من تطبيق واحد على موبايلك.', 'An example of what we install: smart switches, curtain motors, AC and TV control, a smart lock and motion sensors, all in one app on your phone.') + '</p><a class="btn amber" href="' + waLink(A2('السلام عليكم، جربت البيت الذكي على الموقع وعايز أعرف التفاصيل والأسعار.', 'Hello, I tried the smart home demo and would like details and prices.')) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز بيتي يبقى كده', 'I want this at home') + '</a></div></div></div></div>';
+  document.body.style.overflow = 'hidden';
+  SH = { light: 0, cu: false, ac: false, tv: false, cove: false, day: false, lock: true, open: false, pir: true, home: false, x: 80, temp: 27, scene: '', busy: true, tm: [] };
+  SH.iv = setInterval(function () { if (!SH || !$('shPanel')) return; var tg = SH.ac ? 22 : 27; if (SH.temp !== tg) { SH.temp += SH.temp > tg ? -1 : 1; var e = $('shTemp'); if (e) e.textContent = SH.temp + '°'; } }, 900);
+  shRender();
+  var bx = document.querySelector('#shPanel .shx'); if (bx) try { bx.focus({ preventScroll: true }); } catch (x) {}
+  shLater(700, function () { shComeHome(true); });
+}
+function shStop() { if (!SH) return; SH.tm.forEach(clearTimeout); clearInterval(SH.iv); SH = null; }
+function shEl(s) { var p = $('shPanel'); return p ? p.querySelector(s) : null; }
+function shLater(ms, fn) { var me = SH; var id = setTimeout(function () { if (SH && SH === me && $('shPanel')) fn(); }, ms); if (SH) SH.tm.push(id); return id; }
+function shRender() {
+  var r = shEl('.shs'); if (!r || !SH) return;
+  var c = { lt: SH.light > 0, dim: SH.light === 2, cu: SH.cu, ac: SH.ac, tv: SH.tv, music: SH.tv && SH.cove, cove: SH.cove, day: SH.day, lock: SH.lock, open: SH.open, pir: SH.pir, armed: SH.pir && !SH.home };
+  Object.keys(c).forEach(function (k) { r.classList.toggle(k, !!c[k]); });
+  var dk = SH.day ? (SH.cu ? .5 : .05) : .66;
+  if (SH.light === 1) dk = Math.min(dk, .04); else if (SH.light === 2) dk = Math.min(dk, .34);
+  if (SH.tv) dk = Math.min(dk, .5);
+  if (SH.cove) dk = Math.min(dk, .3);
+  r.querySelector('.dk').style.opacity = dk;
+  var on = { light: SH.light > 0, cu: SH.cu, ac: SH.ac, tv: SH.tv, lock: SH.lock, pir: SH.pir };
+  var st = { light: SH.light === 2 ? A2('خافت', 'Dimmed') : SH.light ? A2('شغال', 'On') : A2('مطفي', 'Off'), cu: SH.cu ? A2('مقفولة', 'Closed') : A2('مفتوحة', 'Open'), ac: SH.ac ? '22° · ' + A2('شغال', 'On') : A2('مقفول', 'Off'), tv: SH.tv ? A2('شغالة', 'On') : A2('مقفولة', 'Off'), lock: SH.lock ? A2('مقفول', 'Locked') : A2('مفتوح', 'Unlocked'), pir: SH.pir ? (SH.home ? A2('تلقائي', 'Auto') : A2('حماية', 'Armed')) : A2('موقّف', 'Off') };
+  var p = $('shPanel');
+  p.querySelectorAll('[data-sh]').forEach(function (b) { var k = b.getAttribute('data-sh'); b.classList.toggle('on', !!on[k]); b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); b.querySelector('small').textContent = st[k]; });
+  p.querySelectorAll('[data-shs]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-shs') === SH.scene); });
+  p.querySelector('.shx').classList.toggle('busy', !!SH.busy);
+}
+function shCap(txt) { var c = $('shCap'); if (!c || !SH) return; c.querySelector('span').textContent = txt; c.classList.add('on'); clearTimeout(SH.ct); SH.ct = setTimeout(function () { c.classList.remove('on'); }, 4600); SH.tm.push(SH.ct); }
+function shToast(icn, title, txt, alarm) {
+  var el = $('shToast'); if (!el || !SH) return;
+  el.querySelector('.ti').innerHTML = ic(icn); el.querySelector('.tx b').textContent = title; el.querySelector('.tx span').textContent = txt;
+  el.classList.toggle('al', !!alarm); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(SH.tt); SH.tt = setTimeout(function () { el.classList.remove('on'); }, 3400); SH.tm.push(SH.tt);
+}
+function shSig(from, to, net) {
+  var g = shEl('.sigs'); if (!g) return;
+  var ns = 'http://www.w3.org/2000/svg', mx = (from[0] + to[0]) / 2, my = Math.max(20, Math.min(from[1], to[1]) - 70);
+  var p = document.createElementNS(ns, 'path'); p.setAttribute('d', 'M' + from[0] + ' ' + from[1] + ' Q' + mx + ' ' + my + ' ' + to[0] + ' ' + to[1]); p.setAttribute('pathLength', '100'); p.setAttribute('class', 'sig' + (net ? ' net' : '')); g.appendChild(p);
+  var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', to[0]); c.setAttribute('cy', to[1]); c.setAttribute('r', '14'); c.setAttribute('class', 'rip'); c.style.animationDelay = net ? '.5s' : '.4s'; g.appendChild(c);
+  setTimeout(function () { p.remove(); c.remove(); }, 1500);
+}
+function shRM() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+function shMan(x, ms, vis) {
+  SH.x = x;
+  ['.man', '.mglow'].forEach(function (s) { var g = shEl(s); if (!g) return; g.style.transitionDuration = (ms / 1000) + 's, .5s'; g.style.transform = 'translate(' + x + 'px,482px)'; if (vis != null) g.style.opacity = vis ? 1 : 0; });
+}
+function shWalk(x, done) {
+  var r = shEl('.shs'), ms = shRM() ? 0 : Math.round(Math.abs(x - SH.x) / 125 * 1000);
+  r.classList.add('walk'); shMan(x, ms);
+  shLater(ms, function () { r.classList.remove('walk'); if (done) done(); });
+}
+// the person taps his phone and the command flies to each device; from outside it goes over the internet
+function shTap(keys, fn) {
+  var r = shEl('.shs');
+  if (SH.home) {
+    r.classList.add('tap'); shLater(280, function () { r.classList.remove('tap'); });
+    keys.forEach(function (k, i) { shLater(140 + i * 90, function () { shSig([SH.x, 482 - 150], SH_PT[k]); }); });
+    shLater(600 + keys.length * 60, fn);
+  } else {
+    keys.forEach(function (k, i) { shLater(i * 90, function () { shSig([950, 14], SH_PT[k], true); }); });
+    shLater(700, fn);
+  }
+}
+function shToggle(k) {
+  if (!SH || SH.busy) return;
+  SH.scene = '';
+  if (!SH.home) shCap(A2('انت برا البيت، والأمر وصل من الموبايل عن طريق الإنترنت', 'You are out, so the command reached home over the internet'));
+  shTap([k], function () {
+    var m = '';
+    if (k === 'light') { SH.light = SH.light ? 0 : 1; SH.cove = false; m = SH.light ? A2('النور اشتغل من الموبايل', 'Lights on from the phone') : A2('النور اتطفى', 'Lights off'); }
+    else if (k === 'cu') { SH.cu = !SH.cu; m = SH.cu ? A2('موتور الستارة قفلها لوحده', 'The curtain motor closed it') : A2('الستارة اتفتحت', 'Curtains open'); }
+    else if (k === 'ac') { SH.ac = !SH.ac; m = SH.ac ? A2('التكييف اشتغل على 22°، بص على حرارة الأوضة في الموبايل', 'AC on at 22°; watch the room temperature on the phone') : A2('التكييف اتقفل', 'AC off'); }
+    else if (k === 'tv') { SH.tv = !SH.tv; m = SH.tv ? A2('الشاشة اشتغلت', 'TV on') : A2('الشاشة اتقفلت', 'TV off'); }
+    else if (k === 'lock') { SH.lock = !SH.lock; m = SH.lock ? A2('الباب اتقفل', 'Door locked') : A2('قفل الباب اتفتح', 'Door unlocked'); }
+    else if (k === 'pir') { SH.pir = !SH.pir; m = SH.pir ? A2('حساس الحركة شغال: أول ما حد يدخل، النور يفتح لوحده', 'Motion sensor on: lights switch on when someone walks in') : A2('حساس الحركة اتوقف', 'Motion sensor off'); }
+    shRender(); if (SH.home) shCap(m);
+  });
+}
+function shScene(s) {
+  if (!SH || SH.busy) return;
+  if (s === 'away') return shAway();
+  if (s === 'home') {
+    if (!SH.home) return shComeHome(false);
+    SH.scene = 'home';
+    return shTap(['light', 'ac'], function () { SH.light = 1; SH.cove = false; SH.ac = true; shRender(); shCap(A2('أهلاً بيك: النور اشتغل والتكييف على 22°', 'Welcome home: lights on and AC at 22°')); });
+  }
+  SH.scene = s;
+  if (!SH.home) shCap(A2('انت برا البيت، والسيناريو اشتغل عن طريق الإنترنت', 'You are out, so the scene ran over the internet'));
+  shTap(s === 'morning' ? ['cu', 'light', 'tv'] : ['light', 'cu', 'tv', 'spk'], function () {
+    if (s === 'morning') { SH.day = true; SH.cu = false; SH.light = 0; SH.cove = false; SH.tv = false; shToast('sun', A2('صباح الخير', 'Good morning'), A2('الستارة اتفتحت والنور اتطفى توفيراً', 'Curtains open, lights off to save power')); if (SH.home) shCap(A2('صباح الخير: الستارة اتفتحت على مهلها ونور الشمس دخل، والنور اتطفى لوحده', 'Good morning: curtains open slowly, the sun comes in and the lights switch off')); }
+    else { SH.day = false; SH.cu = true; SH.light = 2; SH.cove = true; SH.tv = true; if (SH.home) shCap(A2('وضع السهرة: النور هدي، الإضاءة المخفية اشتغلت، الستارة اتقفلت، والشاشة والسماعة اشتغلوا', 'Movie night: lights dim, hidden LEDs on, curtains closed, TV and speaker on')); }
+    shRender();
+  });
+}
+// walking in through the door: the lock opens, the motion sensor sees him and switches the lights on
+function shComeHome(intro) {
+  SH.busy = true; SH.scene = intro ? '' : 'home'; shRender();
+  var wait = 0;
+  if (!intro) {
+    shTap(['ac'], function () { SH.ac = true; shRender(); });
+    shCap(A2('وانت لسه في الطريق: شغّلت التكييف من بدري عشان توصل الأوضة ساقعة', 'Still on the way: the AC starts early so the room is cool when you arrive'));
+    shToast('thermometer', A2('التكييف', 'AC'), A2('اشتغل وانت في الطريق، الأوضة بتبرد', 'Started while you are on the way'));
+    wait = 2600;
+  }
+  shLater(wait, function () {
+    SH.lock = false; SH.open = true; shRender();
+    shCap(A2('القفل الذكي عرف موبايلك وفتح الباب لوحده', 'The smart lock recognised your phone and opened the door'));
+    shMan(80, 0, true);
+    shLater(500, function () {
+      shLater(450, function () { SH.home = true; shDetect(); });
+      shLater(1300, function () { SH.open = false; shRender(); shLater(800, function () { SH.lock = true; shRender(); }); });
+      shWalk(300, function () {
+        SH.busy = false; shRender();
+        shLater(2600, function () { if (intro) shCap(A2('دلوقتي جرّب انت: دوس على أي زرار في الموبايل', 'Your turn: tap any button on the phone')); });
+      });
+    });
+  });
+}
+function shDetect() {
+  var r = shEl('.shs'); shRender();
+  if (!SH.pir) return;
+  r.classList.add('det'); shLater(1200, function () { r.classList.remove('det'); });
+  if (SH.day && !SH.cu) { shCap(A2('الحساس شاف حد داخل، بس الدنيا نهار ومنورة، فساب النور مطفي توفيراً', 'The sensor saw you, but it is daytime and bright, so the lights stay off')); return; }
+  if (!SH.light) {
+    shLater(250, function () { shSig(SH_PT.pir, SH_PT.light); });
+    shLater(700, function () { SH.light = 1; SH.cove = false; shRender(); });
+  }
+  shCap(A2('حساس الحركة شاف حد داخل، ففتح النور لوحده من غير ما تلمس حاجة', 'The motion sensor saw someone come in and switched the lights on by itself'));
+  shToast('radar', A2('حساس الحركة', 'Motion sensor'), A2('حد دخل الصالة، النور اشتغل تلقائي', 'Someone came in; lights on automatically'));
+}
+// leaving: everything switches off, he walks out, the door locks and the sensor guards the flat
+function shAway() {
+  if (!SH.home) { shCap(A2('انت برا أصلاً، والبيت في وضع الحماية', 'You are already out and the flat is guarded')); return; }
+  SH.busy = true; SH.scene = 'away'; shRender();
+  shTap(['tv', 'ac', 'cu'], function () {
+    SH.tv = false; SH.ac = false; SH.cu = true; SH.cove = false; shRender();
+    shCap(A2('وضع الخروج: الشاشة والتكييف اتقفلوا والستارة اتقفلت', 'Leaving: TV and AC off, curtains closed'));
+    shLater(600, function () {
+      shWalk(80, function () {
+        SH.lock = false; SH.open = true; shRender();
+        shLater(450, function () { shMan(80, 0, false); SH.home = false; });
+        shLater(1200, function () {
+          SH.open = false; shRender();
+          shLater(600, function () {
+            SH.lock = true; SH.light = 0; SH.busy = false; shRender();
+            shCap(A2('الحساس مالقاش حد: النور اتطفى، الباب اتقفل، ووضع الحماية اشتغل', 'No one left inside: lights off, door locked and guard mode on'));
+            shToast('shield-check', A2('البيت في أمان', 'Home secured'), A2('كله اتقفل ووضع الحماية شغال', 'Everything is off and guard mode is on'));
+            shLater(3200, shCat);
+          });
+        });
+      });
+    });
+  });
+}
+function shCat() {
+  if (!SH || SH.home || !SH.pir) return;
+  var c = shEl('.cat'), r = shEl('.shs'), rm = shRM(); if (!c) return;
+  c.style.transition = 'none'; c.style.transform = 'translate(1010px,476px)'; void c.getBoundingClientRect();
+  c.style.transition = rm ? 'none' : ''; r.classList.add('catw'); c.style.transform = 'translate(-60px,476px)';
+  shCap(A2('استنى… فيه حاجة بتتحرك في الصالة وانت برا', 'Wait… something is moving in the living room while you are out'));
+  shLater(rm ? 300 : 3600, function () {
+    if (SH.home) return;
+    r.classList.add('det', 'alert');
+    shToast('siren', A2('تنبيه أمني', 'Security alert'), A2('حركة في الصالة وانت برا! اتبعتلك صورة من الكاميرا', 'Motion in the living room while you are out. Camera snapshot sent'), true);
+    shCap(A2('الحساس رصد الحركة وبعتلك إشعار على الموبايل في نفس الثانية… طلعت القطة!', 'The sensor caught it and alerted your phone instantly… it was the cat!'));
+    shLater(2300, function () { r.classList.remove('det', 'alert'); });
+  });
+  shLater(rm ? 400 : 5600, function () { r.classList.remove('catw'); });
+}
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('[data-shopen],[data-shreplay],[data-sh],[data-shs]'); if (!el) return;
+  if (el.hasAttribute('data-shopen') || el.hasAttribute('data-shreplay')) { shOpen(); return; }
+  if (el.hasAttribute('data-sh')) { shToggle(el.getAttribute('data-sh')); return; }
+  shScene(el.getAttribute('data-shs'));
+});
 
 /* ---------- 5) clients strip, service areas, "send a photo of the problem" ---------- */
 function clientsStrip() {
@@ -2923,7 +3292,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'sv6nocam', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'sv7smart', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -3026,7 +3395,7 @@ function openCart(changed) {
   updateOrder();
   document.body.style.overflow = 'hidden';
 }
-function closeLayer() { $('layer').innerHTML = ''; document.body.style.overflow = ''; }
+function closeLayer() { shStop(); $('layer').innerHTML = ''; document.body.style.overflow = ''; }
 function updateOrder() {
   var a = $('o-send'); if (!a) return;
   var lines = [t('orderHead'), ''];

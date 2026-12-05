@@ -62,5 +62,11 @@
       "path": "/api/sync",
       "schedule": "15 3 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/img/cat/:code.jpg",
+      "destination": "/api/osa?img=:code"
+    }
   ]
 }

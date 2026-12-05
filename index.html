@@ -1542,6 +1542,14 @@ function applyPhotos() {
     autos[k] = { id: 'auto-' + x.id.slice(0, 12).toLowerCase().replace(/[^a-z0-9]/g, 'x'), auto: true, cat: x.cat, img: lh3(x.id), name: { ar: l.name_ar, en: l.name_en || l.name_ar }, price: 0, old: 0, unit: { ar: 'قطعة', en: 'piece' }, stock: true, featured: false, specs: String(l.specs || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean), desc: { ar: l.desc_ar || '', en: '' } };
   });
   Object.keys(autos).forEach(function (k) { CAT.products.push(autos[k]); });
+  // never show the same product twice: same section, same name and same price count as one (the one with a photo wins)
+  var seen = {}, keep = [];
+  CAT.products.forEach(function (p) {
+    var k = p.cat + '|' + String(p.name.ar || '').replace(/\s+/g, ' ').trim() + '|' + (p.price || 0), q = seen[k];
+    if (!q) { seen[k] = p; keep.push(p); return; }
+    if (!q.photo && p.photo) { q.img = p.img; q.photo = 1; }
+  });
+  CAT.products = keep;
 }
 /* ask the server to write matched photos and new products into the sheet (it skips if it ran in the last minute) */
 function syncSheet(now) {
@@ -1602,7 +1610,11 @@ function loadSheet() {
     if (n !== 'products') return gv();
     return fetch(sheetExport(PRODUCTS_GID), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) { return /الاسم بالعربي/.test(x.slice(0, 2000)) ? x : gv(); }).catch(gv);
   };
-  Promise.all(['products', 'settings', 'categories', 'services', 'projects', 'texts', 'images'].map(get)).then(function (res) {
+  // if the sheet cannot be read (deleted, made private, Google down), use the backup copy saved with the site
+  var BK = null;
+  var backup = function (n) { BK = BK || fetch('/sheet-backup.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); return BK.then(function (b) { return b[n] || ''; }); };
+  var safe = function (n) { return get(n).then(function (x) { return x && x.trim().length > 20 && !/<(html|!doctype)/i.test(x.slice(0, 300)) ? x : backup(n); }, function () { return backup(n); }); };
+  Promise.all(['products', 'settings', 'categories', 'services', 'projects', 'texts', 'images'].map(safe)).then(function (res) {
     var rows = function (i) { return res[i] ? parseCSV(res[i]) : []; };
     var st = res[1] ? sheetSettings(rows(1)) : {}, v2 = num(st.ver) >= 2, d = { settings: st };
     if (!v2 && !Object.keys(st).length) return;
@@ -2527,7 +2539,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'ee3dbd06', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = '448d35a9', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

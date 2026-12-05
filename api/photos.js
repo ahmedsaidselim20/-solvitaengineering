@@ -49,7 +49,7 @@ async function collect() {
       const subs = items.filter(x => x.folder).slice(0, 60);
       await Promise.all(subs.map(f => {
         const sec = SECTION.exec(f.name), c = codeOf(f.name);
-        const nextCat = depth === 0 && sec ? sec[1].toLowerCase() : cat;
+        const nextCat = depth === 0 && sec ? sec[1].toLowerCase() : depth === 0 && /^\s*📥|ارمي هنا|inbox/i.test(f.name) ? 'inbox' : cat;
         // a product folder: "tray-100" or "tray-100 | تريه 10 سم" (code first, then any Arabic name)
         const piped = (/^([a-z0-9][a-z0-9.-]*)\s*\|/i.exec(f.name.trim()) || [])[1];
         const lead = piped || (/^([a-z0-9]+(?:[-.][a-z0-9]+)+)(?=\s|$)/i.exec(f.name.trim()) || [])[1];

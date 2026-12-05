@@ -1794,6 +1794,28 @@ html[data-fam="dk"] .pc-brand{background:rgba(var(--k-rgb),.14);color:var(--ambe
 html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side .sg[style*="--dc"] .dh{filter:brightness(.72) saturate(1.3)}
 
 /* a section page split into one row per product type */
+.ptiles{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 4px 16px;margin:0 -4px 4px;scroll-snap-type:x proximity}
+.ptiles::-webkit-scrollbar{display:none}
+.pt{position:relative;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:96px;max-width:132px;padding:14px 12px 11px;border-radius:18px;border:1px solid var(--line-2);background:linear-gradient(160deg,var(--surface),var(--bg-2,var(--surface)));color:var(--ink-2);font:inherit;cursor:pointer;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),border-color .3s,box-shadow .3s,color .3s;animation:ptIn .5s both;animation-delay:calc(var(--i)*45ms)}
+.pt b{font-size:.8rem;font-weight:700;line-height:1.25;text-align:center;white-space:normal}
+.pt small{position:absolute;top:7px;inset-inline-end:7px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(242,193,78,.14);color:var(--amber);font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.pt-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(242,193,78,.1);color:var(--amber);border:1px solid rgba(242,193,78,.22);transition:transform .45s cubic-bezier(.2,.9,.3,1.4),background .3s,box-shadow .3s}
+.pt-ic .ico{width:22px;height:22px}
+.pt::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 66%);transform:translateX(-120%);transition:transform .8s}
+.pt:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.5);color:var(--ink);box-shadow:0 12px 26px -14px rgba(242,193,78,.55)}
+.pt:hover .pt-ic{transform:scale(1.1) rotate(-6deg)}
+.pt:hover::after{transform:translateX(120%)}
+.pt.on{color:var(--ink);border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#ffd978,#d99a1e,#ffe7a3) border-box;border:1.5px solid transparent;box-shadow:0 0 0 4px rgba(242,193,78,.12),0 14px 30px -14px rgba(242,193,78,.7)}
+.pt.on .pt-ic{background:linear-gradient(135deg,#ffd978,#e3a42a);color:#1a1205;border-color:transparent;box-shadow:0 6px 16px -6px rgba(242,193,78,.8)}
+.pt.on small{background:var(--amber);color:#1a1205}
+.pt.pop .pt-ic{animation:ptPop .55s cubic-bezier(.2,.9,.3,1.5)}
+.pt.pop::before{content:"";position:absolute;left:50%;top:36px;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(242,193,78,.7);animation:ptRing .6s ease-out forwards}
+.pt:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@keyframes ptIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes ptPop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:none}}
+@keyframes ptRing{from{transform:scale(.8);opacity:1}to{transform:scale(2.2);opacity:0}}
+@media (max-width:760px){.pt{min-width:84px;padding:12px 9px 9px;border-radius:16px}.pt-ic{width:40px;height:40px;border-radius:13px}.pt b{font-size:.74rem}}
+@media (prefers-reduced-motion:reduce){.pt,.pt-ic,.pt::after{animation:none!important;transition:none!important}}
 .tgrp-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;position:sticky;top:var(--hdr-h,0px);z-index:5}
 .tgrp-nav::-webkit-scrollbar{display:none}
 .tgrp-nav a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.85rem;text-decoration:none;white-space:nowrap}
@@ -2720,6 +2742,7 @@ var PTYPES = [
 ];
 // display order where it differs from the matching order (simple to advanced)
 var PTORD = { 'قواطع 1 فاز': 30.1, 'قواطع 2 فاز': 30.2, 'قواطع 3 فاز': 30.3, 'قواطع MCCB': 30.4, 'قواطع تسريب أرضي': 30.5, 'مفاتيح': 17.1, 'برايز ومخارج': 17.2, 'أجراس': 17.3, 'ديمرات وتحكم': 17.4, 'طوارئ وسهاري': 17.5 };
+var PTIC = { 'KNX': 'network', 'شاشات التحكم': 'tablet-smartphone', 'مفاتيح التاتش الذكية': 'layout-panel-top', 'برايز سمارت': 'plug', 'أقفال': 'lock-keyhole', 'ستائر ومواتير': 'blinds', 'حساسات وجيتواي': 'radar', 'ريموت ومساعد صوتي': 'mic', 'كاميرات داخلية': 'cctv', 'كاميرات خارجية': 'scan-eye', 'كاميرات PTZ وواي فاي': 'radar', 'أجهزة التسجيل': 'hard-drive', 'هاردات': 'hard-drive', 'سويتشات': 'network', 'باور ومحولات وإكسسوارات': 'power', 'ديمرات وتحكم': 'sliders-horizontal', 'أجراس': 'bell-ring', 'طوارئ وسهاري': 'battery-charging', 'مفاتيح': 'power', 'برايز ومخارج': 'plug', 'أطقم': 'group', 'وشوش': 'square-plus', 'شاسيهات': 'grid-2x2', 'سدادات': 'minus', 'الأرضي': 'zap', 'أسلاك': 'cable', 'كابلات': 'cable', 'قواطع 1 فاز': 'zap', 'قواطع 2 فاز': 'zap', 'قواطع 3 فاز': 'zap', 'قواطع MCCB': 'shield-check', 'قواطع تسريب أرضي': 'shield-check', 'مانعات صواعق': 'cloud-lightning', 'UPS': 'battery-charging', 'لوحات وصناديق': 'layout-grid', 'مواسير': 'cylinder', 'خراطيم وفلكسبل': 'cable', 'وصلات وكيعان': 'plus', 'علب': 'package', 'تثبيت': 'drill', 'تريهات': 'rows-3', 'سبوتات': 'lamp-ceiling', 'تراك ولينير': 'rows-3', 'لمبات': 'lightbulb', 'بانل': 'layout-panel-top', 'شرايط LED': 'sparkles', 'كشافات': 'sun', 'نجف': 'lamp-ceiling', 'دلايات': 'lamp-ceiling', 'أباليك': 'lamp-wall-down', 'إنارة حدائق': 'trees', 'سماعات': 'speaker', 'أمبليفايرات وميكروفونات': 'audio-lines', 'إنذار حريق': 'alarm-smoke', 'إنذار سرقة': 'siren', 'أجهزة بصمة ودخول': 'fingerprint', 'إنتركم': 'door-open' };
 function ptype(p) {
   if (p.type) return { ar: p.type, en: p.type };
   var n = (p.name && (p.name.ar + ' ' + p.name.en)) || '';
@@ -2735,7 +2758,7 @@ function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
-  var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.lim = 48; }
+  var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; }
   var brands = []; list.forEach(function (p) { if (p.brand && brands.indexOf(p.brand) < 0) brands.push(p.brand); });
   if (ST.brand) list = list.filter(function (p) { return p.brand === ST.brand; });
   list = sorted(list);
@@ -2743,8 +2766,14 @@ function fillShop(catId, deptId) {
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
   $('shopN').textContent = list.length + ' ' + t('results');
-  var grp = c && !ST.q ? groupedRows(list) : [];
-  if (grp.length > 1) { g.innerHTML = bar + '<div class="tgrp-nav">' + grp.map(function (x, i) { return '<a href="#" data-tg="' + i + '">' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '<small>' + x.items.length + '</small></a>'; }).join('') + '</div>' + grp.map(function (x, i) { return '<section class="tgrp" id="tg' + i + '"><div class="tgrp-h"><h3>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</h3><span>' + x.items.length + ' ' + t('results') + '</span></div><div class="tgrp-row">' + x.items.map(card).join('') + '</div></section>'; }).join(''); return; }
+  // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
+  var grp = c && !ST.q ? groupedRows(list) : [], tiles = '';
+  if (grp.length > 1) {
+    if (ST.ptype && !grp.some(function (x) { return x.t.ar === ST.ptype; })) ST.ptype = '';
+    tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
+    if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
+  } else ST.ptype = '';
+  bar = tiles + bar;
   g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + shown.map(card).join('') + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
@@ -3692,7 +3721,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i583500', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i501116', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -3909,7 +3938,7 @@ function uploadImage(file) {
 
 /* ---------- events ---------- */
 document.addEventListener('click', function (ev) {
-  var el = ev.target.closest('[data-tg],[data-sk],[data-add],[data-cart],[data-x],[data-cq],[data-rm],[data-lang],[data-pq],[data-pick],[data-clearq],[data-themet],[data-pj],[data-edit],[data-new],[data-save],[data-revert],[data-apply],[data-del],[data-lib],[data-libk],#s-send,#o-send,a[href^="#"]');
+  var el = ev.target.closest('[data-ptype],[data-tg],[data-sk],[data-add],[data-cart],[data-x],[data-cq],[data-rm],[data-lang],[data-pq],[data-pick],[data-clearq],[data-themet],[data-pj],[data-edit],[data-new],[data-save],[data-revert],[data-apply],[data-del],[data-lib],[data-libk],#s-send,#o-send,a[href^="#"]');
   if (!el) return;
   if (el.hasAttribute('data-add')) { ev.preventDefault(); addToCart(el.getAttribute('data-add'), el.hasAttribute('data-addq') ? PQ : 1); return; }
   if (el.hasAttribute('data-cart')) { ev.preventDefault(); $('toastBox').innerHTML = ''; openCart(); return; }
@@ -3919,6 +3948,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-pj')) { openProject(+el.getAttribute('data-pj')); return; }
   if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === 'next') { var si = SKINS.map(function (x) { return x[0]; }).indexOf(SKIN); ns = SKINS[(si + 1) % SKINS.length][0]; } if (ns === SKIN) return; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
   if (el.hasAttribute('data-themet')) { THEME = THEME === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('solvita-theme2', THEME); } catch (e) {} applyTheme(); el.setAttribute('aria-label', t(THEME === 'dark' ? 'toLight' : 'toDark')); el.innerHTML = ic(THEME === 'dark' ? 'sun' : 'moon') + '<span class="hide-sm">' + t(THEME === 'dark' ? 'toLight' : 'toDark') + '</span>'; return; }
+  if (el.hasAttribute('data-ptype')) { ST.ptype = el.getAttribute('data-ptype'); ST.lim = 48; var sx = (document.querySelector('.ptiles') || {}).scrollLeft; var h0 = (location.hash || '').slice(1); fillShop(/^cat-/.test(h0) ? h0.slice(4) : '', /^d-/.test(h0) ? h0.slice(2) : ''); var nt = document.querySelector('.ptiles'); if (nt) { nt.scrollLeft = sx; var on = nt.querySelector('.on'); if (on) { on.classList.add('pop'); on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } } return; }
   if (el.hasAttribute('data-tg')) { ev.preventDefault(); var tg = $('tg' + el.getAttribute('data-tg')); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (el.hasAttribute('data-lang')) { var nl = el.getAttribute('data-lang') || (LANG === 'ar' ? 'en' : 'ar'); if (nl === LANG) return; LANG = nl; try { localStorage.setItem('solvita-lang', LANG); } catch (e) {} shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
   if (el.hasAttribute('data-clearq')) { ST.q = ''; $('q').value = ''; route({ keep: true, quiet: true, force: true }); return; }

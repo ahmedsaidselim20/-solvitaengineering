@@ -1481,7 +1481,7 @@ function sheetCats(rows) {
   });
   return out.sort(function (a, b) { return a.ord - b.ord; });
 }
-var SVMAP = { 'الكود': 'id', 'الخدمة بالعربي': 'nar', 'الخدمة بالإنجليزي': 'nen', 'السعر': 'price', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'يظهر': 'show' };
+var SVMAP = { 'الكود': 'id', 'الخدمة بالعربي': 'nar', 'الخدمة بالإنجليزي': 'nen', 'السعر': 'price', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'يظهر': 'show', 'فيديو': 'video', 'الفيديو': 'video', 'لينك فيديو': 'video' };
 function sheetServices(rows) {
   var idx = hIdx(rows, SVMAP); if (idx.nar == null) return null;
   var seen = {};
@@ -1489,7 +1489,9 @@ function sheetServices(rows) {
     var g = function (k) { return cellOf(r, idx, k); };
     var nar = g('nar'), nen = g('nen'); if ((!nar && !nen) || no(g('show'))) return null;
     var id = 'svc-' + (g('id') || 'r' + (n + 2)).replace(/^svc-/, '').replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id]) id += '-' + (n + 2); seen[id] = 1;
-    return { id: id, svc: true, img: libImg(g('img')) || 'lib:svc-maint', name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: 0, unit: { ar: g('uar'), en: g('uen') || g('uar') }, stock: true, desc: { ar: g('dar'), en: g('den') || g('dar') } };
+    var im = String(g('img') || '').trim(), vd = String(g('video') || '').trim().split(/\s+/)[0];
+    if (vidKind(im) && vidKind(im) !== 'drive') { if (!vd) vd = im; im = ''; }
+    return { id: id, svc: true, video: /^https:\/\//.test(vd) ? vd : '', img: libImg(im) || 'lib:svc-maint', name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: 0, unit: { ar: g('uar'), en: g('uen') || g('uar') }, stock: true, desc: { ar: g('dar'), en: g('den') || g('dar') } };
   }).filter(Boolean);
 }
 var PJMAP = { 'فولدر الصور': 'folder', 'لينك فولدر الصور': 'folder', 'فولدر': 'folder', 'نوع المشروع': 'type', 'النوع': 'type', 'السنة': 'year', 'العميل': 'client', 'المشروع بالعربي': 'nar', 'المشروع بالإنجليزي': 'nen', 'المكان': 'place', 'الصورة': 'img', 'صور إضافية': 'more', 'فيديو': 'video', 'الفيديو': 'video', 'لينك فيديو': 'video', 'لينك الفيديو': 'video', 'فيديوهات': 'video', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'يظهر': 'show' };
@@ -1999,7 +2001,7 @@ function cartInstHtml() {
 function svcCard(s) {
   var src = img(s.img), msg = (LANG === 'ar' ? 'أريد معاينة وعرض سعر لـ: ' : 'I would like a survey and quote for: ') + L(s.name);
   return '<article class="lcard"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="' + esc(L(s.name)) + '" loading="lazy"></div><div class="tx"><h3>' + esc(L(s.name)) + '</h3><a class="pc-rt" data-rs="' + esc(svcPid(s.id)) + '" href="#rate-' + esc(svcPid(s.id)) + '">' + rtLine(svcPid(s.id)) + '</a><p>' + esc(L(s.desc)) + '</p><div class="lp">' + svcPrice(s) + '</div>' +
-    '<div class="la">' + (s.price ? qBox(s.id, 'svc') : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + (s.price ? t('wa') : t('reqSurvey')) + '</a><a class="btn line sm" href="#rate-' + esc(svcPid(s.id)) + '">' + ic('star') + t('rateSvc') + '</a></div></div></article>';
+    '<div class="la">' + (s.price ? qBox(s.id, 'svc') : '') + '<a class="btn wa sm" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + (s.price ? t('wa') : t('reqSurvey')) + '</a><a class="btn line sm" href="#rate-' + esc(svcPid(s.id)) + '">' + ic('star') + t('rateSvc') + '</a>' + (s.video ? '<a class="btn line sm" href="' + esc(s.video) + '" target="_blank" rel="noopener">' + ic('play') + (LANG === 'ar' ? 'شاهد الفيديو' : 'Watch video') + '</a>' : '') + '</div></div></article>';
 }
 function svcTile(s) { var src = img(s.img); return '<a class="ctile" href="#labor"><div class="im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(L(s.name)) + '</h4><small>' + (s.price ? fmt(s.price) + ' ' + t('egp') + (L(s.unit) ? ' / ' + esc(L(s.unit)) : '') : '<span class="ask">' + t('afterSurvey') + '</span>') + '</small></div></a>'; }
 function vidKind(u) {
@@ -2572,7 +2574,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'a5a0ecf1', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'b0d0a0d', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

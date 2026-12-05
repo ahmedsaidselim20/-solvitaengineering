@@ -58,3 +58,4 @@ module.exports = async (req, res) => {
 };
 
 module.exports.collect = collect;
+module.exports.list = list;

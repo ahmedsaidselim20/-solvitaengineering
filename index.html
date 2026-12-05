@@ -1362,6 +1362,24 @@ html[data-fam="dk"] .bnd-tag{background:rgba(var(--k-rgb),.14);color:var(--amber
 .rq{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .rq-n{font:700 1rem var(--f-display);color:var(--amber);min-width:34px}
 .rq b{display:block;font-size:.95rem}.rq small{color:var(--muted);font-size:.8rem}
+
+.pc-brand{margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:.7rem;font-weight:700}
+html[data-fam="dk"] .pc-brand{background:rgba(var(--k-rgb),.14);color:var(--amber-ink)}
+.chips.brands{margin:0 0 12px}
+.chips.brands button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:inherit;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+.chips.brands button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
+.more-row{display:flex;justify-content:center;margin:18px 0 6px}
+
+.pj{position:relative}
+.pj-tags{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;z-index:2}
+.pj-tags i{font-style:normal;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(6,14,28,.6);color:#fff;backdrop-filter:blur(4px);display:inline-flex;gap:4px;align-items:center}
+.pj-tags i:empty{display:none}
+.pj-tags .ico{width:12px;height:12px}
+.chips.pj-f{margin:0 0 16px}
+.chips.pj-f button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:inherit;padding:7px 14px;border-radius:999px;font-weight:600}
+.chips.pj-f button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
+.chips.pj-f small{opacity:.7}
+.pj-chip{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:var(--surface-2);font-size:.8rem}
 </style>
 </head>
 <body>
@@ -1409,7 +1427,7 @@ function parseCSV(text) {
 function num(v) { var n = parseFloat(String(v || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[^\d.]/g, '')); return isFinite(n) ? Math.round(n) : 0; }
 function yes(v) { return /^(نعم|ايوه|أيوه|yes|y|true|1|✓)$/i.test(String(v || '').trim()); }
 function no(v) { return /^(لا|no|n|false|0|×)$/i.test(String(v || '').trim()); }
-var HMAP = { 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
+var HMAP = { 'الماركة': 'brand', 'البراند': 'brand', 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
 function catMatch(cats, cv, nar, nen) {
   var norm = function (x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
   cv = norm(cv); if (!cv) return null;
@@ -1436,7 +1454,7 @@ function sheetProducts(rows, cats) {
     c = c || cats[0];
     var id = (g('id') || 'r' + (n + 2)).replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id]) id += '-' + (n + 2); seen[id] = 1;
     var im = g('img');
-    return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') } };
+    return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') }, brand: g('brand') };
   }).filter(Boolean);
   out.extra = extra;
   return out;
@@ -1474,7 +1492,7 @@ function sheetServices(rows) {
     return { id: id, svc: true, img: libImg(g('img')) || 'lib:svc-maint', name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: 0, unit: { ar: g('uar'), en: g('uen') || g('uar') }, stock: true, desc: { ar: g('dar'), en: g('den') || g('dar') } };
   }).filter(Boolean);
 }
-var PJMAP = { 'المشروع بالعربي': 'nar', 'المشروع بالإنجليزي': 'nen', 'المكان': 'place', 'الصورة': 'img', 'صور إضافية': 'more', 'فيديو': 'video', 'الفيديو': 'video', 'لينك فيديو': 'video', 'لينك الفيديو': 'video', 'فيديوهات': 'video', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'يظهر': 'show' };
+var PJMAP = { 'فولدر الصور': 'folder', 'لينك فولدر الصور': 'folder', 'فولدر': 'folder', 'نوع المشروع': 'type', 'النوع': 'type', 'السنة': 'year', 'العميل': 'client', 'المشروع بالعربي': 'nar', 'المشروع بالإنجليزي': 'nen', 'المكان': 'place', 'الصورة': 'img', 'صور إضافية': 'more', 'فيديو': 'video', 'الفيديو': 'video', 'لينك فيديو': 'video', 'لينك الفيديو': 'video', 'فيديوهات': 'video', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'يظهر': 'show' };
 function sheetProjects(rows) {
   var idx = hIdx(rows, PJMAP); if (idx.nar == null) return null;
   return rows.slice(1).map(function (r) {
@@ -1485,7 +1503,8 @@ function sheetProjects(rows) {
     var pics = [], vids = [];
     links(g('img')).concat(links(g('more'))).forEach(function (x) { (vidKind(x) && vidKind(x) !== 'drive' ? vids : pics).push(x); });
     links(g('video')).forEach(function (x) { vids.push(x); });
-    return { name: { ar: nar || nen, en: nen || nar }, place: g('place'), img: pics[0] || '', more: pics.slice(1), videos: vids, desc: { ar: g('dar'), en: g('den') || g('dar') } };
+    var fm = String(g('folder') || '').match(/folders\/([\w-]{20,})|[?&]id=([\w-]{20,})|^([\w-]{25,})$/);
+    return { name: { ar: nar || nen, en: nen || nar }, place: g('place'), img: pics[0] || '', more: pics.slice(1), videos: vids, desc: { ar: g('dar'), en: g('den') || g('dar') }, folder: fm ? (fm[1] || fm[2] || fm[3]) : '', type: g('type'), year: g('year'), client: g('client') };
   }).filter(Boolean);
 }
 function sheetTexts(rows) {
@@ -1669,7 +1688,7 @@ var LANG = 'ar';
 try { var sl = localStorage.getItem('solvita-lang'); if (sl === 'en' || sl === 'ar') LANG = sl; } catch (e) {}
 var CART = {};
 try { CART = JSON.parse(localStorage.getItem('solvita-cart') || '{}') || {}; } catch (e) { CART = {}; }
-var ST = { q: '', sort: 'featured', inStock: false };
+var ST = { q: '', sort: 'featured', inStock: false, brand: '', bkey: '', lim: 48 };
 var ADMIN = { on: false, art: null, assets: null, saving: false, err: '' };
 
 /* ---------- text ---------- */
@@ -1842,7 +1861,7 @@ function card(p) {
     '<div class="pc-acts"><button type="button" class="' + (isFav(p.id) ? 'on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
     '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(img(p.img)) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' +
     '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
-    '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a><span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
+    '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + (p.brand ? '<b class="pc-brand">' + esc(p.brand) + '</b>' : '') + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a><span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
     (p.stock ? '<span class="pc-st">' + ic('check') + t('inS') + '</span>' : '') +
     (p.price && p.stock ? qBox(p.id, 'card') : p.price || !p.stock ? '<button class="pc-add" type="button" disabled>' + ic('circle-alert') + t('out') + '</button>' : '<a class="pc-add" href="' + waLink((LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('askBtn') + '</a>') + '</div></article>';
@@ -2004,7 +2023,22 @@ function vidEmbed(u) {
   if (/^https:\/\//.test(u)) { var nm = k === 'fb' ? 'Facebook' : k === 'ig' ? 'Instagram' : k === 'tt' ? 'TikTok' : ''; return '<a class="lb-vlink" href="' + safe + '" target="_blank" rel="noopener"><span class="pl">' + ic('play-f') + '</span><span>' + t('watchVid') + (nm ? ' ' + t('on') + ' ' + nm : '') + '</span>' + ic('external-link') + '</a>'; }
   return '';
 }
-function pjCard(p, i) { var vids = p.videos || [], src = img(p.img) || vids.map(vidThumb).filter(Boolean)[0] || ''; return '<button type="button" class="pj' + (vids.length ? ' has-v' : '') + '" data-pj="' + i + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' : '<span class="ph">' + ic(vids.length ? 'video' : 'image') + '</span>') + (vids.length ? '<span class="pj-play">' + ic('play-f') + '</span>' : '') + '<span class="cap"><b>' + esc(L(p.name)) + '</b>' + (p.place ? '<small>' + ic('map-pin') + esc(p.place) + '</small>' : '') + '</span></button>'; }
+/* project photo folders on Drive: everything dropped in a project's folder shows in its gallery (fetched once per visit) */
+var PJF = {};
+function pjFolder(id) { if (!id) return Promise.resolve({ images: [], videos: [] }); PJF[id] = PJF[id] || fetch('/api/folder?id=' + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : { images: [], videos: [] }; }).catch(function () { return { images: [], videos: [] }; }); return PJF[id]; }
+function pjThumbs() {
+  document.querySelectorAll('[data-pjf]:not([data-pjd])').forEach(function (el) {
+    el.setAttribute('data-pjd', '1');
+    pjFolder(el.getAttribute('data-pjf')).then(function (f) {
+      var n = f.images.length + f.videos.length; if (!n) return;
+      if (!el.querySelector('img') && f.images[0]) { var ph = el.querySelector('.ph'); var im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = 'https://lh3.googleusercontent.com/d/' + f.images[0] + '=w900'; if (ph) ph.replaceWith(im); else el.prepend(im); }
+      if (f.videos.length && !el.querySelector('.pj-play')) { var pl = document.createElement('span'); pl.className = 'pj-play'; pl.innerHTML = ic('play-f'); el.appendChild(pl); }
+      var b = el.querySelector('.pj-n'); if (b) b.innerHTML = ic('images') + n;
+    });
+  });
+}
+try { new MutationObserver(function () { if (document.querySelector('[data-pjf]:not([data-pjd])')) pjThumbs(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+function pjCard(p, i) { var vids = p.videos || [], src = img(p.img) || vids.map(vidThumb).filter(Boolean)[0] || ''; return '<button type="button" class="pj' + (vids.length ? ' has-v' : '') + '" data-pj="' + i + '"' + (p.folder ? ' data-pjf="' + esc(p.folder) + '"' : '') + ' data-pjt="' + esc(p.type || '') + '">' + (p.folder || p.type ? '<span class="pj-tags">' + (p.type ? '<i>' + esc(p.type) + '</i>' : '') + (p.folder ? '<i class="pj-n"></i>' : '') + '</span>' : '') + (src ? '<img src="' + esc(src) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' : '<span class="ph">' + ic(vids.length ? 'video' : 'image') + '</span>') + (vids.length ? '<span class="pj-play">' + ic('play-f') + '</span>' : '') + '<span class="cap"><b>' + esc(L(p.name)) + '</b>' + (p.place ? '<small>' + ic('map-pin') + esc(p.place) + '</small>' : '') + '</span></button>'; }
 function ctaBand() { return '<div class="lcta"><div><h3>' + t('ctaH') + '</h3><p>' + t('ctaP') + '</p></div><a class="btn amber" href="#contact">' + ic('clipboard-list') + t('survey') + '</a></div>'; }
 function vLabor() {
   var list = CAT.services || [], pj = projList();
@@ -2015,15 +2049,18 @@ function vLabor() {
 function vProjects() {
   var pj = projList();
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('projects') + '</span></nav><h1>' + t('projH') + '</h1><p>' + t('projP') + '</p></div>' +
+    (function () { var ty = []; pj.forEach(function (p) { if (p.type && ty.indexOf(p.type) < 0) ty.push(p.type); }); return ty.length > 1 ? '<div class="chips pj-f"><button type="button" class="on" data-pjtype="">' + t('allProj') + ' <small>' + pj.length + '</small></button>' + ty.map(function (x) { return '<button type="button" data-pjtype="' + esc(x) + '">' + esc(x) + ' <small>' + pj.filter(function (p) { return p.type === x; }).length + '</small></button>'; }).join('') + '</div>' : ''; })() +
     (pj.length ? '<div class="pjgrid">' + pj.map(pjCard).join('') + '</div>' : '<div class="empty">' + ic('images') + '<h3>' + t('projEmpty') + '</h3></div>') + '<div style="height:24px"></div>' + ctaBand() + '</div>';
 }
 function openProject(i) {
   var p = projList()[i]; if (!p) return;
+  if (p.folder && !p._f) { pjFolder(p.folder).then(function (f) { p._f = f; if ($('layer') && $('layer').innerHTML) openProject(i); }); }
+  if (p._f) { p = Object.assign({}, p, { more: (p.more || []).concat(p._f.images.map(function (id) { return 'https://lh3.googleusercontent.com/d/' + id + '=w1600'; })), videos: (p.videos || []).concat(p._f.videos.map(function (id) { return 'https://drive.google.com/file/d/' + id + '/view'; })) }); }
   var pics = [p.img].concat(p.more || []).map(img).filter(Boolean);
   $('layer').innerHTML = '<div class="layer"><div class="scrim" data-x></div><div class="lbox" role="dialog" aria-modal="true" aria-label="' + esc(L(p.name)) + '"><button class="lb-x" type="button" data-x aria-label="' + t('close') + '">' + ic('x') + '</button>' +
     ((p.videos || []).length ? '<div class="lb-vids">' + p.videos.map(vidEmbed).join('') + '</div>' : '') +
     (pics.length ? '<div class="lb-pics">' + pics.map(function (x) { return '<img src="' + esc(x) + '" alt="">'; }).join('') + '</div>' : '') +
-    '<div class="lb-tx"><h3>' + esc(L(p.name)) + '</h3>' + (p.place ? '<p class="pl">' + ic('map-pin') + esc(p.place) + '</p>' : '') + (L(p.desc) ? '<p>' + esc(L(p.desc)) + '</p>' : '') + '</div></div></div>';
+    '<div class="lb-tx"><h3>' + esc(L(p.name)) + '</h3>' + (p.place || p.year || p.client || p.type ? '<p class="pl">' + (p.place ? ic('map-pin') + esc(p.place) + ' ' : '') + (p.type ? '<span class="pj-chip">' + esc(p.type) + '</span>' : '') + (p.client ? '<span class="pj-chip">' + esc(p.client) + '</span>' : '') + (p.year ? '<span class="pj-chip">' + esc(p.year) + '</span>' : '') + '</p>' : '') + (L(p.desc) ? '<p>' + esc(L(p.desc)) + '</p>' : '') + '</div></div></div>';
   document.body.style.overflow = 'hidden';
 }
 function heroVid() {
@@ -2105,7 +2142,7 @@ function sorted(list) {
   else l.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
   return l;
 }
-function matches(p, q) { if (!q) return true; q = q.toLowerCase(); return (p.name.ar + ' ' + p.name.en + ' ' + (p.specs || []).join(' ') + ' ' + (catName(catOf(p.cat)))).toLowerCase().indexOf(q) >= 0; }
+function matches(p, q) { if (!q) return true; q = q.toLowerCase(); return (p.name.ar + ' ' + p.name.en + ' ' + (p.brand || '') + ' ' + (p.specs || []).join(' ') + ' ' + (catName(catOf(p.cat)))).toLowerCase().indexOf(q) >= 0; }
 function vShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats();
   var cr = '<a href="#home">' + t('home') + '</a><span class="s">/</span>' + (c || d ? '<a href="#shop">' + t('shop') + '</a><span class="s">/</span>' : '<span>' + t('shop') + '</span>') +
@@ -2126,10 +2163,16 @@ function vShop(catId, deptId) {
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
+  // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
+  var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.lim = 48; }
+  var brands = []; list.forEach(function (p) { if (p.brand && brands.indexOf(p.brand) < 0) brands.push(p.brand); });
+  if (ST.brand) list = list.filter(function (p) { return p.brand === ST.brand; });
   list = sorted(list);
+  var bar = brands.length > 1 ? '<div class="chips brands"><button type="button" data-brand="" class="' + (!ST.brand ? 'on' : '') + '">' + t('allBrands') + '</button>' + brands.sort().map(function (b) { return '<button type="button" data-brand="' + esc(b) + '" class="' + (ST.brand === b ? 'on' : '') + '">' + esc(b) + '</button>'; }).join('') + '</div>' : '';
+  var shown = list.slice(0, ST.lim), more = list.length - shown.length;
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
   $('shopN').textContent = list.length + ' ' + t('results');
-  g.innerHTML = list.length ? '<div class="pgrid three d-' + DENS + '">' + list.map(card).join('') + '</div>' : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
+  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + shown.map(card).join('') + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
 function vProduct(id) {
@@ -2273,7 +2316,7 @@ function aiSwitch() {
   aiMemLoad();
   if (document.body.classList.contains('ai-on')) { var b = $('aiBox'); if (b) b.innerHTML = ''; aiRender(); }
 }
-function aiCatalog() { return CAT.products.map(function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : ''), catName(catOf(p.cat)), p.price || 0, p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); }).join('\n'); }
+function aiCatalog() { return CAT.products.map(function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : '') + (p.brand ? ' [' + p.brand + ']' : ''), catName(catOf(p.cat)), p.price || 0, p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); }).join('\n'); }
 function aiServices() { return (CAT.services || []).map(function (x) { return [x.id, L(x.name), x.price || 0, L(x.unit)].join(' | '); }).join('\n'); }
 function aiText(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
 function aiMini(id) {
@@ -2529,7 +2572,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '3bef3b42', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'a5a0ecf1', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -2819,7 +2862,7 @@ Object.assign(T, {
   orderNo: ['طلب', 'Order'], itemsN: ['منتجات', 'items']
 });
 /* ---------- account avatar + greeting ---------- */
-Object.assign(T, { hiName: ['أهلاً يا', 'Hi,'], hiShort: ['أهلاً،', 'Hi,'], emerg: ['للطوارئ فقط (المهندس)', 'Emergencies only (engineer)'] });
+Object.assign(T, { allProj: ['كل المشروعات', 'All projects'], allBrands: ['كل الماركات', 'All brands'], showMore: ['عرض المزيد', 'Show more'], brandL: ['الماركة', 'Brand'], hiName: ['أهلاً يا', 'Hi,'], hiShort: ['أهلاً،', 'Hi,'], emerg: ['للطوارئ فقط (المهندس)', 'Emergencies only (engineer)'] });
 function firstName() {
   var u = FB.user || {}, p = FB.prof || {}, n = String(p.name || '').trim();
   if (!n || n.indexOf('@') >= 0) n = String(u.displayName || '').trim();
@@ -3115,6 +3158,16 @@ function leadsCsv() {
   var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'solvita-assistant-chats.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-pjtype]'); if (!b) return;
+  var v = b.getAttribute('data-pjtype'); document.querySelectorAll('[data-pjtype]').forEach(function (x) { x.classList.toggle('on', x === b); });
+  document.querySelectorAll('.pjgrid .pj').forEach(function (x) { x.style.display = !v || x.getAttribute('data-pjt') === v ? '' : 'none'; });
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-brand],[data-more]'); if (!b || !$('shopGrid')) return;
+  e.preventDefault(); if (b.hasAttribute('data-more')) ST.lim += 48; else { ST.brand = b.getAttribute('data-brand'); ST.lim = 48; }
+  var h = (location.hash || '').slice(1); fillShop(/^cat-/.test(h) ? h.slice(4) : '', /^d-/.test(h) ? h.slice(2) : '');
+});
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ldcsv]')) { e.preventDefault(); leadsCsv(); } });
 /* the page writes the customer's chat to the log: what they asked, the need summary, the suggested items and their contact if signed in */
 function aiLog() {

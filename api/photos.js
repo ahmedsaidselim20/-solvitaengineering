@@ -37,7 +37,9 @@ async function collect() {
       await Promise.all(subs.map(f => {
         const sec = SECTION.exec(f.name), c = codeOf(f.name);
         const nextCat = depth === 0 && sec ? sec[1].toLowerCase() : cat;
-        const nextCode = !sec && CODE.test(c) && c.indexOf('-') > 0 ? c : '';
+        // a product folder: "tray-100" or "tray-100 | تريه 10 سم" (code first, then any Arabic name)
+        const lead = (/^([a-z0-9]+(?:[-.][a-z0-9]+)+)(?=\s|\||$)/i.exec(f.name.trim()) || [])[1];
+        const nextCode = !sec && lead && lead.indexOf('-') > 0 ? lead.toLowerCase() : (!sec && CODE.test(c) && c.indexOf('-') > 0 ? c : '');
         return walk(f.id, depth + 1, nextCat, nextCode, depth >= 1 ? (hint ? hint + ' / ' : '') + f.name : '').catch(() => {});
       }));
     };

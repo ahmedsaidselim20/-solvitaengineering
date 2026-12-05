@@ -1792,6 +1792,21 @@ html[data-fam="dk"] .pc-brand{background:rgba(var(--k-rgb),.14);color:var(--ambe
 .side .sg[style*="--dc"] a:not(.dh).on{color:var(--dc);background:color-mix(in srgb,var(--dc) 10%,transparent)}
 .side .sg[style*="--dc"] a:not(.dh)::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dc);opacity:.55;margin-inline-end:6px;flex:none}
 html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side .sg[style*="--dc"] .dh{filter:brightness(.72) saturate(1.3)}
+
+/* a section page split into one row per product type */
+.tgrp-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;position:sticky;top:var(--hdr-h,0px);z-index:5}
+.tgrp-nav::-webkit-scrollbar{display:none}
+.tgrp-nav a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:.85rem;text-decoration:none;white-space:nowrap}
+.tgrp-nav a small{color:var(--amber);font-weight:700}
+.tgrp-nav a:hover{border-color:rgba(242,193,78,.55);color:var(--ink)}
+.tgrp{margin:6px 0 26px;scroll-margin-top:140px}
+.tgrp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tgrp-h h3{margin:0;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.tgrp-h h3::before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(var(--amber),#d99a1e)}
+.tgrp-h span{color:var(--muted);font-size:.82rem}
+.tgrp-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,24%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}
+.tgrp-row>*{scroll-snap-align:start}
+@media (max-width:760px){.tgrp-row{grid-auto-columns:46%;gap:10px}}
 /* premium menus: the top category bar and the section / sub-section / brand chips */
 .catnav{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--surface);border-bottom:1px solid rgba(242,193,78,.18);box-shadow:0 12px 30px -24px rgba(0,0,0,.7)}
 .catnav .wrap{gap:6px;padding-block:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
@@ -1870,7 +1885,7 @@ function parseCSV(text) {
 function num(v) { var n = parseFloat(String(v || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[^\d.]/g, '')); return isFinite(n) ? Math.round(n) : 0; }
 function yes(v) { return /^(نعم|ايوه|أيوه|yes|y|true|1|✓)$/i.test(String(v || '').trim()); }
 function no(v) { return /^(لا|no|n|false|0|×)$/i.test(String(v || '').trim()); }
-var HMAP = { 'الماركة': 'brand', 'البراند': 'brand', 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
+var HMAP = { 'النوع': 'type', 'نوع المنتج': 'type', 'الماركة': 'brand', 'البراند': 'brand', 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
 function catMatch(cats, cv, nar, nen) {
   var norm = function (x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
   cv = norm(cv); if (!cv) return null;
@@ -1897,7 +1912,7 @@ function sheetProducts(rows, cats) {
     c = c || cats[0];
     var id = (g('id') || 'r' + (n + 2)).replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id]) id += '-' + (n + 2); seen[id] = 1;
     var im = g('img');
-    return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') }, brand: g('brand') };
+    return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') }, brand: g('brand'), type: g('type') };
   }).filter(Boolean);
   out.extra = extra;
   return out;
@@ -2676,6 +2691,46 @@ function vShop(catId, deptId) {
     [['featured', 'sFeat'], ['low', 'sLow'], ['high', 'sHigh'], ['name', 'sName']].map(function (o) { return '<option value="' + o[0] + '"' + (ST.sort === o[0] ? ' selected' : '') + '>' + t(o[1]) + '</option>'; }).join('') + '</select></span></div>' +
     '<div id="shopGrid"></div></div></div></div>';
 }
+
+/* product type inside a section: the sheet's «النوع» column if filled, otherwise worked out from the name.
+   A section page then shows one row per type (KNX, control screens, touch switches, smart sockets ...). */
+var PTYPES = [
+  [/knx/i, 'KNX', 'KNX'], [/شاشة|شاشات|panel تحكم|بانل تحكم/i, 'شاشات التحكم', 'Control screens'],
+  [/(مفتاح|مفاتيح).*(ذكي|سمارت|تاتش)|(ذكي|سمارت|تاتش).*(مفتاح|مفاتيح)/i, 'مفاتيح التاتش الذكية', 'Smart touch switches'],
+  [/(بريزة|برايز).*(ذكي|سمارت)|(ذكي|سمارت).*(بريزة|برايز)/i, 'برايز سمارت', 'Smart sockets'],
+  [/قفل|أقفال/i, 'أقفال', 'Locks'], [/ستارة|ستائر|موتور/i, 'ستائر ومواتير', 'Curtains & motors'],
+  [/جيتواي|gateway|zigbee|حساس/i, 'حساسات وجيتواي', 'Sensors & gateways'], [/ريموت|أليكسا|اليكسا|مساعد صوتي|echo/i, 'ريموت ومساعد صوتي', 'Remotes & voice'],
+  [/كاميرا.*(دوم|داخلي)|دوم/i, 'كاميرات داخلية', 'Indoor cameras'], [/كاميرا.*(بوليت|خارجي)|بوليت/i, 'كاميرات خارجية', 'Outdoor cameras'],
+  [/ptz|واي فاي|wifi/i, 'كاميرات PTZ وواي فاي', 'PTZ & Wi-Fi cameras'], [/dvr|nvr|جهاز تسجيل/i, 'أجهزة التسجيل', 'Recorders'], [/هارد/i, 'هاردات', 'Hard drives'],
+  [/سويتش|poe/i, 'سويتشات', 'Switches (network)'], [/باور سبلاي|باور سابلاي|bnc|محول/i, 'باور ومحولات وإكسسوارات', 'Power & accessories'],
+  [/ديمر|فوليوم|متحكم صوت|تايمر|خلية بصرية/i, 'ديمرات وتحكم', 'Dimmers & controls'], [/جرس/i, 'أجراس', 'Bells'],
+  [/كشاف طوارئ|وناسة|وناسه/i, 'طوارئ وسهاري', 'Emergency & night lights'],
+  [/مفتاح|مفاتيح/i, 'مفاتيح', 'Switches'], [/بريزة|برايز|مخرج|فيشة|مشترك كهرباء/i, 'برايز ومخارج', 'Sockets & outlets'],
+  [/طقم/i, 'أطقم', 'Sets'], [/وش/i, 'وشوش', 'Cover plates'], [/شاسيه/i, 'شاسيهات', 'Brackets'], [/سدادة/i, 'سدادات', 'Blanks'],
+  [/سلك أرضي|قضيب أرضي|بار أرضي|كلامب|بئر أرضي|كابل أرضي/i, 'الأرضي', 'Earthing'], [/سلك/i, 'أسلاك', 'Wires'], [/كابل/i, 'كابلات', 'Cables'],
+  [/قاطع تسريب|rccb/i, 'قواطع تسريب أرضي', 'RCCB'], [/mccb|مولدد|400 أمبير|100 أمبير/i, 'قواطع MCCB', 'MCCB'], [/قاطع.*3 فاز|ثلاثي/i, 'قواطع 3 فاز', '3-phase breakers'],
+  [/قاطع.*2 فاز|ثنائي/i, 'قواطع 2 فاز', '2-phase breakers'], [/قاطع/i, 'قواطع 1 فاز', 'Single-phase breakers'], [/مانع صواعق|spd/i, 'مانعات صواعق', 'Surge protection'],
+  [/ups/i, 'UPS', 'UPS'], [/لوحة|لوحات|صندوق/i, 'لوحات وصناديق', 'Boards & boxes'],
+  [/ماسورة|مواسير/i, 'مواسير', 'Conduits'], [/خرطوم|فلكسبل/i, 'خراطيم وفلكسبل', 'Flexible conduit'], [/كوع|جلبة|مشترك|كونيكتور/i, 'وصلات وكيعان', 'Fittings'],
+  [/علبة/i, 'علب', 'Boxes'], [/قفيز|أفيز|كلبس|فيشر|مسمار/i, 'تثبيت', 'Fixings'], [/تريه/i, 'تريهات', 'Trays'],
+  [/سبوت|downlight/i, 'سبوتات', 'Spots'], [/لينير|جريل|مجرى|تراك/i, 'تراك ولينير', 'Track & linear'], [/لمبة/i, 'لمبات', 'Bulbs'], [/بانل/i, 'بانل', 'Panels'],
+  [/شريط/i, 'شرايط LED', 'LED strips'], [/فلود|كشاف/i, 'كشافات', 'Floodlights'], [/نجف/i, 'نجف', 'Chandeliers'], [/دلاية/i, 'دلايات', 'Pendants'], [/أبليك|ابليك/i, 'أباليك', 'Wall lights'],
+  [/سبايك|عمود/i, 'إنارة حدائق', 'Garden lights'], [/سماعة|سماعات/i, 'سماعات', 'Speakers'], [/أمبليفاير|ميكروفون/i, 'أمبليفايرات وميكروفونات', 'Amps & mics'],
+  [/كاشف|إنذار حريق|زر إنذار/i, 'إنذار حريق', 'Fire alarm'], [/سارينة|إنذار سرقة|حساس باب/i, 'إنذار سرقة', 'Intrusion alarm'], [/بصمة|وجه|كارت/i, 'أجهزة بصمة ودخول', 'Access control'], [/إنتركم|انتركم|وحدة باب/i, 'إنتركم', 'Intercom']
+];
+// display order where it differs from the matching order (simple to advanced)
+var PTORD = { 'قواطع 1 فاز': 30.1, 'قواطع 2 فاز': 30.2, 'قواطع 3 فاز': 30.3, 'قواطع MCCB': 30.4, 'قواطع تسريب أرضي': 30.5, 'مفاتيح': 17.1, 'برايز ومخارج': 17.2, 'أجراس': 17.3, 'ديمرات وتحكم': 17.4, 'طوارئ وسهاري': 17.5 };
+function ptype(p) {
+  if (p.type) return { ar: p.type, en: p.type };
+  var n = (p.name && (p.name.ar + ' ' + p.name.en)) || '';
+  for (var i = 0; i < PTYPES.length; i++) if (PTYPES[i][0].test(n)) return { ar: PTYPES[i][1], en: PTYPES[i][2], o: PTORD[PTYPES[i][1]] != null ? PTORD[PTYPES[i][1]] : i };
+  return { ar: 'منتجات أخرى', en: 'Other products', o: 999 };
+}
+function groupedRows(list) {
+  var g = [], at = {};
+  list.forEach(function (p) { var ty = ptype(p), k = ty.ar; if (!(k in at)) { at[k] = g.length; g.push({ t: ty, items: [] }); } g[at[k]].items.push(p); });
+  return g.sort(function (a, b) { return (a.t.o == null ? 500 : a.t.o) - (b.t.o == null ? 500 : b.t.o); });
+}
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
@@ -2688,6 +2743,8 @@ function fillShop(catId, deptId) {
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
   $('shopN').textContent = list.length + ' ' + t('results');
+  var grp = c && !ST.q ? groupedRows(list) : [];
+  if (grp.length > 1) { g.innerHTML = bar + '<div class="tgrp-nav">' + grp.map(function (x, i) { return '<a href="#" data-tg="' + i + '">' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '<small>' + x.items.length + '</small></a>'; }).join('') + '</div>' + grp.map(function (x, i) { return '<section class="tgrp" id="tg' + i + '"><div class="tgrp-h"><h3>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</h3><span>' + x.items.length + ' ' + t('results') + '</span></div><div class="tgrp-row">' + x.items.map(card).join('') + '</div></section>'; }).join(''); return; }
   g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + shown.map(card).join('') + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
@@ -3635,7 +3692,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'h7d3707', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i583500', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -3852,7 +3909,7 @@ function uploadImage(file) {
 
 /* ---------- events ---------- */
 document.addEventListener('click', function (ev) {
-  var el = ev.target.closest('[data-sk],[data-add],[data-cart],[data-x],[data-cq],[data-rm],[data-lang],[data-pq],[data-pick],[data-clearq],[data-themet],[data-pj],[data-edit],[data-new],[data-save],[data-revert],[data-apply],[data-del],[data-lib],[data-libk],#s-send,#o-send,a[href^="#"]');
+  var el = ev.target.closest('[data-tg],[data-sk],[data-add],[data-cart],[data-x],[data-cq],[data-rm],[data-lang],[data-pq],[data-pick],[data-clearq],[data-themet],[data-pj],[data-edit],[data-new],[data-save],[data-revert],[data-apply],[data-del],[data-lib],[data-libk],#s-send,#o-send,a[href^="#"]');
   if (!el) return;
   if (el.hasAttribute('data-add')) { ev.preventDefault(); addToCart(el.getAttribute('data-add'), el.hasAttribute('data-addq') ? PQ : 1); return; }
   if (el.hasAttribute('data-cart')) { ev.preventDefault(); $('toastBox').innerHTML = ''; openCart(); return; }
@@ -3862,6 +3919,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-pj')) { openProject(+el.getAttribute('data-pj')); return; }
   if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === 'next') { var si = SKINS.map(function (x) { return x[0]; }).indexOf(SKIN); ns = SKINS[(si + 1) % SKINS.length][0]; } if (ns === SKIN) return; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
   if (el.hasAttribute('data-themet')) { THEME = THEME === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('solvita-theme2', THEME); } catch (e) {} applyTheme(); el.setAttribute('aria-label', t(THEME === 'dark' ? 'toLight' : 'toDark')); el.innerHTML = ic(THEME === 'dark' ? 'sun' : 'moon') + '<span class="hide-sm">' + t(THEME === 'dark' ? 'toLight' : 'toDark') + '</span>'; return; }
+  if (el.hasAttribute('data-tg')) { ev.preventDefault(); var tg = $('tg' + el.getAttribute('data-tg')); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (el.hasAttribute('data-lang')) { var nl = el.getAttribute('data-lang') || (LANG === 'ar' ? 'en' : 'ar'); if (nl === LANG) return; LANG = nl; try { localStorage.setItem('solvita-lang', LANG); } catch (e) {} shell(); CUR = ''; route({ keep: true, quiet: true }); return; }
   if (el.hasAttribute('data-clearq')) { ST.q = ''; $('q').value = ''; route({ keep: true, quiet: true, force: true }); return; }
   if (el.hasAttribute('data-edit')) { ev.preventDefault(); openEditor(el.getAttribute('data-edit')); return; }

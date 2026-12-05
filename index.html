@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سولفيتا الهندسية | كاميرات مراقبة، منزل ذكي، إنذار، كهرباء ومواد تأسيس</title>
@@ -24,7 +25,7 @@
 <meta property="og:image" content="https://solvitaengineering.vercel.app/og-image.jpg">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["GeneralContractor","Electrician"],"name":"سولفيتا الهندسية","alternateName":"Solvita Engineering","description":"سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التركيب. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. اطلب على واتساب وادفع بإنستاباي.","telephone":"+201032330331","email":"solvitaengineering@gmail.com","areaServed":{"@type":"Country","name":"Egypt"},"image":"https://solvitaengineering.vercel.app/og-image.jpg","logo":"https://solvitaengineering.vercel.app/icon-512.png","legalName":"سولفيتا الهندسية للمقاولات العامة","foundingDate":"2026-11-02","identifier":{"@type":"PropertyValue","propertyID":"السجل التجاري - مكتب سجل تجاري استثمار القاهرة","value":"315821"},"address":{"@type":"PostalAddress","streetAddress":"عمارات العبور - صلاح سالم، عقار رقم 4، الدور السابع، مكتب A1 شقة 5، بجوار دار الحرس الجمهوري","addressLocality":"مصر الجديدة","addressRegion":"القاهرة","addressCountry":"EG"},"employee":{"@type":"Person","name":"أحمد سعيد سليم حسونة","alternateName":"Ahmed Said Selim Hassouna","jobTitle":"المدير العام والرئيس التنفيذي"},"url":"https://solvitaengineering.vercel.app/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["GeneralContractor","Electrician"],"name":"سولفيتا الهندسية","alternateName":"Solvita Engineering","taxID":"100-908-233","description":"سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التركيب. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. اطلب على واتساب وادفع بإنستاباي.","telephone":"+201032330331","email":"solvitaengineering@gmail.com","areaServed":{"@type":"Country","name":"Egypt"},"image":"https://solvitaengineering.vercel.app/og-image.jpg","logo":"https://solvitaengineering.vercel.app/icon-512.png","legalName":"سولفيتا الهندسية للمقاولات العامة","foundingDate":"2026-11-02","identifier":{"@type":"PropertyValue","propertyID":"السجل التجاري - مكتب سجل تجاري استثمار القاهرة","value":"315821"},"address":{"@type":"PostalAddress","streetAddress":"عمارات العبور - صلاح سالم، عقار رقم 4، الدور السابع، مكتب A1 شقة 5، بجوار دار الحرس الجمهوري","addressLocality":"مصر الجديدة","addressRegion":"القاهرة","addressCountry":"EG"},"employee":{"@type":"Person","name":"أحمد سعيد سليم حسونة","alternateName":"Ahmed Said Selim Hassouna","jobTitle":"المدير العام والرئيس التنفيذي"},"url":"https://solvitaengineering.vercel.app/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
@@ -1795,6 +1796,41 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
 
 /* a section page split into one row per product type */
 
+
+/* image placeholder shimmer while photos arrive */
+.pc-im::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%) 0 0/250% 100%;animation:imShim 1.2s linear infinite;pointer-events:none;transition:opacity .3s}
+.pc-im.ok::before{opacity:0;animation:none}
+.pc-im img{position:relative;z-index:1;opacity:0;transition:opacity .35s}
+.pc-im.ok img{opacity:1}
+@keyframes imShim{to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.pc-im::before{animation:none}}
+/* ---------- browse buttons, breadcrumbs, desktop menu ---------- */
+.sh .more,.dept-h .more{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(242,193,78,.55);background:linear-gradient(135deg,rgba(255,217,120,.14),rgba(227,164,42,.06));color:var(--amber-ink);font-weight:800;font-size:.84rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 22px -16px rgba(242,193,78,.8);transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.sh .more .ico,.dept-h .more .ico{display:none}
+.sh .more::after,.dept-h .more::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s}
+.sh .more:hover,.dept-h .more:hover{transform:translateY(-2px);background:linear-gradient(135deg,#ffd978,#e3a42a);color:#1a1205;box-shadow:0 14px 26px -12px rgba(242,193,78,.85)}
+.sh .more:hover::after,.dept-h .more:hover::after{transform:translateX(130%)}
+.sh .more:active,.dept-h .more:active{transform:scale(.96)}
+@media (max-width:760px){.sh .more,.dept-h .more{height:32px;padding:0 13px;font-size:.74rem}}
+.crumbs{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:4px!important;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid rgba(242,193,78,.18);background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));font-size:.8rem!important;color:var(--muted)}
+.crumbs a{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.crumbs a:first-child{color:var(--amber-ink)}
+.crumbs a:first-child::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/%3E%3Cpath d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/%3E%3Cpath d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.crumbs a:hover{background:rgba(242,193,78,.12);color:var(--amber-ink)}
+.crumbs .s{font-size:0!important;opacity:1!important;display:inline-flex}
+.crumbs .s::after{content:"‹";font-size:1rem;line-height:1;color:rgba(242,193,78,.6)}
+[dir="ltr"] .crumbs .s::after{content:"›"}
+.crumbs>span:last-child:not(.s){padding:3px 8px;color:var(--ink);font-weight:700}
+@media (min-width:761px){
+  .catnav .wrap{justify-content:space-between;gap:4px;-webkit-mask-image:none;mask-image:none}
+  .catnav a{flex:1 1 auto;justify-content:center;padding:10px 12px;gap:8px;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),background .25s,border-color .25s,color .25s,box-shadow .25s}
+  .catnav a .ico{width:18px;height:18px;transition:transform .45s cubic-bezier(.2,.9,.3,1.5),filter .3s}
+  .catnav a::before{content:"";position:absolute;inset:auto 50% 3px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#f6c453,transparent);transition:inset .35s ease;opacity:.9}
+  .catnav a:hover{transform:translateY(-2px);background:radial-gradient(120% 140% at 50% 0%,rgba(242,193,78,.18),rgba(242,193,78,.04));border-color:rgba(242,193,78,.4);color:var(--ink);box-shadow:0 12px 24px -14px rgba(242,193,78,.7)}
+  .catnav a:hover::before{inset:auto 18% 3px}
+  .catnav a:hover .ico{transform:translateY(-2px) scale(1.18) rotate(-8deg);filter:drop-shadow(0 0 6px rgba(246,196,83,.7))}
+  .catnav .sep{margin:8px 2px}
+}
 /* ---------- phone app mode ---------- */
 .m-tools,.m-back{display:none}
 @media (max-width:760px){
@@ -2286,7 +2322,7 @@ var T = {
   shopNow: ['تسوق الآن', 'Shop now'], reqInstall: ['اطلب معاينة وتركيب', 'Request survey & installation'],
   f1: ['أسعار واضحة لكل منتج', 'Clear prices on every item'], f2: ['طلب سريع عبر واتساب', 'Quick ordering on WhatsApp'], f3: ['تركيب وصيانة بفريقنا', 'Installation and maintenance by our team'],
   byCat: ['تسوق حسب القسم', 'Shop by category'], byCatP: ['كل ما يحتاجه مشروعك من التأسيس حتى التشغيل.', 'Everything your project needs, from first fix to handover.'],
-  products: ['منتج', 'products'], featured: ['منتجات مختارة', 'Featured products'], viewAll: ['عرض الكل', 'View all'],
+  products: ['منتج', 'products'], featured: ['منتجات مختارة', 'Featured products'], viewAll: ['عرض الكل', 'View all'], browseP: ['تصفح المنتجات', 'Browse products'], browseS: ['تصفح المتجر', 'Browse the shop'], browseL: ['تصفح الخدمات', 'Browse services'], seeProj: ['شوف مشروعاتنا', 'See our projects'], seePkg: ['شوف الباقات', 'See packages'],
   add: ['أضف للسلة', 'Add to cart'], out: ['غير متوفر', 'Out of stock'], egp: ['ج.م', 'EGP'], off: ['خصم', 'off'], edit: ['تعديل', 'Edit'],
   p1k: ['أنظمة المراقبة', 'Surveillance'], p1h: ['كاميرات وتسجيل ومشاهدة من الموبايل', 'Cameras, recording and phone viewing'], p1p: ['نصمم توزيع الكاميرات لموقعك ونركبها ونسلمها شغالة.', 'We plan camera placement for your site, install it and hand it over working.'],
   p2k: ['المنزل الذكي', 'Smart home'], p2h: ['تحكم في بيتك من موبايلك', 'Control your home from your phone'], p2p: ['مفاتيح تاتش، ستائر، أقفال ذكية ومشاهد جاهزة.', 'Touch switches, curtains, smart locks and scenes.'],
@@ -2319,7 +2355,7 @@ var T = {
   addrFull: ['مكتب A1 شقة 5، الدور السابع، عقار رقم 4، عمارات العبور – صلاح سالم، بجوار دار الحرس الجمهوري، مصر الجديدة، القاهرة', 'Office A1, Apt. 5, 7th floor, Building 4, El Obour Buildings, Salah Salem St., next to the Republican Guard House, Heliopolis, Cairo'],
   addrShort: ['عمارات العبور – صلاح سالم، مصر الجديدة، القاهرة', 'El Obour Buildings, Salah Salem, Heliopolis, Cairo'],
   rLaw: ['تأسست الشركة وفقاً لأحكام القانون رقم 159 لسنة 1981.', 'Incorporated under Egyptian Law No. 159 of 1981.'],
-  legal: ['سولفيتا الهندسية للمقاولات العامة (ش.ذ.م.م) · سجل تجاري رقم 315821 · استثمار القاهرة', 'Solvita Engineering for General Contracting LLC · C.R. No. 315821 · Cairo Investment'],
+  legal: ['سولفيتا الهندسية للمقاولات العامة (ش.ذ.م.م) · سجل تجاري رقم 315821 · بطاقة ضريبية رقم 100-908-233 · استثمار القاهرة', 'Solvita Engineering for General Contracting LLC · C.R. No. 315821 · Tax ID 100-908-233 · Cairo Investment'],
   contact: ['تواصل معنا', 'Contact'], shopCats: ['الأقسام', 'Categories'],
   results: ['نتيجة', 'results'], sort: ['ترتيب', 'Sort'], sFeat: ['المميز أولاً', 'Featured first'], sLow: ['السعر: من الأقل', 'Price: low to high'], sHigh: ['السعر: من الأعلى', 'Price: high to low'], sName: ['الاسم', 'Name'],
   inStock: ['المتوفر فقط', 'In stock only'], noRes: ['لا توجد منتجات مطابقة', 'No matching products'], noResP: ['جرّب كلمة بحث أخرى أو اختر قسماً مختلفاً.', 'Try another search or choose a different category.'],
@@ -2440,11 +2476,17 @@ var SECTORS = [['landmark', 'البنوك', 'Banks', 'تسجيل مستمر، ت
 var STEPS = [['map-pin', 'المعاينة', 'Site survey', 'نزور الموقع ونحدد احتياجاتك.', 'We visit and define what you need.'], ['clipboard-list', 'التصميم والمقايسة', 'Design and BOQ', 'رسومات ومقايسة وعرض سعر بند ببند.', 'Drawings and an itemized quote.'], ['wrench', 'التوريد والتنفيذ', 'Supply and install', 'تنفيذ حسب الرسومات والجدول.', 'Installed to drawings and schedule.'], ['clipboard-check', 'الاختبار والتسليم', 'Test and handover', 'تشغيل واختبار وتدريب.', 'Tested, commissioned and explained.'], ['headset', 'الصيانة والدعم', 'Support', 'عقود صيانة ودعم سريع.', 'Maintenance contracts and fast support.']];
 
 /* ---------- product card ---------- */
+// cards show a 520px copy of Drive photos (the product page keeps the big one)
+var CARDN = 0;
+document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
+document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
+setInterval(function () { document.querySelectorAll('.pc-im:not(.ok) img').forEach(function (i) { if (i.complete) i.parentNode.classList.add('ok'); }); }, 700);
+function thumb(u) { return String(u || '').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w520'); }
 function card(p) {
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
   return '<article class="pc">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') +
     '<div class="pc-acts"><button type="button" class="' + (isFav(p.id) ? 'on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
-    '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(img(p.img)) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' +
+    '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(thumb(img(p.img))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
     '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
     '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + (p.brand ? '<b class="pc-brand">' + esc(p.brand) + '</b>' : '') + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a><span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
@@ -2586,7 +2628,7 @@ function pkgBody(sys, inLayer) { var c = '<div class="bnd-g">' + pkgList(sys).ma
 function pkgHub() {
   var tl = PKG_SYS.map(function (s) { var l = pkgList(s.id); if (!l.length) return ''; return '<button type="button" class="pkh-t" data-pkg="' + s.id + '"><span class="pkh-ic">' + ic(s.icon) + '</span><b>' + A(s.t) + '</b><small>' + pkgCount(l.length) + '<br>' + pkgFrom(l) + '</small></button>'; }).join('');
   if (!tl) return '';
-  return '<section class="sec tight" id="bundles"><div class="wrap"><div class="sh"><div><h2>' + t('bH') + '</h2><p>' + t('bP') + '</p></div><a class="more" href="#packages">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pkh">' + tl + '</div></div></section>';
+  return '<section class="sec tight" id="bundles"><div class="wrap"><div class="sh"><div><h2>' + t('bH') + '</h2><p>' + t('bP') + '</p></div><a class="more" href="#packages">' + t('seePkg') + '</a></div><div class="pkh">' + tl + '</div></div></section>';
 }
 // a slim bar on a system, category or product page
 function pkgBar(sys) {
@@ -2694,7 +2736,7 @@ function vLabor() {
   var list = CAT.services || [], pj = projList();
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('labor') + '</span></nav><h1>' + t('laborH') + '</h1><p>' + t('laborP') + '</p></div><div class="lsteps">' + [['map-pin', 'ls1'], ['package', 'ls2'], ['hard-hat', 'ls3'], ['clipboard-check', 'ls4']].map(function (x, i) { return '<div class="lstep"><span class="n">0' + (i + 1) + '</span>' + ic(x[0]) + '<b>' + t(x[1]) + '</b></div>'; }).join('') + '</div>' +
     (list.length ? '<div class="lgrid">' + list.map(svcCard).join('') + '</div>' : '<div class="empty">' + ic('hard-hat') + '<h3>' + t('laborEmpty') + '</h3><a class="btn primary sm" href="#contact">' + t('survey') + '</a></div>') +
-    (pj.length ? '<section class="sec tight"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pjgrid">' + pj.slice(0, 6).map(pjCard).join('') + '</div></section>' : '') + ctaBand() + '</div>';
+    (pj.length ? '<section class="sec tight"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid">' + pj.slice(0, 6).map(pjCard).join('') + '</div></section>' : '') + ctaBand() + '</div>';
 }
 function vProjects() {
   var pj = projList();
@@ -2735,12 +2777,12 @@ function vHome() {
   return '<section class="hero"><div class="wrap"><div class="hero-card solo"' + (img(SET.heroBg) ? (SKIN === 'blue' ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.82)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : ' style="--hero-img:url(&quot;' + esc(img(SET.heroBg)) + '&quot;);--hero-img-m:url(&quot;' + esc(img(SET.heroBg)) + '&quot;)"') : '') + '>' + heroVid() + heroLogo() +
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + statsBand() +
-    '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="depts">' +
-    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="shelf">' + cs.map(ctile).join('') + '</div></div>'; }).join('') +
+    '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div><div class="depts">' +
+    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div><div class="shelf">' + cs.map(ctile).join('') + '</div></div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
     '</div></div></section>' +
-    '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
-    ((CAT.services || []).length ? '<section class="sec tight" id="labor-home"><div class="wrap"><div class="sh"><div><h2>' + t('laborH') + '</h2><p>' + t('laborP') + '</p></div><a class="more" href="#labor">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="shelf">' + CAT.services.map(svcTile).join('') + '</div></div></section>' : '') +
+    '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
+    ((CAT.services || []).length ? '<section class="sec tight" id="labor-home"><div class="wrap"><div class="sh"><div><h2>' + t('laborH') + '</h2><p>' + t('laborP') + '</p></div><a class="more" href="#labor">' + t('browseL') + '</a></div><div class="shelf">' + CAT.services.map(svcTile).join('') + '</div></div></section>' : '') +
     '<section class="sec tight"><div class="wrap promos">' +
     '<a class="promo a" href="#cctv"><div><span class="k">' + t('p1k') + '</span><h3>' + t('p1h') + '</h3><p>' + t('p1p') + '</p><span class="btn primary sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:bullet')) + '" alt="" loading="lazy"></a>' +
     '<a class="promo b" href="#lighting"><div><span class="k">' + t('p2k') + '</span><h3>' + t('p2h') + '</h3><p>' + t('p2p') + '</p><span class="btn amber sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:magspot')) + '" alt="" loading="lazy"></a></div></section>' +
@@ -2748,7 +2790,7 @@ function vHome() {
     '<section class="sec" id="services"><div class="wrap"><div class="sh"><div><h2>' + t('svcH') + '</h2><p>' + t('svcP') + '</p></div></div><div class="svc-grid">' +
     SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(img('lib:' + s.img)) + '" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
     '</div></div></section>' +
-    (projList().length ? '<section class="sec tight" id="projects-home"><div class="wrap"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pjgrid">' + projList().slice(0, 6).map(pjCard).join('') + '</div></div></section>' : '') +
+    (projList().length ? '<section class="sec tight" id="projects-home"><div class="wrap"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid">' + projList().slice(0, 6).map(pjCard).join('') + '</div></div></section>' : '') +
     clientsStrip() + problemBand() + '<section class="sec tight" id="co-reviews">' + coBand() + '</section>' + areasBand() +
     '<section class="band"><div class="wrap sec"><div class="sh"><h2>' + t('howH') + '</h2></div><ol class="steps">' +
     STEPS.map(function (s, i) { return '<li class="step"><span class="dot">' + ic(s[0]) + '</span><span class="n">0' + (i + 1) + '</span><h3>' + (LANG === 'ar' ? s[1] : s[2]) + '</h3><p>' + (LANG === 'ar' ? s[3] : s[4]) + '</p></li>'; }).join('') +
@@ -2756,18 +2798,21 @@ function vHome() {
     SECTORS.map(function (s) { return '<div class="sector"><span class="ic">' + ic(s[0]) + '</span><div><h3>' + (LANG === 'ar' ? s[1] : s[2]) + '</h3><p>' + (LANG === 'ar' ? s[3] : s[4]) + '</p></div></div>'; }).join('') +
     '</div></div></section>' + vAbout() + vContact();
 }
-var CR_NO = '315821';
+var CR_NO = '315821', TAX_NO = '100-908-233';
+Object.assign(T, { rTax: ['رقم التسجيل الضريبي', 'Tax registration no.'], rTaxOff: ['المأمورية الضريبية', 'Tax office'], rTaxOffV: ['ضرائب مصر الجديدة ثان', 'Heliopolis 2nd tax office'], rTaxSince: ['بدء النشاط الضريبي', 'Tax activity since'] });
 var MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('عمارات العبور صلاح سالم مصر الجديدة القاهرة');
 function vAbout() {
   var rows = [
     ['rName', t('rNameV'), 'building-2'], ['rForm', t('rFormV'), 'landmark'],
     ['rNo', '<span class="ltr num">' + CR_NO + '</span>', 'file'], ['rOffice', t('rOfficeV'), 'landmark'],
-    ['rDate', t('rDateV'), 'clipboard-check'], ['rAct', t('rActV'), 'hard-hat'],
+    ['rTax', '<span class="ltr num">' + TAX_NO + '</span>', 'receipt-text'], ['rTaxOff', t('rTaxOffV'), 'landmark'],
+    ['rDate', t('rDateV'), 'clipboard-check'], ['rTaxSince', '<span class="ltr num">2026/10/27</span>', 'calendar'], ['rAct', t('rActV'), 'hard-hat'],
     ['rHq', '<a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrFull') + '</a>', 'map-pin']
   ];
   return '<section class="sec" id="about"><div class="wrap"><div class="sh"><div><h2>' + t('aboutH') + '</h2><p>' + t('aboutP') + '</p></div></div><div class="about">' +
     '<div class="lead-card"><div class="who">' + ceoAv() + '' + ceoNameHtml() + '</div><p>' + t('ceoP') + '</p>' +
-    '<div class="c-line cr-line">' + ic('shield-check') + '<div><small>' + t('rNo') + ' · ' + t('rOfficeV') + '</small><b class="ltr">' + CR_NO + '</b></div></div></div>' +
+    '<div class="c-line cr-line">' + ic('shield-check') + '<div><small>' + t('rNo') + ' · ' + t('rOfficeV') + '</small><b class="ltr">' + CR_NO + '</b></div></div>' +
+    '<div class="c-line cr-line">' + ic('receipt-text') + '<div><small>' + t('rTax') + ' · ' + t('rTaxOffV') + '</small><b class="ltr">' + TAX_NO + '</b></div></div></div>' +
     '<div class="reg"><div class="reg-top"><h3>' + t('regH') + '</h3><span class="reg-badge">' + ic('badge-check') + t('regBadge') + '</span></div><dl>' +
     rows.map(function (r) { return '<div><dt>' + ic(r[2]) + t(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') +
     '</dl><p class="law">' + t('rLaw') + '</p></div></div></div></section>';
@@ -3519,7 +3564,7 @@ function route(o) {
   document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
   document.querySelectorAll('[data-tab]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === tab); });
   if (PICK) { var sel = $('s-sys'); if (sel) sel.value = PICK; PICK = ''; }
-  appChrome(key);
+  appChrome(key); CARDN = 0;
   updateSurvey();
   requestAnimationFrame(revealAll); requestAnimationFrame(watchCounts);
 }
@@ -3871,7 +3916,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i502699', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i510002', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4359,7 +4404,7 @@ Object.assign(T, {
 /* Colour skins, trust strip and DIALux band. */
 Object.assign(T, {
   skinL: ['لون الموقع', 'Site colour'], skNavy: ['كحلي وذهبي', 'Navy & gold'], skSand: ['بيج وبرونزي', 'Beige & bronze'], skLux: ['أسود وذهبي', 'Black & gold'], skIntl: ['أبيض وكحلي', 'White & navy'], skBlue: ['الأزرق الكلاسيكي', 'Classic blue'],
-  trA: ['شركة مسجلة رسمياً', 'Officially registered'], trAs: ['سجل تجاري 315821', 'Commercial register 315821'],
+  trA: ['شركة مسجلة رسمياً', 'Officially registered'], trAs: ['سجل تجاري 315821 · بطاقة ضريبية 100-908-233', 'C.R. 315821 · Tax ID 100-908-233'],
   trB: ['تصميم إضاءة احترافي', 'Professional lighting design'], trBs: ['دراسات DIALux evo', 'DIALux evo studies'],
   trC: ['توريد وتركيب وصيانة', 'Supply, install & maintain'], trCs: ['فريق فني متخصص', 'Specialist field team'],
   trD: ['اطلب وادفع بسهولة', 'Easy ordering & payment'], trDs: ['واتساب وإنستاباي', 'WhatsApp & InstaPay'],

@@ -2810,7 +2810,7 @@ function vAbout() {
     ['rName', t('rNameV'), 'building-2'], ['rForm', t('rFormV'), 'landmark'],
     ['rNo', '<span class="ltr num">' + CR_NO + '</span>', 'file'], ['rOffice', t('rOfficeV'), 'landmark'],
     ['rTax', '<span class="ltr num">' + TAX_NO + '</span>', 'receipt-text'], ['rTaxOff', t('rTaxOffV'), 'landmark'],
-    ['rDate', t('rDateV'), 'clipboard-check'], ['rTaxSince', '<span class="ltr num">2026/10/27</span>', 'calendar'], ['rAct', t('rActV'), 'hard-hat'],
+    ['rAct', t('rActV'), 'hard-hat'],
     ['rHq', '<a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrFull') + '</a>', 'map-pin']
   ];
   return '<section class="sec" id="about"><div class="wrap"><div class="sh"><div><h2>' + t('aboutH') + '</h2><p>' + t('aboutP') + '</p></div></div><div class="about">' +
@@ -3921,7 +3921,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i511025', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i511035', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

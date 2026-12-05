@@ -7,6 +7,8 @@
 // fills empty photo cells and adds rows that are not there yet.
 const crypto = require('crypto');
 const { collect } = require('./photos.js');
+const { labelPhoto, sectionProducts } = require('./label.js');
+const LOG = 'photos-log';
 const SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk';
 const TAB = 'products';
 let LAST = 0;
@@ -41,10 +43,17 @@ module.exports = async (req, res) => {
   try {
     const sa = JSON.parse(raw), tok = await token(sa);
     const host = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'solvitaengineering.vercel.app');
-    const [{ photos, pending }, vals, cats] = await Promise.all([
+    // the sheet keeps a log tab of every photo and what it shows, so each photo is looked at by Gemini only once
+    const meta = await api(tok, '?fields=sheets.properties.title');
+    if (!(meta.sheets || []).some(x => x.properties.title === LOG)) {
+      await api(tok, ':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ addSheet: { properties: { title: LOG } } }] }) });
+      await api(tok, '/values/' + encodeURIComponent(LOG + '!A1:I1') + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [['ملف الصورة', 'القسم', 'اسم الملف', 'كود المنتج', 'الثقة', 'الاسم المقترح', 'الإنجليزي', 'المواصفات', 'الوصف']] }) });
+    }
+    const [{ photos, pending }, vals, cats, logv] = await Promise.all([
       collect(),
       api(tok, '/values/' + encodeURIComponent(TAB + '!A1:N1000')),
-      api(tok, '/values/' + encodeURIComponent('categories!A1:D100'))
+      api(tok, '/values/' + encodeURIComponent('categories!A1:D100')),
+      api(tok, '/values/' + encodeURIComponent(LOG + '!A1:I2000'))
     ]);
     const rows = vals.values || [], h = (rows[0] || []).map(norm), C = k => h.indexOf(k);
     const cCode = C('الكود'), cCat = C('القسم'), cAr = C('الاسم بالعربي'), cEn = C('الاسم بالإنجليزي'), cImg = C('الصورة');
@@ -52,36 +61,35 @@ module.exports = async (req, res) => {
     const catName = {}; (cats.values || []).slice(1).forEach(r => { if (r[0] && r[2]) catName[norm(r[0]).toLowerCase()] = norm(r[2]); });
     const byCode = {}, keys = {};
     rows.slice(1).forEach((r, i) => { const code = norm(r[cCode]).toLowerCase(); if (code) byCode[code] = { row: i + 2, img: norm(r[cImg]) }; keys[norm(r[cCat]) + '|' + prodKey(norm(r[cAr]) + ' ' + norm(r[cEn]))] = code; });
-    const col = String.fromCharCode(65 + cImg), updates = [], appended = [], taken = {};
+    const col = String.fromCharCode(65 + cImg), updates = [], appended = [], taken = {}, logNew = [];
     const fill = (code, fileId) => { const p = byCode[code]; if (!p || taken[code] || /^https?:/.test(p.img)) return; taken[code] = 1; updates.push({ range: TAB + '!' + col + p.row, values: [[link(fileId)]] }); };
     Object.keys(photos).forEach(c => fill(c, photos[c]));
-    // labels for the loose photos (cached answers from /api/label), fetched 8 at a time, stopping in time to write
-    const T0 = Date.now(), list = pending.slice(0, 200), labels = new Array(list.length);
-    let next = 0, asked = 0;
-    const worker = async () => {
-      while (next < list.length && Date.now() - T0 < 35000) {
-        const i = next++, x = list[i];
-        try {
-          const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 20000);
-          const r = await fetch(host + '/api/label?v=3&f=' + encodeURIComponent(x.id) + '&c=' + encodeURIComponent(x.cat) + '&n=' + encodeURIComponent(x.name), { signal: ac.signal });
-          clearTimeout(tm); if (r.headers.get('x-vercel-cache') !== 'HIT') asked++; if (r.ok) labels[i] = await r.json();
-        } catch (e) {}
+    const logged = {}; (logv.values || []).slice(1).forEach(r => { if (r[0]) logged[r[0]] = { cat: r[1], code: norm(r[3]).toLowerCase(), confidence: +r[4] || 0, name_ar: r[5] || '', name_en: r[6] || '', specs: r[7] || '', desc_ar: r[8] || '' }; });
+    // new photos: ask Gemini (one at a time, a few per run, within the time limit)
+    const T0 = Date.now(), secs = {}; let asked = 0;
+    for (const x of pending.slice(0, 400)) {
+      if (logged[x.id]) continue;
+      if (Date.now() - T0 > 30000 || asked >= 12) break;
+      try {
+        secs[x.cat] = secs[x.cat] || await sectionProducts(x.cat);
+        const l = await labelPhoto(x.id, x.cat, x.name, secs[x.cat]); asked++;
+        logged[x.id] = Object.assign({ cat: x.cat, fresh: true, fname: x.name }, l);
+      } catch (e) { if (/429|busy/.test(String(e.message))) break; }
+    }
+    pending.forEach(x => {
+      const l = logged[x.id]; if (!l) return;
+      if (l.code && l.confidence >= 0.5) fill(l.code, x.id);
+      else if (!l.code && l.confidence >= 0.5 && l.name_ar && catName[x.cat]) {
+        const sec = catName[x.cat], k = sec + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));
+        if (keys[k] !== undefined) { if (keys[k]) { fill(keys[k], x.id); if (l.fresh) l.code = keys[k]; } }
+        else { const code = slug(l.name_en, x.id); keys[k] = code; if (l.fresh) l.code = code; appended.push([code, sec, l.name_ar, l.name_en || l.name_ar, '', '', 'قطعة', 'piece', 'نعم', 'لا', link(x.id), l.desc_ar || '', '', l.specs || '']); }
       }
-    };
-    await Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(worker));
-    list.forEach((x, i) => {
-      const l = labels[i];
-      if (!l || l.error || (l.confidence || 0) < 0.5) return;
-      if (l.code) { fill(l.code.toLowerCase(), x.id); return; }
-      const sec = catName[x.cat]; if (!sec || !l.name_ar) return;
-      const k = sec + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));
-      if (keys[k] !== undefined) { if (keys[k]) fill(keys[k], x.id); return; }
-      const code = slug(l.name_en, x.id); keys[k] = code;
-      appended.push([code, sec, l.name_ar, l.name_en || l.name_ar, '', '', 'قطعة', 'piece', 'نعم', 'لا', link(x.id), l.desc_ar || '', '', l.specs || '']);
+      if (l.fresh) logNew.push([x.id, x.cat, x.name, l.code || '', String(l.confidence || 0), l.name_ar || '', l.name_en || '', l.specs || '', l.desc_ar || '']);
     });
+    if (logNew.length) await api(tok, '/values/' + encodeURIComponent(LOG + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: logNew }) });
     if (updates.length) await api(tok, '/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: updates }) });
     if (appended.length) await api(tok, '/values/' + encodeURIComponent(TAB + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: appended }) });
-    res.end(JSON.stringify({ ok: true, photosFilled: updates.length, newProducts: appended.map(r => r[2]), labelled: asked }));
+    res.end(JSON.stringify({ ok: true, photosFilled: updates.length, newProducts: appended.map(r => r[2]), labelled: asked, left: pending.filter(x => !logged[x.id]).length }));
   } catch (e) {
     let who = ''; try { who = JSON.parse(raw).client_email || ''; } catch (x) {}
     LAST = 0; res.statusCode = 502; res.end(JSON.stringify({ error: 'sync', as: who, detail: String(e.message || e).slice(0, 200) }));

@@ -43,16 +43,11 @@ async function ask(key, parts) {
   throw new Error(last || 'no model');
 }
 
-module.exports = async (req, res) => {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  const key = process.env.GEMINI_API_KEY;
-  const q = req.query || {}, f = String(q.f || ''), cat = String(q.c || '').toLowerCase(), name = String(q.n || '').slice(0, 120);
-  const fail = (code, err) => { res.statusCode = code; res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify({ error: err })); };
-  if (!key) return fail(503, 'not_configured');
-  if (!/^[\w-]{20,}$/.test(f) || !/^[a-z][a-z0-9-]{1,30}$/.test(cat)) return fail(400, 'bad');
-  try {
+// shared with api/sync.js: label one photo; sec (the section's products) can be passed in to save sheet reads
+async function labelPhoto(f, cat, name, secIn) {
+  const key = process.env.GEMINI_API_KEY; if (!key) throw new Error('not_configured');
     const [sec, im] = await Promise.all([
-      sectionProducts(cat),
+      secIn || sectionProducts(cat),
       fetch('https://lh3.googleusercontent.com/d/' + f + '=w768-rj').then(async r => { if (!r.ok) throw new Error('img ' + r.status); return { type: (r.headers.get('content-type') || 'image/jpeg').split(';')[0], b64: Buffer.from(await r.arrayBuffer()).toString('base64') }; })
     ]);
     const prompt = [
@@ -67,10 +62,23 @@ module.exports = async (req, res) => {
     ].join('\n');
     const out = JSON.parse((await ask(key, [{ text: prompt }, { inlineData: { mimeType: /^image\/(jpeg|png|webp)$/.test(im.type) ? im.type : 'image/jpeg', data: im.b64 } }])).replace(/^```json|```$/g, ''));
     const codes = sec.items.map(x => x[0]).concat((sec.others || []).map(x => x[0]));
-    const ans = { code: codes.indexOf(out.code) >= 0 ? out.code : '', confidence: Math.max(0, Math.min(1, +out.confidence || 0)), name_ar: String(out.name_ar || '').slice(0, 90), name_en: String(out.name_en || '').slice(0, 90), specs: String(out.specs || '').slice(0, 200), desc_ar: String(out.desc_ar || '').slice(0, 300) };
+    return { code: codes.indexOf(out.code) >= 0 ? out.code : '', confidence: Math.max(0, Math.min(1, +out.confidence || 0)), name_ar: String(out.name_ar || '').slice(0, 90), name_en: String(out.name_en || '').slice(0, 90), specs: String(out.specs || '').slice(0, 200), desc_ar: String(out.desc_ar || '').slice(0, 300) };
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  const q = req.query || {}, f = String(q.f || ''), cat = String(q.c || '').toLowerCase(), name = String(q.n || '').slice(0, 120);
+  const fail = (code, err) => { res.statusCode = code; res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify({ error: err })); };
+  if (!process.env.GEMINI_API_KEY) return fail(503, 'not_configured');
+  if (!/^[\w-]{20,}$/.test(f) || !/^[a-z][a-z0-9-]{1,30}$/.test(cat)) return fail(400, 'bad');
+  try {
+    const ans = await labelPhoto(f, cat, name);
     res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, stale-while-revalidate=31536000');
     res.end(JSON.stringify(ans));
   } catch (e) {
     fail(busy ? 429 : 502, busy ? 'busy' : 'label');
   }
 };
+
+module.exports.labelPhoto = labelPhoto;
+module.exports.sectionProducts = sectionProducts;

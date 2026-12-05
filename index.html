@@ -1548,7 +1548,9 @@ function syncSheet(now) {
   var last = 0; try { last = +localStorage.getItem('solvita-synced') || 0; } catch (e) {}
   if (!now && Date.now() - last < 30 * 60000) return;
   try { localStorage.setItem('solvita-synced', String(Date.now())); } catch (e) {}
-  fetch('/api/sync', { method: 'POST' }).catch(function () {});
+  var tries = 0;
+  var go = function () { fetch('/api/sync', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.left > 0 && ++tries < 12) setTimeout(go, 75000); }).catch(function () {}); };
+  go();
 }
 function loadPhotos() {
   if (!window.fetch || location.protocol === 'file:') return;
@@ -2525,7 +2527,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = '3e23c454', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'ee3dbd06', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

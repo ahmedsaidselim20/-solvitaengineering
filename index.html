@@ -1781,6 +1781,25 @@ html[data-fam="dk"] .pc-brand{background:rgba(var(--k-rgb),.14);color:var(--ambe
 .chips.brands{margin:0 0 12px}
 .chips.brands button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:inherit;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
 .chips.brands button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
+/* premium menus: the top category bar and the section / sub-section / brand chips */
+.catnav{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--surface);border-bottom:1px solid rgba(242,193,78,.18);box-shadow:0 12px 30px -24px rgba(0,0,0,.7)}
+.catnav .wrap{gap:6px;padding-block:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.catnav a{position:relative;padding:9px 15px;border-radius:999px;border:1px solid transparent;font-weight:600;letter-spacing:.01em;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}
+.catnav a .ico{color:var(--amber);opacity:.9}
+.catnav a:hover{background:rgba(242,193,78,.08);border-color:rgba(242,193,78,.28);color:var(--ink)}
+.catnav a.on{background:linear-gradient(135deg,rgba(246,196,83,.2),rgba(227,154,18,.08));border-color:rgba(242,193,78,.55);color:var(--amber-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px -10px rgba(242,193,78,.6)}
+.catnav a.on .ico{color:var(--amber);opacity:1}
+.catnav a.on::after{content:"";position:absolute;inset:auto 22% -6px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#f6c453,transparent);box-shadow:0 0 10px #f6c453}
+html[data-fam="dk"] .catnav a.on{color:#f8d98f}
+.chips{gap:10px;padding:3px 2px 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.chips a,.chips.brands button{padding:10px 18px;border:1px solid var(--line-2);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),var(--surface);font-weight:600;font-size:.9rem;color:var(--ink-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px -12px rgba(0,0,0,.7)}
+.chips a:hover,.chips.brands button:hover{border-color:rgba(242,193,78,.5);color:var(--ink)}
+.chips a.on,.chips.brands button.on{background:linear-gradient(135deg,#f8d47a 0%,#f2b636 45%,#d99a1e 100%);border-color:rgba(255,226,150,.6);color:#1b1405;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px rgba(242,182,54,.85)}
+.chips.sub a{padding:8px 16px;font-size:.85rem}
+.chips.sub a.on{background:rgba(242,193,78,.12);border-color:rgba(242,193,78,.65);color:var(--amber-ink);box-shadow:0 0 0 3px rgba(242,193,78,.08),0 8px 20px -14px rgba(242,193,78,.7)}
+html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
+.chips.brands button{padding:8px 15px;font-size:.85rem}
+
 .more-row{display:flex;justify-content:center;margin:18px 0 6px}
 
 .pj{position:relative}
@@ -3603,7 +3622,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'f4e0b81', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'g906868', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

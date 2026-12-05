@@ -5,7 +5,8 @@ module.exports = async (req, res) => {
   try {
     const page = +req.query.page || 1;
     const html = await (await fetch('https://lightingaddress.com/products?page=' + page, { headers: H })).text();
-    const urls = [...new Set([...html.matchAll(/href="(https:\/\/lightingaddress\.com\/products\/[^"?#]+)"/g)].map(m => m[1]))];
+    const urls = [...new Set([...html.matchAll(/href="((?:https:\/\/lightingaddress\.com)?\/products\/[^"?#]+)"/g)].map(m => m[1].startsWith('/') ? 'https://lightingaddress.com' + m[1] : m[1]))];
+    if (req.query.debug) return res.end(JSON.stringify({ len: html.length, head: html.slice(0, 300), sample: (html.match(/href="[^"]*products[^"]*"/g) || []).slice(0, 5) }));
     const out = await Promise.all(urls.map(async u => {
       try {
         const h = await (await fetch(u, { headers: H })).text();

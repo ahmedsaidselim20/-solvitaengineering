@@ -1,6 +1,6 @@
 // Offline support for the pricing app: the app itself, its fonts and PDF libraries work without a connection.
 // Prices always come fresh from the Google Sheet; the page keeps its own last copy for offline use.
-const V = 'solvita-pricing-2';
+const V = 'solvita-pricing-3';
 const CORE = ['/pricing/', '/pricing/manifest.webmanifest', '/pricing/icon-192.png', '/pricing/apple-touch-icon.png'];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

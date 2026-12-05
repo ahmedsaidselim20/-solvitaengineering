@@ -125,8 +125,8 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
 .ptools{display:grid;gap:12px;margin-top:14px}
 .bulk{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.bulk label{flex:0 1 170px}.bulk select{flex:0 1 210px;width:auto}
 .pbtns{display:flex;gap:8px;flex-wrap:wrap}
-.prow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.3fr) auto;gap:8px;align-items:end;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-bottom:6px}
-.prow label{gap:2px}.prow .ml{font-size:12px;color:var(--mut);font-weight:600}
+.prow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:8px;align-items:end;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.prow .pn,.prow .pne{grid-column:span 3}.prow .pdel{grid-column:7;grid-row:1}.prow label{gap:2px}.prow .ml{font-size:12px;color:var(--mut);font-weight:600}
 .prow input,.prow select{min-height:40px;padding:7px 9px}
 .prow .pt{font-family:Cairo;font-weight:700;white-space:nowrap;min-height:40px;display:flex;align-items:center}
 .pgrp{margin-bottom:18px}.pgh{display:flex;gap:8px;align-items:center;margin:10px 0 8px;flex-wrap:wrap}
@@ -190,7 +190,12 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
 .pg .pwords{margin:10px 0 12px;padding:8px 12px;border-inline-start:3px solid #f2a900;background:#fffaf0;font-weight:600}
 .pg .pterms h4{font:700 13px Cairo,sans-serif;color:#13294b;margin:0 0 4px}.pg .pterms ol{margin:0;padding:0;list-style:none}.pg .pterms li{margin-bottom:2px;display:flex;gap:6px}.pg .pterms li b{font-weight:600;min-width:16px;flex:none}
 .pg .psig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}.pg .psig div{border-top:1px dashed #9aa3b3;padding-top:8px;display:flex;flex-direction:column;gap:2px}.pg .psig i{color:#6a7385;font-style:normal;font-size:10.5px;margin-top:28px}
-@media(max-width:1000px){.qgrid{grid-template-columns:minmax(0,1fr) 300px}.prow{grid-template-columns:repeat(4,minmax(0,1fr))}.prow .pn,.prow .pne{grid-column:span 2}}
+@media(max-width:1000px){.qgrid{grid-template-columns:minmax(0,1fr) 300px}}
+.labgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.labout{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;background:var(--sf);border-radius:12px;padding:12px 14px}.labout>div{display:flex;gap:8px;align-items:baseline}.labout b{font-size:22px;color:var(--acck)}.labout .mut{flex:1 1 220px;font-size:14px}
+.lab input[readonly]{background:var(--sf);border-color:transparent}
+@media(max-width:900px){.labgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.prow{grid-template-columns:repeat(2,minmax(0,1fr))}.prow .pn,.prow .pne,.prow .pc{grid-column:1/-1}.prow .pdel{grid-column:auto;grid-row:auto}}
 @media(max-width:820px){
  .qgrid{grid-template-columns:minmax(0,1fr)}.meter{position:relative;top:auto}
  .tabs{position:fixed;top:auto;bottom:0;inset-inline:0;justify-content:space-around;padding:0 4px;border-top:1px solid rgba(255,255,255,.12)}
@@ -209,7 +214,6 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
  .crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crow .cn{grid-column:1/-1}
  .brand div span{display:none}.brand b{font-size:16px}
  .card{padding:14px}
- .prow .pc{grid-column:1/4}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -338,6 +342,19 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
       <span class="mut" id="srcInfo"></span>
     </div>
     <input type="search" id="pSearch" data-ip="p.search" style="margin-top:12px">
+  </div>
+  <div class="card lab" id="labCard">
+    <h2 data-i="lab.t"></h2>
+    <p style="margin:6px 0 0" id="labP"></p>
+    <div class="labgrid" id="labIn">
+      <label><span data-i="lab.tech"></span><input data-l="tech" inputmode="decimal"></label>
+      <label><span data-i="lab.helper"></span><input data-l="helper" inputmode="decimal"></label>
+      <label><span data-i="lab.ops"></span><input data-l="ops" inputmode="decimal"></label>
+      <label><span data-i="lab.sup"></span><input data-l="sup" inputmode="decimal"></label>
+      <label><span data-i="lab.profit"></span><input data-l="profit" inputmode="decimal"></label>
+    </div>
+    <div class="labout"><div><span data-i="lab.day"></span><b class="num" id="labDay"></b></div><span class="mut" id="labEx"></span><button class="btn navy" id="labGo" data-i="lab.go"></button></div>
+    <p class="mut" style="margin:10px 0 0;font-size:14px" data-i="lab.mkt"></p>
   </div>
   <div id="plist"></div>
   <datalist id="units"><option value="نقطة"><option value="عدد"><option value="م.ط"><option value="م²"><option value="طقم"><option value="مقطوعية"></datalist>
@@ -472,8 +489,9 @@ ar: {
  'q.disc': 'خصم %', 'q.vat': 'إضافة ضريبة القيمة المضافة {r}%', 'q.notes': 'ملاحظات تظهر في العرض',
  'm.total': 'الإجمالي النهائي', 'm.pts': '{p} نقطة · {b} بند', 'm.mat': 'خامات', 'm.lab': 'مصنعية', 'm.sub': 'إجمالي الأعمال', 'm.disc': 'الخصم', 'm.vat': 'الضريبة', 'm.pdf': 'معاينة وتحميل PDF', 'm.save': 'حفظ العرض', 'm.new': 'عرض جديد', 'm.wa': 'إرسال الملخص واتساب', 'm.mpdf': 'معاينة PDF', 'cur': 'ج.م',
  'g.items': '{n} بند · {s} ج.م', 'it.removed': 'محذوف من القائمة', 'empty.items': 'مفيش بنود مطابقة.', 'del': 'حذف', 'confirm': 'تأكيد؟', 'undo': 'تراجع', 'plus': 'زيادة', 'minus': 'نقص',
- 'p.t': 'قاعدة الأسعار', 'p.introC': 'دي قاعدة البيانات بتاعتك وأنت المتحكم فيها: غيّر أي اسم أو سعر بالعربي والإنجليزي، وزوّد أو امسح بنود وأقسام. كل تعديل بيتحفظ في حسابك لوحده.', 'p.introW': 'الأسعار والبنود والأقسام جاية من شيت جوجل بتاعك. عدّل في الشيت، والبرنامج بياخد التعديل أول ما تفتحه أو تضغط «تحديث».', 'p.note': 'الأسعار الافتراضية مبدئية من السوق المصري (ديسمبر 2026)؛ راجعها حسب موردك.',
+ 'p.t': 'قاعدة الأسعار', 'p.introC': 'دي قاعدة البيانات بتاعتك وأنت المتحكم فيها: غيّر أي اسم أو سعر بالعربي والإنجليزي، وزوّد أو امسح بنود وأقسام. كل تعديل بيتحفظ في حسابك لوحده.', 'p.introW': 'الأسعار والبنود والأقسام جاية من شيت جوجل بتاعك. عدّل في الشيت، والبرنامج بياخد التعديل أول ما تفتحه أو تضغط «تحديث».', 'p.note': 'أسعار الخامات مبدئية من السوق المصري (ديسمبر 2026)؛ راجعها حسب موردك. المصنعية محسوبة تحت.',
  'p.bulk': 'تعديل كل الأسعار %', 'p.both': 'الخامات والمصنعية', 'p.monly': 'الخامات فقط', 'p.lonly': 'المصنعية فقط', 'p.apply': 'تطبيق', 'p.addItem': '+ بند جديد', 'p.addCat': '+ قسم جديد', 'p.exp': 'تصدير Excel (CSV)', 'p.imp': 'استيراد CSV', 'p.reset': 'رجوع للأسعار الافتراضية', 'p.resetSure': 'متأكد؟ اضغط تاني', 'p.search': 'ابحث في الأسعار…', 'p.open': 'فتح الشيت للتعديل', 'p.reload': 'تحديث الأسعار',
+ 'lab.t': 'حساب المصنعية', 'lab.p': 'المصنعية = تكلفة يوم الفريق (فني + مساعد) ÷ عدد الوحدات اللي الفريق بيخلصها في اليوم من البند. غيّر اليومية أو النسب أو إنتاجية أي بند، واضغط «احسب»، والمصنعيات تتحسب من جديد.', 'lab.pW': 'المصنعية = تكلفة يوم الفريق (فني + مساعد) ÷ عدد الوحدات اللي الفريق بيخلصها في اليوم من البند. اليومية والنسب بتتعدل من صفحة numbers في الشيت، وإنتاجية كل بند من عمود «الإنتاجية في اليوم» في صفحة pricing.', 'lab.tech': 'يومية الفني', 'lab.helper': 'يومية المساعد', 'lab.ops': 'مصاريف التشغيل % (مواصلات وعدة)', 'lab.sup': 'الإشراف الهندسي والضمان %', 'lab.profit': 'ربح الشركة %', 'lab.day': 'تكلفة يوم الفريق:', 'lab.ex': 'مثال: {n}: {d} ÷ {p} في اليوم = {l} ج.م', 'lab.go': 'احسب مصنعية كل البنود', 'lab.done': 'اتحسبت مصنعية {n} بند', 'lab.mkt': 'مقارنة بالسوق المصري (2026، مصنعية فقط): نقطة الإنارة أو البريزة من 80 لـ 150 ج.م، التكييف من 150 لـ 350، السخان من 150 لـ 300، وتأسيس شقة 100 م² من 6,500 لـ 14,000. يومية الكهربائي من 800 لـ 2,000.', 'p.prod': 'الإنتاجية/يوم', 'p.prodHint': 'الفريق بيخلص {p} في اليوم',
  'p.name': 'البند بالعربي', 'p.nameEn': 'البند بالإنجليزي', 'p.unit': 'الوحدة', 'p.m': 'الخامات', 'p.l': 'المصنعية', 'p.total': 'الإجمالي', 'p.cat': 'القسم', 'p.catAr': 'اسم القسم بالعربي', 'p.catEn': 'اسم القسم بالإنجليزي', 'p.delCat': 'حذف القسم', 'p.addIn': '+ بند في القسم ده', 'p.emptyCat': 'القسم ده فاضي.', 'p.newItem': 'بند جديد', 'p.newCat': 'قسم جديد', 'p.src': '{n} بند في {c} قسم', 'p.upd': ' · آخر تحديث {t}', 'p.code': 'كود',
  's.t': 'العروض المحفوظة', 's.noteC': 'كل عرض بتطلعه PDF بيتحفظ هنا لوحده، ومتزامن على كل أجهزتك.', 's.noteW': 'العروض بتتحفظ على الجهاز ده. أي عرض تطلعه PDF بيتحفظ هنا لوحده.', 's.search': 'ابحث باسم العميل أو رقم العرض أو المشروع', 's.open': 'فتح', 's.dup': 'نسخة جديدة منه', 's.delSure': 'تأكيد الحذف؟', 's.empty': 'لسه مفيش عروض محفوظة. أي عرض تطلعه PDF بيتحفظ هنا.', 's.noname': 'بدون اسم', 's.cnt': 'عدد العروض', 's.sentV': 'قيمة المرسلة', 's.wonV': 'قيمة المقبولة', 's.rate': 'نسبة القبول', 's.late': 'العروض المحفوظة مش واصلة دلوقتي؛ المعروض ممكن يكون قديم.', 's.fail': 'تعذر تحميل العروض المحفوظة.',
  'st.co': 'بيانات الشركة في العرض', 'st.nameAr': 'اسم الشركة بالعربي', 'st.nameEn': 'اسم الشركة بالإنجليزي', 'st.tag': 'النشاط بالعربي', 'st.tagEn': 'النشاط بالإنجليزي', 'st.addr': 'العنوان بالعربي', 'st.addrEn': 'العنوان بالإنجليزي', 'st.mgr': 'المسؤول عن العرض بالعربي', 'st.mgrEn': 'المسؤول عن العرض بالإنجليزي', 'st.title': 'صفته بالعربي', 'st.titleEn': 'صفته بالإنجليزي', 'st.phone': 'التليفون', 'st.email': 'الإيميل', 'st.cr': 'السجل التجاري', 'st.logo': 'رفع اللوجو', 'st.logoDel': 'رجوع للوجو الافتراضي',
@@ -506,8 +524,9 @@ en: {
  'q.disc': 'Discount %', 'q.vat': 'Add VAT {r}%', 'q.notes': 'Notes shown on the quotation',
  'm.total': 'Grand total', 'm.pts': '{p} points · {b} items', 'm.mat': 'Materials', 'm.lab': 'Labor', 'm.sub': 'Subtotal', 'm.disc': 'Discount', 'm.vat': 'VAT', 'm.pdf': 'Preview & download PDF', 'm.save': 'Save quote', 'm.new': 'New quote', 'm.wa': 'Send summary on WhatsApp', 'm.mpdf': 'PDF preview', 'cur': 'EGP',
  'g.items': '{n} items · EGP {s}', 'it.removed': 'removed from the list', 'empty.items': 'No matching items.', 'del': 'Delete', 'confirm': 'Confirm?', 'undo': 'Undo', 'plus': 'Increase', 'minus': 'Decrease',
- 'p.t': 'Price list', 'p.introC': 'This is your own database and you control it: change any name or price in Arabic and English, add or remove items and sections. Every change saves to your account by itself.', 'p.introW': 'Prices, items and sections come from your Google Sheet. Edit the sheet, and the app picks up the change when you open it or press Refresh.', 'p.note': 'The starting prices are estimates from the Egyptian market (December 2026); review them against your supplier.',
+ 'p.t': 'Price list', 'p.introC': 'This is your own database and you control it: change any name or price in Arabic and English, add or remove items and sections. Every change saves to your account by itself.', 'p.introW': 'Prices, items and sections come from your Google Sheet. Edit the sheet, and the app picks up the change when you open it or press Refresh.', 'p.note': 'Material prices are estimates from the Egyptian market (December 2026); review them against your supplier. Labor is worked out below.',
  'p.bulk': 'Change all prices by %', 'p.both': 'Materials and labor', 'p.monly': 'Materials only', 'p.lonly': 'Labor only', 'p.apply': 'Apply', 'p.addItem': '+ New item', 'p.addCat': '+ New section', 'p.exp': 'Export to Excel (CSV)', 'p.imp': 'Import CSV', 'p.reset': 'Back to default prices', 'p.resetSure': 'Sure? Press again', 'p.search': 'Search prices…', 'p.open': 'Open the sheet to edit', 'p.reload': 'Refresh prices',
+ 'lab.t': 'How labor is priced', 'lab.p': 'Labor = crew day cost (technician + helper) ÷ units the crew finishes per day of that item. Change the day rates, the percentages or any item’s daily output, press Calculate, and every labor price is worked out again.', 'lab.pW': 'Labor = crew day cost (technician + helper) ÷ units the crew finishes per day of that item. Day rates and percentages are edited in the sheet’s numbers tab, and each item’s daily output in the “الإنتاجية في اليوم” column of the pricing tab.', 'lab.tech': 'Technician day rate', 'lab.helper': 'Helper day rate', 'lab.ops': 'Operating costs % (transport, tools)', 'lab.sup': 'Supervision & warranty %', 'lab.profit': 'Company profit %', 'lab.day': 'Crew day cost:', 'lab.ex': 'Example: {n}: {d} ÷ {p} per day = EGP {l}', 'lab.go': 'Calculate all labor prices', 'lab.done': 'Labor recalculated for {n} items', 'lab.mkt': 'Egyptian market check (2026, labor only): lighting or socket point EGP 80–150, AC point 150–350, water heater 150–300, rough-in of a 100 m² apartment 6,500–14,000. Electrician day rate 800–2,000.', 'p.prod': 'Output/day', 'p.prodHint': 'crew does {p} a day',
  'p.name': 'Item (Arabic)', 'p.nameEn': 'Item (English)', 'p.unit': 'Unit', 'p.m': 'Materials', 'p.l': 'Labor', 'p.total': 'Total', 'p.cat': 'Section', 'p.catAr': 'Section name (Arabic)', 'p.catEn': 'Section name (English)', 'p.delCat': 'Delete section', 'p.addIn': '+ Item in this section', 'p.emptyCat': 'This section is empty.', 'p.newItem': 'New item', 'p.newCat': 'New section', 'p.src': '{n} items in {c} sections', 'p.upd': ' · updated {t}', 'p.code': 'code',
  's.t': 'Saved quotes', 's.noteC': 'Every quote you turn into a PDF is saved here by itself, and synced across your devices.', 's.noteW': 'Quotes are saved on this device. Every quote you turn into a PDF is saved here by itself.', 's.search': 'Search by client, quote number or project', 's.open': 'Open', 's.dup': 'New copy', 's.delSure': 'Confirm delete?', 's.empty': 'No saved quotes yet. Every quote you turn into a PDF is saved here.', 's.noname': 'No name', 's.cnt': 'Quotes', 's.sentV': 'Sent value', 's.wonV': 'Accepted value', 's.rate': 'Acceptance rate', 's.late': 'Saved quotes cannot be reached right now; what you see may be out of date.', 's.fail': 'Could not load saved quotes.',
  'st.co': 'Company details on the quotation', 'st.nameAr': 'Company name (Arabic)', 'st.nameEn': 'Company name (English)', 'st.tag': 'Activity line (Arabic)', 'st.tagEn': 'Activity line (English)', 'st.addr': 'Address (Arabic)', 'st.addrEn': 'Address (English)', 'st.mgr': 'Signed by (Arabic)', 'st.mgrEn': 'Signed by (English)', 'st.title': 'Title (Arabic)', 'st.titleEn': 'Title (English)', 'st.phone': 'Phone', 'st.email': 'Email', 'st.cr': 'Commercial registry', 'st.logo': 'Upload logo', 'st.logoDel': 'Back to default logo',
@@ -545,77 +564,81 @@ const fill = (s, v) => { for (const x in v || {}) s = s.split('{' + x + '}').joi
 
 /* ---------- default data ---------- */
 const DEF_CATS = [['light', 'نقاط الإنارة والمفاتيح', 'Lighting & switch points'], ['power', 'نقاط البرايز والأحمال', 'Sockets & power points'], ['panel', 'اللوحات وأجهزة الحماية', 'Distribution boards & protection'], ['feed', 'الكابلات والتغذيات والأرضي', 'Cables, feeders & earthing'], ['lc', 'التيار الخفيف', 'Low-current systems'], ['dev', 'أجهزة ومعدات (توريد وتركيب)', 'Devices & equipment (supply & install)'], ['fin', 'التشطيب والتركيبات', 'Finishing & fixtures'], ['misc', 'أعمال أخرى', 'Other works']].map(([id, n, ne]) => ({ id, n, ne }));
+const DEF_LABOR = { tech: 1200, helper: 600, ops: 10, sup: 10, profit: 15 };
+const crewDay = L => (num(L.tech) + num(L.helper)) * (1 + (num(L.ops) + num(L.sup)) / 100) * (1 + num(L.profit) / 100);
+const laborOf = (p, L) => num(p) > 0 ? Math.floor(crewDay(L) / num(p) / 10 + 0.5) * 10 : 0;
 const DEF_ITEMS = [
- ['L1','light','نقطة إنارة: سلك 1.5 أو 2 مم + خرطوم + علبة','Lighting point: 1.5 or 2 mm wire + conduit + box','نقطة',420,130],
- ['L2','light','نقطة مفتاح تحويلة (ديفياتير)','Two-way switch point','نقطة',380,130],
- ['L3','light','نقطة سبوت / إنارة ضمن دائرة','Spotlight point within a circuit','نقطة',180,70],
- ['L4','light','نقطة إنارة خارجية أو حديقة','Outdoor or garden lighting point','نقطة',700,200],
- ['L5','light','نقطة شفاط','Exhaust fan point','نقطة',420,130],
- ['L6','light','نقطة جرس باب','Doorbell point','نقطة',250,100],
- ['L7','light','تحضير نقطة سمارت هوم: نيوترال + علبة عميقة','Smart-home ready point: neutral + deep box','نقطة',150,60],
- ['P1','power','نقطة بريزة عادية: سلك 2.5 مم','Standard socket point: 2.5 mm wire','نقطة',520,130],
- ['P2','power','نقطة بريزة مطبخ أو غسالة: سلك 3 مم','Kitchen or washing machine socket: 3 mm wire','نقطة',750,160],
- ['P3','power','نقطة سخان: سلك 4 مم','Water heater point: 4 mm wire','نقطة',1250,250],
- ['P4','power','نقطة تكييف 1.5 / 2.25 حصان: سلك 4 مم','AC point 1.5 / 2.25 HP: 4 mm wire','نقطة',1500,300],
- ['P5','power','نقطة تكييف من 3 لـ 5 حصان: سلك 6 مم','AC point 3 to 5 HP: 6 mm wire','نقطة',2000,350],
- ['P6','power','نقطة فرن أو بوتاجاز كهرباء: سلك 6 مم','Electric oven or cooker point: 6 mm wire','نقطة',2000,300],
- ['P7','power','نقطة 3 فاز: موتور أو طلمبة أو ماكينة','Three-phase point: motor, pump or machine','نقطة',3600,450],
- ['P8','power','نقطة بريزة أرضية Floor Box للمكاتب','Floor box socket point for offices','نقطة',1800,250],
- ['B1','panel','علبة لوحة توزيع 12 خط','12-way distribution board enclosure','عدد',1200,600],
- ['B2','panel','علبة لوحة توزيع 24 خط','24-way distribution board enclosure','عدد',2200,900],
- ['B3','panel','علبة لوحة توزيع 36 خط','36-way distribution board enclosure','عدد',3400,1200],
- ['B4','panel','قاطع (بريكر) 1 فاز من 6 لـ 32 أمبير','Single-phase breaker, 6 to 32 A','عدد',280,40],
- ['B5','panel','قاطع (بريكر) 3 فاز من 16 لـ 63 أمبير','Three-phase breaker, 16 to 63 A','عدد',1100,80],
- ['B6','panel','قاطع رئيسي 2 بول 63 أمبير','Main breaker, 2-pole 63 A','عدد',900,80],
- ['B7','panel','جهاز حماية أرضي RCD 40A/30mA','Earth-leakage protection RCD 40A/30mA','عدد',2400,100],
- ['B8','panel','جهاز حماية من ارتفاع وانخفاض الجهد','Over- and under-voltage protector','عدد',1800,100],
- ['B9','panel','لوحة فرعية 3 فاز 12 خط كاملة بالأجهزة SMDB','Three-phase 12-way sub-board, fully equipped (SMDB)','عدد',16000,2500],
- ['F1','feed','كابل تغذية 2×10 مم نحاس من العداد للوحة','Feeder cable 2×10 mm copper, meter to board','م.ط',260,35],
- ['F2','feed','كابل تغذية 4×16 مم نحاس','Feeder cable 4×16 mm copper','م.ط',1050,60],
- ['F3','feed','كابل تغذية 4×25 مم نحاس','Feeder cable 4×25 mm copper','م.ط',1600,80],
- ['F4','feed','حامل كابلات Cable Tray مجلفن 20 سم','Galvanized cable tray, 20 cm','م.ط',420,80],
- ['F5','feed','ماسورة EMT معدن 20 مم','EMT metal conduit, 20 mm','م.ط',90,30],
- ['F6','feed','شبكة أرضي: وتد نحاس + سلك 16 مم + حفر','Earthing system: copper rod + 16 mm wire + digging','طقم',4500,1500],
- ['C1','lc','نقطة دش: كابل RG6 + علبة','Satellite TV point: RG6 cable + box','نقطة',380,130],
- ['C2','lc','نقطة تليفون','Telephone point','نقطة',200,110],
- ['C3','lc','نقطة شبكة داتا CAT6: كابل + جاك + علبة','CAT6 data point: cable + jack + box','نقطة',750,180],
- ['C4','lc','نقطة كاميرا مراقبة: تأسيس كابل','CCTV camera point: cable rough-in','نقطة',650,180],
- ['C5','lc','نقطة إنتركم أو جرس فيديو','Intercom or video doorbell point','نقطة',500,180],
- ['C6','lc','نقطة سماعة سقف (صوتيات)','Ceiling speaker point (audio)','نقطة',380,150],
- ['C7','lc','نقطة كاشف حريق: كابل حريق','Fire detector point: fire-rated cable','نقطة',450,180],
- ['C8','lc','نقطة حساس إنذار سرقة','Intrusion alarm sensor point','نقطة',350,150],
- ['C9','lc','نقطة تحكم دخول Access Control','Access control point','نقطة',900,300],
- ['C10','lc','لوحة تجميع تيار خفيف منزلية','Home low-current enclosure','عدد',1800,500],
- ['C11','lc','دولاب راك 9U + باتش بانل 24 منفذ','9U rack + 24-port patch panel','عدد',9500,1500],
- ['D1','dev','كاميرا مراقبة 2 ميجا HD','2 MP HD CCTV camera','عدد',750,250],
- ['D2','dev','كاميرا IP 4 ميجا','4 MP IP camera','عدد',2200,300],
- ['D3','dev','جهاز تسجيل 8 قنوات + هارد 1 تيرا','8-channel recorder + 1 TB hard disk','عدد',6500,500],
- ['D4','dev','سويتش PoE 8 منافذ','8-port PoE switch','عدد',3500,300],
- ['D5','dev','أكسس بوينت أو راوتر WiFi','WiFi access point or router','عدد',2800,300],
- ['D6','dev','كاشف دخان تقليدي','Conventional smoke detector','عدد',650,120],
- ['D7','dev','لوحة إنذار حريق 4 زون','4-zone fire alarm panel','عدد',14000,2000],
- ['D8','dev','كشاف إنارة طوارئ','Emergency light','عدد',950,150],
- ['D9','dev','جرس باب فيديو (إنتركم شقة)','Video doorbell (apartment intercom)','عدد',4500,400],
- ['D10','dev','مفتاح ذكي WiFi من 1 لـ 3 خط','WiFi smart switch, 1 to 3 gang','عدد',1400,150],
- ['E1','fin','تركيب وش مفتاح أو بريزة (مصنعية فقط)','Switch or socket faceplate installation (labor only)','عدد',0,40],
- ['E2','fin','وش مفتاح أو بريزة: فئة اقتصادية','Switch or socket faceplate: economy range','عدد',110,40],
- ['E3','fin','وش مفتاح أو بريزة: فئة ممتازة','Switch or socket faceplate: premium range','عدد',320,40],
- ['E4','fin','تركيب نجفة أو وحدة إضاءة','Chandelier or light fixture installation','عدد',0,180],
- ['E5','fin','سبوت ليد 7 وات','7 W LED spotlight','عدد',140,50],
- ['E6','fin','شريط ليد مع المحول','LED strip with driver','م.ط',120,50],
- ['E7','fin','تركيب مروحة سقف أو شفاط','Ceiling fan or exhaust fan installation','عدد',0,250],
- ['M1','misc','تكسير وإعادة للأماكن المشطبة','Chasing and making good in finished areas','نقطة',40,80],
- ['M2','misc','إزالة تأسيس قديم','Removal of old installation','نقطة',0,60],
- ['M3','misc','تصميم مخطط كهرباء وتيار خفيف','Electrical and low-current layout design','م²',0,25],
- ['M4','misc','اختبار وتشغيل وتسليم','Testing, commissioning and handover','مقطوعية',0,1500],
- ['M5','misc','نقل ومصاريف موقع','Transport and site expenses','مقطوعية',0,1000]
-].map(([id, c, n, ne, u, m, l]) => ({ id, c, n, ne, u, m, l }));
-const DEF_EN = {}; DEF_ITEMS.forEach(i => { DEF_EN[i.id] = i.ne; });
+ ['L1','light','نقطة إنارة: سلك 1.5 أو 2 مم + خرطوم + علبة','Lighting point: 1.5 or 2 mm wire + conduit + box','نقطة',0,0,0],
+ ['L2','light','نقطة مفتاح تحويلة (ديفياتير)','Two-way switch point','نقطة',0,0,0],
+ ['L3','light','نقطة سبوت / إنارة ضمن دائرة','Spotlight point within a circuit','نقطة',0,0,0],
+ ['L4','light','نقطة إنارة خارجية أو حديقة','Outdoor or garden lighting point','نقطة',0,0,0],
+ ['L5','light','نقطة شفاط','Exhaust fan point','نقطة',0,0,0],
+ ['L6','light','نقطة جرس باب','Doorbell point','نقطة',0,0,0],
+ ['L7','light','تحضير نقطة سمارت هوم: نيوترال + علبة عميقة','Smart-home ready point: neutral + deep box','نقطة',0,0,0],
+ ['P1','power','نقطة بريزة عادية: سلك 2.5 مم','Standard socket point: 2.5 mm wire','نقطة',0,0,0],
+ ['P2','power','نقطة بريزة مطبخ أو غسالة: سلك 3 مم','Kitchen or washing machine socket: 3 mm wire','نقطة',0,0,0],
+ ['P3','power','نقطة سخان: سلك 4 مم','Water heater point: 4 mm wire','نقطة',0,0,0],
+ ['P4','power','نقطة تكييف 1.5 / 2.25 حصان: سلك 4 مم','AC point 1.5 / 2.25 HP: 4 mm wire','نقطة',0,0,0],
+ ['P5','power','نقطة تكييف من 3 لـ 5 حصان: سلك 6 مم','AC point 3 to 5 HP: 6 mm wire','نقطة',0,0,0],
+ ['P6','power','نقطة فرن أو بوتاجاز كهرباء: سلك 6 مم','Electric oven or cooker point: 6 mm wire','نقطة',0,0,0],
+ ['P7','power','نقطة 3 فاز: موتور أو طلمبة أو ماكينة','Three-phase point: motor, pump or machine','نقطة',0,0,0],
+ ['P8','power','نقطة بريزة أرضية Floor Box للمكاتب','Floor box socket point for offices','نقطة',0,0,0],
+ ['B1','panel','علبة لوحة توزيع 12 خط','12-way distribution board enclosure','عدد',0,0,0],
+ ['B2','panel','علبة لوحة توزيع 24 خط','24-way distribution board enclosure','عدد',0,0,0],
+ ['B3','panel','علبة لوحة توزيع 36 خط','36-way distribution board enclosure','عدد',0,0,0],
+ ['B4','panel','قاطع (بريكر) 1 فاز من 6 لـ 32 أمبير','Single-phase breaker, 6 to 32 A','عدد',0,0,0],
+ ['B5','panel','قاطع (بريكر) 3 فاز من 16 لـ 63 أمبير','Three-phase breaker, 16 to 63 A','عدد',0,0,0],
+ ['B6','panel','قاطع رئيسي 2 بول 63 أمبير','Main breaker, 2-pole 63 A','عدد',0,0,0],
+ ['B7','panel','جهاز حماية أرضي RCD 40A/30mA','Earth-leakage protection RCD 40A/30mA','عدد',0,0,0],
+ ['B8','panel','جهاز حماية من ارتفاع وانخفاض الجهد','Over- and under-voltage protector','عدد',0,0,0],
+ ['B9','panel','لوحة فرعية 3 فاز 12 خط كاملة بالأجهزة SMDB','Three-phase 12-way sub-board, fully equipped (SMDB)','عدد',0,0,0],
+ ['F1','feed','كابل تغذية 2×10 مم نحاس من العداد للوحة','Feeder cable 2×10 mm copper, meter to board','م.ط',0,0,0],
+ ['F2','feed','كابل تغذية 4×16 مم نحاس','Feeder cable 4×16 mm copper','م.ط',0,0,0],
+ ['F3','feed','كابل تغذية 4×25 مم نحاس','Feeder cable 4×25 mm copper','م.ط',0,0,0],
+ ['F4','feed','حامل كابلات Cable Tray مجلفن 20 سم','Galvanized cable tray, 20 cm','م.ط',0,0,0],
+ ['F5','feed','ماسورة EMT معدن 20 مم','EMT metal conduit, 20 mm','م.ط',0,0,0],
+ ['F6','feed','شبكة أرضي: وتد نحاس + سلك 16 مم + حفر','Earthing system: copper rod + 16 mm wire + digging','طقم',0,0,0],
+ ['C1','lc','نقطة دش: كابل RG6 + علبة','Satellite TV point: RG6 cable + box','نقطة',0,0,0],
+ ['C2','lc','نقطة تليفون','Telephone point','نقطة',0,0,0],
+ ['C3','lc','نقطة شبكة داتا CAT6: كابل + جاك + علبة','CAT6 data point: cable + jack + box','نقطة',0,0,0],
+ ['C4','lc','نقطة كاميرا مراقبة: تأسيس كابل','CCTV camera point: cable rough-in','نقطة',0,0,0],
+ ['C5','lc','نقطة إنتركم أو جرس فيديو','Intercom or video doorbell point','نقطة',0,0,0],
+ ['C6','lc','نقطة سماعة سقف (صوتيات)','Ceiling speaker point (audio)','نقطة',0,0,0],
+ ['C7','lc','نقطة كاشف حريق: كابل حريق','Fire detector point: fire-rated cable','نقطة',0,0,0],
+ ['C8','lc','نقطة حساس إنذار سرقة','Intrusion alarm sensor point','نقطة',0,0,0],
+ ['C9','lc','نقطة تحكم دخول Access Control','Access control point','نقطة',0,0,0],
+ ['C10','lc','لوحة تجميع تيار خفيف منزلية','Home low-current enclosure','عدد',0,0,0],
+ ['C11','lc','دولاب راك 9U + باتش بانل 24 منفذ','9U rack + 24-port patch panel','عدد',0,0,0],
+ ['D1','dev','كاميرا مراقبة 2 ميجا HD','2 MP HD CCTV camera','عدد',0,0,0],
+ ['D2','dev','كاميرا IP 4 ميجا','4 MP IP camera','عدد',0,0,0],
+ ['D3','dev','جهاز تسجيل 8 قنوات + هارد 1 تيرا','8-channel recorder + 1 TB hard disk','عدد',0,0,0],
+ ['D4','dev','سويتش PoE 8 منافذ','8-port PoE switch','عدد',0,0,0],
+ ['D5','dev','أكسس بوينت أو راوتر WiFi','WiFi access point or router','عدد',0,0,0],
+ ['D6','dev','كاشف دخان تقليدي','Conventional smoke detector','عدد',0,0,0],
+ ['D7','dev','لوحة إنذار حريق 4 زون','4-zone fire alarm panel','عدد',0,0,0],
+ ['D8','dev','كشاف إنارة طوارئ','Emergency light','عدد',0,0,0],
+ ['D9','dev','جرس باب فيديو (إنتركم شقة)','Video doorbell (apartment intercom)','عدد',0,0,0],
+ ['D10','dev','مفتاح ذكي WiFi من 1 لـ 3 خط','WiFi smart switch, 1 to 3 gang','عدد',0,0,0],
+ ['E1','fin','تركيب وش مفتاح أو بريزة (مصنعية فقط)','Switch or socket faceplate installation (labor only)','عدد',0,0,0],
+ ['E2','fin','وش مفتاح أو بريزة: فئة اقتصادية','Switch or socket faceplate: economy range','عدد',0,0,0],
+ ['E3','fin','وش مفتاح أو بريزة: فئة ممتازة','Switch or socket faceplate: premium range','عدد',0,0,0],
+ ['E4','fin','تركيب نجفة أو وحدة إضاءة','Chandelier or light fixture installation','عدد',0,0,0],
+ ['E5','fin','سبوت ليد 7 وات','7 W LED spotlight','عدد',0,0,0],
+ ['E6','fin','شريط ليد مع المحول','LED strip with driver','م.ط',0,0,0],
+ ['E7','fin','تركيب مروحة سقف أو شفاط','Ceiling fan or exhaust fan installation','عدد',0,0,0],
+ ['M1','misc','تكسير وإعادة للأماكن المشطبة','Chasing and making good in finished areas','نقطة',0,0,0],
+ ['M2','misc','إزالة تأسيس قديم','Removal of old installation','نقطة',0,0,0],
+ ['M3','misc','تصميم مخطط كهرباء وتيار خفيف','Electrical and low-current layout design','م²',0,0,0],
+ ['M4','misc','اختبار وتشغيل وتسليم','Testing, commissioning and handover','مقطوعية',0,0,0],
+ ['M5','misc','نقل ومصاريف موقع','Transport and site expenses','مقطوعية',0,0,0]
+].map(([id, c, n, ne, u, m, l, p]) => ({ id, c, n, ne, u, m, l: p ? laborOf(p, DEF_LABOR) : l, p }));
+const DEF_EN = {}, DEF_BY = {}; DEF_ITEMS.forEach(i => { DEF_EN[i.id] = i.ne; DEF_BY[i.id] = i; });
+const OLD_L = {};
 const CAT_EN = {}; DEF_CATS.forEach(c => { CAT_EN[c.n] = c.ne; CAT_EN[c.id] = c.ne; });
 const UNIT_EN = { 'نقطة': 'point', 'عدد': 'pc', 'م.ط': 'm', 'م²': 'm²', 'طقم': 'set', 'مقطوعية': 'lump sum', 'متر': 'm', 'لفة': 'roll', 'قطعة': 'pc' };
 const DEF_S = {
   co: { nameAr: 'سولفيتا الهندسية', nameEn: 'Solvita Engineering', tag: 'أعمال الكهرباء والتيار الخفيف · كاميرات المراقبة والأنظمة الأمنية · الصوتيات · السمارت هوم', tagEn: 'Electrical & low-current works · CCTV & security systems · Audio · Smart home', phone: '01032330331', email: 'solvitaengineering@gmail.com', addr: 'عمارات العبور - صلاح سالم، عقار 4، الدور السابع، مكتب A1، مصر الجديدة، القاهرة', addrEn: 'Al-Obour Buildings, Salah Salem St., Bldg 4, 7th floor, Office A1, Heliopolis, Cairo', cr: '315821', mgr: 'م. أحمد سعيد سليم', mgrEn: 'Eng. Ahmed Saeed Selim', mgrTitle: 'المدير التنفيذي', mgrTitleEn: 'Chief Executive Officer' },
-  logo: '', logoUrl: '', pin: 0, factors: { res: 1, com: 1.1, adm: 1.05 }, vatRate: 14, validity: 15, prefix: 'SOL', counter: 1,
+  logo: '', logoUrl: '', pin: 0, labor: Object.assign({}, DEF_LABOR), factors: { res: 1, com: 1.1, adm: 1.05 }, vatRate: 14, validity: 15, prefix: 'SOL', counter: 1,
   pay: '50% دفعة مقدمة عند التعاقد، و40% بعد الانتهاء من التأسيس، و10% عند التسليم والتشغيل.', payEn: '50% down payment on signing, 40% when rough-in is complete, and 10% on handover and commissioning.',
   duration: '', durationEn: '',
   warranty: 'ضمان سنة على المصنعية، وضمان الخامات والأجهزة حسب ضمان الشركة المصنعة.', warrantyEn: 'One-year warranty on workmanship; materials and devices carry the manufacturer’s warranty.',
@@ -741,10 +764,10 @@ function parseCsv(tx) {
   if (f || row.length) { row.push(f); rows.push(row); }
   return rows.filter(r => r.some(x => String(x).trim()));
 }
-const HKEYS = { id: ['الكود', 'Code'], c: ['القسم', 'Section'], ce: ['القسم بالإنجليزي', 'Section (EN)'], n: ['البند', 'البند بالعربي', 'Item'], ne: ['البند بالإنجليزي', 'Item (EN)'], u: ['الوحدة', 'Unit'], m: ['سعر الخامات', 'الخامات', 'Materials'], l: ['سعر المصنعية', 'المصنعية', 'Labor'] };
+const HKEYS = { id: ['الكود', 'Code'], c: ['القسم', 'Section'], ce: ['القسم بالإنجليزي', 'Section (EN)'], n: ['البند', 'البند بالعربي', 'Item'], ne: ['البند بالإنجليزي', 'Item (EN)'], u: ['الوحدة', 'Unit'], p: ['الإنتاجية في اليوم', 'الإنتاجية', 'Output/day'], m: ['سعر الخامات', 'الخامات', 'Materials'], l: ['سعر المصنعية', 'المصنعية', 'Labor'] };
 function headerMap(h) { const idx = {}; h = h.map(x => String(x).trim()); for (const k in HKEYS) { const i = h.findIndex(x => HKEYS[k].includes(x)); if (i >= 0) idx[k] = i; } if (idx.m == null) { const i = h.findIndex(x => x.includes('الخامات')); if (i >= 0) idx.m = i; } if (idx.l == null) { const i = h.findIndex(x => x.includes('المصنعية')); if (i >= 0) idx.l = i; } return idx; }
 const SMAP = { 'اسم الشركة': 'co.nameAr', 'الاسم بالإنجليزي': 'co.nameEn', 'النشاط': 'co.tag', 'النشاط بالإنجليزي': 'co.tagEn', 'التليفون': 'co.phone', 'الإيميل': 'co.email', 'العنوان': 'co.addr', 'العنوان بالإنجليزي': 'co.addrEn', 'السجل التجاري': 'co.cr', 'المسؤول عن العرض': 'co.mgr', 'المسؤول بالإنجليزي': 'co.mgrEn', 'صفته': 'co.mgrTitle', 'صفته بالإنجليزي': 'co.mgrTitleEn', 'رابط اللوجو': 'logoUrl', 'بداية رقم العرض': 'prefix', 'شروط الدفع': 'pay', 'شروط الدفع بالإنجليزي': 'payEn', 'مدة التنفيذ': 'duration', 'مدة التنفيذ بالإنجليزي': 'durationEn', 'الضمان': 'warranty', 'الضمان بالإنجليزي': 'warrantyEn', 'ملاحظات عامة': 'terms', 'ملاحظات عامة بالإنجليزي': 'termsEn' };
-const NMAP = { 'معامل السكني': 'factors.res', 'معامل التجاري': 'factors.com', 'معامل الإداري': 'factors.adm', 'نسبة الضريبة': 'vatRate', 'صلاحية العرض': 'validity', 'الرقم السري': 'pin' };
+const NMAP = { 'معامل السكني': 'factors.res', 'معامل التجاري': 'factors.com', 'معامل الإداري': 'factors.adm', 'نسبة الضريبة': 'vatRate', 'صلاحية العرض': 'validity', 'الرقم السري': 'pin', 'يومية الفني': 'labor.tech', 'يومية المساعد': 'labor.helper', 'مصاريف التشغيل %': 'labor.ops', 'الإشراف والضمان %': 'labor.sup', 'ربح الشركة %': 'labor.profit' };
 const KEEP = ['co.nameAr', 'co.phone', 'co.cr', 'prefix'];
 function fromSheet(pr, st, nu) {
   const ix = headerMap(pr[0] || []);
@@ -755,7 +778,7 @@ function fromSheet(pr, st, nu) {
     const cn = g(r, 'c') || 'بنود أخرى', ce = g(r, 'ce');
     let cat = cats.find(c => c.id === cn); if (!cat) { cat = { id: cn, n: cn, ne: ce || CAT_EN[cn] || '' }; cats.push(cat); } else if (ce && !cat.ne) cat.ne = ce;
     let id = g(r, 'id') || 'R' + (k + 2); while (seen.has(id)) id += '+'; seen.add(id);
-    items.push({ id, c: cn, n, ne: g(r, 'ne') || DEF_EN[id] || '', u: g(r, 'u') || 'عدد', m: num(g(r, 'm')), l: num(g(r, 'l')) });
+    items.push({ id, c: cn, n, ne: g(r, 'ne') || DEF_EN[id] || '', u: g(r, 'u') || 'عدد', m: num(g(r, 'm')), l: num(g(r, 'l')), p: num(g(r, 'p')) });
   });
   if (!items.length) throw { code: 'empty' };
   const s = clone(DEF_S);
@@ -906,7 +929,7 @@ let quoteDirty = false;
 function renderPrices() {
   const term = $('#pSearch').value.trim().toLowerCase(), web = MODE === 'web';
   $('#pIntro').textContent = t(web ? 'p.introW' : 'p.introC'); $('#pNote').textContent = t('p.note');
-  $('#pEdit').hidden = web; $('#pSheet').hidden = !web;
+  $('#pEdit').hidden = web; $('#pSheet').hidden = !web; renderLabor();
   const match = i => !term || (i.n + ' ' + (i.ne || DEF_EN[i.id] || '')).toLowerCase().includes(term);
   if (web) {
     $('#openSheet').href = $('#openSheet2').href = sheetUrl();
@@ -915,7 +938,7 @@ function renderPrices() {
       const its = ITEMS.filter(i => catOf(i) === c.id && (match(i) || catLabel(c, LANG).toLowerCase().includes(term)));
       if (!its.length) return '';
       return '<details class="grp"' + (term || ci < 2 ? ' open' : '') + '><summary><span>' + esc(catLabel(c, LANG)) + '</span><em class="gs">' + its.length + '</em></summary>' + its.map(i =>
-        '<div class="prv"><b>' + esc(LANG === 'en' ? (i.ne || DEF_EN[i.id] || i.n) : i.n) + '</b><span class="pp">' + fmt(num(i.m) + num(i.l)) + ' ' + t('cur') + '</span><small>' + esc(unitL(i.u, LANG)) + ' · ' + t('p.m') + ' ' + fmt(i.m) + ' · ' + t('p.l') + ' ' + fmt(i.l) + ' · ' + t('p.code') + ' ' + esc(i.id) + '</small></div>').join('') + '</details>';
+        '<div class="prv"><b>' + esc(LANG === 'en' ? (i.ne || DEF_EN[i.id] || i.n) : i.n) + '</b><span class="pp">' + fmt(num(i.m) + num(i.l)) + ' ' + t('cur') + '</span><small>' + esc(unitL(i.u, LANG)) + ' · ' + t('p.m') + ' ' + fmt(i.m) + ' · ' + t('p.l') + ' ' + fmt(i.l) + (num(i.p) ? ' · ' + t('p.prodHint', { p: fq(num(i.p)) }) : '') + ' · ' + t('p.code') + ' ' + esc(i.id) + '</small></div>').join('') + '</details>';
     }).join('') || '<div class="empty">' + t('empty.items') + '</div>';
     return;
   }
@@ -926,14 +949,29 @@ function renderPrices() {
     return '<div class="pgrp" data-c="' + esc(c.id) + '"><div class="pgh"><input class="cname" dir="rtl" aria-label="' + t('p.catAr') + '" placeholder="' + t('p.catAr') + '" value="' + esc(c.n) + '"><input class="cnameEn" dir="ltr" aria-label="' + t('p.catEn') + '" placeholder="' + t('p.catEn') + '" value="' + esc(c.ne || CAT_EN[c.n] || '') + '"><button class="btn danger cdel2">' + t('p.delCat') + '</button></div>' + its.map(i => '<div class="prow" data-id="' + esc(i.id) + '">' +
       '<label class="pn"><span class="ml">' + t('p.name') + '</span><input class="fn" dir="rtl" value="' + esc(i.n) + '"></label>' +
       '<label class="pne"><span class="ml">' + t('p.nameEn') + '</span><input class="fne" dir="ltr" value="' + esc(i.ne || DEF_EN[i.id] || '') + '"></label>' +
+      '<button class="btn danger pdel">' + t('del') + '</button>' +
       '<label><span class="ml">' + t('p.unit') + '</span><input class="fu" list="units" value="' + esc(i.u) + '"></label>' +
       '<label><span class="ml">' + t('p.m') + '</span><input class="fm" inputmode="decimal" value="' + esc(i.m) + '"></label>' +
+      '<label><span class="ml">' + t('p.prod') + '</span><input class="fp" inputmode="decimal" placeholder="—" value="' + (num(i.p) ? esc(i.p) : '') + '"></label>' +
       '<label><span class="ml">' + t('p.l') + '</span><input class="fl" inputmode="decimal" value="' + esc(i.l) + '"></label>' +
       '<label><span class="ml">' + t('p.total') + '</span><span class="pt">' + fmt(num(i.m) + num(i.l)) + '</span></label>' +
-      '<label class="pc"><span class="ml">' + t('p.cat') + '</span><select class="fc">' + opts(c.id) + '</select></label>' +
-      '<button class="btn danger pdel">' + t('del') + '</button></div>').join('') + (its.length ? '' : '<p class="mut" style="margin:4px 2px 8px">' + t('p.emptyCat') + '</p>') + '<button class="btn addin">' + t('p.addIn') + '</button></div>';
+      '<label class="pc"><span class="ml">' + t('p.cat') + '</span><select class="fc">' + opts(c.id) + '</select></label></div>').join('') + (its.length ? '' : '<p class="mut" style="margin:4px 2px 8px">' + t('p.emptyCat') + '</p>') + '<button class="btn addin">' + t('p.addIn') + '</button></div>';
   }).join('') || '<div class="empty">' + t('empty.items') + '</div>';
 }
+function renderLabor() {
+  const web = MODE === 'web', L = S.labor || DEF_LABOR, day = crewDay(L), ex = ITEMS.find(i => i.id === 'L1' && num(i.p)) || ITEMS.find(i => num(i.p));
+  $('#labCard').hidden = web && !ITEMS.some(i => num(i.p) > 0);
+  $('#labP').textContent = t(web ? 'lab.pW' : 'lab.p'); $('#labGo').hidden = web;
+  $$('#labIn input').forEach(el => { el.readOnly = web; if (document.activeElement !== el) el.value = num(L[el.dataset.l]); });
+  $('#labDay').textContent = fmt(day) + ' ' + t('cur');
+  $('#labEx').textContent = ex ? t('lab.ex', { n: LANG === 'en' ? (ex.ne || DEF_EN[ex.id] || ex.n) : ex.n, d: fmt(day), p: fq(num(ex.p)), l: fmt(laborOf(ex.p, L)) }) : '';
+}
+$('#labIn').addEventListener('input', e => { if (MODE === 'web' || !e.target.dataset.l) return; S.labor = Object.assign({}, DEF_LABOR, S.labor); S.labor[e.target.dataset.l] = num(e.target.value); saveSettings(); renderLabor(); });
+$('#labGo').addEventListener('click', () => {
+  const prev = clone(ITEMS); let n = 0;
+  ITEMS.forEach(i => { if (num(i.p) > 0) { i.l = laborOf(i.p, S.labor); n++; } });
+  quoteDirty = true; savePrices(); renderPrices(); toast(t('lab.done', { n }), () => { ITEMS = prev; savePrices(); renderPrices(); });
+});
 $('#plist').addEventListener('input', e => {
   if (MODE === 'web') return;
   const g = e.target.closest('.pgrp');
@@ -942,12 +980,13 @@ $('#plist').addEventListener('input', e => {
   const k = e.target.classList;
   if (k.contains('fn')) it.n = e.target.value; else if (k.contains('fne')) it.ne = e.target.value; else if (k.contains('fu')) it.u = e.target.value;
   else if (k.contains('fm')) it.m = num(e.target.value); else if (k.contains('fl')) it.l = num(e.target.value);
+  else if (k.contains('fp')) { it.p = num(e.target.value); if (it.p > 0) { it.l = laborOf(it.p, S.labor); r.querySelector('.fl').value = it.l; } }
   r.querySelector('.pt').textContent = fmt(num(it.m) + num(it.l)); quoteDirty = true; savePrices();
 });
 $('#plist').addEventListener('change', e => { if (MODE === 'web' || !e.target.classList.contains('fc')) return; const it = ITEMS.find(i => i.id === e.target.closest('.prow').dataset.id); it.c = e.target.value; quoteDirty = true; savePrices(); renderPrices(); });
 function arm(b, label, sure, fn) { if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = sure; setTimeout(() => { b.classList.remove('armed'); b.textContent = label; }, 3000); return; } b.classList.remove('armed'); b.textContent = label; fn(); }
 function addItemIn(cid) {
-  const id = 'X' + Date.now().toString(36).slice(-5).toUpperCase(); ITEMS.push({ id, c: cid, n: 'بند جديد', ne: 'New item', u: 'نقطة', m: 0, l: 0 });
+  const id = 'X' + Date.now().toString(36).slice(-5).toUpperCase(); ITEMS.push({ id, c: cid, n: 'بند جديد', ne: 'New item', u: 'نقطة', m: 0, l: 0, p: 0 });
   quoteDirty = true; savePrices(); $('#pSearch').value = ''; renderPrices();
   const r = $('.prow[data-id="' + id + '"] .fn'); r.scrollIntoView({ block: 'center' }); r.select();
 }
@@ -987,8 +1026,8 @@ $('#resetPrices').addEventListener('click', e => arm(e.currentTarget, t('p.reset
 }));
 const csvCell = v => { v = String(v ?? ''); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 $('#expCsv').addEventListener('click', () => {
-  const head = ['الكود', 'القسم', 'القسم بالإنجليزي', 'البند', 'البند بالإنجليزي', 'الوحدة', 'سعر الخامات', 'سعر المصنعية', 'الإجمالي'];
-  const body = ITEMS.map(i => { const c = catById(catOf(i)); return [i.id, c.n, catLabel(c, 'en'), i.n, i.ne || DEF_EN[i.id] || '', i.u, num(i.m), num(i.l), num(i.m) + num(i.l)]; });
+  const head = ['الكود', 'القسم', 'القسم بالإنجليزي', 'البند', 'البند بالإنجليزي', 'الوحدة', 'سعر الخامات', 'الإنتاجية في اليوم', 'سعر المصنعية', 'الإجمالي'];
+  const body = ITEMS.map(i => { const c = catById(catOf(i)); return [i.id, c.n, catLabel(c, 'en'), i.n, i.ne || DEF_EN[i.id] || '', i.u, num(i.m), num(i.p) || '', num(i.l), num(i.m) + num(i.l)]; });
   saveFile('Solvita-Price-List-' + today() + '.csv', '﻿' + [head, ...body].map(r => r.map(csvCell).join(',')).join('\r\n'));
 });
 $('#impCsv').addEventListener('change', async e => {
@@ -1001,7 +1040,7 @@ $('#impCsv').addEventListener('change', async e => {
     const n = g(r, 'n'); if (!n) continue;
     const cn = g(r, 'c'); let cat = (CATS.find(c => c.n === cn || c.id === cn) || {}).id;
     if (!cat && cn) { cat = 'k' + Math.random().toString(36).slice(2, 7); CATS.push({ id: cat, n: cn, ne: g(r, 'ce') }); }
-    const id = g(r, 'id'), it = id && ITEMS.find(i => i.id === id), data = { n, ne: g(r, 'ne'), u: g(r, 'u') || (it ? it.u : 'عدد'), m: num(g(r, 'm')), l: num(g(r, 'l')) };
+    const id = g(r, 'id'), it = id && ITEMS.find(i => i.id === id), data = { n, ne: g(r, 'ne'), u: g(r, 'u') || (it ? it.u : 'عدد'), m: num(g(r, 'm')), l: num(g(r, 'l')), p: num(g(r, 'p')) };
     if (it) { Object.assign(it, data); if (cat) it.c = cat; up++; }
     else { ITEMS.push(Object.assign({ id: id || 'X' + Math.random().toString(36).slice(2, 7).toUpperCase(), c: cat || CATS[CATS.length - 1].id }, data)); add++; }
   }
@@ -1078,7 +1117,7 @@ $('#impAll').addEventListener('change', async e => {
     const j = JSON.parse(await f.text()); if (!/^solvita-pricing/.test(j.app || '') || !Array.isArray(j.quotes)) throw 0;
     const prev = { i: ITEMS, c: CATS, s: S, q: QUOTES };
     if (MODE === 'claude') {
-      if (Array.isArray(j.items)) ITEMS = j.items.map(i => ({ id: String(i.id), c: String(i.c), n: String(i.n), ne: String(i.ne || ''), u: String(i.u), m: num(i.m), l: num(i.l) }));
+      if (Array.isArray(j.items)) ITEMS = j.items.map(i => ({ id: String(i.id), c: String(i.c), n: String(i.n), ne: String(i.ne || ''), u: String(i.u), m: num(i.m), l: num(i.l), p: num(i.p) }));
       if (Array.isArray(j.cats) && j.cats.length) CATS = j.cats.map(c => ({ id: String(c.id), n: String(c.n), ne: String(c.ne || '') }));
       if (j.settings) S = merge(DEF_S, j.settings);
     } else if (num(j.counter) > num(S.counter)) { S.counter = num(j.counter); LS.set('counter', S.counter); }
@@ -1250,8 +1289,13 @@ $('#gGo').addEventListener('click', async () => {
 $('#gLink').addEventListener('keydown', e => { if (e.key === 'Enter') $('#gGo').click(); });
 
 /* ---------- start ---------- */
+function migrateLabor(items) {
+  let ch = false;
+  items.forEach(i => { const d = DEF_BY[i.id]; if (!d || i.p !== undefined) return; i.p = d.p; ch = true; if (num(i.l) === OLD_L[i.id]) i.l = d.l; });
+  return ch;
+}
 S = merge(DEF_S, MODE === 'claude' ? LS.get('settings', {}) : {}); if (MODE === 'web') S.counter = LS.get('counter', 1);
-if (MODE === 'claude') { ITEMS = LS.get('items', null) || clone(DEF_ITEMS); CATS = LS.get('cats', null) || clone(DEF_CATS); }
+if (MODE === 'claude') { ITEMS = LS.get('items', null) || clone(DEF_ITEMS); CATS = LS.get('cats', null) || clone(DEF_CATS); if (migrateLabor(ITEMS)) LS.set('items', ITEMS); }
 QUOTES = LS.get('quotes', []);
 Q = LS.get('draft', null); if (!Q || !Q.client) Q = newQuote(); Q = Object.assign(newQuote(), Q);
 applyStatic(); paintToolbar(); renderBrand();
@@ -1270,9 +1314,9 @@ if (MODE === 'web') {
     setSync('saving', 'sync.load');
     try {
       const [p, s] = await withTimeout(Promise.all([DB.doc('app/prices').get(), DB.doc('app/settings').get()]), 10000);
-      if (p.exists && Array.isArray(p.data().items)) { ITEMS = clone(p.data().items); LS.set('items', ITEMS); if (Array.isArray(p.data().cats) && p.data().cats.length) { CATS = clone(p.data().cats); LS.set('cats', CATS); } }
+      if (p.exists && Array.isArray(p.data().items)) { ITEMS = clone(p.data().items); if (migrateLabor(ITEMS)) cloudSet('app/prices', { items: ITEMS, cats: Array.isArray(p.data().cats) && p.data().cats.length ? p.data().cats : CATS, updated: Date.now() }); LS.set('items', ITEMS); if (Array.isArray(p.data().cats) && p.data().cats.length) { CATS = clone(p.data().cats); LS.set('cats', CATS); } }
       else if (JSON.stringify(ITEMS) !== JSON.stringify(DEF_ITEMS) || JSON.stringify(CATS) !== JSON.stringify(DEF_CATS)) cloudSet('app/prices', { items: ITEMS, cats: CATS, updated: Date.now() });
-      if (s.exists) { const d = clone(s.data()); delete d.updated; S = merge(DEF_S, d); LS.set('settings', S); }
+      if (s.exists) { const d = clone(s.data()); delete d.updated; S = merge(DEF_S, d); S.labor = Object.assign({}, DEF_LABOR, S.labor); LS.set('settings', S); }
       if (!Q.saved) Q.no = nextNo();
       renderAll(); setSync('cloud', 'sync.cloud');
     } catch (e) { setSync('err', 'sync.off'); }

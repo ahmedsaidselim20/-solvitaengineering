@@ -1720,7 +1720,7 @@ html[data-fam="dk"] .svc-box{background:rgba(var(--k-rgb),.06);border-color:rgba
 .pkb-tx small{color:var(--muted);font-size:.78rem}
 .pkb-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;color:var(--amber-ink)}
 .pkb-go .ico{width:16px;height:16px}
-@media (max-width:520px){.pkb-go span,.pkb-go{font-size:0;gap:0}.pkb-go .ico{width:18px;height:18px}}
+@media (max-width:520px){.pkb{padding:10px 12px;gap:10px}.pkb-ic{width:36px;height:36px;border-radius:11px}.pkb-tx b{font-size:.86rem}.pkb-go{padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#ffd978,#e3a42a);color:#1a1205;font-size:.74rem;white-space:nowrap}.pkb-go .ico{display:none}}
 .modal.pkg-m{width:min(1060px,calc(100% - 32px))}
 .pkt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .pkt::-webkit-scrollbar{display:none}
@@ -1806,9 +1806,23 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
   .logo svg,.logo img{width:34px;height:34px}
   .logo b{font-size:.98rem;letter-spacing:.16em}
   .logo small{font-size:.66rem;margin-top:3px}
-  .m-tools{display:inline-flex;gap:6px;align-items:center}
-  .m-tools .skbtn,.m-tools .glob{min-height:36px;height:36px;padding:0 10px;border-radius:12px}
-  .m-tools .skbtn{width:36px;padding:0;justify-content:center}
+  .m-tools{display:inline-flex;gap:5px;align-items:center}
+  .m-tools .skbtn,.m-tools .glob{min-height:32px!important;height:32px!important;padding:0 9px!important;border-radius:10px!important;border-width:1px!important;box-shadow:none!important;font-size:.72rem!important}
+  .m-tools .skbtn{width:32px!important;padding:0!important;justify-content:center}
+  .m-tools .ico,.m-tools svg{width:15px!important;height:15px!important}
+  .hdr-actions{gap:6px!important}
+  .hdr .cart-btn{height:36px!important;min-height:36px!important;width:40px!important;min-width:40px!important;padding:0!important;border-radius:11px!important;justify-content:center;box-shadow:0 6px 14px -8px rgba(242,193,78,.7)!important}
+  .hdr .cart-btn .ico{width:18px!important;height:18px!important}
+  .hdr .cart-btn .count{transform:scale(.85)}
+  .hdr .acct{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important}
+  .hdr .acct .av,.hdr .acct img{width:30px!important;height:30px!important}
+  .hdr .acct .ico{width:17px!important;height:17px!important}
+  .chips{gap:6px!important;padding-bottom:8px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a,.chips button{flex:none;min-height:32px!important;height:32px!important;padding:0 13px!important;font-size:.78rem!important;white-space:nowrap!important;line-height:1!important;border-radius:999px!important;display:inline-flex!important;align-items:center;box-shadow:none!important}
+  .chips .on{box-shadow:0 6px 14px -8px rgba(242,193,78,.8)!important}
+  .phead h1{font-size:1.3rem}
+  .m-back{height:32px;font-size:.76rem;border-radius:10px}
   .search input{height:42px;border-radius:14px}
   .phead{padding-block:12px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
   .phead h1{font-size:1.45rem;margin:0;flex:1;min-width:0}
@@ -1858,7 +1872,7 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
 .cs-hero-t small{font-size:.74rem;color:rgba(255,255,255,.75)}
 .cs-hero-t b{font-size:1.45rem;font-weight:800;color:var(--dc);text-shadow:0 2px 12px rgba(0,0,0,.4)}
 .cs-hero-t em{font-style:normal;font-size:.78rem;color:rgba(255,255,255,.82)}
-.cs-go{position:absolute;z-index:1;inset-inline-end:16px;bottom:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--dc);color:#10141c}
+.cs-go{position:absolute;z-index:1;inset-inline-end:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:var(--dc);color:#10141c;font-size:.76rem;font-weight:800;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
 .cs-go .ico{width:18px;height:18px}
 [dir="rtl"] .cs-go .ico{transform:scaleX(-1)}
 .cs-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -3523,7 +3537,7 @@ var CS = { d: -1 };
 function csDepts() { return (CAT.depts || []).map(function (x, i) { return { x: x, c: DEPC[i % DEPC.length], cats: catsIn(x.id) }; }).filter(function (o) { return o.cats.length; }); }
 function csPane(o) {
   var n = nIn(function (p) { return inDept(p, o.x.id); }), first = o.cats[0];
-  var hero = '<a class="cs-hero" href="#d-' + esc(o.x.id) + '"><img src="' + esc(img(libImg((o.x.img || (first && first.img) || '')))) + '" alt="" loading="lazy"><span class="cs-hero-t"><small>' + (LANG === 'ar' ? 'تصفح كل' : 'Browse all') + '</small><b>' + esc(catName(o.x)) + '</b><em>' + n + ' ' + t('products') + '</em></span><span class="cs-go">' + ic('arrow-right') + '</span></a>';
+  var hero = '<a class="cs-hero" href="#d-' + esc(o.x.id) + '"><img src="' + esc(img(libImg((o.x.img || (first && first.img) || '')))) + '" alt="" loading="lazy"><span class="cs-hero-t"><small>' + (LANG === 'ar' ? 'تصفح كل' : 'Browse all') + '</small><b>' + esc(catName(o.x)) + '</b><em>' + n + ' ' + t('products') + '</em></span><span class="cs-go">' + (LANG === 'ar' ? 'تصفح المنتجات' : 'Browse products') + '</span></a>';
   return hero + '<div class="cs-tiles">' + o.cats.map(function (y, i) {
     var k = nIn(function (p) { return p.cat === y.id; });
     return '<a class="cs-tile" href="#cat-' + esc(y.id) + '" style="--i:' + i + '"><span class="cs-ph"><img src="' + esc(img(libImg(y.img))) + '" alt="" loading="lazy"></span><span class="cs-tx"><b>' + esc(catName(y)) + '</b><small>' + k + ' ' + t('products') + '</small></span></a>';
@@ -3857,7 +3871,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i502212', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i502699', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

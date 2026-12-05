@@ -1079,6 +1079,7 @@ html[data-fam] .hero-card:has(.hero-vid)::after{display:block;content:"";positio
 .rt.sm{font-size:.82rem}
 .pc-rt,.pd-rt span[data-rs]{display:flex;align-items:center;gap:7px;min-height:18px}
 .rt-n{font-size:.76rem;color:var(--muted);font-weight:500}
+.rt-n.z{display:inline-flex;align-items:center;gap:4px;color:var(--amber,#f2c14e);opacity:.85}.rt-n.z .ico{width:13px;height:13px}
 .pd-rt{display:inline-flex;margin:-2px 0 6px;text-decoration:none}
 .pd-rt:hover .rt-n{color:var(--ink);text-decoration:underline}
 .pc-st{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:var(--ok)}
@@ -2488,7 +2489,7 @@ var REV = { loaded: false, busy: false, err: false, by: {} };
 function revAgg(pid) { var l = REV.by[pid] || [], s = 0; l.forEach(function (r) { s += r.stars; }); return { n: l.length, avg: l.length ? s / l.length : 0 }; }
 var STAR5 = null;
 function starsHtml(v, cls) { v = +v || 0; if (!STAR5) STAR5 = [new Array(6).join(ic('star', 'st')), new Array(6).join(ic('star-f', 'st'))]; return '<span class="rt' + (cls ? ' ' + cls : '') + '" style="--v:' + v.toFixed(2) + '" role="img" aria-label="' + v.toFixed(1) + ' / 5"><span class="rt-b">' + STAR5[0] + '</span><span class="rt-f">' + STAR5[1] + '</span></span>'; }
-function rtLine(pid) { var a = revAgg(pid); return starsHtml(a.avg) + '<span class="rt-n' + (a.n ? '' : ' z') + '">' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</span>'; }
+function rtLine(pid) { var a = revAgg(pid); if (!a.n) return '<span class="rt-n z">' + ic('star') + (LANG === 'ar' ? ' كن أول من يقيّم' : ' Be the first to rate') + '</span>'; return starsHtml(a.avg) + '<span class="rt-n' + (a.n ? '' : ' z') + '">' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</span>'; }
 function revDate(r) { var d = r.at && r.at.toDate ? r.at.toDate() : r.at instanceof Date ? r.at : null; try { return d ? d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : ''; } catch (e) { return ''; } }
 function revName() { var u = FB.user || {}, p = FB.prof || {}, n = String(p.name || '').trim(); if (!n || n.indexOf('@') >= 0) n = String(u.displayName || '').trim(); if (!n || n.indexOf('@') >= 0) n = String(u.email || '').split('@')[0]; return n.slice(0, 60); }
 function svcPid(id) { return 'svc-' + String(id).replace(/^svc-/, ''); }
@@ -2593,7 +2594,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'c7369c8', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'c50931f', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

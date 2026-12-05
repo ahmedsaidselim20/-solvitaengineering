@@ -26,19 +26,19 @@ async function list(id) {
 async function collect() {
     const photos = {}, pending = [], seen = {};
     // walk: root -> (section | code folder | other) -> one more level
-    const walk = async (id, depth, cat, codeFolder) => {
+    const walk = async (id, depth, cat, codeFolder, hint) => {
       const items = await list(id);
       const pics = items.filter(x => !x.folder && isPic(x.name));
       pics.forEach(x => { const c = codeOf(x.name); if (CODE.test(c) && c.indexOf('-') > 0 && !photos[c]) { photos[c] = x.id; seen[x.id] = 1; } });
       if (codeFolder && !photos[codeFolder] && pics.length) { const main = pics.find(x => /^(main|1|01|cover|رئيسية)\./i.test(x.name)) || pics[0]; photos[codeFolder] = main.id; pics.forEach(x => { seen[x.id] = 1; }); }
-      if (cat && !codeFolder) pics.forEach(x => { if (!seen[x.id]) pending.push({ id: x.id, name: x.name, cat }); });
-      if (depth >= 2) return;
+      if (cat && !codeFolder) pics.forEach(x => { if (!seen[x.id]) pending.push({ id: x.id, name: (hint ? hint + ' / ' : '') + x.name, cat }); });
+      if (depth >= 3) return;
       const subs = items.filter(x => x.folder).slice(0, 60);
       await Promise.all(subs.map(f => {
         const sec = SECTION.exec(f.name), c = codeOf(f.name);
         const nextCat = depth === 0 && sec ? sec[1].toLowerCase() : cat;
         const nextCode = !sec && CODE.test(c) && c.indexOf('-') > 0 ? c : '';
-        return walk(f.id, depth + 1, nextCat, nextCode).catch(() => {});
+        return walk(f.id, depth + 1, nextCat, nextCode, depth >= 1 ? (hint ? hint + ' / ' : '') + f.name : '').catch(() => {});
       }));
     };
     await walk(FOLDER, 0, '', '');

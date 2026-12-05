@@ -2866,6 +2866,7 @@ function vShop(catId, deptId) {
 /* product type inside a section: the sheet's «النوع» column if filled, otherwise worked out from the name.
    A section page then shows one row per type (KNX, control screens, touch switches, smart sockets ...). */
 var PTYPES = [
+  [/قاطع (MCB|DC)/i, 'قواطع MCB', 'MCB breakers'], [/سكينة عزل|isolator/i, 'سكاكين عزل', 'Isolator switches'], [/كونتاكتور/i, 'كونتاكتورات', 'Contactors'], [/أوفرلود|حماية موتور|طلمبات/i, 'حماية المواتير والطلمبات', 'Motor & pump protection'], [/تايمر/i, 'تايمرات', 'Timers'], [/زرار تشغيل|لمبة بيان/i, 'أزرار ولمبات بيان', 'Push buttons & pilot lights'], [/عداد كهرباء/i, 'عدادات كهرباء', 'Energy meters'], [/منظم جهد|حماية جهد|تذبذب الجهد/i, 'منظمات وحماية الجهد', 'Voltage stabilizers & protectors'], [/محول (تحكم|تيار)|مكثف|معامل القدرة/i, 'محولات ومكثفات', 'Transformers & capacitors'],
   [/knx/i, 'KNX', 'KNX'], [/شاشة|شاشات|panel تحكم|بانل تحكم/i, 'شاشات التحكم', 'Control screens'],
   [/(مفتاح|مفاتيح).*(ذكي|سمارت|تاتش)|(ذكي|سمارت|تاتش).*(مفتاح|مفاتيح)/i, 'مفاتيح التاتش الذكية', 'Smart touch switches'],
   [/(بريزة|برايز).*(ذكي|سمارت)|(ذكي|سمارت).*(بريزة|برايز)/i, 'برايز سمارت', 'Smart sockets'],
@@ -2879,7 +2880,7 @@ var PTYPES = [
   [/مفتاح|مفاتيح/i, 'مفاتيح', 'Switches'], [/بريزة|برايز|مخرج|فيشة|مشترك كهرباء/i, 'برايز ومخارج', 'Sockets & outlets'],
   [/طقم/i, 'أطقم', 'Sets'], [/وش/i, 'وشوش', 'Cover plates'], [/شاسيه/i, 'شاسيهات', 'Brackets'], [/سدادة/i, 'سدادات', 'Blanks'],
   [/سلك أرضي|قضيب أرضي|بار أرضي|كلامب|بئر أرضي|كابل أرضي/i, 'الأرضي', 'Earthing'], [/سلك/i, 'أسلاك', 'Wires'], [/كابل/i, 'كابلات', 'Cables'],
-  [/قاطع تسريب|rccb/i, 'قواطع تسريب أرضي', 'RCCB'], [/mccb|مولدد|400 أمبير|100 أمبير/i, 'قواطع MCCB', 'MCCB'], [/قاطع (MCB|DC)/i, 'قواطع MCB', 'MCB breakers'], [/سكينة عزل|isolator/i, 'سكاكين عزل', 'Isolator switches'], [/كونتاكتور/i, 'كونتاكتورات', 'Contactors'], [/أوفرلود|حماية موتور|طلمبات/i, 'حماية المواتير والطلمبات', 'Motor & pump protection'], [/تايمر/i, 'تايمرات', 'Timers'], [/زرار تشغيل|لمبة بيان/i, 'أزرار ولمبات بيان', 'Push buttons & pilot lights'], [/عداد كهرباء/i, 'عدادات كهرباء', 'Energy meters'], [/منظم جهد|حماية جهد|تذبذب الجهد/i, 'منظمات وحماية الجهد', 'Voltage stabilizers & protectors'], [/محول|مكثف|معامل القدرة/i, 'محولات ومكثفات', 'Transformers & capacitors'], [/قاطع.*3 فاز|ثلاثي/i, 'قواطع 3 فاز', '3-phase breakers'],
+  [/قاطع تسريب|rccb/i, 'قواطع تسريب أرضي', 'RCCB'], [/mccb|مولدد|400 أمبير|100 أمبير/i, 'قواطع MCCB', 'MCCB'], [/قاطع.*3 فاز|ثلاثي/i, 'قواطع 3 فاز', '3-phase breakers'],
   [/قاطع.*2 فاز|ثنائي/i, 'قواطع 2 فاز', '2-phase breakers'], [/قاطع/i, 'قواطع 1 فاز', 'Single-phase breakers'], [/مانع صواعق|spd/i, 'مانعات صواعق', 'Surge protection'],
   [/ups/i, 'UPS', 'UPS'], [/لوحة|لوحات|صندوق/i, 'لوحات وصناديق', 'Boards & boxes'],
   [/ماسورة|مواسير/i, 'مواسير', 'Conduits'], [/خرطوم|فلكسبل/i, 'خراطيم وفلكسبل', 'Flexible conduit'], [/كوع|جلبة|مشترك|كونيكتور/i, 'وصلات وكيعان', 'Fittings'],
@@ -3920,7 +3921,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i510665', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i510748', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

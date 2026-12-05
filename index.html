@@ -573,7 +573,16 @@ a.c-line:hover{background:rgba(255,255,255,.11)}
 .chips.sub{margin-top:8px}
 .chips.sub a{font-size:.82rem;padding:6px 12px}
 .chips.sub a.on{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--primary-ink)}
-/* language switch with flags */
+/* language switch: one globe button */
+.glob{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(242,193,78,.45);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(255,255,255,.04));color:#f2c14e;cursor:pointer;flex:none;font:700 .85rem inherit;transition:transform .3s,box-shadow .25s}
+.glob .ico{width:19px;height:19px;color:inherit;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.glob b{color:inherit;letter-spacing:.02em}
+.glob:hover{box-shadow:0 0 18px rgba(242,193,78,.4)}
+.glob:hover .ico{transform:rotate(180deg)}
+.glob:active{transform:scale(.92)}
+html[data-skin="intl"] .glob{color:#0a2348;border-color:rgba(10,35,72,.3);background:#fff}
+html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
+/* old flags (kept for reference) */
 .langs{display:inline-flex;align-items:center;border:1px solid var(--navy-line);border-radius:999px;padding:2px;gap:2px}
 .langs button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--navy-muted);border-radius:999px;padding:3px 10px 3px 7px;cursor:pointer;font-size:.8rem;font-weight:600;line-height:1.4}
 .langs button.on{background:rgba(255,255,255,.16);color:#fff}
@@ -968,7 +977,12 @@ html{-webkit-tap-highlight-color:transparent}
 @media (max-width:520px){.sht-go span{display:none}.sht-go{padding:10px}.sht-tx small{font-size:.74rem}}
 #shPanel .scrim{background:radial-gradient(80% 70% at 50% 40%,rgba(30,40,70,.75),rgba(2,6,14,.92))}
 .shx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1220px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:linear-gradient(180deg,#0a1222,#060b16);color:#e8edf4;border:1px solid rgba(246,196,83,.18);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.03) inset;animation:pop .25s ease;outline:0}
-.shx-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #16223a}
+.shx-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #16223a;position:sticky;top:0;z-index:6;background:rgba(7,13,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.shx-nav{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(7,13,24,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #16223a}
+.shx-nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid #233149;background:#121c2e;color:#e8edf4;font:700 .92rem inherit;cursor:pointer}
+.shx-nav button .ico{width:18px;height:18px}
+.shx-nav .nx{flex:1;background:linear-gradient(135deg,#f6c453,#e39a12);color:#1b1405;border-color:transparent}
+.shx-nav .ex{color:#ffb4b4}
 .shx-h h2{margin:0;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:8px}
 .shx-h h2 .ico{color:#f6c453}
 .shx-h .sp{flex:1}
@@ -1072,7 +1086,7 @@ html{-webkit-tap-highlight-color:transparent}
 .shx.busy .shp-t,.shx.busy .shp-c,.shx.busy .shp-a,.shx.busy .shp-ctl{opacity:.5;pointer-events:none}
 @media (max-width:900px){
 .shx{left:0;top:0;transform:none;width:100%;height:100%;max-height:none;border-radius:0;border:0;animation:fade .2s ease}
-.shx-h{padding:10px 12px}
+.shx-h{padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
 .shx-in{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:'st' 'ph' 'ft';padding:0;gap:10px}
 .shx-st{position:sticky;top:0;z-index:2;border-radius:0;border-width:0 0 1px}
 .shp{margin:0 10px;border-radius:24px;padding:0;background:none;box-shadow:none}
@@ -2216,7 +2230,8 @@ function fillShopH(h) { var a = shopArgs(h) || [null, null]; fillShop(a[0], a[1]
 function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(img(libImg(c.img))) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
-function langSw() { return '<span class="langs" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" lang="ar" class="' + (LANG === 'ar' ? 'on' : '') + '">' + FLAG_EG + 'عربي</button><button type="button" data-lang="en" lang="en" class="' + (LANG === 'en' ? 'on' : '') + '">' + FLAG_UK + 'EN</button></span>'; }
+// one globe button: shows the other language and switches to it (no flags)
+function langSw() { var to = LANG === 'ar' ? 'en' : 'ar', lbl = LANG === 'ar' ? 'English' : 'العربية'; return '<button type="button" class="glob" data-lang="' + to + '" lang="' + to + '" title="' + lbl + '" aria-label="' + (LANG === 'ar' ? 'تغيير اللغة إلى English' : 'Switch language to Arabic') + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg><b>' + (LANG === 'ar' ? 'EN' : 'ع') + '</b></button>'; }
 
 var LOGO0, LOGO = '<svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#lg-m)"><path class="lg-b" d="M94 50L72 88.1H28L6 50L28 11.9H72Z"/><path class="lg-t" clip-path="url(#lg-c)" d="M94 50L72 88.1H28L6 50L28 11.9H72Z"/></g></svg>';
 LOGO0 = LOGO;
@@ -2966,6 +2981,14 @@ function shOpen() {
   shRender();
   var bx = document.querySelector('#shPanel .shx'); if (bx) try { bx.focus({ preventScroll: true }); } catch (x) {}
   shLater(700, function () { shComeHome(true); });
+  if (bx) { var nv = document.createElement('div'); nv.className = 'shx-nav'; nv.innerHTML = '<button type="button" data-shnav="-1" aria-label="' + esc(A2('السابق', 'Previous')) + '">' + (LANG === 'ar' ? ic('arrow-right') : ic('arrow-right', 'fwd')) + '</button><button type="button" class="nx" data-shnav="1"><span id="shNavL">' + A2('التالي: صباح الخير', 'Next: Good morning') + '</span>' + ic('arrow-right', 'fwd') + '</button><button type="button" class="ex" data-x>' + ic('x') + A2('خروج', 'Exit') + '</button>'; bx.appendChild(nv); }
+}
+var SH_ORDER = [['morning', 'صباح الخير', 'Good morning'], ['movie', 'سهرة وفيلم', 'Movie night'], ['home', 'راجع البيت', 'Coming home'], ['away', 'خارج', 'Leaving']];
+function shNav(d) {
+  if (!SH) return; var n = SH_ORDER.length; SH.navI = ((SH.navI == null ? -1 : SH.navI) + d + n) % n;
+  shScene(SH_ORDER[SH.navI][0]);
+  var nx = SH_ORDER[(SH.navI + 1) % n], l = $('shNavL'); if (l) l.textContent = A2('التالي: ', 'Next: ') + A2(nx[1], nx[2]);
+  var st = document.querySelector('#shPanel .shx-st'); if (st && st.scrollIntoView) try { st.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {}
 }
 function shStop() { if (!SH) return; SH.tm.forEach(clearTimeout); clearInterval(SH.iv); SH = null; }
 function shEl(s) { var p = $('shPanel'); return p ? p.querySelector(s) : null; }
@@ -3199,7 +3222,8 @@ function shCat() {
   shLater(rm ? 400 : 5600, function () { shCls('catw', false); });
 }
 document.addEventListener('click', function (e) {
-  var el = e.target.closest && e.target.closest('[data-shopen],[data-shreplay],[data-sh],[data-shs],[data-shcol],[data-shmic],[data-shbell],[data-shcall]'); if (!el) return;
+  var el = e.target.closest && e.target.closest('[data-shopen],[data-shreplay],[data-sh],[data-shs],[data-shcol],[data-shmic],[data-shbell],[data-shcall],[data-shnav]'); if (!el) return;
+  if (el.hasAttribute('data-shnav')) { shNav(+el.getAttribute('data-shnav')); return; }
   if (el.hasAttribute('data-shopen') || el.hasAttribute('data-shreplay')) return shOpen();
   if (el.hasAttribute('data-sh')) return shToggle(el.getAttribute('data-sh'));
   if (el.hasAttribute('data-shs')) return shScene(el.getAttribute('data-shs'));
@@ -3579,7 +3603,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'sv8luxe', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'f4e0b81', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

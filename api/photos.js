@@ -13,7 +13,20 @@ const codeOf = n => n.replace(/\.[^.]+$/, '').trim().toLowerCase().replace(/\s+/
 
 function unhtml(s) { return String(s).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)); }
 
+// Drive drops requests when hundreds arrive at once (one per product folder), so at most 8 run together and each is retried
+let running = 0; const queue = [];
+const slot = () => new Promise(ok => { if (running < 8) { running++; ok(); } else queue.push(ok); });
+const free = () => { const next = queue.shift(); if (next) next(); else running--; };
 async function list(id) {
+  await slot();
+  try {
+    for (let i = 0; ; i++) {
+      try { return await list1(id); }
+      catch (e) { if (i >= 3) throw e; await new Promise(ok => setTimeout(ok, 400 * (i + 1))); }
+    }
+  } finally { free(); }
+}
+async function list1(id) {
   const r = await fetch('https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(id), { headers: { 'user-agent': 'Mozilla/5.0', 'accept-language': 'en' } });
   if (!r.ok) throw new Error('drive ' + r.status);
   const html = await r.text(), out = [];

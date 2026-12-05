@@ -132,7 +132,7 @@ module.exports = async (req, res) => {
 
   const T0 = Date.now();
   let up;
-  try { up = await openStream(key, sys, msgs, FAST); } catch (e) { return fail(502, 'ai'); }
+  try { up = await openStream(key, sys, msgs, FAST); } catch (e) { res.statusCode = /429|RESOURCE_EXHAUSTED/.test(String(e.message)) ? 429 : 502; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ error: res.statusCode === 429 ? 'busy' : 'ai', detail: String(e.message).slice(0, 160) })); }
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');

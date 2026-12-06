@@ -36,6 +36,22 @@ module.exports = async (req, res) => {
       for (let c = 0; c < 3; c++) { let v = data[o + c] * 255 / Math.max(bg[c], 1); if (v > 249) v = 255; out[q + c] = Math.min(255, Math.round(v)); }
       if (dist(i) > 22) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     }
+    // wipe light background patterns and soft shading: every light, colourless pixel connected to the edge turns pure white
+    // (white parts of the product inside that region turn white too, which on the white plate looks the same)
+    const light = i => { const q = i * 3, r = out[q], g = out[q + 1], b = out[q + 2]; return Math.min(r, g, b) >= 198 && Math.max(r, g, b) - Math.min(r, g, b) < 22; };
+    const wipe = new Uint8Array(N), stk = new Int32Array(N); let sp = 0;
+    for (const i of border) if (!wipe[i] && light(i)) { wipe[i] = 1; stk[sp++] = i; }
+    while (sp) { const i = stk[--sp], x = i % W, y = (i / W) | 0;
+      if (x > 0 && !wipe[i - 1] && light(i - 1)) { wipe[i - 1] = 1; stk[sp++] = i - 1; }
+      if (x < W - 1 && !wipe[i + 1] && light(i + 1)) { wipe[i + 1] = 1; stk[sp++] = i + 1; }
+      if (y > 0 && !wipe[i - W] && light(i - W)) { wipe[i - W] = 1; stk[sp++] = i - W; }
+      if (y < H - 1 && !wipe[i + W] && light(i + W)) { wipe[i + W] = 1; stk[sp++] = i + W; } }
+    x0 = W; y0 = H; x1 = -1; y1 = -1;
+    for (let i = 0; i < N; i++) {
+      if (wipe[i]) { out[i * 3] = out[i * 3 + 1] = out[i * 3 + 2] = 255; continue; }
+      const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    // the product must be one clear shape, not scattered pattern left-overs
     if (x1 < 0 || (x1 - x0) * (y1 - y0) > N * 0.97) return fail(422, 'no product edge');
     const bw = x1 - x0 + 1, bh = y1 - y0 + 1, side = Math.round(Math.max(bw, bh) / 0.86);
     const img = await sharp(out, { raw: { width: W, height: H, channels: 3 } }).extract({ left: x0, top: y0, width: bw, height: bh })

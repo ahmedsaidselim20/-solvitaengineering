@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
             im = sharp(t.data).extend({ top: Math.floor((side - t.info.height) / 2), bottom: Math.ceil((side - t.info.height) / 2), left: Math.floor((side - t.info.width) / 2), right: Math.ceil((side - t.info.width) / 2), background: '#ffffff' });
             im = sharp(await im.toBuffer());
           }
-          buf = await im.resize(560, 560, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 }).toBuffer(); out = 'image/webp';
+          buf = await im.resize(900, 900, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 86 }).toBuffer(); out = 'image/webp';
         } catch (e) {}
         res.setHeader('Content-Type', out);
         res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=31536000');

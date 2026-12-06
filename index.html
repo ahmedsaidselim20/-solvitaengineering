@@ -2416,7 +2416,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function ic(n, c) { return '<svg class="ico' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 var IMGMAP = {};
-function img(src) { var s = String(src || '').trim(); if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
+function img(src) { var s = String(src || '').trim(); if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; s = s.replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=1000,height=1000'); return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
 function $(id) { return document.getElementById(id); }
 function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
 function catOf(id) { for (var i = 0; i < CAT.cats.length; i++) if (CAT.cats[i].id === id) return CAT.cats[i]; return null; }
@@ -2481,7 +2481,7 @@ var CARDN = 0;
 document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
 document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
 setInterval(function () { document.querySelectorAll('.pc-im:not(.ok) img').forEach(function (i) { if (i.complete) i.parentNode.classList.add('ok'); }); }, 700);
-function thumb(u) { return String(u || '').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w520'); }
+function thumb(u) { return String(u || '').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 function card(p) {
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
   return '<article class="pc">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') +
@@ -3922,7 +3922,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i514118', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i539027', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4706,6 +4706,8 @@ document.addEventListener('submit', function (ev) {
     if (im.getAttribute('data-ph')) return; im.setAttribute('data-ph', '1');
     var src = im.currentSrc || im.src, got = MEMO[src];
     if (got) { if (got.then) got.then(function (r) { apply(im, r); }); else apply(im, got); return; }
+    /* makers' own studio photos (from their sites, or our /img/cat copies) are already clean: show them as they are */
+    if (/img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|\/img\/cat\//i.test(src)) { MEMO[src] = { k: 'ph-w' }; apply(im, MEMO[src]); return; }
     var rs = readable(src), guess = { k: /\.(png|webp)(\?|$)/i.test(src) ? 'ph-t' : 'ph-w' };
     var plain = function () { return (rs ? load(rs).then(study) : Promise.reject(0)).catch(function () { return guess; }); };
     /* the owner's own product photos (links from the sheet) are cut out of their background by /api/cut,

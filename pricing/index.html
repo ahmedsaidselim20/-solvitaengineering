@@ -163,7 +163,7 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
 .gbox{width:min(520px,100%);display:grid;gap:14px;justify-items:start}
 .gbox h1{color:#fff}.gbox p,.gbox li{color:var(--hdk);margin:0}.gbox ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
 .gbox label{color:var(--hdk);width:100%}.gbox input{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.2);color:#fff}
-.gbox .btn{min-width:140px}.gmsg{min-height:1.4em;color:#ffcf6b!important;font-weight:600}
+.gbox .btn{min-width:140px}.gbtn{min-width:240px!important;background:#fff!important;border-color:#fff!important;color:#1f1f1f!important}.gmsg{min-height:1.4em;color:#ffcf6b!important;font-weight:600}
 .pinbox{font-family:Cairo;font-size:28px!important;letter-spacing:8px;text-align:center;max-width:220px}
 #pdfRoot{position:fixed;top:0;left:-10000px;width:794px;pointer-events:none}
 /* the printed quotation: always white paper, Arabic or English */
@@ -219,21 +219,13 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
 </style>
 </head>
 <body>
-<div class="gate" id="gate" hidden><div class="gbox">
+<div class="gate" id="gate" hidden><div class="gbox" style="justify-items:center;text-align:center">
   <span class="glogo"></span>
   <h1 data-i="gate.t"></h1>
   <p data-i="gate.p"></p>
-  <ol><li data-i="gate.s1"></li><li data-i="gate.s2"></li><li data-i="gate.s3"></li></ol>
-  <label><span data-i="gate.lbl"></span><input id="gLink" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/..."></label>
-  <button class="btn amb" id="gGo" data-i="gate.go"></button>
+  <button class="btn amb gbtn" id="gGo" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span data-i="gate.go"></span></button>
   <p class="gmsg" id="gMsg" role="status"></p>
-</div></div>
-<div class="gate" id="lock" hidden><div class="gbox" style="justify-items:center;text-align:center">
-  <span class="glogo"></span>
-  <h1 data-i="lock.t"></h1>
-  <input class="pinbox" id="pinIn" type="password" inputmode="numeric" autocomplete="off" data-ia="lock.t">
-  <button class="btn amb" id="pinGo" data-i="lock.go"></button>
-  <p class="gmsg" id="pinMsg" role="status"></p>
+  <button class="ib" id="gLang" type="button"></button>
 </div></div>
 
 <header class="top">
@@ -277,6 +269,7 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
         </div>
         <div class="inline" id="suggAsk" hidden><span data-i="q.suggAsk"></span><button class="btn amb" id="suggYes" data-i="q.replace"></button><button class="btn" id="suggNo" data-i="q.cancel"></button></div>
       </div>
+      <div class="note" id="emptyNote" hidden><span data-i="q.empty"></span><button class="btn" id="goPrices" data-i="tab.prices"></button></div>
       <div class="note" id="snapBar" hidden><span data-i="q.snap"></span><button class="btn" id="snapUpd" data-i="q.snapUpd"></button></div>
       <div class="itools"><input type="search" id="iSearch" data-ip="q.search"><label class="chk"><input type="checkbox" id="onlySel"><span data-i="q.only"></span></label></div>
       <div id="items"></div>
@@ -336,11 +329,7 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
         <button class="btn danger" id="resetPrices" data-i="p.reset"></button>
       </div>
     </div>
-    <div class="srcbar" id="pSheet" hidden>
-      <a class="btn navy" id="openSheet" href="#" target="_blank" rel="noopener" data-i="p.open"></a>
-      <button class="btn" id="reload" data-i="p.reload"></button>
-      <span class="mut" id="srcInfo"></span>
-    </div>
+    <div class="note" id="firstRun" hidden style="margin:12px 0 0"><span data-i="p.first"></span></div>
     <input type="search" id="pSearch" data-ip="p.search" style="margin-top:12px">
   </div>
   <div class="card lab" id="labCard">
@@ -372,7 +361,7 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
 </section>
 
 <section class="view" id="v-settings">
-  <div id="setClaude">
+  <div id="setMain">
     <div class="card">
       <h2 data-i="st.co"></h2>
       <div class="pair">
@@ -419,17 +408,10 @@ details.grp[open]>summary::after{transform:rotate(135deg)}
       </div>
     </div>
   </div>
-  <div id="setWeb" hidden>
-    <div class="card">
-      <h2 data-i="sw.t"></h2>
-      <p class="mut" style="margin:6px 0 0" data-i="sw.p"></p>
-      <div class="kv" id="coKv"></div>
-      <div class="srcbar"><a class="btn navy" id="openSheet2" href="#" target="_blank" rel="noopener" data-i="sw.open"></a><button class="btn" id="relink" data-i="sw.relink"></button><button class="btn" id="lockNow" data-i="sw.lock"></button></div>
-    </div>
-    <div class="card">
-      <h2 data-i="sw.no"></h2>
-      <div class="sgrid" style="margin-top:12px"><label><span data-i="sw.counter"></span><input id="counterIn" inputmode="numeric"></label></div>
-    </div>
+  <div class="card" id="acctCard" hidden>
+    <h2 data-i="ac.t"></h2>
+    <p class="mut" style="margin:6px 0 12px" id="acctWho"></p>
+    <div class="pbtns"><button class="btn" id="signOut" data-i="ac.out"></button></div>
   </div>
   <div class="card">
     <h2 data-i="st.view"></h2>
@@ -499,11 +481,9 @@ ar: {
  'st.terms': 'الشروط اللي بتظهر في كل عرض', 'st.pay': 'شروط الدفع بالعربي', 'st.payEn': 'شروط الدفع بالإنجليزي', 'st.dur': 'مدة التنفيذ بالعربي', 'st.durEn': 'مدة التنفيذ بالإنجليزي', 'st.war': 'الضمان بالعربي', 'st.warEn': 'الضمان بالإنجليزي', 'st.gen': 'ملاحظات عامة بالعربي (كل سطر بند)', 'st.genEn': 'ملاحظات عامة بالإنجليزي (كل سطر بند)',
  'st.view': 'شكل البرنامج', 'st.lang': 'لغة البرنامج', 'st.skin': 'وضع الشاشة', 'sk.light': 'فاتح', 'sk.dark': 'داكن', 'sk.warm': 'دافئ',
  'st.backup': 'نسخة احتياطية', 'st.bkC': 'ملف واحد فيه الأسعار والإعدادات والعروض المحفوظة.', 'st.bkW': 'العروض المحفوظة متخزنة على الجهاز ده. خد منها نسخة، وتقدر ترجعها على أي جهاز تاني.', 'st.exp': 'تحميل نسخة احتياطية', 'st.imp': 'استرجاع من ملف',
- 'sw.t': 'شيت الأسعار', 'sw.p': 'بيانات الشركة والشروط بالعربي والإنجليزي والمعاملات والرقم السري بتتعدل من الشيت: صفحة settings وصفحة numbers.', 'sw.open': 'فتح الشيت', 'sw.relink': 'ربط شيت تاني', 'sw.lock': 'قفل البرنامج', 'sw.no': 'رقم العرض', 'sw.counter': 'رقم العرض الجاي على الجهاز ده',
- 'kv.co': 'الشركة', 'kv.phone': 'التليفون', 'kv.email': 'الإيميل', 'kv.addr': 'العنوان', 'kv.mgr': 'المسؤول', 'kv.f': 'المعاملات', 'kv.f2': 'سكني {r} · تجاري {c} · إداري {a}', 'kv.vat': 'الضريبة', 'kv.valid': 'صلاحية العرض', 'kv.days': '{d} يوم', 'kv.lock': 'القفل', 'kv.pin': 'برقم سري', 'kv.nopin': 'من غير قفل',
- 'gate.t': 'اربط شيت الأسعار', 'gate.p': 'البرنامج بياخد الأسعار والبنود وبيانات الشركة من شيت جوجل بتاعك. ده بيتعمل مرة واحدة بس على كل جهاز.', 'gate.s1': 'افتح شيت الأسعار في Google Sheets.', 'gate.s2': 'اضغط مشاركة، وخلي الوصول «أي حد معاه الرابط» وصلاحيته «عرض».', 'gate.s3': 'انسخ الرابط والصقه هنا.', 'gate.lbl': 'رابط الشيت', 'gate.go': 'ربط الشيت', 'gate.bad': 'الصق رابط الشيت كامل (بيبدأ بـ https://docs.google.com/spreadsheets/d/).', 'gate.reading': 'جارِ قراءة الشيت…', 'gate.ok': 'اتربط الشيت: {n} بند',
- 'lock.t': 'الرقم السري', 'lock.go': 'فتح', 'lock.bad': 'الرقم غلط', 'lock.none': 'مفيش رقم سري في الشيت (صفحة numbers)',
- 'err.net': 'مش قادر أوصل للشيت. اتأكد إن النت شغال، وإن مشاركة الشيت «أي حد معاه الرابط».', 'err.private': 'الشيت مقفول. خلي المشاركة «أي حد معاه الرابط» بصلاحية «عرض».', 'err.http': 'الرابط ده مش لشيت جوجل شغال. اتأكد إنك حفظته كـ Google Sheets.', 'err.format': 'مش لاقي صفحة pricing بالأعمدة المطلوبة (البند، سعر الخامات، سعر المصنعية).', 'err.empty': 'صفحة pricing فاضية.',
+ 'gate.t': 'برنامج تسعير سولفيتا', 'gate.p': 'ادخل بحساب جوجل بتاعك. البرنامج بيفتح لحسابات الشركة بس، والأسعار والعروض محفوظة في حسابك ومحدش غيرك يشوفها.', 'gate.go': 'الدخول بحساب جوجل', 'gate.loading': 'جارِ التحميل…', 'gate.net': 'مش قادر أوصل للنت. اتأكد إن النت شغال وافتح البرنامج تاني.', 'gate.denied': 'الحساب {e} مش مسموح له يفتح البرنامج. ادخل بحساب الشركة.', 'gate.fail': 'الدخول ماتمش. جرّب تاني.',
+ 'ac.t': 'الحساب', 'ac.who': 'داخل بحساب {e}. الأسعار والإعدادات والعروض محفوظة في حسابك ومتزامنة على أجهزتك، ومحدش غير حسابات الشركة يقدر يشوفها أو يعدّلها.', 'ac.out': 'خروج من الحساب', 'p.first': 'قاعدة الأسعار لسه فاضية. اضغط «استيراد CSV» واختار ملف «أسعار سولفيتا للاستيراد.csv» من درايف، أو أضف البنود بإيدك.', 'q.empty': 'لسه مفيش أسعار. استورد ملف الأسعار من قاعدة الأسعار الأول.',
+ 'err.perm': 'قاعدة البيانات رافضة الحفظ: لسه قواعد الحماية بتاعة البرنامج مااتحطتش في Firebase.', 'sync.perm': 'محتاج إعداد Firebase',
  'sync.cloud': 'محفوظ في حسابك', 'sync.saving': 'جارِ الحفظ…', 'sync.local': 'على هذا الجهاز', 'sync.err': 'تعذر الحفظ', 'sync.ro': 'عرض فقط', 'sync.load': 'جارِ التحميل…', 'sync.sheet': 'الأسعار من الشيت', 'sync.cache': 'آخر أسعار محفوظة', 'sync.nosheet': 'مش متصل بالشيت', 'sync.loadSheet': 'جارِ تحميل الأسعار…', 'sync.off': 'مش متصل؛ الحفظ على الجهاز',
  'pv.t': 'معاينة عرض السعر', 'pv.back': 'رجوع', 'pv.dl': 'تحميل PDF', 'pv.share': 'مشاركة PDF', 'pv.making': 'جارِ تجهيز الـ PDF…', 'pv.page': 'جارِ تجهيز صفحة {i} من {n}…', 'pv.ready': '{n} · جاهز، والعرض اتحفظ في العروض.', 'pv.pages1': 'صفحة واحدة', 'pv.pages2': 'صفحتين', 'pv.pagesN': '{n} صفحات', 'pv.fail': 'تعذر تجهيز الـ PDF؛ اتأكد من النت وجرّب تاني.', 'pv.saved': 'اتحمل الملف.', 'pv.notSaved': 'الملف ماتحفظش؛ تقدر تجرّب تاني.', 'pv.shareFall': 'المشاركة مش متاحة هنا، فاتحمل الملف.',
  'tt.lang': 'English', 'tt.skin': 'وضع الشاشة: {s}',
@@ -534,11 +514,9 @@ en: {
  'st.terms': 'Terms printed on every quotation', 'st.pay': 'Payment terms (Arabic)', 'st.payEn': 'Payment terms (English)', 'st.dur': 'Execution period (Arabic)', 'st.durEn': 'Execution period (English)', 'st.war': 'Warranty (Arabic)', 'st.warEn': 'Warranty (English)', 'st.gen': 'General notes (Arabic, one per line)', 'st.genEn': 'General notes (English, one per line)',
  'st.view': 'Appearance', 'st.lang': 'App language', 'st.skin': 'Screen mode', 'sk.light': 'Light', 'sk.dark': 'Dark', 'sk.warm': 'Warm',
  'st.backup': 'Backup', 'st.bkC': 'One file with your prices, settings and saved quotes.', 'st.bkW': 'Saved quotes live on this device. Download a copy, and restore it on any other device.', 'st.exp': 'Download backup', 'st.imp': 'Restore from file',
- 'sw.t': 'Price sheet', 'sw.p': 'Company details, terms in Arabic and English, factors and the PIN are edited in the sheet: the settings and numbers tabs.', 'sw.open': 'Open the sheet', 'sw.relink': 'Link another sheet', 'sw.lock': 'Lock the app', 'sw.no': 'Quote number', 'sw.counter': 'Next quote number on this device',
- 'kv.co': 'Company', 'kv.phone': 'Phone', 'kv.email': 'Email', 'kv.addr': 'Address', 'kv.mgr': 'Signed by', 'kv.f': 'Factors', 'kv.f2': 'Residential {r} · Commercial {c} · Office {a}', 'kv.vat': 'VAT', 'kv.valid': 'Quote validity', 'kv.days': '{d} days', 'kv.lock': 'Lock', 'kv.pin': 'PIN', 'kv.nopin': 'No lock',
- 'gate.t': 'Link your price sheet', 'gate.p': 'The app takes prices, items and company details from your Google Sheet. You do this once on each device.', 'gate.s1': 'Open the price sheet in Google Sheets.', 'gate.s2': 'Press Share, and set access to “Anyone with the link” as Viewer.', 'gate.s3': 'Copy the link and paste it here.', 'gate.lbl': 'Sheet link', 'gate.go': 'Link the sheet', 'gate.bad': 'Paste the full sheet link (it starts with https://docs.google.com/spreadsheets/d/).', 'gate.reading': 'Reading the sheet…', 'gate.ok': 'Sheet linked: {n} items',
- 'lock.t': 'PIN', 'lock.go': 'Open', 'lock.bad': 'Wrong PIN', 'lock.none': 'No PIN set in the sheet (numbers tab)',
- 'err.net': 'Cannot reach the sheet. Check the connection, and that the sheet is shared with “Anyone with the link”.', 'err.private': 'The sheet is private. Share it with “Anyone with the link” as Viewer.', 'err.http': 'This link is not a working Google Sheet. Make sure it was saved as Google Sheets.', 'err.format': 'No pricing tab with the needed columns (item, materials price, labor price).', 'err.empty': 'The pricing tab is empty.',
+ 'gate.t': 'Solvita pricing', 'gate.p': 'Sign in with your Google account. The app opens for company accounts only, and prices and quotes are kept in your account where nobody else can see them.', 'gate.go': 'Sign in with Google', 'gate.loading': 'Loading…', 'gate.net': 'Cannot reach the internet. Check the connection and open the app again.', 'gate.denied': 'The account {e} is not allowed to open the app. Sign in with the company account.', 'gate.fail': 'Sign-in did not complete. Try again.',
+ 'ac.t': 'Account', 'ac.who': 'Signed in as {e}. Prices, settings and quotes are kept in your account and synced across your devices; only the company accounts can see or change them.', 'ac.out': 'Sign out', 'p.first': 'The price list is still empty. Press “Import CSV” and pick the file “أسعار سولفيتا للاستيراد.csv” from Drive, or add items by hand.', 'q.empty': 'No prices yet. Import the price file from the Price list first.',
+ 'err.perm': 'The database refused to save: the app’s security rules are not in Firebase yet.', 'sync.perm': 'Firebase setup needed',
  'sync.cloud': 'Saved to your account', 'sync.saving': 'Saving…', 'sync.local': 'On this device', 'sync.err': 'Could not save', 'sync.ro': 'View only', 'sync.load': 'Loading…', 'sync.sheet': 'Prices from the sheet', 'sync.cache': 'Last saved prices', 'sync.nosheet': 'No sheet linked', 'sync.loadSheet': 'Loading prices…', 'sync.off': 'Offline; saving on this device',
  'pv.t': 'Quotation preview', 'pv.back': 'Back', 'pv.dl': 'Download PDF', 'pv.share': 'Share PDF', 'pv.making': 'Preparing the PDF…', 'pv.page': 'Preparing page {i} of {n}…', 'pv.ready': '{n} · ready, and the quote is saved.', 'pv.pages1': '1 page', 'pv.pages2': '2 pages', 'pv.pagesN': '{n} pages', 'pv.fail': 'Could not prepare the PDF; check the connection and try again.', 'pv.saved': 'File downloaded.', 'pv.notSaved': 'The file was not saved; you can try again.', 'pv.shareFall': 'Sharing is not available here, so the file was downloaded.',
  'tt.lang': 'العربية', 'tt.skin': 'Screen mode: {s}',
@@ -722,7 +700,7 @@ function suggest(area, type) {
 }
 
 /* ---------- storage ---------- */
-let DB = null, DL = null, INAPP = false, SHEET = LS.get('sheet', ''), LOADED_AT = 0;
+let DB = null, DL = null, INAPP = false;
 function setSync(st, key) { const p = $('#sync'); p.className = 'pill ' + st; p.dataset.k = key; p.lastElementChild.textContent = t(key); }
 const writers = {};
 function cloudSet(path, data) { if (!DB) return; const w = writers[path] || (writers[path] = { busy: false, next: null }); w.next = data; if (!w.busy) pump(path); }
@@ -735,13 +713,14 @@ async function pump(path) {
       const c = e && e.code;
       if (c === 'unavailable') { await new Promise(r => setTimeout(r, 800 + Math.random() * 800)); try { await DB.doc(path).set(d); continue; } catch (e2) {} }
       if (c === 'quota_exceeded') toast(t('toast.quota'));
+      if (c === 'permission') { toast(t('err.perm')); w.busy = false; setSync('err', 'sync.perm'); return; }
       w.busy = false; setSync(c === 'invalid_argument' ? 'ro' : 'err', c === 'invalid_argument' ? 'sync.ro' : 'sync.err'); return;
     }
   }
   w.busy = false; if (!Object.values(writers).some(x => x.busy)) setSync('cloud', 'sync.cloud');
 }
-const savePrices = deb(() => { if (MODE !== 'claude') return; LS.set('items', ITEMS); LS.set('cats', CATS); cloudSet('app/prices', { items: ITEMS, cats: CATS, updated: Date.now() }); }, 900);
-const saveSettings = deb(() => { if (MODE === 'web') { LS.set('counter', S.counter); return; } LS.set('settings', S); cloudSet('app/settings', Object.assign(clone(S), { updated: Date.now() })); }, 900);
+const savePrices = deb(() => { LS.set('items', ITEMS); LS.set('cats', CATS); cloudSet('app/prices', { items: ITEMS, cats: CATS, updated: Date.now() }); }, 900);
+const saveSettings = deb(() => { LS.set('settings', S); cloudSet('app/settings', Object.assign(clone(S), { updated: Date.now() })); }, 900);
 const saveDraft = deb(() => LS.set('draft', Q), 400);
 async function persistQuote(doc) { if (DB) { try { await DB.doc('quotes/' + doc.id).set(doc); } catch (e) { if (e && e.code === 'quota_exceeded') toast(t('toast.quota')); } } }
 async function cap(name) {
@@ -750,10 +729,6 @@ async function cap(name) {
 }
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({ code: 'timeout' }), ms))]);
 
-/* web mode: the owner's Google Sheet (tabs pricing, settings, numbers) */
-const sheetIdOf = v => { v = String(v || '').trim(); const m = v.match(/\/spreadsheets\/d\/([\w-]{20,})/) || v.match(/^([\w-]{30,})$/); return m ? m[1] : ''; };
-const sheetUrl = () => 'https://docs.google.com/spreadsheets/d/' + SHEET + '/edit';
-const gviz = (id, tab) => 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(tab) + '&t=' + Date.now();
 function parseCsv(tx) {
   const rows = []; let row = [], f = '', q = false; tx = String(tx || '').replace(/^﻿/, '');
   for (let i = 0; i < tx.length; i++) {
@@ -766,33 +741,6 @@ function parseCsv(tx) {
 }
 const HKEYS = { id: ['الكود', 'Code'], c: ['القسم', 'Section'], ce: ['القسم بالإنجليزي', 'Section (EN)'], n: ['البند', 'البند بالعربي', 'Item'], ne: ['البند بالإنجليزي', 'Item (EN)'], u: ['الوحدة', 'Unit'], p: ['الإنتاجية في اليوم', 'الإنتاجية', 'Output/day'], m: ['سعر الخامات', 'الخامات', 'Materials'], l: ['سعر المصنعية', 'المصنعية', 'Labor'] };
 function headerMap(h) { const idx = {}; h = h.map(x => String(x).trim()); for (const k in HKEYS) { const i = h.findIndex(x => HKEYS[k].includes(x)); if (i >= 0) idx[k] = i; } if (idx.m == null) { const i = h.findIndex(x => x.includes('الخامات')); if (i >= 0) idx.m = i; } if (idx.l == null) { const i = h.findIndex(x => x.includes('المصنعية')); if (i >= 0) idx.l = i; } return idx; }
-const SMAP = { 'اسم الشركة': 'co.nameAr', 'الاسم بالإنجليزي': 'co.nameEn', 'النشاط': 'co.tag', 'النشاط بالإنجليزي': 'co.tagEn', 'التليفون': 'co.phone', 'الإيميل': 'co.email', 'العنوان': 'co.addr', 'العنوان بالإنجليزي': 'co.addrEn', 'السجل التجاري': 'co.cr', 'المسؤول عن العرض': 'co.mgr', 'المسؤول بالإنجليزي': 'co.mgrEn', 'صفته': 'co.mgrTitle', 'صفته بالإنجليزي': 'co.mgrTitleEn', 'رابط اللوجو': 'logoUrl', 'بداية رقم العرض': 'prefix', 'شروط الدفع': 'pay', 'شروط الدفع بالإنجليزي': 'payEn', 'مدة التنفيذ': 'duration', 'مدة التنفيذ بالإنجليزي': 'durationEn', 'الضمان': 'warranty', 'الضمان بالإنجليزي': 'warrantyEn', 'ملاحظات عامة': 'terms', 'ملاحظات عامة بالإنجليزي': 'termsEn' };
-const NMAP = { 'معامل السكني': 'factors.res', 'معامل التجاري': 'factors.com', 'معامل الإداري': 'factors.adm', 'نسبة الضريبة': 'vatRate', 'صلاحية العرض': 'validity', 'الرقم السري': 'pin', 'يومية الفني': 'labor.tech', 'يومية المساعد': 'labor.helper', 'مصاريف التشغيل %': 'labor.ops', 'الإشراف والضمان %': 'labor.sup', 'ربح الشركة %': 'labor.profit' };
-const KEEP = ['co.nameAr', 'co.phone', 'co.cr', 'prefix'];
-function fromSheet(pr, st, nu) {
-  const ix = headerMap(pr[0] || []);
-  if (ix.n == null || (ix.m == null && ix.l == null)) throw { code: 'format' };
-  const items = [], cats = [], seen = new Set(), g = (r, k) => ix[k] == null ? '' : String(r[ix[k]] ?? '').trim();
-  pr.slice(1).forEach((r, k) => {
-    const n = g(r, 'n'); if (!n) return;
-    const cn = g(r, 'c') || 'بنود أخرى', ce = g(r, 'ce');
-    let cat = cats.find(c => c.id === cn); if (!cat) { cat = { id: cn, n: cn, ne: ce || CAT_EN[cn] || '' }; cats.push(cat); } else if (ce && !cat.ne) cat.ne = ce;
-    let id = g(r, 'id') || 'R' + (k + 2); while (seen.has(id)) id += '+'; seen.add(id);
-    items.push({ id, c: cn, n, ne: g(r, 'ne') || DEF_EN[id] || '', u: g(r, 'u') || 'عدد', m: num(g(r, 'm')), l: num(g(r, 'l')), p: num(g(r, 'p')) });
-  });
-  if (!items.length) throw { code: 'empty' };
-  const s = clone(DEF_S);
-  st.slice(1).forEach(r => { const p = SMAP[String(r[0] || '').trim()]; if (!p) return; const v = String(r[1] ?? '').trim(); if (v || !KEEP.includes(p)) setP(s, p, v); });
-  nu.slice(1).forEach(r => { const p = NMAP[String(r[0] || '').trim()]; if (!p) return; const v = String(r[1] ?? '').trim(); if (v !== '') setP(s, p, num(v)); });
-  return { items, cats, s };
-}
-async function fetchSheet(id) {
-  const get = tab => fetch(gviz(id, tab), { cache: 'no-store' }).then(r => { if (!r.ok) throw { code: 'http' }; const ct = r.headers.get('content-type') || ''; if (/html/i.test(ct)) throw { code: 'private' }; return r.text(); });
-  let pr; try { pr = await get('pricing'); } catch (e) { throw e && e.code ? e : { code: 'net' }; }
-  const [st, nu] = await Promise.all([get('settings').catch(() => ''), get('numbers').catch(() => '')]);
-  return fromSheet(parseCsv(pr), parseCsv(st), parseCsv(nu));
-}
-
 /* ---------- logo ---------- */
 function logoSrc() {
   if (S.logo && /^data:image\//.test(S.logo)) return S.logo;
@@ -839,7 +787,7 @@ $('#segUiLang').addEventListener('click', e => { const b = e.target.closest('but
 const openGroups = new Set();
 function renderBrand() {
   $('#topLogo').innerHTML = logoHtml(40); $('#topName').textContent = coName(LANG) || 'Solvita';
-  $$('.glogo').forEach(e => e.innerHTML = logoHtml(64)); if ($('#logoPrev')) $('#logoPrev').innerHTML = logoHtml(60);
+  $$('.glogo').forEach(e => e.innerHTML = logoHtml(64)); if ($('#gLang')) $('#gLang').textContent = LANG === 'ar' ? 'English' : 'العربية'; if ($('#logoPrev')) $('#logoPrev').innerHTML = logoHtml(60);
   $('#vatLbl').textContent = t('q.vat', { r: num(S.vatRate) });
 }
 function renderQuoteForm() {
@@ -849,8 +797,10 @@ function renderQuoteForm() {
   $('#qStatus').value = Q.status || 'draft'; $('#qStatus').className = 'stsel chip ' + (Q.status || 'draft');
   $$('#segType button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === Q.type)); $$('#segMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === Q.mode)); $$('#segLang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === (Q.lang || 'ar')));
   $('#snapBar').hidden = !(Q.snap && Object.keys(Q.snap).some(id => { const it = ITEMS.find(x => x.id === id), s = Q.snap[id]; return !it || num(it.m) !== num(s.m) || num(it.l) !== num(s.l); }));
+  $('#emptyNote').hidden = !noPrices();
   renderItems(); renderCustom(); upd();
 }
+const noPrices = () => ITEMS.length > 0 && ITEMS.every(i => !num(i.m) && !num(i.l));
 function renderItems() {
   const term = $('#iSearch').value.trim().toLowerCase(), only = $('#onlySel').checked, all = allItems();
   $('#items').innerHTML = CATS.map((c, ci) => {
@@ -907,6 +857,7 @@ $('#segLang').addEventListener('click', e => { const b = e.target.closest('butto
 function applySuggest() { Q.qty = suggest(Q.area, Q.type); renderItems(); upd(); $('#suggAsk').hidden = true; toast(t('toast.sugg')); }
 $('#btnSugg').addEventListener('click', () => { if (!num(Q.area)) { $('#cArea').focus(); toast(t('toast.area')); return; } if (Object.keys(Q.qty).length) $('#suggAsk').hidden = false; else applySuggest(); });
 $('#suggYes').addEventListener('click', applySuggest); $('#suggNo').addEventListener('click', () => { $('#suggAsk').hidden = true; });
+$('#goPrices').addEventListener('click', () => go('prices'));
 $('#snapUpd').addEventListener('click', () => { delete Q.snap; renderQuoteForm(); toast(t('toast.snap')); });
 $('#addCustom').addEventListener('click', () => { Q.custom.push({ n: '', u: '', q: '', p: '' }); renderCustom(); $('#custom .crow:last-child .cn').focus(); upd(); });
 $('#custom').addEventListener('input', e => { const r = e.target.closest('.crow'); if (!r) return; const c = Q.custom[+r.dataset.i], k = { cn: 'n', cu: 'u', cq: 'q', cp: 'p' }[e.target.className]; if (c && k) { c[k] = e.target.value; upd(); } });
@@ -928,20 +879,9 @@ $('#btnNew').addEventListener('click', () => { const prev = Q; Q = newQuote(); r
 let quoteDirty = false;
 function renderPrices() {
   const term = $('#pSearch').value.trim().toLowerCase(), web = MODE === 'web';
-  $('#pIntro').textContent = t(web ? 'p.introW' : 'p.introC'); $('#pNote').textContent = t('p.note');
-  $('#pEdit').hidden = web; $('#pSheet').hidden = !web; renderLabor();
+  $('#pIntro').textContent = t('p.introC'); $('#pNote').textContent = t('p.note'); $('#resetPrices').hidden = web;
+  $('#firstRun').hidden = !noPrices(); renderLabor();
   const match = i => !term || (i.n + ' ' + (i.ne || DEF_EN[i.id] || '')).toLowerCase().includes(term);
-  if (web) {
-    $('#openSheet').href = $('#openSheet2').href = sheetUrl();
-    $('#srcInfo').textContent = t('p.src', { n: ITEMS.length, c: CATS.length }) + (LOADED_AT ? t('p.upd', { t: new Date(LOADED_AT).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'ar-EG', { hour: 'numeric', minute: '2-digit' }) }) : '');
-    $('#plist').innerHTML = CATS.map((c, ci) => {
-      const its = ITEMS.filter(i => catOf(i) === c.id && (match(i) || catLabel(c, LANG).toLowerCase().includes(term)));
-      if (!its.length) return '';
-      return '<details class="grp"' + (term || ci < 2 ? ' open' : '') + '><summary><span>' + esc(catLabel(c, LANG)) + '</span><em class="gs">' + its.length + '</em></summary>' + its.map(i =>
-        '<div class="prv"><b>' + esc(LANG === 'en' ? (i.ne || DEF_EN[i.id] || i.n) : i.n) + '</b><span class="pp">' + fmt(num(i.m) + num(i.l)) + ' ' + t('cur') + '</span><small>' + esc(unitL(i.u, LANG)) + ' · ' + t('p.m') + ' ' + fmt(i.m) + ' · ' + t('p.l') + ' ' + fmt(i.l) + (num(i.p) ? ' · ' + t('p.prodHint', { p: fq(num(i.p)) }) : '') + ' · ' + t('p.code') + ' ' + esc(i.id) + '</small></div>').join('') + '</details>';
-    }).join('') || '<div class="empty">' + t('empty.items') + '</div>';
-    return;
-  }
   const opts = id => CATS.map(x => '<option value="' + esc(x.id) + '"' + (x.id === id ? ' selected' : '') + '>' + esc(catLabel(x, LANG)) + '</option>').join('');
   $('#plist').innerHTML = CATS.map(c => {
     const its = ITEMS.filter(i => catOf(i) === c.id && match(i));
@@ -959,21 +899,19 @@ function renderPrices() {
   }).join('') || '<div class="empty">' + t('empty.items') + '</div>';
 }
 function renderLabor() {
-  const web = MODE === 'web', L = S.labor || DEF_LABOR, day = crewDay(L), ex = ITEMS.find(i => i.id === 'L1' && num(i.p)) || ITEMS.find(i => num(i.p));
-  $('#labCard').hidden = web && !ITEMS.some(i => num(i.p) > 0);
-  $('#labP').textContent = t(web ? 'lab.pW' : 'lab.p'); $('#labGo').hidden = web;
-  $$('#labIn input').forEach(el => { el.readOnly = web; if (document.activeElement !== el) el.value = num(L[el.dataset.l]); });
+  const L = S.labor || DEF_LABOR, day = crewDay(L), ex = ITEMS.find(i => i.id === 'L1' && num(i.p)) || ITEMS.find(i => num(i.p));
+  $('#labP').textContent = t('lab.p');
+  $$('#labIn input').forEach(el => { if (document.activeElement !== el) el.value = num(L[el.dataset.l]); });
   $('#labDay').textContent = fmt(day) + ' ' + t('cur');
   $('#labEx').textContent = ex ? t('lab.ex', { n: LANG === 'en' ? (ex.ne || DEF_EN[ex.id] || ex.n) : ex.n, d: fmt(day), p: fq(num(ex.p)), l: fmt(laborOf(ex.p, L)) }) : '';
 }
-$('#labIn').addEventListener('input', e => { if (MODE === 'web' || !e.target.dataset.l) return; S.labor = Object.assign({}, DEF_LABOR, S.labor); S.labor[e.target.dataset.l] = num(e.target.value); saveSettings(); renderLabor(); });
+$('#labIn').addEventListener('input', e => { if (!e.target.dataset.l) return; S.labor = Object.assign({}, DEF_LABOR, S.labor); S.labor[e.target.dataset.l] = num(e.target.value); saveSettings(); renderLabor(); });
 $('#labGo').addEventListener('click', () => {
   const prev = clone(ITEMS); let n = 0;
   ITEMS.forEach(i => { if (num(i.p) > 0) { i.l = laborOf(i.p, S.labor); n++; } });
   quoteDirty = true; savePrices(); renderPrices(); toast(t('lab.done', { n }), () => { ITEMS = prev; savePrices(); renderPrices(); });
 });
 $('#plist').addEventListener('input', e => {
-  if (MODE === 'web') return;
   const g = e.target.closest('.pgrp');
   if (e.target.classList.contains('cname') || e.target.classList.contains('cnameEn')) { const c = CATS.find(x => x.id === g.dataset.c); if (c) { c[e.target.classList.contains('cname') ? 'n' : 'ne'] = e.target.value; quoteDirty = true; savePrices(); } return; }
   const r = e.target.closest('.prow'); if (!r) return; const it = ITEMS.find(i => i.id === r.dataset.id); if (!it) return;
@@ -983,7 +921,7 @@ $('#plist').addEventListener('input', e => {
   else if (k.contains('fp')) { it.p = num(e.target.value); if (it.p > 0) { it.l = laborOf(it.p, S.labor); r.querySelector('.fl').value = it.l; } }
   r.querySelector('.pt').textContent = fmt(num(it.m) + num(it.l)); quoteDirty = true; savePrices();
 });
-$('#plist').addEventListener('change', e => { if (MODE === 'web' || !e.target.classList.contains('fc')) return; const it = ITEMS.find(i => i.id === e.target.closest('.prow').dataset.id); it.c = e.target.value; quoteDirty = true; savePrices(); renderPrices(); });
+$('#plist').addEventListener('change', e => { if (!e.target.classList.contains('fc')) return; const it = ITEMS.find(i => i.id === e.target.closest('.prow').dataset.id); it.c = e.target.value; quoteDirty = true; savePrices(); renderPrices(); });
 function arm(b, label, sure, fn) { if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = sure; setTimeout(() => { b.classList.remove('armed'); b.textContent = label; }, 3000); return; } b.classList.remove('armed'); b.textContent = label; fn(); }
 function addItemIn(cid) {
   const id = 'X' + Date.now().toString(36).slice(-5).toUpperCase(); ITEMS.push({ id, c: cid, n: 'بند جديد', ne: 'New item', u: 'نقطة', m: 0, l: 0, p: 0 });
@@ -991,7 +929,6 @@ function addItemIn(cid) {
   const r = $('.prow[data-id="' + id + '"] .fn'); r.scrollIntoView({ block: 'center' }); r.select();
 }
 $('#plist').addEventListener('click', e => {
-  if (MODE === 'web') return;
   const ad = e.target.closest('.addin'); if (ad) { addItemIn(ad.closest('.pgrp').dataset.c); return; }
   const cd = e.target.closest('.cdel2');
   if (cd) {
@@ -1046,13 +983,12 @@ $('#impCsv').addEventListener('change', async e => {
   }
   quoteDirty = true; savePrices(); renderPrices(); toast(t('toast.imp', { u: up, a: add }), () => { ITEMS = prev; CATS = prevC; savePrices(); renderPrices(); });
 });
-$('#reload').addEventListener('click', () => refresh(true));
 
 /* ---------- UI: saved quotes ---------- */
 let SF = 'all';
 function renderSaved() {
   const term = $('#sSearch').value.trim().toLowerCase();
-  $('#sNote').textContent = t(MODE === 'web' ? 's.noteW' : 's.noteC');
+  $('#sNote').textContent = t('s.noteC');
   const all = QUOTES.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)), st = q => q.status || 'draft';
   const sum = f => all.filter(f).reduce((a, q) => a + num(q.total), 0), decided = all.filter(q => st(q) === 'won' || st(q) === 'lost').length;
   $('#stats').innerHTML = [['s.cnt', String(all.length), ''], ['s.sentV', fmt(sum(q => st(q) === 'sent')) + ' ' + t('cur'), 'sent'], ['s.wonV', fmt(sum(q => st(q) === 'won')) + ' ' + t('cur'), 'won'], ['s.rate', decided ? Math.round(all.filter(q => st(q) === 'won').length / decided * 100) + '%' : '—', '']].map(([k, v, c]) => '<div class="stat ' + c + '"><span>' + t(k) + '</span><b>' + esc(v) + '</b></div>').join('');
@@ -1081,12 +1017,7 @@ $('#slist').addEventListener('click', async e => {
 /* ---------- UI: settings ---------- */
 function renderSettings() {
   renderBrand(); paintToolbar();
-  $('#setClaude').hidden = MODE === 'web'; $('#setWeb').hidden = MODE !== 'web'; $('#bkNote').textContent = t(MODE === 'web' ? 'st.bkW' : 'st.bkC');
-  if (MODE === 'web') {
-    const rows = [['kv.co', coName(LANG)], ['kv.phone', S.co.phone], ['kv.email', S.co.email], ['kv.addr', LANG === 'en' ? (S.co.addrEn || S.co.addr) : S.co.addr], ['kv.mgr', LANG === 'en' ? [S.co.mgrEn, S.co.mgrTitleEn].filter(Boolean).join(', ') : [S.co.mgr, S.co.mgrTitle].filter(Boolean).join('، ')], ['kv.f', t('kv.f2', { r: num(S.factors.res), c: num(S.factors.com), a: num(S.factors.adm) })], ['kv.vat', num(S.vatRate) + '%'], ['kv.valid', t('kv.days', { d: Math.round(num(S.validity)) })], ['kv.lock', num(S.pin) ? t('kv.pin') : t('kv.nopin')]];
-    $('#coKv').innerHTML = rows.filter(r => r[1]).map(r => '<span>' + t(r[0]) + '</span><b>' + esc(r[1]) + '</b>').join('');
-    $('#openSheet2').href = sheetUrl(); $('#counterIn').value = S.counter; return;
-  }
+  $('#bkNote').textContent = t('st.bkC'); $('#acctCard').hidden = !FUSER; if (FUSER) $('#acctWho').textContent = t('ac.who', { e: FUSER.email || '' });
   $$('[data-s]').forEach(el => { const v = getP(S, el.dataset.s); if (document.activeElement !== el) el.value = v ?? ''; });
 }
 $$('[data-s]').forEach(el => el.addEventListener('input', () => {
@@ -1104,11 +1035,8 @@ $('#logoIn').addEventListener('change', async e => {
   } catch (err) { toast(t('toast.logoBad')); }
 });
 $('#logoDel').addEventListener('click', () => { S.logo = ''; saveSettings(); renderBrand(); });
-$('#counterIn').addEventListener('input', e => { S.counter = Math.max(1, Math.round(num(e.target.value)) || 1); LS.set('counter', S.counter); if (!Q.saved) { Q.no = nextNo(); $('#qNo').textContent = Q.no; } });
-$('#relink').addEventListener('click', () => { $('#gLink').value = ''; $('#gMsg').textContent = ''; $('#gate').hidden = false; });
-$('#lockNow').addEventListener('click', () => { if (!num(S.pin)) { toast(t('lock.none')); return; } LS.set('pinOk', ''); showLock(); });
 $('#expAll').addEventListener('click', () => {
-  const data = MODE === 'web' ? { app: 'solvita-pricing-web', v: 2, counter: S.counter, quotes: QUOTES } : { app: 'solvita-pricing', v: 2, items: ITEMS, cats: CATS, settings: S, quotes: QUOTES };
+  const data = { app: 'solvita-pricing', v: 3, items: ITEMS, cats: CATS, settings: S, quotes: QUOTES };
   saveFile('Solvita-Backup-' + today() + '.json', JSON.stringify(data, null, 1));
 });
 $('#impAll').addEventListener('change', async e => {
@@ -1116,11 +1044,12 @@ $('#impAll').addEventListener('change', async e => {
   try {
     const j = JSON.parse(await f.text()); if (!/^solvita-pricing/.test(j.app || '') || !Array.isArray(j.quotes)) throw 0;
     const prev = { i: ITEMS, c: CATS, s: S, q: QUOTES };
-    if (MODE === 'claude') {
+    {
       if (Array.isArray(j.items)) ITEMS = j.items.map(i => ({ id: String(i.id), c: String(i.c), n: String(i.n), ne: String(i.ne || ''), u: String(i.u), m: num(i.m), l: num(i.l), p: num(i.p) }));
       if (Array.isArray(j.cats) && j.cats.length) CATS = j.cats.map(c => ({ id: String(c.id), n: String(c.n), ne: String(c.ne || '') }));
       if (j.settings) S = merge(DEF_S, j.settings);
-    } else if (num(j.counter) > num(S.counter)) { S.counter = num(j.counter); LS.set('counter', S.counter); }
+    }
+    if (num(j.counter) > num(S.counter)) S.counter = num(j.counter);
     const ids = new Set(QUOTES.map(q => q.id)), add = j.quotes.filter(q => q && q.id && !ids.has(q.id)); QUOTES = QUOTES.concat(add); LS.set('quotes', QUOTES);
     for (const q of add) await persistQuote(q);
     savePrices(); saveSettings(); renderAll(); toast(t('toast.restored'), () => { ITEMS = prev.i; CATS = prev.c; S = prev.s; QUOTES = prev.q; LS.set('quotes', QUOTES); savePrices(); saveSettings(); renderAll(); });
@@ -1256,37 +1185,45 @@ function toast(msg, undo) {
 }
 function renderAll() { renderBrand(); renderQuoteForm(); renderPrices(); renderSaved(); renderSettings(); }
 
-/* ---------- web mode: sheet link and lock ---------- */
-function showLock() { $('#pinIn').value = ''; $('#pinMsg').textContent = ''; $('#lock').hidden = false; setTimeout(() => $('#pinIn').focus(), 50); }
-function checkLock() { const pin = Math.round(num(S.pin)); if (MODE === 'web' && pin && LS.get('pinOk', '') !== String(pin)) showLock(); else $('#lock').hidden = true; }
-$('#pinGo').addEventListener('click', () => { if (String(Math.round(num($('#pinIn').value))) === String(Math.round(num(S.pin)))) { LS.set('pinOk', String(Math.round(num(S.pin)))); $('#lock').hidden = true; } else { $('#pinMsg').textContent = t('lock.bad'); $('#pinIn').select(); } });
-$('#pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pinGo').click(); });
-function useSheet(d, at) {
-  const wasEmpty = !ITEMS.length; ITEMS = d.items; CATS = d.cats.length ? d.cats : clone(DEF_CATS);
-  const counter = LS.get('counter', 1); S = merge(DEF_S, d.s); S.counter = counter; LOADED_AT = at || Date.now();
-  if (!Q.saved) Q.no = nextNo();
-  if (wasEmpty || !$('#v-quote').classList.contains('on')) renderAll(); else { quoteDirty = true; renderBrand(); renderPrices(); renderSettings(); if (!document.activeElement || !document.activeElement.closest('#v-quote')) { quoteDirty = false; renderQuoteForm(); } }
-  checkLock();
+/* ---------- website: Google sign-in, data private to the owner's accounts (Firestore under pricing/) ---------- */
+const OWNERS = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com'];
+const FBV = '10.12.2', FB_CFG = { apiKey: 'AIzaSyAjxGpLaRQq65iQI8s1XSwJiMjza4FZbsc', authDomain: 'solvita-277ec.firebaseapp.com', projectId: 'solvita-277ec', storageBucket: 'solvita-277ec.firebasestorage.app', messagingSenderId: '1001266343012', appId: '1:1001266343012:web:67949174827dff2b268371' };
+let AUTH = null, FUSER = null;
+function fsDb(fs) {
+  const P = p => p === 'app/prices' ? 'pricing/prices' : p === 'app/settings' ? 'pricing/settings' : 'pricing/main/' + p;
+  const E = e => { const c = String(e && e.code || ''); return Promise.reject({ code: c === 'unavailable' ? 'unavailable' : c === 'resource-exhausted' ? 'quota_exceeded' : c === 'permission-denied' ? 'permission' : (c || 'error') }); };
+  const doc = p => { const r = fs.doc(P(p)); return { get: () => r.get().catch(E), set: d => r.set(JSON.parse(JSON.stringify(d))).catch(E), delete: () => r.delete().catch(E) }; };
+  const query = q => ({ orderBy: (f, d) => query(q.orderBy(f, d)), limit: n => query(q.limit(n)), onSnapshot: (ok, bad) => q.onSnapshot(ok, e => bad && bad({ code: String(e && e.code || '') === 'permission-denied' ? 'permission' : 'error' })) });
+  return { doc, collection: name => query(fs.collection(P(name))) };
 }
-const ERRK = { net: 'err.net', private: 'err.private', http: 'err.http', format: 'err.format', empty: 'err.empty' };
-let busy = false;
-async function refresh(manual) {
-  if (MODE !== 'web' || !SHEET || busy) return; busy = true; setSync('saving', 'sync.loadSheet');
-  try { const d = await fetchSheet(SHEET), at = Date.now(); LS.set('cache', { id: SHEET, d, at }); useSheet(d, at); setSync('cloud', 'sync.sheet'); if (manual) toast(t('toast.reloaded')); }
-  catch (e) {
-    const k = ERRK[e && e.code] || 'err.net'; setSync('err', ITEMS.length ? 'sync.cache' : 'sync.nosheet');
-    if (manual || !ITEMS.length) toast(t(k)); if (!ITEMS.length) { $('#gMsg').textContent = t(k); $('#gate').hidden = false; }
-  }
-  busy = false;
+const loadJs = src => new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+async function startWeb() {
+  $('#gate').hidden = false; $('#gGo').disabled = true; $('#gMsg').textContent = t('gate.loading');
+  const base = 'https://www.gstatic.com/firebasejs/' + FBV + '/';
+  try { await loadJs(base + 'firebase-app-compat.js'); await loadJs(base + 'firebase-auth-compat.js'); await loadJs(base + 'firebase-firestore-compat.js'); }
+  catch (e) { $('#gMsg').textContent = t('gate.net'); return; }
+  firebase.initializeApp(FB_CFG); AUTH = firebase.auth(); const fs = firebase.firestore();
+  try { await fs.enablePersistence({ synchronizeTabs: true }); } catch (e) {}
+  try { AUTH.languageCode = LANG; } catch (e) {}
+  AUTH.onAuthStateChanged(u => {
+    $('#gGo').disabled = false;
+    if (!u) { FUSER = null; $('#gate').hidden = false; if ($('#gMsg').dataset.k !== 'denied') $('#gMsg').textContent = ''; setSync('local', 'sync.local'); return; }
+    if (!OWNERS.includes(String(u.email || '').toLowerCase()) || u.emailVerified === false) { $('#gMsg').dataset.k = 'denied'; $('#gMsg').textContent = t('gate.denied', { e: u.email || '' }); AUTH.signOut(); return; }
+    FUSER = u; $('#gMsg').dataset.k = ''; $('#gate').hidden = true; renderSettings();
+    if (!DB) connect(fsDb(fs));
+  });
 }
-$('#gGo').addEventListener('click', async () => {
-  const id = sheetIdOf($('#gLink').value); if (!id) { $('#gMsg').textContent = t('gate.bad'); return; }
-  const b = $('#gGo'); b.disabled = true; $('#gMsg').textContent = t('gate.reading');
-  try { const d = await fetchSheet(id), at = Date.now(); SHEET = id; LS.set('sheet', id); LS.set('cache', { id, d, at }); useSheet(d, at); $('#gate').hidden = true; setSync('cloud', 'sync.sheet'); toast(t('gate.ok', { n: d.items.length })); }
-  catch (e) { $('#gMsg').textContent = t(ERRK[e && e.code] || 'err.net'); }
-  b.disabled = false;
+$('#gGo').addEventListener('click', () => {
+  if (!AUTH) return; const p = new firebase.auth.GoogleAuthProvider();
+  try { p.setCustomParameters({ prompt: 'select_account' }); } catch (e) {}
+  $('#gMsg').dataset.k = ''; $('#gMsg').textContent = '';
+  AUTH.signInWithPopup(p).catch(e => { const c = String(e && e.code || ''); if (/popup-blocked|operation-not-supported/.test(c)) return AUTH.signInWithRedirect(p); if (!/popup-closed|cancelled-popup/.test(c)) $('#gMsg').textContent = t('gate.fail'); });
 });
-$('#gLink').addEventListener('keydown', e => { if (e.key === 'Enter') $('#gGo').click(); });
+$('#gLang').addEventListener('click', () => setLang(LANG === 'ar' ? 'en' : 'ar'));
+$('#signOut').addEventListener('click', async () => {
+  ['items', 'cats', 'settings', 'quotes', 'draft'].forEach(k => { try { localStorage.removeItem(PFX + k); } catch (e) {} });
+  try { await AUTH.signOut(); } catch (e) {} location.reload();
+});
 
 /* ---------- start ---------- */
 function migrateLabor(items) {
@@ -1294,44 +1231,38 @@ function migrateLabor(items) {
   items.forEach(i => { const d = DEF_BY[i.id]; if (!d || i.p !== undefined) return; i.p = d.p; ch = true; if (num(i.l) === OLD_L[i.id]) i.l = d.l; });
   return ch;
 }
-S = merge(DEF_S, MODE === 'claude' ? LS.get('settings', {}) : {}); if (MODE === 'web') S.counter = LS.get('counter', 1);
-if (MODE === 'claude') { ITEMS = LS.get('items', null) || clone(DEF_ITEMS); CATS = LS.get('cats', null) || clone(DEF_CATS); if (migrateLabor(ITEMS)) LS.set('items', ITEMS); }
+S = merge(DEF_S, LS.get('settings', {})); S.labor = Object.assign({}, DEF_LABOR, S.labor);
+ITEMS = LS.get('items', null) || clone(DEF_ITEMS); CATS = LS.get('cats', null) || clone(DEF_CATS); if (migrateLabor(ITEMS)) LS.set('items', ITEMS);
 QUOTES = LS.get('quotes', []);
 Q = LS.get('draft', null); if (!Q || !Q.client) Q = newQuote(); Q = Object.assign(newQuote(), Q);
-applyStatic(); paintToolbar(); renderBrand();
+applyStatic(); paintToolbar(); renderAll(); setSync('local', 'sync.local');
+async function connect(db) {
+  DB = db; setSync('saving', 'sync.load');
+  try {
+    const [p, s] = await withTimeout(Promise.all([DB.doc('app/prices').get(), DB.doc('app/settings').get()]), 10000);
+    if (p.exists && Array.isArray(p.data().items)) { ITEMS = clone(p.data().items); if (migrateLabor(ITEMS)) cloudSet('app/prices', { items: ITEMS, cats: Array.isArray(p.data().cats) && p.data().cats.length ? p.data().cats : CATS, updated: Date.now() }); LS.set('items', ITEMS); if (Array.isArray(p.data().cats) && p.data().cats.length) { CATS = clone(p.data().cats); LS.set('cats', CATS); } }
+    else if (!noPrices() && (JSON.stringify(ITEMS) !== JSON.stringify(DEF_ITEMS) || JSON.stringify(CATS) !== JSON.stringify(DEF_CATS))) cloudSet('app/prices', { items: ITEMS, cats: CATS, updated: Date.now() });
+    if (s.exists) { const d = clone(s.data()); delete d.updated; S = merge(DEF_S, d); S.labor = Object.assign({}, DEF_LABOR, S.labor); LS.set('settings', S); }
+    if (!Q.saved) Q.no = nextNo();
+    renderAll(); setSync('cloud', 'sync.cloud');
+  } catch (e) { const perm = e && e.code === 'permission'; setSync('err', perm ? 'sync.perm' : 'sync.off'); if (perm) toast(t('err.perm')); }
+  let pushed = false, tm = setTimeout(() => { $('#sNote').textContent = t('s.late'); }, 10000);
+  try {
+    DB.collection('quotes').orderBy('updated', 'desc').limit(300).onSnapshot(snap => {
+      if (!snap.metadata.fromCache) clearTimeout(tm);
+      const cloud = snap.docs.map(d => d.data()), ids = new Set(cloud.map(q => q.id)), mine = QUOTES.filter(q => !ids.has(q.id)), fresh = !snap.metadata.fromCache;
+      if (fresh && !pushed) { pushed = true; if (!cloud.length && mine.length) { mine.forEach(q => DB.doc('quotes/' + q.id).set(q).catch(() => {})); return; } }
+      QUOTES = fresh ? cloud : cloud.concat(mine); LS.set('quotes', QUOTES); renderSaved();
+    }, () => { clearTimeout(tm); $('#sNote').textContent = t('s.fail'); });
+  } catch (e) {}
+}
 if (MODE === 'web') {
-  const qs = new URLSearchParams(location.search).get('sheet'); if (qs && sheetIdOf(qs)) { SHEET = sheetIdOf(qs); LS.set('sheet', SHEET); history.replaceState(null, '', location.pathname); }
-  const cache = LS.get('cache', null);
-  if (SHEET && cache && cache.id === SHEET && cache.d) { useSheet(cache.d, cache.at); setSync('err', 'sync.cache'); }
-  if (!SHEET) { setSync('err', 'sync.nosheet'); $('#gate').hidden = false; } else refresh(false);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - LOADED_AT > 30000) refresh(false); });
+  startWeb();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/pricing/sw.js', { scope: '/pricing/' }).catch(() => {});
 } else {
-  renderAll(); setSync('local', 'sync.local');
-  (async () => {
-    const [db, dl] = await Promise.all([cap('db'), cap('downloads')]); DB = db; DL = dl;
-    if (!DB) { setSync('local', 'sync.local'); return; }
-    setSync('saving', 'sync.load');
-    try {
-      const [p, s] = await withTimeout(Promise.all([DB.doc('app/prices').get(), DB.doc('app/settings').get()]), 10000);
-      if (p.exists && Array.isArray(p.data().items)) { ITEMS = clone(p.data().items); if (migrateLabor(ITEMS)) cloudSet('app/prices', { items: ITEMS, cats: Array.isArray(p.data().cats) && p.data().cats.length ? p.data().cats : CATS, updated: Date.now() }); LS.set('items', ITEMS); if (Array.isArray(p.data().cats) && p.data().cats.length) { CATS = clone(p.data().cats); LS.set('cats', CATS); } }
-      else if (JSON.stringify(ITEMS) !== JSON.stringify(DEF_ITEMS) || JSON.stringify(CATS) !== JSON.stringify(DEF_CATS)) cloudSet('app/prices', { items: ITEMS, cats: CATS, updated: Date.now() });
-      if (s.exists) { const d = clone(s.data()); delete d.updated; S = merge(DEF_S, d); S.labor = Object.assign({}, DEF_LABOR, S.labor); LS.set('settings', S); }
-      if (!Q.saved) Q.no = nextNo();
-      renderAll(); setSync('cloud', 'sync.cloud');
-    } catch (e) { setSync('err', 'sync.off'); }
-    let pushed = false, tm = setTimeout(() => { $('#sNote').textContent = t('s.late'); }, 10000);
-    try {
-      DB.collection('quotes').orderBy('updated', 'desc').limit(300).onSnapshot(snap => {
-        if (!snap.metadata.fromCache) clearTimeout(tm);
-        const cloud = snap.docs.map(d => d.data()), ids = new Set(cloud.map(q => q.id)), mine = QUOTES.filter(q => !ids.has(q.id)), fresh = !snap.metadata.fromCache;
-        if (fresh && !pushed) { pushed = true; if (!cloud.length && mine.length) { mine.forEach(q => DB.doc('quotes/' + q.id).set(q).catch(() => {})); return; } }
-        QUOTES = fresh ? cloud : cloud.concat(mine); LS.set('quotes', QUOTES); renderSaved();
-      }, () => { clearTimeout(tm); $('#sNote').textContent = t('s.fail'); });
-    } catch (e) {}
-  })();
+  (async () => { const [db, dl] = await Promise.all([cap('db'), cap('downloads')]); DL = dl; if (db) connect(db); })();
 }
-const lastTab = LS.get('tab', 'quote'); if ((MODE === 'claude' || ITEMS.length) && lastTab !== 'quote') go(lastTab);
+const lastTab = LS.get('tab', 'quote'); if (lastTab !== 'quote') go(lastTab);
 }
 </script>
 </body>

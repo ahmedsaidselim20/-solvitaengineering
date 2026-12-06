@@ -8,7 +8,7 @@ const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 module.exports = async (req, res) => {
   const u = String((req.query || {}).u || '');
-  const BT = +(req.query || {}).bt || 22, BF = +(req.query || {}).bf || 0.88;
+  const BT = +(req.query || {}).bt || 30, BF = +(req.query || {}).bf || 0.85;
   const fail = (code, why) => { res.statusCode = code; res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800'); res.setHeader('Content-Type', 'text/plain'); res.end(why); };
   if (!OK.test(u)) return fail(400, 'source');
   // /img/cat files that are not a maker's real photo are crops from a printed catalogue: no photo rather than a poor one

@@ -1,8 +1,7 @@
-// Cuts a maker's studio photo out of its plain background, pixel-exact, so only the product shows.
+// Puts a maker's studio photo on a pure-white plate, so only the product shows (the white tile hides the rest).
 // /api/pcut?u=<photo link from a maker's site or our /img/cat copies>
-// The background is the plain colour the photo's edges share; it is removed only where it touches the edge
-// (so white parts inside the product stay), with a soft anti-aliased rim. A photo whose background is not
-// plain (a room, a scene, a gradient) cannot be cut cleanly: it answers 422 and the shop shows no photo.
+// The background (the plain light colour the edges share) is evened out to exactly white and the product is centred.
+// A photo whose background is not plain and light (a room, a scene, a dark backdrop) answers 422 and the shop shows no photo.
 const sharp = require('sharp');
 const OK = /^https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|solvitaengineering\.vercel\.app\/img\/cat\/)/i;
 const OUT = 800;
@@ -25,34 +24,19 @@ module.exports = async (req, res) => {
     const close = border.filter(i => dist(i) < 30).length / border.length;
     const lum = 0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2];
     if (close < 0.85 || lum < 170) return fail(422, 'background not plain');
-    // flood-fill the background from the edges
-    const T1 = 26, T2 = 70, mask = new Uint8Array(N), st = new Int32Array(N); let sp = 0;
-    for (const i of border) if (!mask[i] && dist(i) < T1) { mask[i] = 1; st[sp++] = i; }
-    while (sp) { const i = st[--sp], x = i % W, y = (i / W) | 0;
-      if (x > 0 && !mask[i - 1] && dist(i - 1) < T1) { mask[i - 1] = 1; st[sp++] = i - 1; }
-      if (x < W - 1 && !mask[i + 1] && dist(i + 1) < T1) { mask[i + 1] = 1; st[sp++] = i + 1; }
-      if (y > 0 && !mask[i - W] && dist(i - W) < T1) { mask[i - W] = 1; st[sp++] = i - W; }
-      if (y < H - 1 && !mask[i + W] && dist(i + W) < T1) { mask[i + W] = 1; st[sp++] = i + W; } }
-    let gone = 0; for (let i = 0; i < N; i++) gone += mask[i];
-    if (gone < N * 0.12 || gone > N * 0.985) return fail(422, 'no clean edge');
-    // alpha: background 0; a soft rim on product pixels that touch the background; the rest solid
-    const out = Buffer.alloc(N * 4); let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    if (Math.min(bg[0], bg[1], bg[2]) < 205) return fail(422, 'background not white');
+    // even the background out to pure white (so it melts into the white tile), then frame the product
+    const out = Buffer.alloc(N * 3); let x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (let i = 0; i < N; i++) {
-      const o = i * C, q = i * 4; out[q] = data[o]; out[q + 1] = data[o + 1]; out[q + 2] = data[o + 2];
-      let a = 255;
-      if (mask[i]) a = 0;
-      else { const x = i % W, y = (i / W) | 0;
-        const near = (x > 0 && mask[i - 1]) || (x < W - 1 && mask[i + 1]) || (y > 0 && mask[i - W]) || (y < H - 1 && mask[i + W]);
-        if (near) { const d = dist(i); a = Math.max(0, Math.min(255, Math.round((d - T1) / (T2 - T1) * 255))); if (a < 255) { // un-mix the background from the rim colour
-            const f = a / 255 || 1; for (let c = 0; c < 3; c++) out[q + c] = Math.max(0, Math.min(255, Math.round((data[o + c] - bg[c] * (1 - f)) / f))); } } }
-      out[q + 3] = a;
-      if (a > 24) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const o = i * C, q = i * 3; let far = 0;
+      for (let c = 0; c < 3; c++) { let v = data[o + c] * 255 / Math.max(bg[c], 1); if (v > 249) v = 255; out[q + c] = Math.min(255, Math.round(v)); }
+      if (dist(i) > 22) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     }
-    if (x1 < 0) return fail(422, 'empty');
-    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, side = Math.round(Math.max(bw, bh) / 0.84);
-    const img = await sharp(out, { raw: { width: W, height: H, channels: 4 } }).extract({ left: x0, top: y0, width: bw, height: bh })
-      .extend({ top: Math.floor((side - bh) / 2), bottom: Math.ceil((side - bh) / 2), left: Math.floor((side - bw) / 2), right: Math.ceil((side - bw) / 2), background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .resize(OUT, OUT).webp({ quality: 88, alphaQuality: 95 }).toBuffer();
+    if (x1 < 0 || (x1 - x0) * (y1 - y0) > N * 0.97) return fail(422, 'no product edge');
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, side = Math.round(Math.max(bw, bh) / 0.86);
+    const img = await sharp(out, { raw: { width: W, height: H, channels: 3 } }).extract({ left: x0, top: y0, width: bw, height: bh })
+      .extend({ top: Math.floor((side - bh) / 2), bottom: Math.ceil((side - bh) / 2), left: Math.floor((side - bw) / 2), right: Math.ceil((side - bw) / 2), background: '#ffffff' })
+      .resize(OUT, OUT).webp({ quality: 88 }).toBuffer();
     res.setHeader('Content-Type', 'image/webp');
     res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=31536000');
     res.end(img);

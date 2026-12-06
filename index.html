@@ -2047,7 +2047,7 @@ function parseCSV(text) {
 function num(v) { var n = parseFloat(String(v || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[^\d.]/g, '')); return isFinite(n) ? Math.round(n) : 0; }
 function yes(v) { return /^(نعم|ايوه|أيوه|yes|y|true|1|✓)$/i.test(String(v || '').trim()); }
 function no(v) { return /^(لا|no|n|false|0|×)$/i.test(String(v || '').trim()); }
-var HMAP = { 'النوع': 'type', 'نوع المنتج': 'type', 'الماركة': 'brand', 'البراند': 'brand', 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
+var HMAP = { 'يظهر': 'show', 'النوع': 'type', 'نوع المنتج': 'type', 'الماركة': 'brand', 'البراند': 'brand', 'الكود': 'id', 'القسم': 'cat', 'الاسم بالعربي': 'nar', 'الاسم بالإنجليزي': 'nen', 'السعر': 'price', 'السعر قبل الخصم': 'old', 'الوحدة': 'uar', 'الوحدة بالإنجليزي': 'uen', 'متوفر': 'stock', 'مميز': 'feat', 'الصورة': 'img', 'الوصف بالعربي': 'dar', 'الوصف بالإنجليزي': 'den', 'المواصفات': 'specs' };
 function catMatch(cats, cv, nar, nen) {
   var norm = function (x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
   cv = norm(cv); if (!cv) return null;
@@ -2069,6 +2069,7 @@ function sheetProducts(rows, cats) {
   var out = rows.slice(1).map(function (r, n) {
     var g = function (k) { return idx[k] == null ? '' : String(r[idx[k]] || '').trim(); };
     var nar = g('nar'), nen = g('nen'); if (!nar && !nen) return null;
+    if (idx.show != null && no(g('show'))) return null;
     var cv = g('cat'), c = catMatch(cats, cv, g('nar'), g('nen')) || catMatch(extra, cv);
     if (!c && cv) { c = { id: 'x' + (extra.length + 1), dept: '', ar: cv, en: cv, icon: 'package', img: '', ord: 999 }; extra.push(c); }
     c = c || cats[0];
@@ -2076,6 +2077,11 @@ function sheetProducts(rows, cats) {
     var im = g('img');
     return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') }, brand: g('brand'), type: g('type') };
   }).filter(Boolean);
+  // no product twice: the same name in the same section shows once (the one with a photo and a price wins)
+  var best = {}, key = function (p) { return p.cat + '|' + String(p.name.ar).replace(/\s+[–-]\s+[^–-]*[A-Za-z][^–-]*$/, '').toLowerCase().replace(/[|–\-_,.()#]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); },
+      score = function (p) { return (p.img ? 4 : 0) + (p.price ? 2 : 0) + (p.brand ? 1 : 0); };
+  out.forEach(function (p) { var k = key(p); if (!best[k] || score(p) > score(best[k])) best[k] = p; });
+  out = out.filter(function (p) { return best[key(p)] === p; });
   out.extra = extra;
   return out;
 }
@@ -3928,7 +3934,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i539411', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i539508', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

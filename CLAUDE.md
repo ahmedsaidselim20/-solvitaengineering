@@ -1,0 +1,37 @@
+# Solvita Engineering site — working notes
+
+Single-page shop in `index.html`, data from Ahmed's Google Sheet (tabs: products, categories, services, projects, settings),
+photos from his Drive folder «صور منتجات سولفيتا الهندسية» and from makers' own sites. Talk to Ahmed in Arabic (Egyptian), Arabic script only.
+
+## Deploy
+- Every deploy: bump `BUILD` in `index.html`, `version.json` and `solvita-<BUILD>` in `sw.js`.
+- `git pull --rebase` before every push (another chat also edits this repo; on conflict take upstream and re-apply).
+- The workspace shell cannot reach vercel.app / google.com; check the live site through the built-in browser.
+
+## Product photos — the rule (do not change without Ahmed)
+- Every product photo is shown through `/api/pcut` (white plate): the photo's plain light background is evened to pure white,
+  the product is centred with a margin on an 800×800 square, and the card's image area is pure white edge to edge (`.plate`).
+- A photo that cannot be shown cleanly is NOT shown and its product is hidden (never a placeholder, never a cropped photo):
+  non-plain/dark/patterned background, catalogue crops (`/img/cat/` files that are not a maker's real photo), LUX ONO
+  photos (patterned), or a failed self-check (not square / product touching the edge).
+- Library renders (the site's own `*.webp` images, not under `/img/cat/`) keep their normal handling.
+- `api/pcut.js` responses are cached for a year: whenever its output changes, bump `PCUT_V` in `index.html`.
+- sharp gotcha: in one pipeline sharp resizes BEFORE extend — frame (extract+extend) to a buffer first, resize separately.
+  Doing it in one chain cropped every product (fixed 2026-12-06).
+- Never send makers' studio photos through `/api/cut` (the phone-photo background remover): it eats white products.
+
+## Importing a maker's catalogue (Ahmed drops PDFs in «📥 ارمي هنا - صور وكتالوجات المنتجات»)
+1. Read the PDF from Drive (read_file_content) for codes, names, specs; never use catalogue page crops as photos.
+2. Find the maker's own site and take the real product photo for each code (match by SKU/code; Zid/Woo/WordPress shops
+   expose SKU + image in JSON-LD). If the shell can't reach the site, read it through a temporary Vercel endpoint or the browser.
+3. Rows go to the products tab (15 columns + «يظهر»), brand in «الماركة», code prefix per maker (huyu-, tec-, la-, osa-…),
+   price from the maker's list converted to EGP at Egyptian market level (Ahmed edits later). Store the maker photo link
+   (or `/img/cat/<code>.jpg` mapped in `api/_osa-photos.json`) in «الصورة».
+4. New sections only when needed (categories tab); add type rules to `PTYPES`/`PTIC` so section pages group into rows.
+5. After import: open the section in the browser, check photos are complete and square; products whose photo fails get
+   «يظهر» = لا in the sheet. Remove any temporary import endpoint.
+- Duplicates: the same Arabic name in one section shows once (client-side), keep names distinct per variant.
+
+## Videos
+- Work videos for montage: `C:\Users\PC\Videos\Solvita Montage` on Ahmed's PC. Montage goes into the matching project's
+  Drive folder (shows in مشروعاتنا), ≤10 MB upload (720p), never the homepage hero video.

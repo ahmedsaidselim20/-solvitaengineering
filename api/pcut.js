@@ -54,6 +54,16 @@ module.exports = async (req, res) => {
       .extend({ top: Math.floor((side - bh) / 2), bottom: Math.ceil((side - bh) / 2), left: Math.floor((side - bw) / 2), right: Math.ceil((side - bw) / 2), background: '#ffffff' })
       .png().toBuffer();
     const img = await sharp(framed).resize(OUT, OUT, { fit: 'contain', background: '#ffffff' }).webp({ quality: 88 }).toBuffer();
+    // self-check before anything reaches a customer: an exact square, and the product clear of every edge
+    // (a cropped or squashed photo is never served — the shop then hides that product instead)
+    const chk = await sharp(img).flatten({ background: '#ffffff' }).raw().toBuffer({ resolveWithObject: true });
+    if (chk.info.width !== OUT || chk.info.height !== OUT) return fail(422, 'self-check: not square');
+    const cw = chk.info.width, cc = chk.info.channels, edge = Math.round(OUT * 0.02);
+    let touch = 0, tot = 0;
+    for (let k = 0; k < OUT; k += 2) for (const [x, y] of [[k, edge], [k, OUT - 1 - edge], [edge, k], [OUT - 1 - edge, k]]) {
+      const o = (y * cw + x) * cc; tot++; if (Math.min(chk.data[o], chk.data[o + 1], chk.data[o + 2]) < 236) touch++;
+    }
+    if (touch / tot > 0.01) return fail(422, 'self-check: product touches the edge');
     res.setHeader('Content-Type', 'image/webp');
     res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=31536000');
     res.end(img);

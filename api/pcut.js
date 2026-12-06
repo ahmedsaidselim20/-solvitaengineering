@@ -3,12 +3,16 @@
 // The background (the plain light colour the edges share) is evened out to exactly white and the product is centred.
 // A photo whose background is not plain and light (a room, a scene, a dark backdrop) answers 422 and the shop shows no photo.
 const sharp = require('sharp');
-const OK = /^https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|solvitaengineering\.vercel\.app\/img\/cat\/)/i;
+const OK = /^https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|lh3\.googleusercontent\.com|solvitaengineering\.vercel\.app\/)/i;
+const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 module.exports = async (req, res) => {
   const u = String((req.query || {}).u || '');
   const fail = (code, why) => { res.statusCode = code; res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800'); res.setHeader('Content-Type', 'text/plain'); res.end(why); };
   if (!OK.test(u)) return fail(400, 'source');
+  // /img/cat files that are not a maker's real photo are crops from a printed catalogue: no photo rather than a poor one
+  const cat = /\/img\/cat\/(_crop\/)?([^/?#]+)\.jpg/i.exec(u);
+  if (cat && (cat[1] || !MAKER[cat[2].toLowerCase()])) return fail(422, 'catalogue crop');
   try {
     const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } });
     if (!r.ok) return fail(502, 'fetch');

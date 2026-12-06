@@ -1806,7 +1806,9 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
 @media (prefers-reduced-motion:reduce){.pc-im::before{animation:none}}
 /* makers' photos sit on a pure-white plate: their background is white too, so only the product shows */
 .pc-im.plate,.pd-im.plate,html[data-fam] .pc-im.plate,html[data-fam] .pd-im.plate,.pgrid.three .pc-im.plate,.pgrid.three.d-s .pc-im.plate{background:#fff!important;padding:0!important;border:0!important;box-shadow:none!important}
-.pc-im.plate img,.pd-im.plate img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important}
+.pc-im.plate{aspect-ratio:1/1!important;height:auto!important;overflow:hidden}
+.pc-im.plate img,.pd-im.plate img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;border-radius:0!important;margin:0!important}
+.pc-im.plate::after{display:none!important}
 .pc-im.plate img,.pd-im.plate img{mix-blend-mode:normal!important;filter:none!important}
 .pc-im.plate::before{display:none}
 /* ---------- browse buttons, breadcrumbs, desktop menu ---------- */
@@ -3935,7 +3937,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i541119', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i582607', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4713,7 +4715,7 @@ document.addEventListener('submit', function (ev) {
   }
   function apply(im, r) {
     if (r.url && im.getAttribute('src') !== r.url) { im.setAttribute('data-src0', im.getAttribute('src') || ''); im.src = r.url; }
-    im.classList.remove('ph-t', 'ph-w', 'ph-d', 'ph-p'); im.classList.add(r.k, 'ph-ok');
+    im.classList.remove('ph-t', 'ph-w', 'ph-d', 'ph-p'); im.classList.add(r.k, 'ph-ok'); var tl = im.closest('.pc-im,.pd-im'); if (tl) tl.classList.toggle('plate', r.k === 'ph-p');
   }
   function handle(im) {
     if (im.getAttribute('data-ph')) return; im.setAttribute('data-ph', '1');

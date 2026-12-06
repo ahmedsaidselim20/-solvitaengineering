@@ -2493,7 +2493,7 @@ document.addEventListener('load', function (e) { var t = e.target; if (t && t.ta
 document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
 setInterval(function () { document.querySelectorAll('.pc-im:not(.ok) img').forEach(function (i) { if (i.complete) i.parentNode.classList.add('ok'); }); }, 700);
 var MAKER = /^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com)|(https:\/\/solvitaengineering\.vercel\.app)?\/?img\/cat\/)/i;
-function pcut(u) { u = String(u || ''); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|lh3\.googleusercontent\.com|solvitaengineering\.vercel\.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return '/api/pcut?u=' + encodeURIComponent(u); }
+function pcut(u) { u = String(u || ''); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|lh3\.googleusercontent\.com|solvitaengineering\.vercel\.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return '/api/pcut?v=3&u=' + encodeURIComponent(u); }
 function thumb(u) { return String(u || '').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 function card(p) {
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
@@ -3935,7 +3935,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i540716', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i540805', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

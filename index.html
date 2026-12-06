@@ -2481,12 +2481,14 @@ var CARDN = 0;
 document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
 document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pc-im')) t.parentNode.classList.add('ok'); }, true);
 setInterval(function () { document.querySelectorAll('.pc-im:not(.ok) img').forEach(function (i) { if (i.complete) i.parentNode.classList.add('ok'); }); }, 700);
+var MAKER = /^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com)|(https:\/\/solvitaengineering\.vercel\.app)?\/?img\/cat\/)/i;
+function pcut(u) { u = String(u || ''); if (!MAKER.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return '/api/pcut?u=' + encodeURIComponent(u); }
 function thumb(u) { return String(u || '').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 function card(p) {
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
   return '<article class="pc">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') +
     '<div class="pc-acts"><button type="button" class="' + (isFav(p.id) ? 'on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
-    '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(thumb(img(p.img))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
+    '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
     '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
     '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + (p.brand ? '<b class="pc-brand">' + esc(p.brand) + '</b>' : '') + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a><span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
@@ -2936,7 +2938,7 @@ function vProduct(id) {
   var msg = (LANG === 'ar' ? 'أريد طلب: ' : 'I would like to order: ') + L(p.name) + (p.price ? ' (' + fmt(p.price) + ' ' + t('egp') + ')' : '');
   PQ = 1;
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><a href="#shop">' + t('shop') + '</a><span class="s">/</span>' + (c && deptOf(c.dept) ? '<a href="#d-' + esc(c.dept) + '">' + esc(catName(deptOf(c.dept))) + '</a><span class="s">/</span>' : '') + '<a href="#cat-' + esc(p.cat) + '">' + esc(catName(c)) + '</a></nav></div>' +
-    '<div class="pd"><div class="pd-im"><img src="' + esc(img(p.img)) + '" alt="' + esc(L(p.name)) + '">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') + '</div>' +
+    '<div class="pd"><div class="pd-im"><img src="' + esc(pcut(img(p.img))) + '" alt="' + esc(L(p.name)) + '">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') + '</div>' +
     '<div class="pd-i"><a class="cat-l" href="#cat-' + esc(p.cat) + '">' + ic(c ? c.icon : 'package') + esc(catName(c)) + '</a><h1>' + esc(L(p.name)) + '</h1>' +
     '<a class="pd-rt" href="#revBox" data-revjump><span data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span></a>' +
     '<div class="pd-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' : '<span class="ask">' + t('askPrice') + '</span>') + (disc ? '<s>' + fmt(p.old) + '</s><span class="save">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + '<span class="unit">' + t('unitL') + ': ' + esc(L(p.unit)) + '</span></div>' +
@@ -3922,7 +3924,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i539027', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i539235', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4707,6 +4709,7 @@ document.addEventListener('submit', function (ev) {
     var src = im.currentSrc || im.src, got = MEMO[src];
     if (got) { if (got.then) got.then(function (r) { apply(im, r); }); else apply(im, got); return; }
     /* makers' own studio photos (from their sites, or our /img/cat copies) are already clean: show them as they are */
+    if (/\/api\/pcut\?/.test(src)) { MEMO[src] = { k: 'ph-t' }; apply(im, MEMO[src]); return; }
     if (/img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|\/img\/cat\//i.test(src)) { MEMO[src] = { k: 'ph-w' }; apply(im, MEMO[src]); return; }
     var rs = readable(src), guess = { k: /\.(png|webp)(\?|$)/i.test(src) ? 'ph-t' : 'ph-w' };
     var plain = function () { return (rs ? load(rs).then(study) : Promise.reject(0)).catch(function () { return guess; }); };

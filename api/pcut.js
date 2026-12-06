@@ -49,9 +49,11 @@ module.exports = async (req, res) => {
     // the product must be one clear shape, not scattered pattern left-overs
     if (x1 < 0 || (x1 - x0) * (y1 - y0) > N * 0.97) return fail(422, 'no product edge');
     const bw = x1 - x0 + 1, bh = y1 - y0 + 1, side = Math.round(Math.max(bw, bh) / 0.86);
-    const img = await sharp(out, { raw: { width: W, height: H, channels: 3 } }).extract({ left: x0, top: y0, width: bw, height: bh })
+    // sharp runs resize before extend inside one pipeline, so frame first, then resize the framed square on its own
+    const framed = await sharp(out, { raw: { width: W, height: H, channels: 3 } }).extract({ left: x0, top: y0, width: bw, height: bh })
       .extend({ top: Math.floor((side - bh) / 2), bottom: Math.ceil((side - bh) / 2), left: Math.floor((side - bw) / 2), right: Math.ceil((side - bw) / 2), background: '#ffffff' })
-      .resize(OUT, OUT).webp({ quality: 88 }).toBuffer();
+      .png().toBuffer();
+    const img = await sharp(framed).resize(OUT, OUT, { fit: 'contain', background: '#ffffff' }).webp({ quality: 88 }).toBuffer();
     res.setHeader('Content-Type', 'image/webp');
     res.setHeader('Cache-Control', 'public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=31536000');
     res.end(img);

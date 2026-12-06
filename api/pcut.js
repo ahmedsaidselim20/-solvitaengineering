@@ -14,6 +14,8 @@ module.exports = async (req, res) => {
   // /img/cat files that are not a maker's real photo are crops from a printed catalogue: no photo rather than a poor one
   const cat = /\/img\/cat\/(_crop\/)?([^/?#]+)\.jpg/i.exec(u);
   if (cat && (cat[1] || !MAKER[cat[2].toLowerCase()])) return fail(422, 'catalogue crop');
+  // LUX ONO photos on the maker's site all carry a printed pattern behind the product
+  if (cat && /^lux-/i.test(cat[2])) return fail(422, 'patterned background');
   try {
     const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } });
     if (!r.ok) return fail(502, 'fetch');

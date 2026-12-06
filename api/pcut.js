@@ -29,6 +29,13 @@ module.exports = async (req, res) => {
     const lum = 0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2];
     if (close < 0.85 || lum < 170) return fail(422, 'background not plain');
     if (Math.min(bg[0], bg[1], bg[2]) < 205) return fail(422, 'background not white');
+    // the whole outer band (not just the very edge) must be clean: patterns, scenes and shading there mean the photo is dropped
+    const bandW = Math.round(W * 0.12), bandH = Math.round(H * 0.12); let bt = 0, bc = 0;
+    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
+      if (x >= bandW && x < W - bandW && y >= bandH && y < H - bandH) continue;
+      bt++; if (dist(y * W + x) < 14) bc++;
+    }
+    if (bc / bt < 0.93) return fail(422, 'background has a pattern');
     // even the background out to pure white (so it melts into the white tile), then frame the product
     const out = Buffer.alloc(N * 3); let x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (let i = 0; i < N; i++) {

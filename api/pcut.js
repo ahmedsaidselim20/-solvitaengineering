@@ -8,6 +8,7 @@ const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 module.exports = async (req, res) => {
   const u = String((req.query || {}).u || '');
+  const BT = +(req.query || {}).bt || 22, BF = +(req.query || {}).bf || 0.88;
   const fail = (code, why) => { res.statusCode = code; res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800'); res.setHeader('Content-Type', 'text/plain'); res.end(why); };
   if (!OK.test(u)) return fail(400, 'source');
   // /img/cat files that are not a maker's real photo are crops from a printed catalogue: no photo rather than a poor one
@@ -33,9 +34,9 @@ module.exports = async (req, res) => {
     const bandW = Math.round(W * 0.12), bandH = Math.round(H * 0.12); let bt = 0, bc = 0;
     for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
       if (x >= bandW && x < W - bandW && y >= bandH && y < H - bandH) continue;
-      bt++; if (dist(y * W + x) < 14) bc++;
+      bt++; if (dist(y * W + x) < BT) bc++;
     }
-    if (bc / bt < 0.93) return fail(422, 'background has a pattern');
+    if (bc / bt < BF) return fail(422, 'background has a pattern');
     // even the background out to pure white (so it melts into the white tile), then frame the product
     const out = Buffer.alloc(N * 3); let x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (let i = 0; i < N; i++) {

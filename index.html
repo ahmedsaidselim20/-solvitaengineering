@@ -667,23 +667,25 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 @media (max-width:900px){.hero-card{padding-top:26px}.hero-art img{max-width:320px}}
 .hero .lead{font-size:1.12rem;color:var(--navy-ink);opacity:.92}
 @media (max-width:760px){.hl-sep{display:none}.hl-ar{flex-basis:100%;flex-direction:row;justify-content:center;align-items:baseline;gap:10px}.hero h1.hl{padding-bottom:20px}.hero .lead{font-size:1rem}}
-/* departments as four tidy panels on wide screens */
+/* departments: full-width panels, equal tiles */
 @media (min-width:1000px){
-  .depts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-  .dept{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px 24px;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
+  .depts{grid-template-columns:minmax(0,1fr);gap:22px}
+  .dept{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 26px 26px;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
 }
 @media (min-width:700px){
   .dept-h{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .dept-h h3{font-size:1.3rem;font-weight:700;letter-spacing:0}
+  .dept-h h3{font-size:1.3rem;font-weight:700}
   .dept-h small{font-size:.84rem;font-weight:500}
-  .dept .shelf{display:grid;min-width:0;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;overflow:visible;padding:0}
+  .dept .shelf{display:grid;min-width:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:1fr;gap:14px;overflow:visible;padding:0}
   .dept .shelf .ctile{flex:none;min-width:0;max-width:none;border-radius:16px}
-  .dept .shelf .ctile .im{padding:8px;aspect-ratio:1/.8}
-  .dept .shelf .ctile .tx{padding:11px 12px 12px;gap:6px;text-align:center;align-items:center}
-  .dept .shelf .ctile h4{font-size:.84rem;font-weight:700;line-height:1.45;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-line-clamp:unset;overflow:visible}
-  .dept .shelf .ctile small{margin:0;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;font-weight:600;display:inline-block}
+  .dept .shelf .ctile .im{padding:10px;aspect-ratio:auto;height:150px}
+  .dept .shelf .ctile .im img{width:100%;height:100%;object-fit:contain}
+  .dept .shelf .ctile .tx{flex:1;padding:12px 12px 14px;gap:10px;text-align:center;align-items:center;justify-content:space-between}
+  .dept .shelf .ctile h4{font-size:.9rem;font-weight:700;line-height:1.5;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;overflow:visible}
+  .dept .shelf .ctile small{margin:0;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;font-weight:600;display:inline-block;border-top:1px solid var(--line)}
   .dept .shelf .ctile:hover small{border-color:rgba(242,193,78,.5);color:var(--amber-ink)}
 }
+@media (min-width:1000px){.dept .shelf{grid-template-columns:repeat(var(--c,6),minmax(0,1fr))}}
 @media (min-width:1100px){.svc-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.svc .im{aspect-ratio:1/.9}.svc .tx{padding:12px 12px 14px;gap:5px}.svc h3{font-size:.92rem;gap:6px;line-height:1.4;min-height:2.8em;align-items:flex-start}.svc h3 .ico{width:16px;height:16px;flex:none;margin-top:2px}.svc p{font-size:.78rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.65em}.svc .go{font-size:.8rem}}
 
 .lsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
@@ -2818,7 +2820,7 @@ function vHome() {
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + statsBand() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div><div class="depts">' +
-    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div><div class="shelf">' + cs.map(ctile).join('') + '</div></div>'; }).join('') +
+    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div><div class="shelf" style="--c:' + (cs.length <= 6 ? cs.length : Math.ceil(cs.length / 2)) + '">' + cs.map(ctile).join('') + '</div></div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
     '</div></div></section>' +
     '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
@@ -3969,7 +3971,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714989', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714990', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

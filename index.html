@@ -970,13 +970,13 @@ html{-webkit-tap-highlight-color:transparent}
 .tcard .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#f6c453}
 @media (max-width:760px){.tools2{grid-template-columns:1fr}.tcard{min-height:0;padding:18px}}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{position:relative;overflow:hidden;text-align:center;padding:12px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:4px;justify-items:center}
+.stats{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.stat{position:relative;overflow:hidden;text-align:center;padding:18px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:4px;justify-items:center}
 .stat .ico{width:16px;height:16px;color:var(--amber)}
 .stat b{font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat small{color:var(--muted);font-size:.78rem}
 .stat::after{content:"";position:absolute;inset:auto 20% 0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}
-@media (max-width:760px){.stats{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}.stat{padding:12px 2px 10px;border:0;border-radius:0;gap:2px;background:none}.stat+.stat{border-inline-start:1px solid var(--line)}.stat .ico{width:16px;height:16px}.stat b{font-size:1.15rem}.stat small{font-size:.66rem;line-height:1.2}.stat::after{inset:auto 30% 0;height:2px}}
+@media (max-width:760px){.stats{grid-template-columns:none;gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}.stat{padding:12px 2px 10px;border:0;border-radius:0;gap:2px;background:none}.stat+.stat{border-inline-start:1px solid var(--line)}.stat .ico{width:16px;height:16px}.stat b{font-size:1.15rem}.stat small{font-size:.66rem;line-height:1.2}.stat::after{inset:auto 30% 0;height:2px}}
 
 .sht-l{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid rgba(246,196,83,.3);background:radial-gradient(120% 140% at 100% 0%,rgba(246,196,83,.18),transparent 55%),linear-gradient(120deg,#0b1830,#11284d 60%,#173566);color:#fff;cursor:pointer;text-align:start;font:inherit;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .sht-l:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(246,196,83,.45)}
@@ -3969,7 +3969,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714987', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714988', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

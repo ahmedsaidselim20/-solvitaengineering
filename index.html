@@ -4007,7 +4007,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714995', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714996', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4154,10 +4154,7 @@ function renderSaveBar() {
 function changed(rerender) { ADMIN.err = ''; renderSaveBar(); if (rerender) route({ keep: true, quiet: true, force: true }); }
 function buildDoc() {
   var json = JSON.stringify(CAT).replace(/</g, '\\u003c');
-  return SKEL + HEAD + '<style id="app-css">' + $('app-css').textContent + '</style>\n<div id="app" dir="rtl" lang="ar"></div>\n<script type="application/json" id="catalog">' + json + '</scr' + 'ipt>\n<script id="app-js">' + $('app-js').textContent + '</scr' + 'ipt>\n<script>
-(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.dept .ctile');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
-</script>
-</body></html>';
+  return SKEL + HEAD + '<style id="app-css">' + $('app-css').textContent + '</style>\n<div id="app" dir="rtl" lang="ar"></div>\n<script type="application/json" id="catalog">' + json + '</scr' + 'ipt>\n<script id="app-js">' + $('app-js').textContent + '</scr' + 'ipt>\n</body></html>';
 }
 function publish() {
   if (!ADMIN.art || ADMIN.saving) return;
@@ -4835,6 +4832,9 @@ if (window.claude && typeof window.claude.use === 'function') {
   }).catch(function () {});
 }
 })();
+</script>
+<script>
+(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.dept .ctile');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
 </script>
 </body>
 </html>

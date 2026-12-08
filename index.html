@@ -679,7 +679,8 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
   .dept .shelf{display:grid;min-width:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:1fr;gap:14px;overflow:visible;padding:0}
   .dept .shelf .ctile{flex:none;min-width:0;max-width:none;border-radius:16px}
   .dept .shelf .ctile .im{padding:10px;aspect-ratio:auto;height:150px}
-  .dept .shelf .ctile .im img{width:100%;height:100%;object-fit:contain}
+  .dept .shelf .ctile .im,.dept .shelf .ctile .im.photo{padding:10px;background:#fff!important}
+  .dept .shelf .ctile .im img,.dept .shelf .ctile .im.photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
   .dept .shelf .ctile .tx{flex:1;padding:12px 12px 14px;gap:10px;text-align:center;align-items:center;justify-content:space-between}
   .dept .shelf .ctile h4{font-size:.9rem;font-weight:700;line-height:1.5;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;overflow:visible}
   .dept .shelf .ctile small{margin:0;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;font-weight:600;display:inline-block;border-top:1px solid var(--line)}
@@ -3974,7 +3975,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714991', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714992', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

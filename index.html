@@ -558,7 +558,7 @@ a.c-line:hover{background:rgba(255,255,255,.11)}
 .dept-h .more{margin-inline-start:auto}
 .shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}
 .shelf::-webkit-scrollbar{display:none}
-@media (min-width:700px){.shelf{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.shelf .ctile{flex:1 1 168px;max-width:calc(25% - 11px);min-width:168px}}
+@media (min-width:700px){.shelf{flex-wrap:nowrap;overflow:visible;scroll-snap-type:none}.shelf .ctile{flex:1 1 0;max-width:none;min-width:0}}
 .ctile{flex:0 0 196px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
 .ctile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-2)}
 .ctile .im{aspect-ratio:1;display:grid;place-items:center;padding:12px}
@@ -3954,7 +3954,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714979', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714980', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

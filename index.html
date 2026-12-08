@@ -2642,7 +2642,7 @@ var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" ari
 // one globe button: shows the other language and switches to it (no flags)
 function langSw() { var to = LANG === 'ar' ? 'en' : 'ar', lbl = LANG === 'ar' ? 'English' : 'العربية'; return '<button type="button" class="glob" data-lang="' + to + '" lang="' + to + '" title="' + lbl + '" aria-label="' + (LANG === 'ar' ? 'تغيير اللغة إلى English' : 'Switch language to Arabic') + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg><b>' + (LANG === 'ar' ? 'EN' : 'ع') + '</b></button>'; }
 
-var LOGO0, LOGO = '<svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#lg-m)"><path class="lg-b" d="M94 50L72 88.1H28L6 50L28 11.9H72Z"/><path class="lg-t" clip-path="url(#lg-c)" d="M94 50L72 88.1H28L6 50L28 11.9H72Z"/><path class="lg-in" d="M85.2 50L67.6 80.5H32.4L14.8 50L32.4 19.5H67.6Z"/></g></svg>';
+var LOGO0, LOGO = '<svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#lg-m)"><path class="lg-b" d="M94 50L72 88.1H28L6 50L28 11.9H72Z"/><path class="lg-t" clip-path="url(#lg-c)" d="M94 50L72 88.1H28L6 50L28 11.9H72Z"/></g></svg>';
 LOGO0 = LOGO;
 
 /* ---------- services (systems) ---------- */
@@ -2743,7 +2743,7 @@ function heroMosaic() {
   return '<div class="hero-art hm">' + tiles.map(function (x) { var d = deptOf(x[0]); if (!d) return ''; var src = img(SET[x[2]]) || img('lib:' + x[1]); return '<a class="hm-t" href="#d-' + x[0] + '"><span class="hm-im' + (isPhoto(src) ? ' photo' : '') + '"><img src="' + esc(src) + '" alt=""></span><span class="hm-l">' + ic(d.icon || 'package') + '<span>' + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</span></a>'; }).join('') + '</div>';
 }
 function heroLogo() {
-  var mk = LOGO !== LOGO0 ? LOGO.replace('class="logo-img"', 'class="logo-img hl-mk"') : '<svg class="lg hl-mk" viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#lg-m)"><path class="lg-b" d="' + HEXP + '"/><path class="lg-t" clip-path="url(#lg-c)" d="' + HEXP + '"/><path class="lg-in" d="M85.2 50L67.6 80.5H32.4L14.8 50L32.4 19.5H67.6Z"/></g></svg>';
+  var mk = LOGO !== LOGO0 ? LOGO.replace('class="logo-img"', 'class="logo-img hl-mk"') : '<svg class="lg hl-mk" viewBox="0 0 100 100" aria-hidden="true"><g mask="url(#lg-m)"><path class="lg-b" d="' + HEXP + '"/><path class="lg-t" clip-path="url(#lg-c)" d="' + HEXP + '"/></g></svg>';
   return '<h1 class="hl"><span class="hl-in" dir="ltr"><span class="hl-en">' + mk + '<span class="hl-w"><b>SOLVITA</b><small>ENGINEERING</small></span></span><span class="hl-sep" aria-hidden="true"></span><span class="hl-ar" dir="rtl" lang="ar"><b>سولفيتا</b><small>الهندسية</small></span></span></h1>';
 }
 function projList() { return CAT.projects || []; }
@@ -4151,7 +4151,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715025', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715026', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

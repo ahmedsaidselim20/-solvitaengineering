@@ -668,18 +668,18 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 @media (max-width:760px){.hl-sep{display:none}.hl-ar{flex-basis:100%;flex-direction:row;justify-content:center;align-items:baseline;gap:10px}.hero h1.hl{padding-bottom:20px}.hero .lead{font-size:1rem}}
 /* departments as four tidy panels on wide screens */
 @media (min-width:1000px){
-  .depts{grid-template-columns:minmax(0,1fr);gap:22px}
+  .depts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
   .dept{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px 24px;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
 }
 @media (min-width:700px){
   .dept-h{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
   .dept-h h3{font-size:1.3rem;font-weight:700;letter-spacing:0}
   .dept-h small{font-size:.84rem;font-weight:500}
-  .dept .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;overflow:visible;padding:0}
+  .dept .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;overflow:visible;padding:0}
   .dept .shelf .ctile{flex:none;min-width:0;max-width:none;border-radius:16px}
-  .dept .shelf .ctile .im{padding:10px;aspect-ratio:1/.86}
+  .dept .shelf .ctile .im{padding:8px;aspect-ratio:1/.8}
   .dept .shelf .ctile .tx{padding:11px 12px 12px;gap:6px;text-align:center;align-items:center}
-  .dept .shelf .ctile h4{font-size:.9rem;font-weight:700;line-height:1.45;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-line-clamp:unset;overflow:visible}
+  .dept .shelf .ctile h4{font-size:.84rem;font-weight:700;line-height:1.45;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-line-clamp:unset;overflow:visible}
   .dept .shelf .ctile small{margin:0;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;font-weight:600;display:inline-block}
   .dept .shelf .ctile:hover small{border-color:rgba(242,193,78,.5);color:var(--amber-ink)}
 }
@@ -3966,7 +3966,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714984', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714985', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

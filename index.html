@@ -687,7 +687,7 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
   .dept .shelf .ctile:hover small{border-color:rgba(242,193,78,.5);color:var(--amber-ink)}
   .dept .shelf .ctile h4{font-family:"El Messiri","Alexandria",serif;font-size:1.05rem;font-weight:700;line-height:1.45;letter-spacing:.2px}
   .dept .shelf .ctile small{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:500;letter-spacing:.2px}
-  .dept-h h3{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.5rem;font-weight:700;letter-spacing:0}
+  .dept-h h3{font-family:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:0}
   .dept .shelf .ctile{justify-content:space-between}
   .dept .shelf .ctile .im{flex:1;height:auto;min-height:130px}
   .dept .shelf .ctile .tx{flex:none;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;min-height:54px;text-align:right;background:linear-gradient(180deg,rgba(242,193,78,.14),rgba(242,193,78,.06));border-top:2px solid rgba(242,193,78,.55)}
@@ -712,7 +712,7 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
   .dept .shelf .ctile .tx{position:relative;gap:7px}
   .dept .shelf .ctile .tx::before{content:"";position:absolute;top:-2px;left:50%;height:2px;width:28%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#fff3c4,transparent);transition:width .35s ease;opacity:.9}
   .dept .shelf .ctile:hover .tx::before{width:90%}
-  .dept .shelf .ctile h4{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:1.12rem;font-weight:700;letter-spacing:0;line-height:1.5;background:linear-gradient(180deg,#fff 20%,#f6dc94);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+  .dept .shelf .ctile h4{font-family:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;font-size:1rem;font-weight:600;letter-spacing:0;line-height:1.55;background:linear-gradient(180deg,#fff 20%,#f6dc94);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
   .dept .shelf .ctile small{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border:1px solid rgba(242,193,78,.45)!important;border-radius:999px;background:rgba(242,193,78,.08);font-size:.74rem;font-weight:600;color:#f2c14e;letter-spacing:.3px}
   .dept .shelf .ctile small::before{content:"";width:5px;height:5px;border-radius:50%;background:#f2c14e;box-shadow:0 0 8px #f2c14e}
   .dept .shelf .ctile:active h4{-webkit-text-fill-color:#1a1205;background:none}
@@ -4007,7 +4007,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714999', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715000', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

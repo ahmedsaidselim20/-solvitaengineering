@@ -2018,6 +2018,18 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
 @keyframes ptIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes ptPop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:none}}
 @keyframes ptRing{from{transform:scale(.8);opacity:1}to{transform:scale(2.2);opacity:0}}
+/* type chips: clear, polished effects */
+.pt{overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s}
+.pt::after{content:"";position:absolute;inset:-20% auto -20% -70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);transition:left .65s ease;pointer-events:none;z-index:2}
+.pt:hover{transform:translateY(-5px);border-color:rgba(242,193,78,.7);box-shadow:0 18px 30px -16px rgba(0,0,0,.85),0 0 0 1px rgba(242,193,78,.25),0 10px 28px -12px rgba(242,193,78,.5)}
+.pt:hover::after{left:140%}
+.pt .pt-ic{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s}
+.pt:hover .pt-ic{transform:scale(1.15) rotate(-6deg)}
+.pt:active{transform:translateY(-1px) scale(.95);transition-duration:.08s;box-shadow:0 0 0 2px rgba(242,193,78,.6)}
+.pt.on{background:linear-gradient(160deg,#ffd978,#e3a42a)!important;border-color:#ffd978!important;box-shadow:0 14px 28px -14px rgba(242,193,78,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.pt.on b,.pt.on .pt-ic{color:#1a1205}
+.pt.on .pt-ic{background:rgba(26,18,5,.12)!important}
+.pt .rp{position:absolute;border-radius:50%;background:rgba(242,193,78,.55);transform:scale(0);animation:rpl .65s ease-out forwards;pointer-events:none;z-index:4}
 @media (min-width:761px){.pt{flex:1 1 0;max-width:none;min-width:96px;padding:13px 10px 11px}.pt b{font-size:.84rem}}
 @media (max-width:760px){.pt{min-width:70px;max-width:96px;padding:9px 7px 8px;gap:5px;border-radius:14px}.pt-ic{width:30px;height:30px;border-radius:10px}.pt-ic .ico{width:15px;height:15px}.pt b{font-size:.68rem}.ptiles{gap:8px;padding-bottom:12px}}
 @media (prefers-reduced-motion:reduce){.pt,.pt-ic,.pt::after{animation:none!important;transition:none!important}}
@@ -4017,7 +4029,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715008', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715009', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4844,7 +4856,7 @@ if (window.claude && typeof window.claude.use === 'function') {
 })();
 </script>
 <script>
-(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.dept .ctile');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
+(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.dept .ctile,.ptiles .pt');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
 </script>
 </body>
 </html>

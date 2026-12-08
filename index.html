@@ -4063,7 +4063,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715016', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715017', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4210,7 +4210,30 @@ function renderSaveBar() {
 function changed(rerender) { ADMIN.err = ''; renderSaveBar(); if (rerender) route({ keep: true, quiet: true, force: true }); }
 function buildDoc() {
   var json = JSON.stringify(CAT).replace(/</g, '\\u003c');
-  return SKEL + HEAD + '<style id="app-css">' + $('app-css').textContent + '</style>\n<div id="app" dir="rtl" lang="ar"></div>\n<script type="application/json" id="catalog">' + json + '</scr' + 'ipt>\n<script id="app-js">' + $('app-js').textContent + '</scr' + 'ipt>\n</body></html>';
+  return SKEL + HEAD + '<style id="app-css">' + $('app-css').textContent + '/* luxe hover: department tiles + product cards */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes lxSpin{to{--ang:360deg}}
+@media (hover:hover){
+.dept .shelf .ctile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0 55%,#ffe29a 75%,#d9a93a 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;z-index:4}
+.dept .shelf .ctile:hover::before{opacity:1;animation:lxSpin 2.6s linear infinite}
+.dept .shelf .ctile .im::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(242,193,78,.22),transparent 70%),linear-gradient(180deg,transparent 55%,rgba(10,18,36,.18));opacity:0;transition:opacity .4s;pointer-events:none}
+.dept .shelf .ctile .im{position:relative}
+.dept .shelf .ctile:hover .im::after{opacity:1}
+.dept .shelf .ctile:hover .im img{transform:scale(1.12) translateY(-4px);filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}
+.dept .shelf .ctile:hover h4{color:#ffe29a;letter-spacing:.3px;transition:color .3s,letter-spacing .3s}
+/* product cards */
+.pc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.pc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0 60%,#ffe29a 80%,#d9a93a 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
+.pc:hover{transform:translateY(-6px);border-color:rgba(242,193,78,.45);box-shadow:0 26px 40px -22px rgba(0,0,0,.65),0 12px 34px -16px rgba(242,193,78,.5)}
+.pc:hover::before{opacity:1;animation:lxSpin 3s linear infinite}
+.pc-im{overflow:hidden}
+.pc-im::after{content:"";position:absolute;inset:-20% auto -20% -70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);transition:left .8s ease;pointer-events:none;z-index:2}
+.pc:hover .pc-im::after{left:135%}
+.pc-im img{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+.pc:hover .pc-im img{transform:scale(1.11) translateY(-5px);filter:drop-shadow(0 16px 14px rgba(0,0,0,.22))}
+}
+@media (prefers-reduced-motion:reduce){.pc::before,.ctile::before{animation:none!important}}
+</style>\n<div id="app" dir="rtl" lang="ar"></div>\n<script type="application/json" id="catalog">' + json + '</scr' + 'ipt>\n<script id="app-js">' + $('app-js').textContent + '</scr' + 'ipt>\n</body></html>';
 }
 function publish() {
   if (!ADMIN.art || ADMIN.saving) return;

@@ -1499,11 +1499,14 @@ html[data-fam] .hero-card:has(.hero-vid)::after{display:block;content:"";positio
 .rt-f{position:absolute;top:0;inset-inline-start:0;width:calc(var(--v) / 5 * 100%);overflow:hidden;color:var(--amber)}
 .rt.big{font-size:1.5rem;letter-spacing:3px}
 .rt.sm{font-size:.82rem}
-.pc-rt,.pd-rt span[data-rs]{display:flex;align-items:center;gap:7px;min-height:18px}
+.pc-rt,.pd-rt span[data-rs]{display:flex;align-items:center;gap:9px;min-height:20px}
+.pc-rt{margin-top:2px}
 .rt+.rt-n{margin-inline-start:6px}
 .rt-n{font-size:.76rem;color:var(--muted);font-weight:500}
 .rt-n.z{display:inline-flex;align-items:center;gap:4px;color:var(--amber,#f2c14e);opacity:.85}.rt-n.z .ico{width:13px;height:13px}
-.pd-rt{display:inline-flex;margin:-2px 0 6px;text-decoration:none}
+.pd-rt{display:flex;align-items:center;margin:12px 0 14px;text-decoration:none}
+.pd-rt span[data-rs]{flex-wrap:wrap;row-gap:4px}
+.pd-i h1{line-height:1.6;margin:8px 0 0}
 .pd-rt:hover .rt-n{color:var(--ink);text-decoration:underline}
 .pc-st{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;color:var(--ok)}
 .pc-st .ico{width:14px;height:14px}
@@ -4011,7 +4014,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715004', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715005', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

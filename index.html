@@ -2894,7 +2894,7 @@ var PTYPES = [
   [/عود ماجنتك|عود مجناتيك/i, 'عيدان ماجنتك', 'Magnetic track rods'], [/إطار|اطار سبوت/i, 'إطارات سبوت', 'Spot frames'],
   [/عمود (اضاءة|انارة|حديقة)/i, 'أعمدة حدائق', 'Garden bollards'], [/دفن|ارضية غاطسة/i, 'إضاءة دفن أرضي', 'In-ground lights'], [/اطار اضاءة حائط|اضاءة حائط|فانوس/i, 'إضاءة حوائط خارجية', 'Outdoor wall lights'], [/اطار سقفي.*مدور|اطار سقفي.*مربع/i, 'فريمات فردية', 'Single frames'], [/اطار (سقفي|مشاريع)/i, 'فريمات مزدوجة وثلاثية', 'Multi frames'], [/محول (الطاقة|داخلي)/i, 'محولات داخلية', 'Indoor drivers'], [/محول خارجي/i, 'محولات خارجية', 'Outdoor drivers'], [/شريط.*(خارجي|220)|شريط اضاءة ليد (خطين|داخلي)/i, 'شرايط 220 فولت وخارجي', '220V & outdoor strips'], [/شريط/i, 'شرايط 24 فولت', '24V strips'], [/فلمنت|بلح/i, 'لمبات فيلامنت', 'Filament lamps'],
   [/قاطع (MCB|DC)/i, 'قواطع MCB', 'MCB breakers'], [/سكينة عزل|isolator/i, 'سكاكين عزل', 'Isolator switches'], [/كونتاكتور/i, 'كونتاكتورات', 'Contactors'], [/أوفرلود|حماية موتور|طلمبات/i, 'حماية المواتير والطلمبات', 'Motor & pump protection'], [/تايمر/i, 'تايمرات', 'Timers'], [/زرار تشغيل|لمبة بيان/i, 'أزرار ولمبات بيان', 'Push buttons & pilot lights'], [/عداد كهرباء/i, 'عدادات كهرباء', 'Energy meters'], [/منظم جهد|حماية (ال)?جهد|تذبذب الجهد/i, 'منظمات وحماية الجهد', 'Voltage stabilizers & protectors'], [/محول (تحكم|تيار)|مكثف|معامل القدرة/i, 'محولات ومكثفات', 'Transformers & capacitors'],
-  [/knx/i, 'KNX', 'KNX'], [/شاشة|شاشات|panel تحكم|بانل تحكم/i, 'شاشات التحكم', 'Control screens'],
+  [/شاشة لمس|touch panel/i, 'شاشات التحكم', 'Control screens'], [/knx/i, 'KNX', 'KNX'], [/شاشة|شاشات|panel تحكم|بانل تحكم/i, 'شاشات التحكم', 'Control screens'],
   [/(مفتاح|مفاتيح).*(ذكي|سمارت|تاتش)|(ذكي|سمارت|تاتش).*(مفتاح|مفاتيح)/i, 'مفاتيح التاتش الذكية', 'Smart touch switches'],
   [/(بريزة|برايز).*(ذكي|سمارت)|(ذكي|سمارت).*(بريزة|برايز)/i, 'برايز سمارت', 'Smart sockets'],
   [/قفل|أقفال/i, 'أقفال', 'Locks'], [/^(?!.*مفتاح).*(ستارة|ستائر|موتور)/i, 'ستائر ومواتير', 'Curtains & motors'],
@@ -3948,7 +3948,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714969', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714970', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

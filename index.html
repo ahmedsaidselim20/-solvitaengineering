@@ -2887,6 +2887,7 @@ function bnd(b) { if (!b) return ''; if (typeof LANG !== 'undefined' && LANG !==
 /* product type inside a section: the sheet's «النوع» column if filled, otherwise worked out from the name.
    A section page then shows one row per type (KNX, control screens, touch switches, smart sockets ...). */
 var PTYPES = [
+  [/سبوت ثنائي/i, 'سبوتات', 'Spots'],
   [/شفاط.*سقفي|سقفي.*شفاط/i, 'شفاطات سقفية', 'Ceiling exhaust fans'], [/شفاط/i, 'شفاطات حمام ومطبخ', 'Bathroom & kitchen fans'],
   [/(بريزة|قابس|فيشة).*(فاماتيل|صاروخ|شحن)|فاماتيل/i, 'فيش وبرايز صناعية', 'Industrial plugs & sockets'], [/وصلة باورلوك|مشترك|تطويلة/i, 'مشتركات وتطويلات', 'Extension cords'], [/ماكيل|مانع مياه|ip4\d|ip5\d|ip6\d/i, 'برايز ومفاتيح خارجية', 'Outdoor sockets & switches'], [/محول سفر|فيشة محول|مقبس طاقة/i, 'فيش ومحولات سفر', 'Travel adapters'],
   [/بطارية/i, 'بطاريات', 'Batteries'], [/ups|مانع انقطاع/i, 'UPS', 'UPS'], [/كوس|سرفيل/i, 'كوشات وسرفيل', 'Cable lugs'], [/بارة|كلبسات/i, 'بارات وكلبسات', 'Bars & clips'], [/كالون|قفل|أقفال/i, 'أقفال', 'Locks'],
@@ -3947,7 +3948,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714857', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714969', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

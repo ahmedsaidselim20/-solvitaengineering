@@ -1366,7 +1366,7 @@ html:root[data-skin="navy"]{
   --ok:#5fd39a; --ok-soft:#0d2620; --wa:#22b35b; --on-wa:#fff; --scrim:rgba(2,6,14,.66);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.45); --shadow-lg:0 26px 70px rgba(0,0,0,.6);
   --gold:linear-gradient(135deg,#fff3c4 0%,#f7d46a 30%,#e0ac2b 65%,#b8860b 100%);
-  --f-display:"El Messiri","Alexandria","IBM Plex Sans Arabic",serif; --r:16px; --r-lg:24px;
+  --f-display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif; --r:16px; --r-lg:24px;
   --k-rgb:242,193,78; --k-ov:5,12,26; --hov:5,12,26; --k-bgrgb:6,13,26; --k-util:#040a14; --k-cat:#07101f; --k-c1:#10203a; --k-c2:#0a1526; --k-band:#081222; --k-t1:#21385e; --k-t2:#0f1e36; --k-foot:#040913;
   --k-txt:linear-gradient(100deg,#d9a21e,#ffe27a 35%,#fff6d0 48%,#f5c542 66%,#c8920f); --k-hl:linear-gradient(180deg,#fffbe8,#f5cd5b); --k-glass:#f7e6bd; --k-hrp:#dbe3ef;
   color-scheme:dark;
@@ -1382,7 +1382,7 @@ html:root[data-skin="lux"]{
   --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.45);
   --shadow-lg:0 26px 70px rgba(0,0,0,.6);
   --gold:linear-gradient(135deg,#fff3c4 0%,#f7d46a 30%,#e0ac2b 65%,#b8860b 100%);
-  --f-display:"El Messiri","Alexandria","IBM Plex Sans Arabic",serif;
+  --f-display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
   --r:16px; --r-lg:24px;
   --k-rgb:242,193,78; --k-ov:4,4,4; --hov:4,4,4; --k-bgrgb:6,6,6; --k-util:#000; --k-cat:#080808; --k-c1:#171717; --k-c2:#0b0b0b; --k-band:#0c0c0c; --k-t1:#2f2f2f; --k-t2:#161616; --k-foot:#040404;
   --k-txt:linear-gradient(100deg,#d9a21e,#ffe27a 35%,#fff6d0 48%,#f5c542 66%,#c8920f); --k-hl:linear-gradient(180deg,#fffbe8,#f5cd5b); --k-glass:#f7e6bd; --k-hrp:#e6e1d6;
@@ -1447,7 +1447,7 @@ html:root[data-skin="sand"]{
   --navy:#2A1F15; --navy-2:#3B2C1E; --navy-ink:#F7F1E8; --navy-muted:#CDBDA7; --navy-line:#4D3B29;
   --amber:#C8913A; --amber-ink:#7A4E22; --amber-soft:#F7EAD2; --on-amber:#231500;
   --shadow:0 1px 2px rgba(60,40,20,.05),0 12px 32px rgba(60,40,20,.08); --shadow-lg:0 28px 70px rgba(60,40,20,.2);
-  --f-display:"El Messiri","Alexandria","IBM Plex Sans Arabic",serif; --r:16px; --r-lg:24px;
+  --f-display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif; --r:16px; --r-lg:24px;
   --l-bgrgb:250,246,239; --l-ov:34,24,15; --hov:34,24,15; --l-sh:60,40,20; --l-hrp:#eadfcf;
   color-scheme:light;
 }
@@ -1499,6 +1499,7 @@ html[data-fam] .hero-card:has(.hero-vid)::after{display:block;content:"";positio
 .rt.big{font-size:1.5rem;letter-spacing:3px}
 .rt.sm{font-size:.82rem}
 .pc-rt,.pd-rt span[data-rs]{display:flex;align-items:center;gap:7px;min-height:18px}
+.rt+.rt-n{margin-inline-start:6px}
 .rt-n{font-size:.76rem;color:var(--muted);font-weight:500}
 .rt-n.z{display:inline-flex;align-items:center;gap:4px;color:var(--amber,#f2c14e);opacity:.85}.rt-n.z .ico{width:13px;height:13px}
 .pd-rt{display:inline-flex;margin:-2px 0 6px;text-decoration:none}
@@ -3904,7 +3905,7 @@ var REV = { loaded: false, busy: false, err: false, by: {} };
 function revAgg(pid) { var l = REV.by[pid] || [], s = 0; l.forEach(function (r) { s += r.stars; }); return { n: l.length, avg: l.length ? s / l.length : 0 }; }
 var STAR5 = null;
 function starsHtml(v, cls) { v = +v || 0; if (!STAR5) STAR5 = [new Array(6).join(ic('star', 'st')), new Array(6).join(ic('star-f', 'st'))]; return '<span class="rt' + (cls ? ' ' + cls : '') + '" style="--v:' + v.toFixed(2) + '" role="img" aria-label="' + v.toFixed(1) + ' / 5"><span class="rt-b">' + STAR5[0] + '</span><span class="rt-f">' + STAR5[1] + '</span></span>'; }
-function rtLine(pid) { var a = revAgg(pid); if (!a.n) return '<span class="rt-n z">' + ic('star') + (LANG === 'ar' ? ' كن أول من يقيّم' : ' Be the first to rate') + '</span>'; return starsHtml(a.avg) + '<span class="rt-n' + (a.n ? '' : ' z') + '">' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</span>'; }
+function rtLine(pid) { var a = revAgg(pid); if (!a.n) return starsHtml(0) + '<span class="rt-n z">' + (LANG === 'ar' ? 'كن أول من يقيّم' : 'Be the first to rate') + '</span>'; return starsHtml(a.avg) + '<span class="rt-n' + (a.n ? '' : ' z') + '">' + (a.n ? a.n + ' ' + t(a.n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</span>'; }
 function revDate(r) { var d = r.at && r.at.toDate ? r.at.toDate() : r.at instanceof Date ? r.at : null; try { return d ? d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : ''; } catch (e) { return ''; } }
 function revName() { var u = FB.user || {}, p = FB.prof || {}, n = String(p.name || '').trim(); if (!n || n.indexOf('@') >= 0) n = String(u.displayName || '').trim(); if (!n || n.indexOf('@') >= 0) n = String(u.email || '').split('@')[0]; return n.slice(0, 60); }
 function svcPid(id) { return 'svc-' + String(id).replace(/^svc-/, ''); }
@@ -4009,7 +4010,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715002', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715003', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

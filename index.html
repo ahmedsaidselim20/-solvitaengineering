@@ -723,7 +723,7 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
   .dept .shelf .ctile .rp{position:absolute;border-radius:50%;background:rgba(242,193,78,.55);transform:scale(0);animation:rpl .65s ease-out forwards;pointer-events:none;z-index:4}
   @keyframes rpl{to{transform:scale(1);opacity:0}}
 }
-@media (min-width:1000px){.dept .shelf{grid-template-columns:repeat(var(--c,6),minmax(0,1fr))}}
+@media (min-width:1000px){.dept .shelf{grid-template-columns:repeat(var(--c,6),minmax(0,1fr))}.dept .shelf>.ctile{grid-column:span var(--s,1)}}
 @media (min-width:1100px){.svc-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.svc .im{aspect-ratio:1/.9}.svc .tx{padding:12px 12px 14px;gap:5px}.svc h3{font-size:.92rem;gap:6px;line-height:1.4;min-height:2.8em;align-items:center;justify-content:center}.svc h3 .ico{width:16px;height:16px;flex:none;margin-top:2px}.svc p{font-size:.78rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.65em}.svc .go{font-size:.8rem}}
 
 .lsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
@@ -2111,6 +2111,43 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .chips.pj-f button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
 .chips.pj-f small{opacity:.7}
 .pj-chip{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:var(--surface-2);font-size:.8rem}
+
+/* ---------- phone only (≤760px): home section cards, section banner, steady touch ---------- */
+.dbn{display:none}
+@media (max-width:760px){
+  html,body{overflow-x:clip}
+  html{overscroll-behavior-x:none}
+  /* exactly two cards per screen, swipe snaps card by card, no peek of a third */
+  .shelf{gap:12px!important;padding:2px 0 10px!important;scroll-padding-inline:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .shelf .ctile{flex:0 0 calc((100% - 12px) / 2)!important;max-width:none;scroll-snap-align:start;scroll-snap-stop:always}
+  .shelf .ctile{border:1px solid rgba(242,193,78,.22);border-radius:18px;background:linear-gradient(170deg,#131c30,#0a0f1c);box-shadow:0 14px 26px -20px rgba(0,0,0,.9)}
+  .shelf .ctile .im{background:#fff!important;padding:12px}
+  .shelf .ctile .tx{gap:9px!important;padding:12px 10px 12px!important;border-top:2px solid rgba(242,193,78,.6)}
+  /* section name: gold text inside a gold frame */
+  .shelf .ctile h4{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:3.4em;margin:0;padding:6px 8px;border:1px solid rgba(242,193,78,.5);border-radius:12px;background:linear-gradient(180deg,rgba(242,193,78,.13),rgba(242,193,78,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font-size:.92rem!important;font-weight:700;line-height:1.4!important;-webkit-line-clamp:unset;overflow:hidden;color:#f6d77e;background-clip:padding-box}
+  .shelf .ctile h4{text-shadow:0 1px 10px rgba(242,193,78,.25)}
+  .shelf .ctile small{border:0!important;padding:0!important;margin:0!important;width:auto!important;display:inline-flex!important;align-items:center;gap:6px;color:#cfd5e2!important;font-size:.76rem!important;font-weight:600}
+  .shelf .ctile small::before{content:"";width:5px;height:5px;border-radius:50%;background:#f2c14e;box-shadow:0 0 7px #f2c14e}
+  /* section page banner (opened from «تصفح المنتجات» or a card) */
+  .phead.has-bn h1{display:none}
+  .dbn{display:flex;align-items:center;gap:12px;flex-basis:100%;position:relative;overflow:hidden;margin:4px 0 6px;padding:14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--dc,#f2c14e) 45%,transparent);background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--dc,#f2c14e) 22%,transparent),transparent 60%),linear-gradient(160deg,#141d31,#0a0f1c);box-shadow:0 18px 34px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+  .dbn-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--dc,#f2c14e);background:color-mix(in srgb,var(--dc,#f2c14e) 14%,transparent);border:1px solid color-mix(in srgb,var(--dc,#f2c14e) 40%,transparent)}
+  .dbn-ic .ico{width:23px;height:23px}
+  .dbn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .dbn-t small{font-size:.72rem;color:#aab3c5;font-weight:600}
+  .dbn-t b{font-size:1.35rem;line-height:1.3;font-weight:800;background:linear-gradient(180deg,#fff 15%,#f3cf6e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .dbn-t em{font-style:normal;font-size:.76rem;color:var(--dc,#f2c14e);font-weight:600}
+  .dbn-ph{flex:none;width:72px;height:72px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:6px;box-shadow:0 8px 18px -10px rgba(0,0,0,.8)}
+  .dbn-ph img{width:100%;height:100%;object-fit:contain;opacity:1!important}
+}
+/* touch screens: cards stay still while the finger scrolls; feedback is a soft dim only */
+@media (hover:none){
+  .ctile,.pc,.pcard,.pt,.cat,.svc,.lcard,.pj,.hm-t,.c-card,.ctile:hover,.pc:hover,.cat:hover,.svc:hover,.lcard:hover,.pj:hover,.dept .shelf .ctile:hover,
+  .ctile:active,.pc:active,.pcard:active,.pt:active,.cat:active,.svc:active,.lcard:active,.pj:active,.hm-t:active,.c-card:active,.dept .shelf .ctile:active{transform:none!important}
+  .ctile:hover img,.pc:hover .pc-im img,.cat:hover img,.svc:hover img,.lcard:hover img,.dept .shelf .ctile:hover .im img{transform:none!important}
+  .dept .shelf .ctile::after{display:none}
+  .ctile:active,.pc:active,.pcard:active,.pt:active,.lcard:active{opacity:.82;transition:opacity .1s}
+}
 </style>
 </head>
 <body>
@@ -2553,6 +2590,11 @@ function shopArgs(h) { if (h === 'shop') return [null, null]; if (h.indexOf('cat
 function fillShopH(h) { var a = shopArgs(h) || [null, null]; fillShop(a[0], a[1]); }
 /* category covers always go through the white plate (/api/pcut); library renders stay as they are */
 function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(thumb(s)) : s; }
+// desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
+function shelfFill(cs) {
+  var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
+  return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
+}
 function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(coverImg(c.img)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
@@ -2912,7 +2954,7 @@ function vHome() {
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + statsBand() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div><div class="depts">' +
-    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div><div class="shelf" style="--c:' + (cs.length <= 6 ? cs.length : Math.ceil(cs.length / 2)) + '">' + cs.map(ctile).join('') + '</div></div>'; }).join('') +
+    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs) + '</div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
     '</div></div></section>' +
     '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
@@ -2987,7 +3029,12 @@ function vShop(catId, deptId) {
   var chips = '<div class="chips' + (c || d ? ' m-hide' : '') + '"><a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + t('all') + '</a>' + (CAT.depts || []).map(function (x) { return '<a href="#d-' + esc(x.id) + '" class="' + (d && d.id === x.id ? 'on' : '') + '">' + esc(catName(x)) + '</a>'; }).join('') +
     lone.map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' +
     (d ? '<div class="chips sub' + (c ? ' m-hide' : '') + '"><a href="#d-' + esc(d.id) + '" class="' + (!c ? 'on' : '') + '">' + t('allIn') + '</a>' + catsIn(d.id).map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' : '');
-  return '<div class="wrap"><div class="phead"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1></div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
+  var bn = '';
+  if (c || d) { // phone: section banner under the back button (hidden on desktop)
+    var bx = c || d, bi = (CAT.depts || []).indexOf(d), bcs = c ? [c] : catsIn(d.id), bk = nIn(function (p) { return c ? p.cat === c.id : inDept(p, d.id); });
+    bn = '<div class="dbn" style="--dc:' + DEPC[(bi < 0 ? 0 : bi) % DEPC.length] + '"><span class="dbn-ic">' + ic(bx.icon || (d && d.icon) || 'package') + '</span><div class="dbn-t">' + (c && d ? '<small>' + esc(catName(d)) + '</small>' : '<small>' + (LANG === 'ar' ? 'قسم' : 'Department') + '</small>') + '<b>' + esc(catName(bx)) + '</b><em>' + (c ? '' : bcs.length + ' ' + t('cats') + ' · ') + bk + ' ' + t('products') + '</em></div>' + (bcs[0] && bcs[0].img ? '<span class="dbn-ph"><img src="' + esc(coverImg(bcs[0].img)) + '" alt="" loading="lazy"></span>' : '') + '</div>';
+  }
+  return '<div class="wrap"><div class="phead' + (bn ? ' has-bn' : '') + '"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1>' + bn + '</div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
     '<div class="toolbar"><span class="n" id="shopN"></span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="dens" role="group" aria-label="' + esc(t('dens')) + '">' + [['l', 'grid-2x2'], ['m', 'layout-grid'], ['s', 'grid-3x3']].map(function (o) { return '<button type="button" data-dens="' + o[0] + '" class="' + (DENS === o[0] ? 'on' : '') + '" aria-label="' + esc(t('dens_' + o[0])) + '" title="' + esc(t('dens_' + o[0])) + '">' + ic(o[1]) + '</button>'; }).join('') + '</span><label class="chk"><input type="checkbox" id="inStock"' + (ST.inStock ? ' checked' : '') + '>' + t('inStock') + '</label><label class="sr" for="sortSel">' + t('sort') + '</label><select id="sortSel">' +
     [['featured', 'sFeat'], ['low', 'sLow'], ['high', 'sHigh'], ['name', 'sName']].map(function (o) { return '<option value="' + o[0] + '"' + (ST.sort === o[0] ? ' selected' : '') + '>' + t(o[1]) + '</option>'; }).join('') + '</select></span></div>' +
     '<div id="shopGrid"></div></div></div></div>';
@@ -4063,7 +4110,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715017', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715018', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4913,7 +4960,7 @@ if (window.claude && typeof window.claude.use === 'function') {
 })();
 </script>
 <script>
-(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.dept .ctile,.ptiles .pt');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
+(function(){document.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;var t=e.target.closest&&e.target.closest('.dept .ctile,.ptiles .pt');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
 </script>
 </body>
 </html>

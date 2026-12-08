@@ -762,6 +762,14 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 .hero-card.solo .hr-h{font:800 clamp(1.5rem,3vw,2.5rem)/1.5 var(--f-display);max-width:26ch;letter-spacing:0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .hero-card.solo .hr-p{font:500 clamp(1rem,1.5vw,1.16rem)/1.95 var(--f-body);color:rgba(255,255,255,.82);max-width:60ch;margin-top:16px;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .hero-card.solo .hr-tag{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:8px 22px;border:1px solid rgba(242,193,78,.5);border-radius:999px;background:rgba(242,193,78,.1);backdrop-filter:blur(6px);font:700 .95rem var(--f-display);letter-spacing:.08em;color:#ffd978}
+.hl-ar{gap:14px;align-items:flex-start}
+.hl-ar b{line-height:1.25;letter-spacing:0}
+.hl-ar small{line-height:1.4;letter-spacing:.32em;font-weight:700;padding-top:10px;border-top:2px solid rgba(242,193,78,.55);display:block}
+.hl-w{gap:16px}
+.hero-card.solo .hr-h{font:800 clamp(1.7rem,3.6vw,3rem)/1.55 var(--f-display);max-width:24ch;background:linear-gradient(180deg,#fff 40%,#ffd978);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
+.hero-card.solo .hr-p{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:2.05;max-width:58ch}
+.hero-card.solo .hr-btns .btn{min-height:54px;font:700 1.05rem var(--f-display);padding:0 34px;border-radius:14px}
+.hero-card.solo .hr-btns .btn:first-child{box-shadow:0 14px 30px -12px rgba(242,193,78,.7)}
 .hr-btns{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .hr-btns .btn{min-width:190px;justify-content:center}
 @media (max-width:760px){.hero-card.solo{padding:38px 18px 34px}.hr-line{margin:22px auto 18px}.hr-btns{width:100%}.hr-btns .btn{min-width:0;flex:1 1 140px}}
@@ -4033,7 +4041,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715011', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715012', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

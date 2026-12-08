@@ -3,7 +3,7 @@
 // The background (the plain light colour the edges share) is evened out to exactly white and the product is centred.
 // A photo whose background is not plain and light (a room, a scene, a dark backdrop) answers 422 and the shop shows no photo.
 const sharp = require('sharp');
-const OK = /^https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|solvitaengineering\.vercel\.app\/)/i;
+const OK = /^https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|solvitaengineering\.vercel\.app\/)/i;
 const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 module.exports = async (req, res) => {

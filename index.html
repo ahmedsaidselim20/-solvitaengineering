@@ -251,6 +251,7 @@ section[id]{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
 .promo h3{font-size:1.32rem;font-weight:700;line-height:1.4;margin:6px 0 8px}
 .promo p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
 .promo img{width:100%;max-width:220px;margin-inline:auto;aspect-ratio:1;object-fit:contain}
+.promo img.ph-real{background:#fff;border-radius:18px;padding:8px;max-width:210px;box-shadow:0 18px 34px -20px rgba(0,0,0,.7)}
 @media (max-width:860px){.promos{grid-template-columns:minmax(0,1fr);gap:12px}.promo{padding:20px;min-height:0}.promo h3{font-size:1.12rem}}
 
 /* services */
@@ -2552,6 +2553,7 @@ setInterval(function () { document.querySelectorAll('.pc-im:not(.ok) img').forEa
 var MAKER = /^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com)|(https:\/\/solvitaengineering\.vercel\.app)?\/?img\/cat\/)/i;
 // bump PCUT_V whenever api/pcut.js changes how photos are made, so no visitor keeps an old cached photo
 var PCUT_V = 14;
+function realPh(id, cat, fb) { var P = CAT.products || [], p = P.filter(function (x) { return x.id === id && /^https?:\/\//.test(String(x.img || '')); })[0] || P.filter(function (x) { return x.cat === cat && /^https?:\/\//.test(String(x.img || '')); })[0]; return p ? pcut(thumb(img(p.img))) : img(fb); }
 function sysPhoto(s) { var fb = img('lib:' + s.img); for (var i = 0; i < (s.cats || []).length; i++) { var l = CAT.products.filter(function (p) { return p.cat === s.cats[i] && /^https?:\/\//.test(String(p.img || '')); }); if (l.length) return pcut(thumb(img(l[0].img))); } return fb; }
 function pcut(u) { u = String(u || ''); if (/^https:\/\/(egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/)/.test(u)) return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
 function thumb(u) { return String(u || '').replace(/(download\.se\.com\/files\?(?![^"']*_IOP)[^"']*?)rendition_1500_jpg/, '$1rendition_520_jpg').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
@@ -2862,8 +2864,8 @@ function vHome() {
     '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
     ((CAT.services || []).length ? '<section class="sec tight" id="labor-home"><div class="wrap"><div class="sh"><div><h2>' + t('laborH') + '</h2><p>' + t('laborP') + '</p></div><a class="more" href="#labor">' + t('browseL') + '</a></div><div class="shelf">' + CAT.services.map(svcTile).join('') + '</div></div></section>' : '') +
     '<section class="sec tight"><div class="wrap promos">' +
-    '<a class="promo a" href="#cctv"><div><span class="k">' + t('p1k') + '</span><h3>' + t('p1h') + '</h3><p>' + t('p1p') + '</p><span class="btn primary sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:bullet')) + '" alt="" loading="lazy"></a>' +
-    '<a class="promo b" href="#lighting"><div><span class="k">' + t('p2k') + '</span><h3>' + t('p2h') + '</h3><p>' + t('p2p') + '</p><span class="btn amber sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:magspot')) + '" alt="" loading="lazy"></a></div></section>' +
+    '<a class="promo a" href="#cctv"><div><span class="k">' + t('p1k') + '</span><h3>' + t('p1h') + '</h3><p>' + t('p1p') + '</p><span class="btn primary sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img class="ph-real" src="' + esc(realPh('hik-ds-2ce16d0t-lpts', 'cameras', 'lib:bullet')) + '" data-fb="' + esc(img('lib:bullet')) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></a>' +
+    '<a class="promo b" href="#lighting"><div><span class="k">' + t('p2k') + '</span><h3>' + t('p2h') + '</h3><p>' + t('p2p') + '</p><span class="btn amber sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img class="ph-real" src="' + esc(realPh('mag-spot-12', 'track', 'lib:magspot')) + '" data-fb="' + esc(img('lib:magspot')) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></a></div></section>' +
     pkgHub() + smartTour() +
     '<section class="sec" id="services"><div class="wrap"><div class="sh"><div><h2>' + t('svcH') + '</h2><p>' + t('svcP') + '</p></div></div><div class="svc-grid">' +
     SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(sysPhoto(s)) + '" data-fb="' + esc(img('lib:' + s.img)) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
@@ -4007,7 +4009,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715001', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715002', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

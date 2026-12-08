@@ -265,6 +265,7 @@ section[id]{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
 .svc p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
 .svc .go{margin-top:auto;padding-top:8px;color:var(--primary-ink);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
 .svc .go .ico{width:16px;height:16px}
+.svc .im{background:#fff!important}.svc .im img{height:100%;width:100%;max-width:100%;object-fit:contain}
 @media (max-width:980px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.svc-grid{grid-template-columns:minmax(0,1fr);gap:12px}.svc{flex-direction:row}.svc .im{aspect-ratio:auto;width:120px;flex:none}.svc .im img{width:90%;max-width:none;height:auto}}
 
@@ -557,6 +558,7 @@ a.c-line:hover{background:rgba(255,255,255,.11)}
 .dept-h .more{margin-inline-start:auto}
 .shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}
 .shelf::-webkit-scrollbar{display:none}
+@media (min-width:700px){.shelf{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.shelf .ctile{flex:1 1 168px;max-width:calc(25% - 11px);min-width:168px}}
 .ctile{flex:0 0 196px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
 .ctile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-2)}
 .ctile .im{aspect-ratio:1;display:grid;place-items:center;padding:12px}
@@ -2498,6 +2500,7 @@ setInterval(function () { document.querySelectorAll('.pc-im:not(.ok) img').forEa
 var MAKER = /^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com)|(https:\/\/solvitaengineering\.vercel\.app)?\/?img\/cat\/)/i;
 // bump PCUT_V whenever api/pcut.js changes how photos are made, so no visitor keeps an old cached photo
 var PCUT_V = 11;
+function sysPhoto(s) { var fb = img('lib:' + s.img); for (var i = 0; i < (s.cats || []).length; i++) { var l = CAT.products.filter(function (p) { return p.cat === s.cats[i] && /^https?:\/\//.test(String(p.img || '')); }); if (l.length) return pcut(thumb(img(l[0].img))); } return fb; }
 function pcut(u) { u = String(u || ''); if (/^https:\/\/(egytrayelsewedy\.com\/|unitech-ikk\.com\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/)/.test(u)) return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
 function thumb(u) { return String(u || '').replace(/(download\.se\.com\/files\?(?![^"']*_IOP)[^"']*?)rendition_1500_jpg/, '$1rendition_520_jpg').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 function card(p) {
@@ -2810,7 +2813,7 @@ function vHome() {
     '<a class="promo b" href="#lighting"><div><span class="k">' + t('p2k') + '</span><h3>' + t('p2h') + '</h3><p>' + t('p2p') + '</p><span class="btn amber sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img src="' + esc(img('lib:magspot')) + '" alt="" loading="lazy"></a></div></section>' +
     pkgHub() + smartTour() +
     '<section class="sec" id="services"><div class="wrap"><div class="sh"><div><h2>' + t('svcH') + '</h2><p>' + t('svcP') + '</p></div></div><div class="svc-grid">' +
-    SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(img('lib:' + s.img)) + '" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
+    SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(sysPhoto(s)) + '" data-fb="' + esc(img('lib:' + s.img)) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
     '</div></div></section>' +
     (projList().length ? '<section class="sec tight" id="projects-home"><div class="wrap"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid">' + projList().slice(0, 6).map(pjCard).join('') + '</div></div></section>' : '') +
     clientsStrip() + problemBand() + '<section class="sec tight" id="co-reviews">' + coBand() + '</section>' + areasBand() +
@@ -3948,7 +3951,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714974', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714975', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

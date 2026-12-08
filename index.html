@@ -617,6 +617,7 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 .lcta h3{font-size:1.25rem;font-weight:700;margin-bottom:4px}
 .lcta p{margin:0;color:var(--navy-muted)}
 /* projects gallery */
+.pj-empty{cursor:default;border:1px dashed var(--line)}.pj-empty .ph .ico{width:34px;height:34px;opacity:.5}
 @media (min-width:1000px){.pjgrid.pjrow{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.pjrow .pj{aspect-ratio:3/4}.pjrow .pj .cap b{font-size:.82rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pjrow .pj .cap small{font-size:.72rem}}
 @media (min-width:700px) and (max-width:999px){.pjgrid.pjrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pjgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -2767,13 +2768,14 @@ function pjThumbs() {
   });
 }
 try { new MutationObserver(function () { if (document.querySelector('[data-pjf]:not([data-pjd])')) pjThumbs(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+function pjPh() { var o = ''; for (var i = 0; i < 6; i++) o += '<div class="pj pj-empty"><span class="ph">' + ic('image') + '</span></div>'; return o; }
 function pjCard(p, i) { var vids = p.videos || [], src = img(p.img) || vids.map(vidThumb).filter(Boolean)[0] || ''; return '<button type="button" class="pj' + (vids.length ? ' has-v' : '') + '" data-pj="' + i + '"' + (p.folder ? ' data-pjf="' + esc(p.folder) + '"' : '') + ' data-pjt="' + esc(p.type || '') + '">' + (p.folder || p.type ? '<span class="pj-tags">' + (p.type ? '<i>' + esc(p.type) + '</i>' : '') + (p.folder ? '<i class="pj-n"></i>' : '') + '</span>' : '') + (src ? '<img src="' + esc(src) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' : '<span class="ph">' + ic(vids.length ? 'video' : 'image') + '</span>') + (vids.length ? '<span class="pj-play">' + ic('play-f') + '</span>' : '') + '<span class="cap"><b>' + esc(L(p.name)) + '</b>' + (p.place ? '<small>' + ic('map-pin') + esc(p.place) + '</small>' : '') + '</span></button>'; }
 function ctaBand() { return '<div class="lcta"><div><h3>' + t('ctaH') + '</h3><p>' + t('ctaP') + '</p></div><a class="btn amber" href="#contact">' + ic('clipboard-list') + t('survey') + '</a></div>'; }
 function vLabor() {
   var list = CAT.services || [], pj = projList();
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('labor') + '</span></nav><h1>' + t('laborH') + '</h1><p>' + t('laborP') + '</p></div><div class="lsteps">' + [['map-pin', 'ls1'], ['package', 'ls2'], ['hard-hat', 'ls3'], ['clipboard-check', 'ls4']].map(function (x, i) { return '<div class="lstep"><span class="n">0' + (i + 1) + '</span>' + ic(x[0]) + '<b>' + t(x[1]) + '</b></div>'; }).join('') + '</div>' +
     (list.length ? '<div class="lgrid">' + list.map(svcCard).join('') + '</div>' : '<div class="empty">' + ic('hard-hat') + '<h3>' + t('laborEmpty') + '</h3><a class="btn primary sm" href="#contact">' + t('survey') + '</a></div>') +
-    (pj.length ? '<section class="sec tight"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid pjrow">' + pj.slice(0, 6).map(pjCard).join('') + '</div></section>' : '') + ctaBand() + '</div>';
+    (true ? '<section class="sec tight"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid pjrow">' + (pj.length ? pj.slice(0, 6).map(pjCard).join('') : pjPh()) + '</div></section>' : '') + ctaBand() + '</div>';
 }
 function vProjects() {
   var pj = projList();
@@ -2827,7 +2829,7 @@ function vHome() {
     '<section class="sec" id="services"><div class="wrap"><div class="sh"><div><h2>' + t('svcH') + '</h2><p>' + t('svcP') + '</p></div></div><div class="svc-grid">' +
     SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(sysPhoto(s)) + '" data-fb="' + esc(img('lib:' + s.img)) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
     '</div></div></section>' +
-    (projList().length ? '<section class="sec tight" id="projects-home"><div class="wrap"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid pjrow">' + projList().slice(0, 6).map(pjCard).join('') + '</div></div></section>' : '') +
+    (true ? '<section class="sec tight" id="projects-home"><div class="wrap"><div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div><a class="more" href="#projects">' + t('seeProj') + '</a></div><div class="pjgrid pjrow">' + (projList().length ? projList().slice(0, 6).map(pjCard).join('') : pjPh()) + '</div></div></section>' : '') +
     clientsStrip() + problemBand() + '<section class="sec tight" id="co-reviews">' + coBand() + '</section>' + areasBand() +
     '<section class="band"><div class="wrap sec"><div class="sh"><h2>' + t('howH') + '</h2></div><ol class="steps">' +
     STEPS.map(function (s, i) { return '<li class="step"><span class="dot">' + ic(s[0]) + '</span><span class="n">0' + (i + 1) + '</span><h3>' + (LANG === 'ar' ? s[1] : s[2]) + '</h3><p>' + (LANG === 'ar' ? s[3] : s[4]) + '</p></li>'; }).join('') +
@@ -3966,7 +3968,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714985', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714986', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

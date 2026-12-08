@@ -758,6 +758,10 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 .hr-h{position:relative;z-index:1;margin:0;font:700 clamp(1.25rem,2.5vw,1.95rem)/1.55 var(--f-display);color:#fff;max-width:32ch;text-wrap:balance}
 .hr-p{position:relative;z-index:1;margin:12px 0 0;color:var(--navy-muted);font-size:clamp(.95rem,1.4vw,1.08rem);max-width:56ch;line-height:1.8}
 .hr-tag{position:relative;z-index:1;margin:18px 0 0;color:var(--amber);font:600 .92rem var(--f-display);letter-spacing:.06em}
+.hero-card.solo .hr-line{width:84px;height:3px;background:linear-gradient(90deg,transparent,#f2c14e,transparent);margin:30px auto 24px}
+.hero-card.solo .hr-h{font:800 clamp(1.5rem,3vw,2.5rem)/1.5 var(--f-display);max-width:26ch;letter-spacing:0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-card.solo .hr-p{font:500 clamp(1rem,1.5vw,1.16rem)/1.95 var(--f-body);color:rgba(255,255,255,.82);max-width:60ch;margin-top:16px;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero-card.solo .hr-tag{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:8px 22px;border:1px solid rgba(242,193,78,.5);border-radius:999px;background:rgba(242,193,78,.1);backdrop-filter:blur(6px);font:700 .95rem var(--f-display);letter-spacing:.08em;color:#ffd978}
 .hr-btns{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .hr-btns .btn{min-width:190px;justify-content:center}
 @media (max-width:760px){.hero-card.solo{padding:38px 18px 34px}.hr-line{margin:22px auto 18px}.hr-btns{width:100%}.hr-btns .btn{min-width:0;flex:1 1 140px}}
@@ -4029,7 +4033,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715010', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715011', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

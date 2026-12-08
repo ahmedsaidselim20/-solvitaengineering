@@ -2018,6 +2018,7 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
 @keyframes ptIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes ptPop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:none}}
 @keyframes ptRing{from{transform:scale(.8);opacity:1}to{transform:scale(2.2);opacity:0}}
+@media (min-width:761px){.pt{flex:1 1 0;max-width:none;min-width:96px;padding:13px 10px 11px}.pt b{font-size:.84rem}}
 @media (max-width:760px){.pt{min-width:70px;max-width:96px;padding:9px 7px 8px;gap:5px;border-radius:14px}.pt-ic{width:30px;height:30px;border-radius:10px}.pt-ic .ico{width:15px;height:15px}.pt b{font-size:.68rem}.ptiles{gap:8px;padding-bottom:12px}}
 @media (prefers-reduced-motion:reduce){.pt,.pt-ic,.pt::after{animation:none!important;transition:none!important}}
 .tgrp-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;position:sticky;top:var(--hdr-h,0px);z-index:5}
@@ -4016,7 +4017,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715007', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715008', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -809,6 +809,7 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 .hl-w b{font-family:"Cinzel","Alexandria",serif!important;font-weight:900;letter-spacing:.1em;line-height:1}
 .hl-w small{font-family:"Alexandria",system-ui,sans-serif;font-weight:600}
 .logo b,.brand b{font-family:"Cinzel","Alexandria",serif}
+.hero-card.solo .hr-line::before{display:none!important}
 .hr-btns{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .hr-btns .btn{min-width:190px;justify-content:center}
 @media (max-width:760px){.hero-card.solo{padding:38px 18px 34px}.hr-line{margin:22px auto 18px}.hr-btns{width:100%}.hr-btns .btn{min-width:0;flex:1 1 140px}}
@@ -4150,7 +4151,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715024', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715025', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

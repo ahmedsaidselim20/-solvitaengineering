@@ -704,6 +704,22 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
   .dept .shelf .ctile:active{transform:translateY(-1px) scale(.965);box-shadow:0 6px 14px -10px rgba(0,0,0,.9),0 0 0 2px rgba(242,193,78,.55);transition-duration:.08s}
   .dept .shelf .ctile:active .tx{background:linear-gradient(180deg,#ffd978,#e3a42a)}
   .dept .shelf .ctile:active h4,.dept .shelf .ctile:active small{color:#1a1205}
+  .dept .shelf .ctile{overflow:hidden;isolation:isolate}
+  .dept .shelf .ctile::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none;z-index:3}
+  .dept .shelf .ctile:hover::after{left:130%}
+  .dept .shelf .ctile .im img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .dept .shelf .ctile:hover .im img{transform:scale(1.09)}
+  .dept .shelf .ctile .tx{position:relative;gap:7px}
+  .dept .shelf .ctile .tx::before{content:"";position:absolute;top:-2px;left:50%;height:2px;width:28%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#fff3c4,transparent);transition:width .35s ease;opacity:.9}
+  .dept .shelf .ctile:hover .tx::before{width:90%}
+  .dept .shelf .ctile h4{font-size:1.12rem;font-weight:700;letter-spacing:.3px;background:linear-gradient(180deg,#fff 20%,#f6dc94);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+  .dept .shelf .ctile small{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border:1px solid rgba(242,193,78,.45)!important;border-radius:999px;background:rgba(242,193,78,.08);font-size:.74rem;font-weight:600;color:#f2c14e;letter-spacing:.3px}
+  .dept .shelf .ctile small::before{content:"";width:5px;height:5px;border-radius:50%;background:#f2c14e;box-shadow:0 0 8px #f2c14e}
+  .dept .shelf .ctile:active h4{-webkit-text-fill-color:#1a1205;background:none}
+  .dept .shelf .ctile:active small{background:rgba(26,18,5,.12);border-color:rgba(26,18,5,.4)!important;color:#1a1205}
+  .dept .shelf .ctile:active small::before{background:#1a1205;box-shadow:none}
+  .dept .shelf .ctile .rp{position:absolute;border-radius:50%;background:rgba(242,193,78,.55);transform:scale(0);animation:rpl .65s ease-out forwards;pointer-events:none;z-index:4}
+  @keyframes rpl{to{transform:scale(1);opacity:0}}
 }
 @media (min-width:1000px){.dept .shelf{grid-template-columns:repeat(var(--c,6),minmax(0,1fr))}}
 @media (min-width:1100px){.svc-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.svc .im{aspect-ratio:1/.9}.svc .tx{padding:12px 12px 14px;gap:5px}.svc h3{font-size:.92rem;gap:6px;line-height:1.4;min-height:2.8em;align-items:flex-start}.svc h3 .ico{width:16px;height:16px;flex:none;margin-top:2px}.svc p{font-size:.78rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.65em}.svc .go{font-size:.8rem}}
@@ -3991,7 +4007,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i714994', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i714995', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4138,7 +4154,10 @@ function renderSaveBar() {
 function changed(rerender) { ADMIN.err = ''; renderSaveBar(); if (rerender) route({ keep: true, quiet: true, force: true }); }
 function buildDoc() {
   var json = JSON.stringify(CAT).replace(/</g, '\\u003c');
-  return SKEL + HEAD + '<style id="app-css">' + $('app-css').textContent + '</style>\n<div id="app" dir="rtl" lang="ar"></div>\n<script type="application/json" id="catalog">' + json + '</scr' + 'ipt>\n<script id="app-js">' + $('app-js').textContent + '</scr' + 'ipt>\n</body></html>';
+  return SKEL + HEAD + '<style id="app-css">' + $('app-css').textContent + '</style>\n<div id="app" dir="rtl" lang="ar"></div>\n<script type="application/json" id="catalog">' + json + '</scr' + 'ipt>\n<script id="app-js">' + $('app-js').textContent + '</scr' + 'ipt>\n<script>
+(function(){document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.dept .ctile');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(function(){p.remove()},700)},{passive:true})})();
+</script>
+</body></html>';
 }
 function publish() {
   if (!ADMIN.art || ADMIN.saving) return;

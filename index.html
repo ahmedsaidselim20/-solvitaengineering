@@ -2417,6 +2417,13 @@ input,select,textarea{font-size:16px}
 @media (min-width:761px){.wrap{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
 
 .cs-hero.stk.d-power .cs-pics{width:66%;padding:0 4px 0 8px}.cs-hero.stk.d-power .cs-pics i,.cs-hero.stk.d-power .cs-pics i:nth-child(n){width:31%;margin:0 -3%!important}
+
+/* bigger banner photos */
+.cs-hero.stk{height:196px}
+.cs-hero.stk .cs-pics{width:68%;padding:0 6px 0 10px}
+.cs-hero.stk .cs-pics i,.cs-hero.stk .cs-pics i:nth-child(n){width:54%;margin:0 -12%!important}
+.cs-hero.stk.d-rough .cs-pics i,.cs-hero.stk.d-rough .cs-pics i:nth-child(n){width:54%;margin:0 -12%!important}
+.cs-hero.stk.d-power .cs-pics{width:74%;padding:0 6px 0 14px}.cs-hero.stk.d-power .cs-pics i,.cs-hero.stk.d-power .cs-pics i:nth-child(n){width:40%;margin:0 -6.5%!important}
 </style>
 </head>
 <body>
@@ -4408,7 +4415,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715067', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715068', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

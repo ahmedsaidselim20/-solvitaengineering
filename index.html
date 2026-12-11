@@ -2415,6 +2415,8 @@ input,select,textarea{font-size:16px}
 /* full-screen look: hero runs edge to edge on phones (no gutters left/right), wide screens use the whole width */
 @media (max-width:760px){.hero>.wrap,.hero .wrap{padding-left:0;padding-right:0}.hero-card,.hero-card.solo{border-radius:0;border-left:0;border-right:0}.hero{padding-top:0}.hero-card.solo{padding-left:20px;padding-right:20px}}
 @media (min-width:761px){.wrap{max-width:none;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+
+.cs-hero.stk.d-power .cs-pics{width:66%;padding:0 4px 0 8px}.cs-hero.stk.d-power .cs-pics i,.cs-hero.stk.d-power .cs-pics i:nth-child(n){width:31%;margin:0 -3%!important}
 </style>
 </head>
 <body>
@@ -4063,10 +4065,10 @@ function appChrome(key) {
 function closeCats() { var x = $('catSheet'); if (x) { x.classList.add('out'); setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 220); } document.documentElement.classList.remove('cats-on'); }
 var CS = { d: -1 };
 function csDepts() { return (CAT.depts || []).map(function (x, i) { return { x: x, c: DEPC[i % DEPC.length], cats: catsIn(x.id) }; }).filter(function (o) { return o.cats.length; }); }
-var HERO_PICS = { light: 3, power: 3, rough: 3, low: 3 };
+var HERO_PICS = { light: 3, power: 4, rough: 3, low: 3 };
 function heroPics(did) {
   var n = HERO_PICS[did] || 0, out = [];
-  for (var k = 1; k <= n; k++) out.push('dept/' + did + '-' + k + '.webp?v=5');
+  for (var k = 1; k <= n; k++) out.push('dept/' + did + '-' + k + '.webp?v=6');
   return out;
 }
 function csPane(o) {
@@ -4406,7 +4408,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715066', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715067', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

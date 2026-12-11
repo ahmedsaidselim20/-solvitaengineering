@@ -4066,7 +4066,7 @@ function csDepts() { return (CAT.depts || []).map(function (x, i) { return { x: 
 var HERO_PICS = { light: 3, power: 3, rough: 2, low: 3 };
 function heroPics(did) {
   var n = HERO_PICS[did] || 0, out = [];
-  for (var k = 1; k <= n; k++) out.push('dept/' + did + '-' + k + '.webp?v=2');
+  for (var k = 1; k <= n; k++) out.push('dept/' + did + '-' + k + '.webp?v=3');
   return out;
 }
 function csPane(o) {
@@ -4406,7 +4406,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715063', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715064', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

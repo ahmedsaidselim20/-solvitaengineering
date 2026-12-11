@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /pricing/
 
-Sitemap: https://solvitaengineering.vercel.app/sitemap.xml
+Sitemap: https://www.solvitaengineering.com/sitemap.xml

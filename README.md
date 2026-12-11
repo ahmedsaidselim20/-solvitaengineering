@@ -6,8 +6,8 @@
 
 | الحاجة | فين |
 |---|---|
-| المتجر (الموقع) | https://solvitaengineering.vercel.app |
-| برنامج التسعير وعروض الأسعار | https://solvitaengineering.vercel.app/pricing |
+| المتجر (الموقع) | https://www.solvitaengineering.com |
+| برنامج التسعير وعروض الأسعار | https://www.solvitaengineering.com/pricing |
 | الكود كله | GitHub: `ahmedsaidselim20/-solvitaengineering` (الفرع `main`) |
 | الاستضافة | Vercel، وبينشر لوحده: أي تعديل يترفع على `main` بيظهر على الموقع في حوالي دقيقة |
 | المنتجات والأسعار والصور ونصوص الموقع | شيت جوجل المنتجات (في درايف أحمد) |

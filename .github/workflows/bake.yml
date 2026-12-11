@@ -1,0 +1,34 @@
+name: bake-photos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/bake.js', 'api/_pcutcore.js']
+permissions:
+  contents: write
+concurrency:
+  group: bake
+  cancel-in-progress: false
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save sharp@0.33.5
+      - run: node tools/bake.js
+      - name: Save new photos
+        run: |
+          git config user.name "solvita-photos"
+          git config user.email "photos@users.noreply.github.com"
+          git add p
+          if ! git diff --cached --quiet; then
+            git commit -m "Photos: new white-plate photos"
+            git pull --rebase
+            git push
+          fi

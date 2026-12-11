@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script src="/p/manifest.js"></script>
 <style id="app-css">
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2630,7 +2631,7 @@ function libImg(v) { v = String(v || ''); return v && v.indexOf(':') < 0 && v.in
 function shopArgs(h) { if (h === 'shop') return [null, null]; if (h.indexOf('cat-') === 0) return [h.slice(4), null]; if (h.indexOf('d-') === 0) return [null, h.slice(2)]; return null; }
 function fillShopH(h) { var a = shopArgs(h) || [null, null]; fillShop(a[0], a[1]); }
 /* category covers always go through the white plate (/api/pcut); library renders stay as they are */
-function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(thumb(s)) : s; }
+function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? pcutApi(thumb(s)) : s; }
 // desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
 function shelfFill(cs) {
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
@@ -2692,7 +2693,11 @@ var MAKER = /^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyu
 var PCUT_V = 15;
 function realPh(id, cat, fb) { var P = CAT.products || [], p = P.filter(function (x) { return x.id === id && /^https?:\/\//.test(String(x.img || '')); })[0] || P.filter(function (x) { return x.cat === cat && /^https?:\/\//.test(String(x.img || '')); })[0]; return p ? pcut(thumb(img(p.img))) : img(fb); }
 function sysPhoto(s) { var fb = img('lib:' + s.img); var c0 = s.cats && s.cats.length ? catOf(s.cats[0]) : null; if (c0 && /^https?:\/\//.test(String(c0.img || ''))) return pcut(thumb(img(c0.img))); for (var i = 0; i < (s.cats || []).length; i++) { var l = CAT.products.filter(function (p) { return p.cat === s.cats[i] && /^https?:\/\//.test(String(p.img || '')); }); if (l.length) return pcut(thumb(img(l[0].img))); } return fb; }
-function pcut(u) { u = String(u || ''); if (/^https:\/\/(egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/)/.test(u)) return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
+function cyrb(s) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0, ch; i < s.length; i++) { ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+/* photos made ahead of time by tools/bake.js: p/<hash>.webp is the white-plate photo, p/no-<hash>.webp (never exists) is a photo that cannot be shown cleanly */
+var PM_OK = {}, PM_NO = {}; (function () { var m = window.PMAN || {}; String(m.ok || '').split(',').forEach(function (h) { if (h) PM_OK[h] = 1; }); String(m.no || '').split(',').forEach(function (h) { if (h) PM_NO[h] = 1; }); })();
+function pcutApi(u) { var h = cyrb(u); if (PM_OK[h]) return '/p/' + h + '.webp'; if (PM_NO[h]) return '/p/no-' + h + '.webp'; return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
+function pcut(u) { u = String(u || ''); if (/^https:\/\/(egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/)/.test(u)) return pcutApi(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://solvitaengineering.vercel.app/' + u.replace(/^\//, ''); return pcutApi(u); }
 function thumb(u) { return String(u || '').replace(/(download\.se\.com\/files\?(?![^"']*_IOP)[^"']*?)rendition_1500_jpg/, '$1rendition_520_jpg').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 function card(p) {
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
@@ -4151,7 +4156,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715026', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715027', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

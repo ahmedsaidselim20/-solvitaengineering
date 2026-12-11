@@ -18,7 +18,15 @@ async function make(u, BT, BF) {
     // our own catalogue copies sit in the repo: read the file when it is there instead of calling our own site
     const lm = /^https:\/\/solvitaengineering\.vercel\.app\/(img\/cat\/[\w.-]+)$/.exec(u), lf = lm && path.join(__dirname, '..', lm[1]);
     if (lf && fs.existsSync(lf)) src = fs.readFileSync(lf);
-    else {
+    else if (lm && cat) {
+      // a maker photo that /img/cat/<code>.jpg passes through (api/osa.js): ask it directly, no call to our own site
+      const got = await new Promise(resolve => {
+        const res = { statusCode: 200, setHeader() {}, end(b) { resolve(b && Buffer.isBuffer(b) ? { buf: b } : { status: this.statusCode }); } };
+        require('./osa.js')({ query: { img: cat[2] } }, res).catch(() => resolve({ status: 500 }));
+      });
+      if (!got.buf) return { code: 502, why: 'maker photo not available' };
+      src = got.buf;
+    } else {
       const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(25000) });
       if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch' };
       src = Buffer.from(await r.arrayBuffer());

@@ -41,7 +41,7 @@ function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
   for (const r of prod.slice(1)) { if (vi >= 0 && /^(لا|no)$/i.test(String(r[vi] || '').trim())) continue; const v = String(r[ki] || '').trim(); if (v) links(v).forEach(u => want.add(u)); }
   for (const r of cats.slice(1)) { const v = String(r[4] || '').trim(); if (v) links(v).forEach(u => want.add(u)); }
   const todo = [...want].filter(u => { const h = ctx.cyrb(u); return !man.ok[h] && !man.no[h]; });
-  console.log('links', want.size, 'to make', todo.length);
+  console.log('links', want.size, 'to make', todo.length); if (arg('list')) todo.forEach(u => console.log(u));
   if (arg('dry')) return;
   const save = () => { fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(man)); fs.writeFileSync(path.join(OUT, 'manifest.js'), 'window.PMAN=' + JSON.stringify({ ok: Object.keys(man.ok).join(','), no: Object.keys(man.no).join(',') }) + ';'); };
   let done = 0, ok = 0, no = 0, retry = 0;

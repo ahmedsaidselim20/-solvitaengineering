@@ -2485,6 +2485,8 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
 .ai-fab .ico{width:20px!important;height:20px!important}
 html[data-rt="inner"] #fabBack{width:42px!important;height:42px!important;left:12px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;opacity:.9}
 }
+.tgrp{scroll-margin-top:calc(var(--hdr-h,150px) + 64px)!important}
+.tgrp-nav{top:var(--hdr-h,0px)!important;background:var(--bg);padding-top:6px}
 </style>
 </head>
 <body>
@@ -4477,7 +4479,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715077', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715078', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4506,7 +4508,7 @@ setTimeout(checkUpdate, 5000);
   var hdr = null, tick = false, lastY = 0;
   window.addEventListener('scroll', function () {
     if (tick) return; tick = true;
-    requestAnimationFrame(function () { tick = false; hdr = hdr && hdr.isConnected ? hdr : document.querySelector('.hdr'); if (hdr) { var y = window.scrollY; hdr.classList.toggle('scrolled', y > 8); if (window.innerWidth <= 760) { if (y > 160 && y > lastY + 6) hdr.classList.add('away'); else if (y < lastY - 6 || y <= 160) hdr.classList.remove('away'); } lastY = y; } });
+    requestAnimationFrame(function () { tick = false; hdr = hdr && hdr.isConnected ? hdr : document.querySelector('.hdr'); if (hdr) { var y = window.scrollY; if (!hdr.classList.contains('away') && hdr.offsetHeight) document.documentElement.style.setProperty('--hdr-h', (hdr.offsetHeight + (parseFloat(getComputedStyle(hdr).top) || 0)) + 'px'); hdr.classList.toggle('scrolled', y > 8); if (window.innerWidth <= 760) { if (y > 160 && y > lastY + 6) hdr.classList.add('away'); else if (y < lastY - 6 || y <= 160) hdr.classList.remove('away'); } lastY = y; } });
   }, { passive: true });
 })();
 var REVEAL = ('IntersectionObserver' in window) && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? new IntersectionObserver(function (es) {

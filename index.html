@@ -2281,6 +2281,20 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .catnav a.on::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;height:auto;border-radius:0;box-shadow:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:ncShine 3.2s ease-in-out infinite}
 html[data-fam="dk"] .catnav a.on{color:#2a1a00}
 @media (prefers-reduced-motion:reduce){.catnav a.on::after{animation:none}.catnav a,.catnav a .ico{transition:none}}
+
+/* product-type tiles: bigger, livelier */
+@media (min-width:761px){.pt{padding:17px 10px 14px;gap:11px;border-radius:18px}.pt b{font-size:.92rem}.pt-ic{width:50px;height:50px;border-radius:15px}.pt-ic .ico{width:25px;height:25px}}
+.pt{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,background .28s}
+.pt:hover{transform:translateY(-6px);background:linear-gradient(180deg,rgba(247,212,106,.2),rgba(247,212,106,.05));border-color:#d9a93a}
+.pt:hover .pt-ic{transform:scale(1.18) rotate(-9deg);background:rgba(224,172,43,.34);box-shadow:0 10px 20px -8px rgba(224,172,43,.7)}
+.pt:hover b{color:#f8d98f}
+.pt small{transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
+.pt:hover small{transform:scale(1.2)}
+.pt:active .pt-ic{transform:scale(.86)}
+.pt.on .pt-ic{animation:ptGlow 2.4s ease-in-out infinite}
+.pt.on:hover b{color:#1a1205}
+@keyframes ptGlow{0%,100%{box-shadow:0 0 0 0 rgba(26,18,5,.0)}50%{box-shadow:0 0 0 6px rgba(26,18,5,.12)}}
+@media (prefers-reduced-motion:reduce){.pt.on .pt-ic{animation:none}}
 </style>
 </head>
 <body>
@@ -4265,7 +4279,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715032', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715033', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

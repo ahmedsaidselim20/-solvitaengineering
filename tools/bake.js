@@ -27,6 +27,8 @@ const ctx = { IMGMAP: {}, CAT: { lib: {} }, window: {}, String, encodeURICompone
 const api = o => { const m = /^\/api\/pcut\?v=\d+&u=(.+)$/.exec(o); return m ? decodeURIComponent(m[1]) : null; };
 function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
   for (const o of [ctx.pcut(ctx.thumb(s)), ctx.pcut(s)]) { const u = api(o); if (u && OK.test(u)) out.add(u); }
+  /* Hegazy store photos (still served raw by the page until baked): make their white-plate files ahead of time */
+  const hz = /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\//.exec(s) ? s : null; if (hz && OK.test(hz)) out.add(hz);
   return out; }
 
 (async () => {

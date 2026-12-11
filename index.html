@@ -2428,8 +2428,9 @@ input,select,textarea{font-size:16px}
 /* always-visible Back button on inner pages (phones) */
 #fabBack{display:none}
 @media (max-width:760px){
-  html[data-rt="inner"] #fabBack{display:inline-flex;position:fixed;z-index:46;inset-inline-end:auto;left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));align-items:center;gap:6px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:0;background:linear-gradient(180deg,#ffd978,#f2c14e);color:#1a1405;font:inherit;font-size:.92rem;font-weight:800;box-shadow:0 12px 26px -8px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.12) inset;cursor:pointer}
-  #fabBack .ico{width:20px;height:20px;color:#1a1405}
+  html[data-rt="inner"] #fabBack{display:inline-flex;position:fixed;z-index:46;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(242,193,78,.55);background:rgba(10,18,34,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f2c14e;box-shadow:0 10px 24px -10px rgba(0,0,0,.8);cursor:pointer}
+  #fabBack span{display:none}
+  #fabBack .ico{width:22px;height:22px;color:#f2c14e}
   [dir="ltr"] #fabBack .ico{transform:scaleX(-1)}
   #fabBack:active{transform:scale(.94)}
 }
@@ -4427,7 +4428,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715070', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715071', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

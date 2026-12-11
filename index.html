@@ -2405,6 +2405,12 @@ input,select,textarea{font-size:16px}
 .cs-hero.stk .cs-pics img.cut-ok{opacity:1}
 .cs-hero.stk .cs-pics i,.cs-hero.stk .cs-pics i:nth-child(n){width:44%;margin:0 -7%!important}
 .cs-hero.stk{background:radial-gradient(110% 130% at 25% 55%,color-mix(in srgb,var(--dc) 30%,#1b2336) 0%,#0c111b 75%)}
+
+/* banner photos are ready-made transparent cut-outs */
+.cs-hero.stk .cs-pics img{opacity:1!important;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
+.cs-hero.stk .cs-pics i,.cs-hero.stk .cs-pics i:nth-child(n){width:40%;margin:0 -3%!important}
+
+.cs-hero.stk.d-rough .cs-pics i,.cs-hero.stk.d-rough .cs-pics i:nth-child(n){width:50%;margin:0 -2%!important}
 </style>
 </head>
 <body>
@@ -4053,20 +4059,16 @@ function appChrome(key) {
 function closeCats() { var x = $('catSheet'); if (x) { x.classList.add('out'); setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 220); } document.documentElement.classList.remove('cats-on'); }
 var CS = { d: -1 };
 function csDepts() { return (CAT.depts || []).map(function (x, i) { return { x: x, c: DEPC[i % DEPC.length], cats: catsIn(x.id) }; }).filter(function (o) { return o.cats.length; }); }
+var HERO_PICS = { light: 3, power: 3, rough: 2, low: 3 };
 function heroPics(did) {
-  var out = [], seen = {};
-  (CAT.products || []).forEach(function (p) {
-    if (out.length >= 3 || !inDept(p, did) || seen[p.cat]) return;
-    var raw = img(libImg(p.img)); if (!/^https:\/\//.test(raw)) return;
-    var th = thumb(raw); if (!PM_OK[cyrb(th)]) return;
-    seen[p.cat] = 1; out.push(pcutApi(th));
-  });
+  var n = HERO_PICS[did] || 0, out = [];
+  for (var k = 1; k <= n; k++) out.push('dept/' + did + '-' + k + '.webp');
   return out;
 }
 function csPane(o) {
   var n = nIn(function (p) { return inDept(p, o.x.id); }), first = o.cats[0];
   var rp = heroPics(o.x.id), art = rp.length >= 2 ? '<span class="cs-pics">' + rp.map(function (u) { return '<i><img src="' + esc(u) + '" alt="" loading="lazy" decoding="async"></i>'; }).join('') + '</span>' : '<img src="' + esc(o.x.img ? img(libImg(o.x.img)) : coverImg((first && first.img) || '')) + '" alt="" loading="lazy">';
-  var hero = '<a class="cs-hero' + (rp.length >= 2 ? ' stk' : '') + '" href="#d-' + esc(o.x.id) + '">' + art + '<span class="cs-hero-t"><small>' + (LANG === 'ar' ? 'تصفح كل' : 'Browse all') + '</small><b>' + esc(catName(o.x)) + '</b><em>' + n + ' ' + t('products') + '</em></span><span class="cs-go">' + (LANG === 'ar' ? 'تصفح المنتجات' : 'Browse products') + '</span></a>';
+  var hero = '<a class="cs-hero' + (rp.length >= 2 ? ' stk d-' + esc(o.x.id) : '') + '" href="#d-' + esc(o.x.id) + '">' + art + '<span class="cs-hero-t"><small>' + (LANG === 'ar' ? 'تصفح كل' : 'Browse all') + '</small><b>' + esc(catName(o.x)) + '</b><em>' + n + ' ' + t('products') + '</em></span><span class="cs-go">' + (LANG === 'ar' ? 'تصفح المنتجات' : 'Browse products') + '</span></a>';
   return hero + '<div class="cs-tiles">' + o.cats.map(function (y, i) {
     var k = nIn(function (p) { return p.cat === y.id; });
     return '<a class="cs-tile" href="#cat-' + esc(y.id) + '" style="--i:' + i + '"><span class="cs-ph"><img src="' + esc(coverImg(y.img)) + '" alt="" loading="lazy"></span><span class="cs-tx"><b>' + esc(catName(y)) + '</b><small>' + k + ' ' + t('products') + '</small></span></a>';
@@ -4400,7 +4402,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715055', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715056', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5222,22 +5224,6 @@ document.addEventListener('click', function (e) {
   if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;
   e.preventDefault(); location.replace(h);
 });
-/* banner photos: the white studio background is cut away so the product sits on the card itself */
-document.addEventListener('load', function (e) {
-  var im = e.target; if (!im || im.tagName !== 'IMG' || !im.closest || !im.closest('.cs-pics') || im.getAttribute('data-cut')) return;
-  im.setAttribute('data-cut', '1');
-  try {
-    var N = 320, c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d', { willReadFrequently: true });
-    x.drawImage(im, 0, 0, N, N); var d = x.getImageData(0, 0, N, N), px = d.data, seen = new Uint8Array(N * N), st = [];
-    var bgp = function (i) { var r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2]; return Math.min(r, g, b) >= 226 && Math.max(r, g, b) - Math.min(r, g, b) <= 22; };
-    for (var k = 0; k < N; k++) { st.push(k, (N - 1) * N + k, k * N, k * N + N - 1); }
-    while (st.length) { var i = st.pop(); if (seen[i] || !bgp(i)) continue; seen[i] = 1; var cx = i % N, cy = (i / N) | 0; if (cx > 0) st.push(i - 1); if (cx < N - 1) st.push(i + 1); if (cy > 0) st.push(i - N); if (cy < N - 1) st.push(i + N); }
-    for (var j = 0; j < N * N; j++) { if (seen[j]) { px[j * 4 + 3] = 0; continue; }
-      var cx2 = j % N, cy2 = (j / N) | 0, near = (cx2 > 0 && seen[j - 1]) || (cx2 < N - 1 && seen[j + 1]) || (cy2 > 0 && seen[j - N]) || (cy2 < N - 1 && seen[j + N]);
-      if (near) { var lo = Math.min(px[j * 4], px[j * 4 + 1], px[j * 4 + 2]); if (lo > 170) px[j * 4 + 3] = Math.max(0, Math.min(255, (240 - lo) * 255 / 70)); } }
-    x.putImageData(d, 0, 0); im.src = c.toDataURL('image/png'); im.classList.add('cut-ok');
-  } catch (er) { im.classList.add('cut-ok'); }
-}, true);
 applySettings(); loadCached(); setupInstall(); shell(); route({ init: true, quiet: true }); loadSheet(); loadPhotos(); initAccounts();
 try { if (sessionStorage.getItem('solvita-upd')) { sessionStorage.removeItem('solvita-upd'); setTimeout(function () { toast(t('updDone')); }, 600); } } catch (e) {}
 

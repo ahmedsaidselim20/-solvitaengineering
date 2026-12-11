@@ -2488,6 +2488,32 @@ html[data-rt="inner"] #fabBack{width:42px!important;height:42px!important;left:1
 .tgrp{scroll-margin-top:calc(var(--hdr-h,150px) + 64px)!important}
 .tgrp-nav{top:var(--hdr-h,0px)!important;background:var(--bg);padding-top:6px}
 .hdr{top:0!important;padding-top:env(safe-area-inset-top,0px)!important}
+@media (max-width:760px){
+.pgrid{gap:9px!important}
+.pgrid .pc{border-radius:14px}
+.pgrid .pc-im{aspect-ratio:1/.86!important;padding:6px!important}
+.pgrid .pc-acts{top:6px;inset-inline-end:6px;gap:6px}
+.pgrid .pc-acts button,.pgrid .pc-acts a{width:30px;height:30px}
+.pgrid .pc-acts .ico{width:15px;height:15px}
+.pgrid .pc-b{padding:7px 9px 9px!important;gap:2px!important}
+.pgrid .pc-cat{font-size:.68rem}
+.pgrid .pc-brand{font-size:.62rem;padding:1px 6px;margin-inline-start:4px}
+.pgrid .pc-name{font-size:.8rem!important;line-height:1.35;min-height:2.7em}
+.pgrid .pc-rt{min-height:14px;gap:5px;margin-top:0}
+.pgrid .pc-rt svg,.pgrid .pc-rt .ico{width:11px!important;height:11px!important}
+.pgrid .pc-rt .rt-n{font-size:.66rem}
+.pgrid .pc-unit{font-size:.68rem;line-height:1.2}
+.pgrid .pc-pr{padding-top:1px;gap:2px 5px}
+.pgrid .pc-pr .price{font-size:1rem!important}
+.pgrid .pc-pr .cur{font-size:.68rem}
+.pgrid .pc-pr .ask{font-size:.82rem}
+.pgrid .pc-st{font-size:.68rem;gap:3px}
+.pgrid .pc-st .ico{width:12px;height:12px}
+.pgrid .pc-add{margin-top:5px!important;padding:7px 8px!important;font-size:.76rem!important;border-radius:9px;gap:5px}
+.pgrid .pc-add .ico{width:15px;height:15px}
+.pgrid .pc .qty{height:34px}
+.pgrid .pc .qty button{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
@@ -4481,7 +4507,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715080', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715081', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -2459,6 +2459,9 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
 .pt .pt-ic .ico{width:13px;height:13px}
 .pt b{font-size:.74rem;white-space:nowrap;line-height:1}
 .pt small{position:static;min-width:18px;height:18px;margin:0;font-size:.64rem!important;flex:none}
+
+/* the install banner is fully hidden (not just pushed up) until it is shown, so it never blurs/dims the top of the page */
+.inst:not(.on){visibility:hidden!important;pointer-events:none!important;transform:translateY(-300%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -4451,7 +4454,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715073', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715074', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

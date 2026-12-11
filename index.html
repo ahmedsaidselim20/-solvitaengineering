@@ -4402,7 +4402,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715056', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715057', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5188,7 +5188,7 @@ document.addEventListener('submit', function (ev) {
     if (got) { if (got.then) got.then(function (r) { apply(im, r); }); else apply(im, got); return; }
     /* makers' own studio photos (from their sites, or our /img/cat copies) are already clean: show them as they are */
     if (/download\.se\.com|api\/img\?u=https%3A%2F%2F(download\.se\.com|elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); return; }
-    if (/\/api\/pcut\?/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); var tile = im.closest('.pc-im,.pd-im'); if (tile) tile.classList.add('plate'); return; }
+    if (/\/api\/pcut\?|\/p\/[a-z0-9]+\.webp/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); var tile = im.closest('.pc-im,.pd-im'); if (tile) tile.classList.add('plate'); return; }
     if (/img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|\/img\/cat\//i.test(src)) { MEMO[src] = { k: 'ph-w' }; apply(im, MEMO[src]); return; }
     var rs = readable(src), guess = { k: /\.(png|webp)(\?|$)/i.test(src) ? 'ph-t' : 'ph-w' };
     var plain = function () { return (rs ? load(rs).then(study) : Promise.reject(0)).catch(function () { return guess; }); };

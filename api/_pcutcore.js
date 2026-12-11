@@ -2,6 +2,7 @@
 // make(u, BT, BF) -> { buf } (webp), or { code, why }. Code 502 = the photo could not be fetched (try again later);
 // any other code is a final answer: no clean photo for this link.
 const sharp = require('sharp');
+const fs = require('fs'), path = require('path');
 const OK = /^https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/|solvitaengineering\.vercel\.app\/)/i;
 const MAKER = require('./_osa-photos.json');
 const OUT = 800;
@@ -13,9 +14,15 @@ async function make(u, BT, BF) {
   // LUX ONO photos on the maker's site all carry a printed pattern behind the product
   if (cat && /^lux-/i.test(cat[2])) return { code: 422, why: 'patterned background' };
   try {
-    const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(25000) });
-    if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch' };
-    const src = Buffer.from(await r.arrayBuffer());
+    let src;
+    // our own catalogue copies sit in the repo: read the file when it is there instead of calling our own site
+    const lm = /^https:\/\/solvitaengineering\.vercel\.app\/(img\/cat\/[\w.-]+)$/.exec(u), lf = lm && path.join(__dirname, '..', lm[1]);
+    if (lf && fs.existsSync(lf)) src = fs.readFileSync(lf);
+    else {
+      const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(25000) });
+      if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch' };
+      src = Buffer.from(await r.arrayBuffer());
+    }
     const { data, info } = await sharp(src).rotate().flatten({ background: '#ffffff' }).resize(900, 900, { fit: 'inside', withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
     const W = info.width, H = info.height, C = info.channels, N = W * H;
     // background colour: median of the border pixels

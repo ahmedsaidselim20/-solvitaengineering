@@ -2476,6 +2476,15 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
  .cs-hero.stk .cs-pics i,.cs-hero.stk .cs-pics i:nth-child(n){width:30%!important;height:auto!important;margin:0!important}
  .cs-hero.stk.d-power .cs-pics i,.cs-hero.stk.d-power .cs-pics i:nth-child(n),.cs-hero.stk.d-light .cs-pics i,.cs-hero.stk.d-light .cs-pics i:nth-child(n){width:23.5%!important}
 }
+
+@media (max-width:760px){
+.hdr .cart-btn{position:relative;overflow:visible!important;width:42px!important;min-width:42px!important;padding:0!important}
+.hdr .cart-btn .count{position:absolute!important;top:-6px!important;inset-inline-end:-6px!important;inset-inline-start:auto!important;margin:0!important;transform:none!important;min-width:18px;height:18px;padding:0 4px;font-size:.66rem;line-height:18px;z-index:2;box-shadow:0 0 0 2px var(--bg)}
+.hdr .cart-btn .ico{margin:0!important}
+.ai-fab{width:42px!important;height:42px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;opacity:.9}
+.ai-fab .ico{width:20px!important;height:20px!important}
+html[data-rt="inner"] #fabBack{width:42px!important;height:42px!important;left:12px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;opacity:.9}
+}
 </style>
 </head>
 <body>
@@ -4468,7 +4477,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715076', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715077', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

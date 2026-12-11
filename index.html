@@ -2229,29 +2229,28 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 @media (max-width:760px){.need{padding:16px;border-radius:20px}.need-h{font-size:1.3rem}.need-chips{gap:8px}.need-chips button{flex:1 1 calc(50% - 8px);padding:14px 8px;flex-direction:row;justify-content:flex-start;gap:10px;text-align:start}.need-chips .nc-ic{width:42px;height:42px;border-radius:12px;flex:none}.need-chips .nc-ic .ico{width:22px;height:22px}.need-pn.on{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.need-pn.on,.need-ls li,.need-img img,.need-chips button.on::after,.need-chips button.on .nc-ic{animation:none}.need *{transition:none!important}}
 
-/* shop sidebar: bigger, clearer, richer (desktop) */
+/* shop sidebar: balanced size, clear type (desktop) */
 @media (min-width:981px){
-.shop{grid-template-columns:clamp(290px,24vw,350px) minmax(0,1fr);gap:32px}
-.side{padding:16px;border-radius:20px;border-color:rgba(224,172,43,.30);box-shadow:0 12px 36px rgba(0,0,0,.16);scrollbar-color:#b8860b transparent}
-.side h4{font-size:1.15rem;font-weight:800;color:#e0ac2b;padding:6px 10px 12px;margin:0 0 8px;border-bottom:1px solid var(--line);letter-spacing:.2px}
-.side a{padding:13px 14px;font-size:1.06rem;border-radius:12px;gap:12px;transition:background .2s,transform .2s,color .2s}
-.side a .ico{width:22px;height:22px}
-.side a small{font-size:.86rem;font-weight:600}
+.shop{grid-template-columns:clamp(270px,19vw,330px) minmax(0,1fr);gap:28px}
+.side{padding:14px;border-radius:18px;border-color:rgba(224,172,43,.28);box-shadow:0 10px 28px rgba(0,0,0,.14);scrollbar-color:#b8860b transparent}
+.side h4{font-family:var(--f-display);font-size:1.05rem;font-weight:700;color:#e0ac2b;padding:4px 10px 10px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.side a{padding:10px 12px;font-size:.98rem;font-weight:500;line-height:1.45;border-radius:11px;gap:10px;color:var(--ink);transition:background .2s,transform .2s,color .2s}
+.side a .ico{width:20px;height:20px}
+.side a small{font-family:var(--f-display);font-size:.8rem;font-weight:600;letter-spacing:0}
 .side a:hover{transform:translateX(-3px)}
-.side a.sc{font-size:1rem;padding-block:11px;padding-inline-start:46px}
-.side .sg{margin-top:12px;padding-top:12px}
-.side .sg[style*="--dc"] .dh{font-size:1.18rem}
-.side .sg[style*="--dc"] .dh .ico{width:36px;height:36px;padding:7px;border-radius:12px}
-.side .sg[style*="--dc"] .dh small{font-size:.9rem;padding:2px 10px}
-.side>h4+a{font-size:1.15rem;font-weight:800;padding-block:15px}
-.side>h4+a.on{background:linear-gradient(135deg,#f7d46a,#e0ac2b 60%,#b8860b);color:#2a1a00;box-shadow:0 8px 20px rgba(224,172,43,.3)}
+.side a.sc{font-size:.96rem;padding-block:9px;padding-inline-start:42px}
+.side .sg{margin-top:10px;padding-top:10px}
+.side .sg[style*="--dc"] .dh{font-family:var(--f-display);font-size:1.06rem;font-weight:700}
+.side .sg[style*="--dc"] .dh .ico{width:32px;height:32px;padding:6px;border-radius:10px}
+.side .sg[style*="--dc"] .dh small{font-size:.82rem;padding:2px 9px}
+.side>h4+a{font-family:var(--f-display);font-size:1.06rem;font-weight:700;padding-block:12px}
+.side>h4+a.on{background:linear-gradient(135deg,#f7d46a,#e0ac2b 60%,#b8860b);color:#2a1a00;box-shadow:0 6px 16px rgba(224,172,43,.28)}
 .side>h4+a.on .ico,.side>h4+a.on small{color:#2a1a00}
 }
 
 /* full-width layout on big screens */
 @media (min-width:1360px){.wrap{max-width:min(2200px,97vw)}}
 @media (min-width:981px){
-.shop{grid-template-columns:clamp(310px,22vw,400px) minmax(0,1fr)}
 }
 
 
@@ -4252,7 +4251,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715035', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715036', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

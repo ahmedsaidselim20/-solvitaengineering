@@ -2267,20 +2267,6 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .side a:active{transform:scale(.97)}
 }
 
-/* top category bar: same lively effects as the need-picker cards */
-.catnav .wrap{padding-block:13px}
-.catnav a{gap:9px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s,color .25s}
-.catnav a::before{display:none}
-.catnav a .ico{width:28px;height:28px;padding:6px;box-sizing:border-box;border-radius:9px;background:rgba(224,172,43,.14);color:#e0ac2b;opacity:1;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),background .25s,color .25s,filter .3s}
-.catnav a:hover{transform:translateY(-3px);background:linear-gradient(180deg,rgba(247,212,106,.16),rgba(247,212,106,.04));border-color:#d9a93a;box-shadow:0 10px 22px -10px rgba(224,172,43,.5);color:var(--ink)}
-.catnav a:hover .ico{transform:scale(1.16) rotate(-8deg);background:rgba(224,172,43,.3);filter:drop-shadow(0 0 6px rgba(246,196,83,.6))}
-.catnav a:active{transform:translateY(-1px) scale(.95);transition-duration:.08s}
-.catnav a:active .ico{transform:scale(.88)}
-.catnav a.on{background:linear-gradient(135deg,#f7d46a,#e0ac2b 60%,#b8860b);border-color:transparent;color:#2a1a00;box-shadow:0 10px 22px -8px rgba(224,172,43,.55);overflow:hidden}
-.catnav a.on .ico{background:rgba(255,255,255,.42);color:#2a1a00;filter:none}
-.catnav a.on::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;height:auto;border-radius:0;box-shadow:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:ncShine 3.2s ease-in-out infinite}
-html[data-fam="dk"] .catnav a.on{color:#2a1a00}
-@media (prefers-reduced-motion:reduce){.catnav a.on::after{animation:none}.catnav a,.catnav a .ico{transition:none}}
 
 /* product-type tiles: bigger, livelier */
 @media (min-width:761px){.pt{padding:17px 10px 14px;gap:11px;border-radius:18px}.pt b{font-size:.92rem}.pt-ic{width:50px;height:50px;border-radius:15px}.pt-ic .ico{width:25px;height:25px}}
@@ -4279,7 +4265,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715033', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715034', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

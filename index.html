@@ -2353,6 +2353,26 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .cs-hero.stk .cs-hero-t b{font-size:1.65rem;line-height:1.25}
 .cs-hero.stk .cs-hero-t em{font-size:.74rem;line-height:1.2}
 .cs-hero.stk .cs-go{bottom:14px;padding:9px 16px}
+
+/* hero Arabic name: never clipped, joined letters */
+.hl-ar b{line-height:1.55;padding:.12em 0 .05em;overflow:visible}
+.hl-ar small{letter-spacing:0!important;line-height:1.9;padding:.18em 0 .08em!important;overflow:visible;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:800}
+@media (max-width:760px){.hl-ar{align-items:center;gap:12px;padding-top:4px}.hl-ar b{font-size:2.1rem}.hl-ar small{font-size:1.45rem}}
+
+/* banner with photos: photos on the left, name + button on the right, symmetrical */
+.cs-hero.stk{height:158px}
+.cs-hero.stk .cs-pics{inset-inline:auto;inset-inline-end:14px;top:14px;bottom:14px;height:auto;justify-content:flex-start}
+.cs-hero.stk .cs-pics i{height:100%;width:auto;aspect-ratio:1;max-height:130px}
+.cs-hero.stk .cs-pics i+i{margin-inline-start:-34px}
+.cs-hero.stk .cs-hero-t{top:16px;bottom:auto;transform:none;inset-inline-start:18px;gap:1px}
+.cs-hero.stk .cs-hero-t b{font-size:1.45rem}
+.cs-hero.stk .cs-go{inset-inline-end:auto;inset-inline-start:18px;bottom:14px;padding:7px 14px;font-size:.72rem}
+.cs-hero.stk::after{background:linear-gradient(90deg,rgba(8,12,20,0) 40%,rgba(8,12,20,.5) 100%)}
+[dir="ltr"] .cs-hero.stk::after{background:linear-gradient(270deg,rgba(8,12,20,0) 40%,rgba(8,12,20,.5) 100%)}
+
+.cs-hero.stk .cs-pics{top:0;bottom:0;align-items:center}
+.cs-hero.stk .cs-pics i{height:98px;width:98px;max-height:none}
+.cs-hero.stk .cs-pics i+i{margin-inline-start:-36px}
 </style>
 </head>
 <body>
@@ -4348,7 +4368,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715050', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715051', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

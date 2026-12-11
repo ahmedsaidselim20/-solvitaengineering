@@ -4254,7 +4254,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715039', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715040', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5053,7 +5053,7 @@ document.addEventListener('submit', function (ev) {
   var SEL = '.pc-im,.pd-im,.ctile .im,.ci .im';
   document.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && !im.getAttribute('data-fb') && im.closest && im.closest(SEL)) handle(im); }, true);
   var FB = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0b1a33"/><path transform="translate(60 60) scale(.4)" d="M128 62H86a24 24 0 0 0 0 48h28a10 10 0 0 1 0 20H72" fill="none" stroke="#f2c14e" stroke-width="14" stroke-linecap="round" opacity=".85"/></svg>');
-  document.addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && /\/api\/pcut\?/.test(im.getAttribute('src') || '')) { var card = im.closest('.pc'); if (card) { card.style.display = 'none'; return; } var pd = im.closest('.pd-im'); if (pd) { pd.style.display = 'none'; return; } }
+  document.addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && /\/api\/pcut\?|\/p\/[a-z0-9-]+\.webp/.test(im.getAttribute('src') || '')) { var card = im.closest('.pc'); if (card) { card.style.display = 'none'; return; } var pd = im.closest('.pd-im'); if (pd) { pd.style.display = 'none'; return; } }
     if (!im || im.tagName !== 'IMG' || im.getAttribute('data-fb')) return; im.setAttribute('data-fb', '1'); im.alt = ''; im.classList.add('fb-ph', 'ph-ok'); im.src = FB; }, true);
   var mq = function (q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
   if (!mq('(hover:hover) and (pointer:fine)') || mq('(prefers-reduced-motion: reduce)')) return;

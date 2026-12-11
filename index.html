@@ -2465,6 +2465,17 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
 
 /* phones: the header slides away while scrolling down and comes back on scroll up, so cards get the whole screen */
 @media (max-width:760px){.hdr{transition:transform .28s ease,box-shadow .25s}.hdr.away{transform:translateY(-120%);box-shadow:none}}
+
+/* banner v3: title + button on top, big photos in one full-width row below */
+@media (max-width:760px){
+ .cs-hero.stk{height:226px!important}
+ .cs-hero.stk .cs-hero-t{top:16px!important;bottom:auto!important;transform:none!important;inset-inline-start:18px!important}
+ .cs-hero.stk .cs-hero-t b{font-size:1.55rem}
+ .cs-hero.stk .cs-go{top:20px!important;bottom:auto!important;inset-inline-end:14px!important;inset-inline-start:auto!important;width:auto!important;right:auto!important;left:14px!important}
+ .cs-hero.stk .cs-pics,.cs-hero.stk.d-power .cs-pics,.cs-hero.stk.d-light .cs-pics{inset-inline:0!important;width:100%!important;top:auto!important;bottom:10px!important;height:118px!important;padding:0 8px!important;justify-content:space-evenly!important;align-items:center;gap:0}
+ .cs-hero.stk .cs-pics i,.cs-hero.stk .cs-pics i:nth-child(n){width:30%!important;height:auto!important;margin:0!important}
+ .cs-hero.stk.d-power .cs-pics i,.cs-hero.stk.d-power .cs-pics i:nth-child(n),.cs-hero.stk.d-light .cs-pics i,.cs-hero.stk.d-light .cs-pics i:nth-child(n){width:23.5%!important}
+}
 </style>
 </head>
 <body>
@@ -4457,7 +4468,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715075', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715076', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

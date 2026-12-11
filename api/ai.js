@@ -114,7 +114,7 @@ module.exports = async (req, res) => {
   const fail = (code, err) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ error: err })); };
   if (!key) return fail(503, 'not_configured');
   const origin = String(req.headers.origin || '');
-  if (origin && !/^https:\/\/(solvitaengineering\.vercel\.app|[a-z0-9-]+-ahmedsaidselim20s-projects\.vercel\.app|[a-z0-9-]+-ahmed-1b23\.vercel\.app)$/i.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin)) return fail(403, 'origin');
+  if (origin && !/^https:\/\/((www\.)?solvitaengineering\.com|solvitaengineering\.vercel\.app|[a-z0-9-]+-ahmedsaidselim20s-projects\.vercel\.app|[a-z0-9-]+-ahmed-1b23\.vercel\.app)$/i.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin)) return fail(403, 'origin');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
   if (tooMany(ip)) return fail(429, 'busy');
   let b = req.body;

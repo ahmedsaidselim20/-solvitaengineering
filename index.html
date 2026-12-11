@@ -2267,6 +2267,9 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .pt.on:hover b{color:#1a1205}
 @keyframes ptGlow{0%,100%{box-shadow:0 0 0 0 rgba(26,18,5,.0)}50%{box-shadow:0 0 0 6px rgba(26,18,5,.12)}}
 @media (prefers-reduced-motion:reduce){.pt.on .pt-ic{animation:none}}
+
+/* assistant button: keep it off the category sidebar on desktop */
+@media (min-width:981px){.ai-fab,.ai-panel{inset-inline-start:auto;inset-inline-end:22px}.ai-fab{height:48px;padding:0 16px 0 14px;font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -4251,7 +4254,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715036', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715037', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

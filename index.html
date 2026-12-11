@@ -2279,6 +2279,13 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 @media (max-width:760px){.pt .pt-ic{width:30px;height:30px}.pt .pt-ic .ico{width:15px;height:15px}}
 .pt:hover .pt-ic{transform:scale(1.06) rotate(0)!important;box-shadow:0 6px 14px -8px rgba(224,172,43,.7)}
 .pt.on .pt-ic{transform:none}
+
+/* product-type tiles: lower height */
+.ptiles{padding:4px 4px 10px}
+.pt,.pt:hover,.pt.on{gap:5px}
+@media (min-width:761px){.pt{padding:9px 10px 8px;border-radius:14px}.pt b{font-size:.82rem}.pt .pt-ic{width:32px;height:32px;border-radius:10px}.pt .pt-ic .ico{width:16px;height:16px}}
+@media (max-width:760px){.pt{padding:7px 6px 6px}.pt .pt-ic{width:26px;height:26px}.pt .pt-ic .ico{width:13px;height:13px}}
+.pt:hover{transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -4263,7 +4270,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715042', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715043', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

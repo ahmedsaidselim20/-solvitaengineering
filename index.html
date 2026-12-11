@@ -2192,24 +2192,61 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 @media (prefers-reduced-motion:reduce){.pc::before,.ctile::before{animation:none!important}}
 
 /* need picker */
-.need{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 30px rgba(10,35,72,.06)}
-.need-h{margin:0 0 4px;font-size:1.35rem}.need-p{margin:0 0 16px;color:var(--muted,#667);font-size:.95rem}
-.need-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.need-chips button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:inherit;font-weight:600;font-size:.9rem;transition:all .2s}
-.need-chips button .ico{width:18px;height:18px}
-.need-chips button:hover{border-color:#d9a93a}
-.need-chips button.on{background:linear-gradient(135deg,#f7d46a,#e0ac2b 60%,#b8860b);border-color:transparent;color:#2a1a00;box-shadow:0 6px 16px rgba(224,172,43,.35)}
-.need-pn{display:none;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start;animation:needIn .35s ease}
-.need-pn.on{display:grid}
-@keyframes needIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.need-pn h3{margin:0 0 8px;font-size:1.2rem}.need-pn p{margin:0 0 14px;line-height:1.8}
+.need{position:relative;background:var(--surface);border:1px solid rgba(224,172,43,.28);border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(10,35,72,.10);overflow:hidden}
+.need::before{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,212,106,.22),transparent);pointer-events:none}
+.need-h{margin:0 0 4px;font-size:1.6rem;font-weight:800}.need-p{margin:0 0 20px;color:var(--muted,#667);font-size:1rem}
+.need-chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.need-chips button{font:inherit;cursor:pointer;flex:1 1 128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 10px;border-radius:18px;border:1px solid var(--line-2);background:var(--surface);color:inherit;font-weight:700;font-size:.98rem;text-align:center;line-height:1.35;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s}
+.need-chips .nc-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(224,172,43,.14);color:#b8860b;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),background .25s,color .25s}
+.need-chips .nc-ic .ico{width:28px;height:28px}
+.need-chips button:hover{transform:translateY(-5px);border-color:#d9a93a;box-shadow:0 14px 28px rgba(224,172,43,.25)}
+.need-chips button:hover .nc-ic{transform:scale(1.14) rotate(-8deg);background:rgba(224,172,43,.26)}
+.need-chips button:active{transform:translateY(-1px) scale(.95);transition-duration:.08s}
+.need-chips button:active .nc-ic{transform:scale(.88)}
+.need-chips button.on{background:linear-gradient(135deg,#f7d46a,#e0ac2b 60%,#b8860b);border-color:transparent;color:#2a1a00;box-shadow:0 14px 30px rgba(224,172,43,.42)}
+.need-chips button.on .nc-ic{background:rgba(255,255,255,.4);color:#2a1a00;animation:ncPop .5s cubic-bezier(.2,.9,.3,1.4)}
+.need-chips button.on::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:ncShine 3.2s ease-in-out infinite}
+@keyframes ncPop{0%{transform:scale(.6) rotate(-20deg)}100%{transform:none}}
+@keyframes ncShine{0%,55%{left:-60%}100%{left:130%}}
+.need-pn{display:none;grid-template-columns:1.1fr 1fr 220px;gap:24px;align-items:center}
+.need-pn.on{display:grid;animation:needIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes needIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.need-pn h3{margin:0 0 10px;font-size:1.45rem}.need-pn p{margin:0 0 16px;line-height:1.9;font-size:1rem}
 .need-ls{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.need-ls li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--surface-2,rgba(10,35,72,.04))}
-.need-ls .ico{width:20px;height:20px;flex:none;color:#b8860b;margin-top:2px}
-.need-ls b{display:block;font-size:.92rem}.need-ls small{color:var(--muted,#667)}
+.need-ls li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface-2,rgba(10,35,72,.04));border:1px solid transparent;cursor:default;transition:transform .25s,border-color .25s,box-shadow .25s;animation:needIn .5s both}
+.need-pn.on .need-ls li:nth-child(2){animation-delay:.08s}.need-pn.on .need-ls li:nth-child(3){animation-delay:.16s}
+.need-ls li:hover{transform:translateX(-6px);border-color:#d9a93a;box-shadow:0 8px 20px rgba(224,172,43,.18)}
+.need-ls li:active{transform:scale(.98)}
+.need-ls .ico{width:22px;height:22px;flex:none;color:#b8860b;margin-top:2px;transition:transform .3s}
+.need-ls li:hover .ico{transform:scale(1.25) rotate(-10deg)}
+.need-ls b{display:block;font-size:.98rem}.need-ls small{color:var(--muted,#667);font-size:.86rem}
+.need-img{display:grid;place-items:center}
+.need-img img{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.25));animation:ncFloat 4s ease-in-out infinite}
+@keyframes ncFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .need-go{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-@media (max-width:760px){.need{padding:16px}.need-pn.on{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.need-pn{animation:none}}
+.need-go .btn{transition:transform .2s,box-shadow .2s}.need-go .btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(224,172,43,.35)}.need-go .btn:active{transform:scale(.95)}
+@media (max-width:1100px){.need-pn{grid-template-columns:1fr 1fr}.need-img{display:none}}
+@media (max-width:760px){.need{padding:16px;border-radius:20px}.need-h{font-size:1.3rem}.need-chips{gap:8px}.need-chips button{flex:1 1 calc(50% - 8px);padding:14px 8px;flex-direction:row;justify-content:flex-start;gap:10px;text-align:start}.need-chips .nc-ic{width:42px;height:42px;border-radius:12px;flex:none}.need-chips .nc-ic .ico{width:22px;height:22px}.need-pn.on{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.need-pn.on,.need-ls li,.need-img img,.need-chips button.on::after,.need-chips button.on .nc-ic{animation:none}.need *{transition:none!important}}
+
+/* shop sidebar: bigger, clearer, richer (desktop) */
+@media (min-width:981px){
+.shop{grid-template-columns:clamp(290px,24vw,350px) minmax(0,1fr);gap:32px}
+.side{padding:16px;border-radius:20px;border-color:rgba(224,172,43,.30);box-shadow:0 12px 36px rgba(0,0,0,.16);scrollbar-color:#b8860b transparent}
+.side h4{font-size:1.15rem;font-weight:800;color:#e0ac2b;padding:6px 10px 12px;margin:0 0 8px;border-bottom:1px solid var(--line);letter-spacing:.2px}
+.side a{padding:13px 14px;font-size:1.06rem;border-radius:12px;gap:12px;transition:background .2s,transform .2s,color .2s}
+.side a .ico{width:22px;height:22px}
+.side a small{font-size:.86rem;font-weight:600}
+.side a:hover{transform:translateX(-3px)}
+.side a.sc{font-size:1rem;padding-block:11px;padding-inline-start:46px}
+.side .sg{margin-top:12px;padding-top:12px}
+.side .sg[style*="--dc"] .dh{font-size:1.18rem}
+.side .sg[style*="--dc"] .dh .ico{width:36px;height:36px;padding:7px;border-radius:12px}
+.side .sg[style*="--dc"] .dh small{font-size:.9rem;padding:2px 10px}
+.side>h4+a{font-size:1.15rem;font-weight:800;padding-block:15px}
+.side>h4+a.on{background:linear-gradient(135deg,#f7d46a,#e0ac2b 60%,#b8860b);color:#2a1a00;box-shadow:0 8px 20px rgba(224,172,43,.3)}
+.side>h4+a.on .ico,.side>h4+a.on small{color:#2a1a00}
+}
 </style>
 </head>
 <body>
@@ -3023,12 +3060,12 @@ document.addEventListener('click', function (e) { var b = e.target.closest && e.
 function needBand() {
   var L = LANG === 'ar' ? 0 : 1, list = SYS.slice(0, 7);
   return '<section class="sec tight" id="need"><div class="wrap"><div class="need"><h2 class="need-h">' + t('needH') + '</h2><p class="need-p">' + t('needP') + '</p>' +
-    '<div class="need-chips" role="tablist">' + list.map(function (s, i) { return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" class="' + (i ? '' : 'on') + '" data-need="' + i + '">' + ic(s.icon) + esc(s.t[L]) + '</button>'; }).join('') + '</div>' +
+    '<div class="need-chips" role="tablist">' + list.map(function (s, i) { return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" class="' + (i ? '' : 'on') + '" data-need="' + i + '"><span class="nc-ic">' + ic(s.icon) + '</span><span class="nc-t">' + esc(s.t[L]) + '</span></button>'; }).join('') + '</div>' +
     list.map(function (s, i) {
       var fs = (s.f || []).slice(0, 3).map(function (f) { return '<li>' + ic(f[0]) + '<div><b>' + esc(f[L ? 2 : 1]) + '</b><small>' + esc(f[L ? 4 : 3]) + '</small></div></li>'; }).join('');
       var msg = (LANG === 'ar' ? 'أريد معاينة وعرض سعر لـ ' : 'I would like a survey and quote for ') + s.t[L];
       return '<div class="need-pn' + (i ? '' : ' on') + '"><div><h3>' + esc(s.t[L]) + '</h3><p>' + esc(s.i[L]) + '</p><div class="need-go"><a class="btn primary sm" href="#' + esc(s.id) + '">' + t('needSee') + ic('arrow-right', 'fwd') + '</a><a class="btn amber sm" target="_blank" rel="noopener" href="' + waLink(msg) + '">' + t('needAsk') + '</a></div></div>' +
-        '<div><b style="display:block;margin-bottom:8px">' + t('needGet') + '</b><ul class="need-ls">' + fs + '</ul></div></div>';
+        '<div><b style="display:block;margin-bottom:10px">' + t('needGet') + '</b><ul class="need-ls">' + fs + '</ul></div><div class="need-img"><img src="' + esc(sysPhoto(s)) + '" data-fb="' + esc(img('lib:' + s.img)) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></div></div>';
     }).join('') + '</div></div></section>';
 }
 function vHome() {
@@ -4194,7 +4231,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715029', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715030', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

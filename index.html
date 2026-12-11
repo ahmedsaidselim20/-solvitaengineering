@@ -4381,7 +4381,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715052', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715053', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5195,6 +5195,14 @@ document.addEventListener('submit', function (ev) {
 })();
 
 (function () { var stop = function (e) { e.preventDefault(); }; document.addEventListener('gesturestart', stop, { passive: false }); document.addEventListener('gesturechange', stop, { passive: false }); document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); var last = 0; document.addEventListener('touchend', function (e) { var n = Date.now(); if (n - last < 300 && !/^(INPUT|TEXTAREA|SELECT|A|BUTTON)$/.test((e.target || {}).tagName || '')) e.preventDefault(); last = n; }, { passive: false }); })();
+/* switching filter chips inside a section replaces the history entry, so one Back leaves the section */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.chips a[href^="#"], .side a[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+  var h = a.getAttribute('href'); if (!h || h === location.hash) return;
+  if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;
+  e.preventDefault(); location.replace(h);
+});
 applySettings(); loadCached(); setupInstall(); shell(); route({ init: true, quiet: true }); loadSheet(); loadPhotos(); initAccounts();
 try { if (sessionStorage.getItem('solvita-upd')) { sessionStorage.removeItem('solvita-upd'); setTimeout(function () { toast(t('updDone')); }, 600); } } catch (e) {}
 

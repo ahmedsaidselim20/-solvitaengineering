@@ -4113,7 +4113,7 @@ function route(o) {
   if (!o.keep) {
     var tgt = homeSecs.indexOf(h) >= 0 ? document.getElementById(h) : null;
     if (tgt) requestAnimationFrame(function () { tgt.scrollIntoView({ behavior: same && !o.init ? 'smooth' : 'instant', block: 'start' }); });
-    else if (!o.init) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (!o.init) { window.scrollTo({ top: 0, behavior: 'instant' }); var tok = ++TOPTOK; [60, 250, 700].forEach(function (ms) { setTimeout(function () { if (tok === TOPTOK && !USERSCR && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' }); }, ms); }); USERSCR = false; }
   }
   var pp = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : pp ? catOf(pp.cat) : null, navKey = cc ? (deptOf(cc.dept) ? 'd-' + cc.dept : 'cat-' + cc.id) : (h || 'home');
   document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
@@ -4133,6 +4133,7 @@ function appChrome(key) {
   if (!document.getElementById('fabBack')) document.body.insertAdjacentHTML('beforeend', '<button type="button" id="fabBack" data-back aria-label="' + (LANG === 'ar' ? 'رجوع' : 'Back') + '">' + ic('arrow-right') + '<span>' + (LANG === 'ar' ? 'رجوع' : 'Back') + '</span></button>');
   closeCats();
 }
+var TOPTOK = 0, USERSCR = false; ['touchstart', 'wheel', 'keydown'].forEach(function (e) { window.addEventListener(e, function () { USERSCR = true; }, { passive: true }); });
 function closeCats() { var x = $('catSheet'); if (x) { x.classList.add('out'); setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 220); } document.documentElement.classList.remove('cats-on'); }
 var CS = { d: -1 };
 function csDepts() { return (CAT.depts || []).map(function (x, i) { return { x: x, c: DEPC[i % DEPC.length], cats: catsIn(x.id) }; }).filter(function (o) { return o.cats.length; }); }
@@ -4479,7 +4480,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715078', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715079', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

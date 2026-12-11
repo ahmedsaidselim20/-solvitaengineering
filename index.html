@@ -4582,7 +4582,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715085', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715086', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -4663,8 +4663,11 @@ function syncQ(changed) {
 function cartChanged(id) { saveCart(); updateCount(); syncQ(id); if ($('cartPanel')) openCart(id); }
 document.addEventListener('change', function (e) { var el = e.target; if (!el || !el.hasAttribute || !el.hasAttribute('data-inst')) return; CINST[el.getAttribute('data-inst')] = el.checked; updateOrder(); });
 window.addEventListener('storage', function (e) { if (e.key !== 'solvita-cart') return; try { CART = JSON.parse(e.newValue || '{}') || {}; } catch (x) { CART = {}; } updateCount(); syncQ(); if ($('cartPanel')) openCart(); });
-var CF = { name: '', phone: '', addr: '', note: '' };
+var CF = { name: '', phone: '', addr: '', note: '', email: '' };
+var INVMAIL = null, INVSENT = {};
 function openCart(changed) {
+  if (!CF.email && FB.user && FB.user.email) CF.email = FB.user.email;
+  if (INVMAIL === null) { INVMAIL = false; fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () {}); }
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
   var items = cartItems();
   var body = items.length ? items.map(function (x) {
@@ -4674,7 +4677,7 @@ function openCart(changed) {
   }).join('') + cartInstHtml() : '<div class="empty" style="border:0;background:none;margin-top:30px">' + ic('shopping-cart') + '<h3>' + t('cartEmpty') + '</h3><p>' + t('cartEmptyP') + '</p><a class="btn primary sm" href="#shop" data-x>' + t('shopNow') + '</a></div>';
   var foot = items.length ? '<div class="dr-f"><div class="tot"><span>' + t('total') + ' (' + cartCount() + ' ' + t('items') + ')</span><span><span class="price">' + fmt(cartTotal()) + '</span> ' + t('egp') + '</span></div>' +
     '<div class="row2"><label class="fld">' + t('fName') + '<input id="o-name" autocomplete="name" value="' + esc(CF.name) + '"></label><label class="fld">' + t('fPhone') + '<input id="o-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(CF.phone) + '"></label></div>' +
-    '<label class="fld">' + t('fAddr') + '<input id="o-addr" autocomplete="street-address" value="' + esc(CF.addr) + '"></label><label class="fld">' + t('fNote') + '<input id="o-note" value="' + esc(CF.note) + '"></label>' +
+    '<label class="fld">الإيميل (لإرسال نسخة الفاتورة) <input id="o-email" type="email" dir="ltr" autocomplete="email" value="' + esc(CF.email) + '"></label><label class="fld">' + t('fAddr') + '<input id="o-addr" autocomplete="street-address" value="' + esc(CF.addr) + '"></label><label class="fld">' + t('fNote') + '<input id="o-note" value="' + esc(CF.note) + '"></label>' +
     payBlock() + '<p class="err" id="o-err" hidden></p><a class="btn wa block" id="o-send" href="#" target="_blank" rel="noopener">' + ic('send') + t('sendOrder') + '</a><p class="hint">' + t('orderHint') + '</p></div>' : '';
   $('layer').innerHTML = '<div class="layer" id="cartPanel"><div class="scrim" data-x></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(t('cartH')) + '"><div class="dr-h"><h2>' + t('cartH') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="dr-b">' + body + '</div>' + foot + '</aside></div>';
   if (was) {
@@ -4826,7 +4829,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-lib')) { var lb = $('ed-lib'); lb.hidden = !lb.hidden; return; }
   if (el.hasAttribute('data-libk')) { readEditor(); ED.img = 'lib:' + el.getAttribute('data-libk'); drawEditor(); $('ed-lib').hidden = false; return; }
   if (el.id === 's-send') { if (!$('s-name').value.trim() || !$('s-phone').value.trim()) { ev.preventDefault(); var se = $('s-err'); se.textContent = t('need'); se.hidden = false; } else { $('s-err').hidden = true; updateSurvey(); } return; }
-  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else { updateOrder(); saveOrder(); } return; }
+  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else { updateOrder(); saveOrder(); if (INVMAIL === true) { ev.preventDefault(); orderMail(el); } } return; }
   if (el.hasAttribute('data-x')) { if (el.tagName !== 'A') ev.preventDefault(); ED = null; closeLayer(); if (el.tagName === 'A') return; return; }
   if (el.hasAttribute('data-pick')) PICK = el.getAttribute('data-pick');
   if (el.matches('a[href^="#"]')) { var href = el.getAttribute('href'); if (href === (location.hash || '#home') || (href === '#home' && !location.hash)) { ev.preventDefault(); route(); } }
@@ -4834,7 +4837,7 @@ document.addEventListener('click', function (ev) {
 document.addEventListener('input', function (ev) {
   var el = ev.target;
   if (el.id === 'q') { ST.q = el.value.trim(); var h = location.hash.slice(1); if (!shopArgs(h)) { if (ST.q) location.hash = '#shop'; } else fillShopH(h); return; }
-  if (el.id && el.id.indexOf('o-') === 0) { CF[{ 'o-name': 'name', 'o-phone': 'phone', 'o-addr': 'addr', 'o-note': 'note' }[el.id]] = el.value; updateOrder(); return; }
+  if (el.id && el.id.indexOf('o-') === 0) { CF[{ 'o-name': 'name', 'o-phone': 'phone', 'o-addr': 'addr', 'o-note': 'note', 'o-email': 'email' }[el.id]] = el.value; updateOrder(); return; }
   if (el.id && el.id.indexOf('s-') === 0) { updateSurvey(); return; }
   if (el.id === 'af-q') { AF.q = el.value.trim(); fillAdmin(); return; }
   var row = el.closest('[data-row]');
@@ -5289,20 +5292,47 @@ function ivText() {
   if (INV.np) { L2[0] = '*قائمة مستلزمات - سولفيتا الهندسية*'; L2.push(''); L2.push('سولفيتا الهندسية - 01032330331'); return L2.join('\n'); }
   L2.push(''); L2.push('المجموع: ' + invF(c.s)); if (c.d) L2.push('الخصم: ' + invF(c.d)); if (c.v) L2.push('الضريبة 14%: ' + invF(c.v)); L2.push('*الإجمالي المستحق: ' + invF(c.T) + ' ج.م*'); L2.push('سولفيتا الهندسية - 01032330331'); return L2.join('\n');
 }
-function ivLoad(src) { return new Promise(function (ok, no) { if (document.querySelector('script[data-iv="' + src + '"]')) return ok(); var s = document.createElement('script'); s.src = src; s.setAttribute('data-iv', src); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+var IVL = {};
+function ivLoad(src) { if (IVL[src]) return IVL[src]; return (IVL[src] = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = function () { delete IVL[src]; no(); }; document.head.appendChild(sc); })); }
+function ivBlob(state) {
+  var keep = INV; INV = state; var host = document.createElement('div'); host.className = 'iv-off'; host.innerHTML = ivPaper(false); INV = keep; document.body.appendChild(host);
+  return Promise.all([ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'), ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).then(function () {
+    return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { return html2canvas(host.firstChild, { scale: 1.6, backgroundColor: '#ffffff', useCORS: true }); });
+  }).then(function (cv) {
+    var J = window.jspdf.jsPDF, pdf = new J('p', 'mm', 'a4'), W = 210, H = 297, ih = cv.height * W / cv.width, y = 0, img = cv.toDataURL('image/jpeg', 0.85);
+    if (ih <= H) pdf.addImage(img, 'JPEG', 0, 0, W, ih); else { while (y < ih) { if (y) pdf.addPage(); pdf.addImage(img, 'JPEG', 0, -y, W, ih); y += H; } }
+    host.remove(); return pdf.output('blob');
+  }, function (e) { host.remove(); throw e; });
+}
 function ivPdf(mode) {
   ivMsg('جاري تجهيز الـ PDF...');
-  var host = document.createElement('div'); host.className = 'iv-off'; host.innerHTML = ivPaper(false); document.body.appendChild(host);
-  Promise.all([ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'), ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).then(function () {
-    return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { return html2canvas(host.firstChild, { scale: 2, backgroundColor: '#ffffff', useCORS: true }); });
-  }).then(function (cv) {
-    var J = window.jspdf.jsPDF, pdf = new J('p', 'mm', 'a4'), W = 210, H = 297, ih = cv.height * W / cv.width, y = 0, img = cv.toDataURL('image/jpeg', 0.92);
-    if (ih <= H) pdf.addImage(img, 'JPEG', 0, 0, W, ih); else { while (y < ih) { if (y) pdf.addPage(); pdf.addImage(img, 'JPEG', 0, -y, W, ih); y += H; } }
-    var blob = pdf.output('blob'), name = 'فاتورة-' + INV.no + '.pdf', file = new File([blob], name, { type: 'application/pdf' });
-    host.remove();
+  ivBlob(INV).then(function (blob) {
+    var name = 'فاتورة-' + INV.no + '.pdf', file = new File([blob], name, { type: 'application/pdf' });
     if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'فاتورة سولفيتا ' + INV.no, text: 'فاتورة من سولفيتا الهندسية' }).then(function () { ivMsg('تم'); }, function () { ivMsg(''); });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); ivMsg('تم تنزيل الـ PDF');
-  }).catch(function () { host.remove(); ivMsg('تعذر تجهيز الـ PDF، جرّب طباعة / حفظ PDF'); });
+  }).catch(function () { ivMsg('تعذر تجهيز الـ PDF، جرّب طباعة / حفظ PDF'); });
+}
+// an order from the shop: build the invoice (filled from the cart) and mail it to the owner and the customer
+function ivOrderSend() {
+  var its = cartItems(), sig = its.map(function (x) { return x.p.id + 'x' + x.q; }).join(',') + '|' + CF.phone + '|' + CF.email;
+  if (INVSENT[sig] && Date.now() - INVSENT[sig] < 300000) return Promise.resolve();
+  var st = invNew({ items: its.map(function (x) { return { name: L(x.p.name), qty: x.q, price: x.p.price }; }), name: CF.name, phone: CF.phone, email: CF.email, address: CF.addr });
+  st.items = st.items.filter(function (r) { return r.b; }); st.vat = false;
+  st.pay = (payOpts().filter(function (o) { return o[0] === CF.pay; })[0] || payOpts()[0])[1];
+  st.notes = '• تم استلام طلبك وسنتواصل معك على واتساب لتأكيد الطلب وتوفر المنتجات.\n• الدفع: ' + st.pay + (CF.note ? '\n• ملاحظاتك: ' + CF.note : '');
+  var T = cartTotal();
+  return ivBlob(st).then(function (blob) {
+    return new Promise(function (ok, no) { var fr = new FileReader(); fr.onload = function () { ok(String(fr.result).split(',')[1]); }; fr.onerror = no; fr.readAsDataURL(blob); });
+  }).then(function (b64) {
+    INVSENT[sig] = Date.now();
+    return fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pdf: b64, no: st.no, name: CF.name, phone: CF.phone, addr: CF.addr, email: CF.email, pay: st.pay, total: T, items: its.map(function (x) { return { name: L(x.p.name), qty: x.q, price: x.p.price }; }) }) });
+  });
+}
+function orderMail(el) {
+  var href = el.href, label = el.innerHTML, w = null; try { w = window.open('', '_blank'); } catch (e) {}
+  el.innerHTML = 'جاري تجهيز الفاتورة...'; el.style.pointerEvents = 'none';
+  var done = false, go = function () { if (done) return; done = true; el.innerHTML = label; el.style.pointerEvents = ''; try { if (w && !w.closed) w.location.href = href; else location.href = href; } catch (e) { location.href = href; } };
+  setTimeout(go, 9000); ivOrderSend().then(go, go);
 }
 function ivPrint() {
   var host = document.createElement('div'); host.id = 'ivPrint'; host.innerHTML = ivPaper(false); document.body.appendChild(host); document.body.classList.add('pinv');

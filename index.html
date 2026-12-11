@@ -2451,6 +2451,14 @@ input,select,textarea{font-size:16px}
 /* header is fully solid so cards never show through it while scrolling */
 html[data-fam="dk"] .hdr{background:rgb(var(--k-bgrgb))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* product-type tiles: thin single-line pills that stretch across the whole row */
+.ptiles{gap:6px;padding:4px 2px 10px}
+.pt,.pt:hover,.pt.on{flex:1 0 auto;flex-direction:row;justify-content:center;align-items:center;gap:6px;height:42px;min-width:0;max-width:none;padding:0 10px;border-radius:14px}
+.pt .pt-ic,.pt.on .pt-ic{width:22px;height:22px;border-radius:8px;flex:none}
+.pt .pt-ic .ico{width:13px;height:13px}
+.pt b{font-size:.74rem;white-space:nowrap;line-height:1}
+.pt small{position:static;min-width:18px;height:18px;margin:0;font-size:.64rem!important;flex:none}
 </style>
 </head>
 <body>
@@ -4443,7 +4451,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715072', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715073', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

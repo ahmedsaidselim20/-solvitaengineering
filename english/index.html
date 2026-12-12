@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="إنجليزي بسهولة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<script>window.IMG_BASE="/";window.APP_V="1797114406";</script>
+<script>window.IMG_BASE="/";window.APP_V="1797115078";</script>
 
 <meta name="claude:search" content="Interactive English-learning app for Arabic speakers in a warm dark theme, levels A1 to B2 plus electrical engineering and business English sections. Tap any picture card to hear the English word or sentence spoken aloud, learn hundreds of words, verbs and everyday conversation sentences (introductions, shopping, phone calls, business, travel), and play short listening and picture quizzes to earn stars. Colorful mobile-first cards, like a simple Duolingo-style vocabulary and phrase trainer.">
 <style>
@@ -104,6 +104,49 @@ html body .tc .ic{display:grid;place-items:center}
 html body .tc .ic span{display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:var(--soft);font-size:38px}
 html body .tc b{font-size:16px}
 @media (min-width:900px){html body .hsb input{font-size:19px;padding:13px 2px}html body #hres.on{position:absolute;inset-inline:0;top:100%;z-index:40}html body .qi{width:64px;height:64px;font-size:32px!important}}
+
+/* v6: review, video stories, C1 & contracting */
+html body .qa{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body .qa button{font-size:13px;padding:10px 2px 8px}
+html body .qa button small{font-size:10.5px}
+html body .qi.q4{background:linear-gradient(135deg,#f78fb3,#c2459b)}
+html body .dueb{width:100%;margin:0 0 12px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,#c2459b,#7b3fe4);color:#fff;font-weight:800;font-size:16px;text-align:start}
+html body .brn{font-size:20px;opacity:.35;padding:2px 4px;filter:grayscale(1)}
+html body .brn.on{opacity:1;filter:none}
+html body .rvb.on{background:linear-gradient(135deg,#f78fb3,#c2459b);color:#fff}
+html body .rvc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 16px;text-align:center;max-width:640px;margin:0 auto}
+html body .rlv{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
+html body .rvc .em{font-size:80px;min-height:110px;display:grid;place-items:center}
+html body .rvc .em .pimg{width:120px;height:120px}
+html body .rw{font-size:34px;font-weight:800;color:var(--pri2);margin:6px 0 12px;line-height:1.3}
+html body .ra{font-size:24px;font-weight:800;margin:16px 0 4px}
+html body .btn.rok{background:linear-gradient(135deg,#43c585,#1f9d61);color:#fff}
+html body .btn.rno{background:var(--soft);color:var(--ink);box-shadow:none}
+html body .rvi{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px}
+html body .rvi span{flex:1;color:var(--mut)}html body .rvi small{color:var(--pri2);font-weight:700}
+html body .btn.vid{background:linear-gradient(135deg,#7b3fe4,#c2459b);color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;opacity:0;transition:.25s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:.95;transform:translateX(-50%)}
+.vd{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 20%,var(--hero1),var(--bg) 72%);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow:hidden}
+.vbg span{position:absolute;font-size:60px;opacity:.13;animation:fl 9s ease-in-out infinite}
+.vbg span:nth-child(1){top:12%;left:8%}.vbg span:nth-child(2){top:30%;right:10%;animation-delay:-3s}.vbg span:nth-child(3){bottom:22%;left:14%;animation-delay:-5s}.vbg span:nth-child(4){bottom:12%;right:18%;animation-delay:-7s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(8deg)}}
+.vtop{position:relative;display:flex;align-items:center;gap:10px}
+.vtop button{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.3);color:#fff;font-size:17px;flex:none}
+.vt{flex:1;text-align:center}.vt b{display:block;font-size:22px;color:var(--pri2)}.vt small{color:var(--mut)}
+.vmid{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:10px 4px}
+.vemo{font-size:96px;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.vline{font-size:clamp(26px,6.5vw,46px);font-weight:800;line-height:1.45;max-width:900px;animation:pop .4s ease-out}
+.vw{transition:color .15s,background .15s,opacity .15s;border-radius:8px;padding:0 3px;opacity:.55}
+.vw.sd{opacity:1}.vw.on{opacity:1;background:var(--g1);color:var(--onpri)}
+.var{font-size:clamp(18px,4.5vw,28px);color:var(--mut);max-width:800px}
+.vbot{position:relative}
+.vdots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.vdots i{width:26px;height:6px;border-radius:9px;background:rgba(127,127,127,.35)}.vdots i.d{background:var(--pri)}.vdots i.c{background:var(--pri2);width:40px}
+.vctl{display:flex;gap:18px;justify-content:center;align-items:center}
+.vctl button{width:56px;height:56px;border-radius:50%;background:var(--card);font-size:22px}
+.vctl button.big{width:76px;height:76px;font-size:30px;background:linear-gradient(135deg,var(--g1),var(--g2))}
 </style>
 <div class="wrap" id="app"></div>
 
@@ -660,10 +703,63 @@ var RAW=[
 ["bmk","BIZ","التسويق والإدارة","Marketing & admin","📣",
 "Market|السوق / التسويق|📊🏪;Target customer|العميل المستهدف|🎯🙋;Campaign|حملة|📣🗓️;Social media|سوشيال ميديا|📱👍;Website|موقع|🌐💻;Logo|لوجو|🎨®️;Slogan|شعار كلامي|💬✨;Competitor|منافس|🆚🏪;Demand|طلب|📈🙋;Supply chain|سلسلة الإمداد|🏭➡️🚚➡️🏪;Revenue|إيرادات|💰📊;Employee|موظف|🧑‍💼;Team|فريق|🧑‍🤝‍🧑;Boss|مدير / ريّس|👔;Interview|مقابلة|🎙️🧑‍💼;CV|سيرة ذاتية|📄🧑;Training|تدريب|🎓;Task|مهمة|✅📋;Report doc|تقرير|📑;Showroom|معرض|🏬✨;Brochure|بروشور|📰;Review|تقييم|⭐⭐⭐⭐⭐",
 "We advertise on social media.|بنعلن على السوشيال ميديا.;Our team is small but strong.|فريقنا صغير بس قوي.;The campaign starts on Monday.|الحملة بتبدأ يوم الإتنين.;Please read our reviews.|من فضلك اقرا تقييماتنا."]
-
+,
+/* ---------- C1 ---------- */
+["c1v","C1","أفعال متقدمة C1","Advanced verbs C1","🎓",
+"Anticipate|يتوقع مسبقًا|🔮;Acknowledge|يعترف بـ / يقر|🤝;Allocate|يخصص|📊;Clarify|يوضّح|💡;Consolidate|يقوّي / يدمج|🧱;Facilitate|يسهّل|🛤️;Implement|ينفّذ|⚙️;Mitigate|يخفف (الخطر)|🛡️;Undermine|يضعف / يقلل من|📉;Overlook|يغفل عن / يتجاهل|🙈;Prioritize|يحدد الأولويات|🥇;Streamline|يبسّط / يسرّع|🚀;Endorse|يدعم / يوافق رسميًا|✅;Compile|يجمّع|🗂️;Deteriorate|يسوء / يتدهور|📉;Enhance|يحسّن / يعزز|✨;Comply|يلتزم بـ|📏;Scrutinize|يفحص بدقة|🔍",
+"We need to anticipate problems before they happen.|لازم نتوقع المشاكل قبل ما تحصل.;He acknowledged his mistake in the meeting.|اعترف بغلطته في الاجتماع.;We allocated half the budget to safety.|خصصنا نص الميزانية للأمان.;Could you clarify what you mean?|ممكن توضّح تقصد إيه؟;The new software will streamline our work.|البرنامج الجديد هيسهّل شغلنا ويسرّعه.;We must comply with the safety regulations.|لازم نلتزم بقواعد الأمان.;The manager endorsed our proposal.|المدير وافق على اقتراحنا رسميًا.;Don't overlook the small details.|متغفلش عن التفاصيل الصغيرة."],
+["c1a","C1","صفات متقدمة C1","Advanced adjectives C1","🎓",
+"Comprehensive|شامل|📚;Substantial|كبير / ملحوظ|📈;Feasible|ممكن تنفيذه|👍;Reluctant|متردد / مش عايز|😕;Ambiguous|مش واضح / غامض|❓;Inevitable|مفيش مفر منه|⏳;Meticulous|دقيق جدًا|🔬;Versatile|متعدد الاستخدامات|🧰;Robust|قوي ومتين|💪;Viable|قابل للنجاح|🌱;Crucial|حاسم / مهم جدًا|🎯;Adequate|كافي|✔️;Coherent|مترابط وواضح|🔗;Prominent|بارز|⭐;Consistent|ثابت / منتظم|📐;Tentative|مبدئي|✏️",
+"We need a comprehensive plan.|محتاجين خطة شاملة.;The project made a substantial profit.|المشروع عمل مكسب كبير.;Is this solution feasible?|الحل ده ممكن يتنفذ؟;Change is inevitable.|التغيير مفيش مفر منه.;She is meticulous in her work.|هي دقيقة جدًا في شغلها.;This is a crucial step.|دي خطوة حاسمة.;The instructions are ambiguous.|التعليمات مش واضحة.;We agreed on a tentative date.|اتفقنا على ميعاد مبدئي."],
+["c1n","C1","أسماء مهمة C1","Key nouns C1","🎓",
+"Accountability|المسؤولية والمحاسبة|📋;Compliance|الالتزام بالقواعد|📏;Discrepancy|اختلاف / تعارض|⚖️;Contingency|خطة طوارئ|🆘;Outcome|النتيجة|🏁;Trade-off|مفاضلة / تنازل|⚖️;Bottleneck|عنق الزجاجة / سبب التعطيل|🍾;Leverage|نفوذ / ميزة|🏋️;Insight|فهم عميق|💡;Constraint|قيد / حدود|⛓️;Milestone|مرحلة مهمة|🚩;Incentive|حافز|🎁;Liability|مسؤولية قانونية|⚠️;Commitment|التزام|🤝;Consensus|اتفاق عام|👥;Breakthrough|إنجاز / اختراق|🚀",
+"There is a discrepancy between the invoice and the order.|فيه اختلاف بين الفاتورة والطلب.;We need a contingency plan.|محتاجين خطة طوارئ.;The bottleneck is the delivery of materials.|سبب التعطيل هو توريد الخامات.;Finishing the foundation was a big milestone.|خلصان الأساسات كان مرحلة مهمة.;Time is our main constraint.|الوقت هو أكبر قيد عندنا.;We reached a consensus after a long meeting.|وصلنا لاتفاق بعد اجتماع طويل."],
+["c1e","C1","تعبيرات واصطلاحات C1","Expressions & idioms C1","💬",
+"On the other hand|من ناحية تانية|🔄;As a result|ونتيجة لكده|➡️;In the long run|على المدى البعيد|🛣️;Having said that|ومع ذلك|🤔;By and large|في العموم|🌐;Bear in mind|خلي في بالك|🧠;Get to the bottom of|يوصل لأصل المشكلة|🔍;Cut corners|يكروت / يوفّر على حساب الجودة|✂️;Keep someone in the loop|يبلّغ حد بكل جديد|🔁;Touch base|نتواصل / نطمن على بعض|📞;Up to speed|متابع آخر الأخبار|⚡;Call it a day|نكتفي كده النهارده|🌙;Think outside the box|يفكر بطريقة جديدة|📦;A win-win situation|موقف الكل كسبان فيه|🤝;Ballpark figure|رقم تقريبي|🔢;Back to square one|رجعنا لنقطة الصفر|↩️",
+"Please keep me in the loop.|من فضلك بلّغني بكل جديد.;Let's touch base next week.|نتواصل الأسبوع الجاي.;We should never cut corners on safety.|عمرنا ما نكروت في الأمان.;Can you give me a ballpark figure?|ممكن تديني رقم تقريبي؟;It's a win-win situation for both of us.|ده موقف الاتنين كسبانين فيه.;Let's call it a day.|نكتفي كده النهارده.;We need to get to the bottom of this problem.|لازم نوصل لأصل المشكلة دي.;In the long run, quality saves money.|على المدى البعيد، الجودة بتوفر فلوس."],
+["c1s","C1","جمل النقاش والاجتماعات C1","Discussions & meetings C1","🗣️","",
+"I see your point, but I have a different view.|فاهم وجهة نظرك، بس عندي رأي مختلف.;Could we go over the figures once more?|ممكن نراجع الأرقام تاني؟;Let me put it another way.|خليني أقولها بطريقة تانية.;That's a valid concern.|ده قلق في محله.;I'd like to raise an important issue.|حابب أطرح موضوع مهم.;To sum up, we need more time and a bigger budget.|باختصار، محتاجين وقت أكتر وميزانية أكبر.;With all due respect, I disagree.|مع كامل احترامي، أنا مش موافق.;What would you suggest as an alternative?|تقترح إيه كبديل؟;Let's weigh the pros and cons.|خلينا نوزن المميزات والعيوب.;I'm afraid that won't be possible.|للأسف ده مش هينفع.;Can we reach a compromise?|ممكن نوصل لحل وسط؟;I'll follow up by email.|هتابع معاك بالإيميل."],
+/* ---------- المقاولات ---------- */
+["cn1","CON","الموقع والعمالة","Site & crew","👷",
+"Construction site|موقع البناء|🏗️;Contractor|المقاول|👷;Subcontractor|مقاول الباطن|👷‍♂️;Site engineer|مهندس الموقع|👨‍💼;Foreman|ريس العمال|🧑‍🏭;Laborer|عامل|💪;Mason|بنّا|🧱;Carpenter|نجار|🪚;Plumber|سباك|🔧;Painter|نقاش|🖌️;Scaffolding|سقالة|🪜;Crane|ونش|🏗️;Excavator|حفار|🚜;Concrete mixer|خلاطة خرسانة|🚛;Safety helmet|خوذة|⛑️;Site office|مكتب الموقع|🏢",
+"Where is the site engineer?|فين مهندس الموقع؟;The foreman will manage the workers today.|الريس هيدير العمال النهارده.;Wear your helmet on site.|البس الخوذة في الموقع.;The crane arrives at eight.|الونش جاي الساعة تمانية.;We need two more masons.|محتاجين اتنين بنايين كمان.;The subcontractor finished the plumbing.|مقاول الباطن خلّص السباكة."],
+["cn2","CON","مواد البناء","Building materials","🧱",
+"Cement|أسمنت|🧱;Sand|رمل|🏖️;Gravel|زلط|🪨;Concrete|خرسانة|🧱;Rebar|حديد تسليح|🔩;Bricks|طوب أحمر|🧱;Blocks|طوب أسمنتي (بلوك)|⬜;Plaster|محارة|🖌️;Tiles|بلاط|🟫;Ceramic|سيراميك|🔲;Marble|رخام|⚪;Gypsum board|جبس بورد|📄;Paint|دهان|🎨;Waterproofing|عزل مياه|💧;Insulation|عزل حراري|🌡️;Formwork|شدّة خشب|🪵",
+"We need fifty bags of cement.|محتاجين خمسين شكارة أسمنت.;The rebar arrived this morning.|حديد التسليح وصل الصبح.;Use marble for the stairs.|استخدم رخام للسلم.;The bathroom needs waterproofing first.|الحمام محتاج عزل مياه الأول.;How many square meters of tiles do we need?|محتاجين كام متر بلاط؟;Remove the formwork after two weeks.|فك الشدة بعد أسبوعين."],
+["cn3","CON","أجزاء المبنى","Building parts","🏢",
+"Foundation|الأساسات|🏗️;Footing|القاعدة|⬛;Column|عمود|🏛️;Beam|كمرة|➖;Slab|بلاطة (سقف خرسانة)|⬜;Wall|حيطة|🧱;Roof|سطح|🏠;Floor|دور / أرضية|🏢;Staircase|سلم|🪜;Ceiling|سقف|⬆️;Facade|واجهة|🏙️;Basement|بدروم|⬇️;Balcony|بلكونة|🌇;Shaft|منور / شافت|🕳️;Partition|قاطوع|🚪;Lintel|عتب (أعلى الباب والشباك)|➖",
+"We will pour the slab tomorrow.|هنصب السقف بكرة.;The columns are ready.|العواميد جاهزة.;There is a crack in the beam.|فيه شرخ في الكمرة.;The basement needs good ventilation.|البدروم محتاج تهوية كويسة.;The facade will be finished in stone.|الواجهة هتتشطب حجر.;Run the cables through the shaft.|عدّي الكابلات من الشافت."],
+["cn4","CON","العقود والتسعير","Contracts & pricing","📄",
+"Contract|عقد|📄;Bill of quantities|المقايسة (جدول الكميات)|📋;Tender|مناقصة|📢;Bid|عطاء|✉️;Quotation|عرض سعر|💰;Invoice|فاتورة|🧾;Down payment|دفعة مقدمة|💵;Progress payment|مستخلص|📑;Retention|ضمان الأعمال (المحجوز)|🔒;Variation order|أمر تغيير|🔄;Penalty|غرامة تأخير|⚠️;Handover|التسليم|🔑;Warranty period|فترة الضمان|🛡️;Scope of work|نطاق الأعمال|🎯;Specifications|المواصفات|📐;Shop drawings|رسومات تنفيذية|📝",
+"Please send us the bill of quantities.|من فضلك ابعتلنا المقايسة.;We submitted our bid for the tender.|قدمنا عطاءنا في المناقصة.;The down payment is thirty percent.|الدفعة المقدمة تلاتين في المية.;When will the progress payment be paid?|المستخلص هيتصرف إمتى؟;This extra work needs a variation order.|الشغل الزيادة ده محتاج أمر تغيير.;The handover is next month.|التسليم الشهر الجاي.;Is this within the scope of work?|ده جوه نطاق الأعمال؟;The contract has a penalty for delays.|العقد فيه غرامة على التأخير."],
+["cn5","CON","أفعال المقاولات","Construction verbs","🔨",
+"Excavate|يحفر|🚜;Pour|يصب (خرسانة)|🪣;Cure|يرش ميه (معالجة الخرسانة)|💦;Plaster|يمحّر|🖌️;Tile|يبلّط|🟫;Paint|يدهن|🎨;Measure|يقيس|📏;Level|يظبط الميزان|📐;Drill|يخرّم|🔩;Weld|يلحم|🔥;Install|يركّب|🛠️;Inspect|يعاين / يفحص|🔍;Supervise|يشرف على|👀;Deliver|يورّد|🚚;Hand over|يسلّم|🔑;Estimate|يقدّر / يحسب تقريبي|🧮",
+"We will excavate for the foundation next week.|هنحفر للأساسات الأسبوع الجاي.;Cure the concrete for seven days.|رش الخرسانة ميه سبع أيام.;Measure the room before you order the tiles.|قيس الأوضة قبل ما تطلب البلاط.;The consultant will inspect the work tomorrow.|الاستشاري هيعاين الشغل بكرة.;Can you estimate the cost?|تقدر تحسب التكلفة تقريبًا؟;We will hand over the building in June.|هنسلّم العمارة في يونيو."],
+["cn6","CON","جمل المقاولات","Construction conversations","🗣️","",
+"What is the project timeline?|الجدول الزمني للمشروع إيه؟;We are two weeks behind schedule.|إحنا متأخرين أسبوعين عن الجدول.;The materials have not arrived yet.|الخامات لسه موصلتش.;Please check the drawings before you start.|من فضلك راجع الرسومات قبل ما تبدأ.;The consultant approved the samples.|الاستشاري اعتمد العينات.;We need approval for this change.|محتاجين موافقة على التعديل ده.;Safety comes first on this site.|الأمان أولًا في الموقع ده.;How much is the price per square meter?|سعر المتر المربع بكام؟;We will finish the rough work this month.|هنخلص الشغل الخرساني الشهر ده.;The finishing will take three months.|التشطيب هياخد تلات شهور.;Can we meet on site tomorrow?|ممكن نتقابل في الموقع بكرة؟;Please sign the handover report.|من فضلك امضي على محضر التسليم."]
+,
+/* ---------- بيزنس إضافي ---------- */
+["bhr","BIZ","التوظيف والمقابلات","Hiring & interviews","🧑‍💼",
+"Job interview|مقابلة شغل|🤝;Candidate|مرشح|🧑;CV|سي في|📄;Experience|خبرة|🧭;Skills|مهارات|🛠️;Salary|مرتب|💵;Probation period|فترة اختبار|⏳;Full-time|دوام كامل|🕘;Part-time|دوام جزئي|🕐;Shift|وردية|🔄;Promotion|ترقية|📈;Resign|يستقيل|🚪;Hire|يعيّن|✍️;Train|يدرّب|🎓;Reference|توصية / مرجع|📨;Team player|بيحب الشغل الجماعي|👥",
+"Tell me about yourself.|كلمني عن نفسك.;Why do you want this job?|ليه عايز الشغلانة دي؟;What are your strengths?|إيه نقط قوتك؟;How much experience do you have?|عندك خبرة قد إيه؟;What salary do you expect?|متوقع مرتب كام؟;When can you start?|تقدر تبدأ إمتى؟;We will call you within a week.|هنكلمك خلال أسبوع.;Congratulations, you got the job!|مبروك، اتقبلت في الشغلانة!"],
+["bcp","BIZ","التعامل مع الشكاوى","Handling complaints","☎️",
+"Complaint|شكوى|📢;Refund|استرجاع فلوس|💸;Replacement|استبدال|🔄;Apology|اعتذار|🙏;Defect|عيب|⚠️;Delay|تأخير|⏰;Warranty|ضمان|🛡️;Receipt|إيصال|🧾;Solution|حل|💡;Follow up|يتابع|🔁;Escalate|يرفع للإدارة|⬆️;Compensation|تعويض|🎁",
+"I'm sorry for the inconvenience.|آسف على الإزعاج.;Let me check that for you.|خليني أشوفلك الموضوع.;Could you send me a photo of the problem?|ممكن تبعتلي صورة للمشكلة؟;We will replace it for free.|هنغيّرهولك ببلاش.;Do you have the receipt?|معاك الإيصال؟;It's covered by the warranty.|ده داخل في الضمان.;I will follow up with you tomorrow.|هتابع معاك بكرة.;Thank you for your patience.|شكرًا على صبرك."],
+/* ---------- حاجات يومية ---------- */
+["pron","A1","الضماير","Pronouns","👤",
+"I|أنا|🙋;You|إنت / إنتي / إنتو|👉;He|هو|👨;She|هي|👩;It|هو / هي (لغير العاقل)|📦;We|إحنا|👥;They|هما|👨‍👩‍👦;Me|ني (ليّا)|🙋;Him|ـه (ليه)|👨;Her|ـها (ليها)|👩;Us|ـنا (لينا)|👥;Them|ـهم (ليهم)|👨‍👩‍👦;My|بتاعي|🫵;Your|بتاعك|👉;His|بتاعه|👨;Our|بتاعنا|👥",
+"I am an engineer.|أنا مهندس.;She is my sister.|هي أختي.;We are a team.|إحنا فريق.;They work with us.|هما بيشتغلوا معانا.;Give it to me.|اديهولي.;This is our shop.|ده محلنا.;Call him now.|كلّمه دلوقتي.;Is this your car?|دي عربيتك؟"],
+["errand","A2","مشاوير ومصالح","Errands","🏦",
+"Bank|بنك|🏦;Post office|البوستة|📮;Pharmacy|صيدلية|💊;Supermarket|سوبر ماركت|🛒;Gas station|بنزينة|⛽;ATM|ماكينة صرف|🏧;Queue|طابور|🧍‍♂️🧍;Form|استمارة|📝;Appointment|ميعاد|📅;ID card|بطاقة شخصية|🪪;Receipt|إيصال|🧾;Cash|كاش|💵;Card|كارت|💳;Change|الباقي / فكة|🪙",
+"I need to go to the bank.|محتاج أروح البنك.;Where is the nearest ATM?|فين أقرب ماكينة صرف؟;Do I need to fill in a form?|محتاج أملا استمارة؟;Can I pay by card?|ينفع أدفع بالكارت؟;Keep the change.|خلي الباقي.;I have an appointment at ten.|عندي ميعاد الساعة عشرة."],
+["daily","A2","مواقف يومية","Daily situations","🌤️","",
+"Excuse me, where is the station?|لو سمحت، المحطة فين؟;Can you help me, please?|ممكن تساعدني لو سمحت؟;I'm running late.|أنا متأخر.;Let's grab a coffee.|تعالى نشرب قهوة.;What do you recommend?|تنصحني بإيه؟;I'll be there in ten minutes.|هكون عندك كمان عشر دقايق.;Sorry, I didn't catch that.|معلش، مخدتش بالي.;Could you say that again?|ممكن تقولها تاني؟;It was nice talking to you.|اتشرفت بالكلام معاك.;Take care!|خلي بالك من نفسك!"],
+["feel2","A2","الكلام عن المشاعر","Talking about feelings","💭",
+"Happy|مبسوط|😊;Sad|زعلان|😢;Angry|متضايق / زعلان قوي|😠;Tired|تعبان|😩;Worried|قلقان|😟;Excited|متحمس|🤩;Nervous|متوتر|😬;Proud|فخور|🦁;Bored|زهقان|🥱;Confused|متلخبط|😵‍💫;Grateful|ممتن|🙏;Calm|هادي|😌",
+"I feel great today.|أنا حاسس إني كويس قوي النهارده.;Why are you sad?|زعلان ليه؟;I'm a bit nervous about the meeting.|أنا متوتر شوية من الاجتماع.;I'm proud of you.|أنا فخور بيك.;Don't worry, it will be fine.|متقلقش، هتبقى كويسة.;I'm so grateful for your help.|أنا ممتن جدًا لمساعدتك."]
 ];
 
-var LV=[["A1","A1","مبتدئ"],["A2","A2","أساسي"],["B1","B1","متوسط"],["B2","B2","فوق المتوسط"],["ENG","⚡","هندسة كهرباء"],["BIZ","💼","بيزنس"]];
+var LV=[["A1","A1","مبتدئ"],["A2","A2","أساسي"],["B1","B1","متوسط"],["B2","B2","فوق المتوسط"],["C1","C1","متقدم"],["CON","🏗️","مقاولات"],["ENG","⚡","هندسة كهرباء"],["BIZ","💼","بيزنس"]];
 var T=RAW.map(function(r){
   return {id:r[0],lv:r[1],ar:r[2],en:r[3],ic:r[4],
     w:r[5]?r[5].split(";").map(function(x){return x.split("|");}):[],
@@ -793,7 +889,7 @@ function home(){
   '<div class="hero2"><b>أهلاً يا أحمد 👋</b><p>كل يوم شوية، وهتلاقي نفسك بتتكلم.</p><div class="st"><div><i>'+c[0]+'</i>كلمة</div><div><i>'+c[1]+'</i>جملة</div><div><i>'+STORIES.length+'</i>قصة</div><div><i>'+totalStars()+'</i>نجمة</div></div></div>'+
   '<div class="hsr"><div class="hsb"><span class="hsi">🔎</span><input id="hq" type="search" placeholder="دوّر أو ترجم: كلمة أو جملة…" dir="auto" enterkeyhint="search" autocomplete="off" value="'+escH(V.hq||"")+'"><button class="hsx" data-a="hclr" aria-label="امسح">✕</button></div><div id="hres"></div></div>'+
   '<div id="setp" class="'+(V.setp?'on':'')+'">'+settingsBox()+'</div>'+
-  '<div class="qa"><button data-a="stories"><span class="qi q1">📖</span>القصص<small>'+STORIES.length+' قصة</small></button><button data-a="trgo0"><span class="qi q2">🌐</span>المترجم<small>+ القاموس</small></button><button data-a="saved"><span class="qi q3">⭐</span>محفوظاتي<small>'+favCount()+' محفوظ</small></button></div>'+
+  '<div class="qa"><button data-a="stories"><span class="qi q1">📖</span>القصص<small>'+STORIES.length+' قصة</small></button><button data-a="trgo0"><span class="qi q2">🌐</span>المترجم<small>+ القاموس</small></button><button data-a="saved"><span class="qi q3">⭐</span>محفوظاتي<small>'+favCount()+' محفوظ</small></button><button data-a="review"><span class="qi q4">🧠</span>المراجعة<small>'+(dueList().length?dueList().length+' عليها الدور':rvCount()+' في القايمة')+'</small></button></div>'+(dueList().length?'<button class="dueb" data-a="review">🧠 عندك '+dueList().length+' للمراجعة النهارده — يلا بينا ←</button>':'')+
   (wd?'<button class="wod" data-a="wod"><span class="em">'+pic(wd)+'</span><span><span class="k">✨ كلمة النهارده</span><div class="w en">'+wd[0]+'</div><div class="a">'+wd[1]+'</div></span><span class="go">🔊</span></button>':'')+
   note+'<div class="shd"><span class="shi">🗂️</span><b>المواضيع</b><small>'+nT+' موضوع في '+V.lv+'</small></div>'+tabs+'<div class="grid">'+cards+'</div>';
 }
@@ -803,7 +899,7 @@ function topic(){
     var ex=sentCands(w)[0];h+='<button class="wc" data-a="word" data-i="'+i+'">'+star("w",w[0])+'<span class="sp">🔊</span><div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div>'+(ex?'<div class="ex en">'+ex[0]+'</div>':'')+'</button>';
   });
   t.s.forEach(function(s,i){
-    sn+='<button class="sen" data-a="sen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+s[0]+'</div><div class="ar">'+s[1]+'</div></div>'+star("s",s[0])+'</button>';
+    sn+='<button class="sen" data-a="sen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+s[0]+'</div><div class="ar">'+s[1]+'</div></div>'+brain("s",s[0])+star("s",s[0])+'</button>';
   });
   app.innerHTML=head(true,t.ic+' '+t.ar)+
   '<div class="row"><button class="btn alt" data-a="slow">'+(V.slow?'🐢 النطق البطيء: شغّال':'🐢 النطق البطيء: مقفول')+'</button>'+
@@ -815,7 +911,7 @@ function topic(){
 function saved(){
   var ws=favList("w"),ss=favList("s"),h="",sn="";
   ws.forEach(function(w,i){h+='<button class="wc" data-a="sword" data-i="'+i+'">'+star("w",w[0])+'<span class="sp">🔊</span><div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div></button>';});
-  ss.forEach(function(s,i){sn+='<button class="sen" data-a="ssen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+s[0]+'</div><div class="ar">'+s[1]+'</div></div>'+star("s",s[0])+'</button>';});
+  ss.forEach(function(s,i){sn+='<button class="sen" data-a="ssen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+s[0]+'</div><div class="ar">'+s[1]+'</div></div>'+brain("s",s[0])+star("s",s[0])+'</button>';});
   var n=ws.length+ss.length;
   app.innerHTML=head(true,'⭐ محفوظاتي<small>اضغط النجمة جنب أي كلمة أو جملة عشان تحفظها هنا</small>')+
   (n?'':'<div class="empty">لسه مفيش حاجة محفوظة.<br>افتح أي موضوع واضغط ☆ جنب الكلمات والجمل المهمة ليك.</div>')+
@@ -1048,6 +1144,172 @@ var STORIES=[
 ["Which product do you recommend?","تنصحني بأنهي منتج؟"]]}
 ];
 
+STORIES=STORIES.concat([
+{v:"Supervise",ar:"يشرف على",f:"supervise · supervised · supervised",t:"مهندس الموقع",l:[
+["Tarek supervised his first building at twenty-six.","طارق أشرف على أول عمارة ليه وهو عنده ستة وعشرين سنة."],
+["He came to the site at seven every morning.","كان بيوصل الموقع الساعة سبعة كل يوم الصبح."],
+["He supervised the steel work and the concrete pouring.","أشرف على شغل الحديد وصب الخرسانة."],
+["Once, he stopped the pour because the rebar was wrong.","مرة، وقّف الصبة عشان الحديد كان غلط."],
+["The owner thanked him for his careful supervision.","صاحب العمارة شكره على إشرافه الدقيق."],
+["Good supervision saves money and lives.","الإشراف الكويس بيوفر فلوس وأرواح."]]},
+{v:"Estimate",ar:"يقدّر / يحسب تقريبي",f:"estimate · estimated · estimated",t:"عرض السعر",l:[
+["A client asked for the cost of a full apartment.","عميل سأل عن تكلفة شقة كاملة."],
+["Ahmed visited the apartment and took measurements.","أحمد عاين الشقة وأخد المقاسات."],
+["He estimated the cables, breakers and lights.","قدّر الكابلات والقواطع والإنارة."],
+["His estimate was very close to the final cost.","تقديره كان قريب جدًا من التكلفة النهائية."],
+["The client trusted him and signed the contract.","العميل وثق فيه ومضى العقد."],
+["A good estimate protects you and your client.","التقدير الكويس بيحميك وبيحمي عميلك."]]},
+{v:"Approve",ar:"يعتمد / يوافق",f:"approve · approved · approved",t:"اعتماد العينات",l:[
+["We sent three samples of tiles to the consultant.","بعتنا تلات عينات بلاط للاستشاري."],
+["He did not approve the first two.","ماعتمدش الأولانيين."],
+["We found a better sample from another supplier.","لقينا عينة أحسن من مورد تاني."],
+["Finally, the consultant approved it.","في الآخر، الاستشاري اعتمدها."],
+["We ordered the tiles the same day.","طلبنا البلاط في نفس اليوم."],
+["Never start work before the samples are approved.","عمرك ما تبدأ شغل قبل ما العينات تتعتمد."]]},
+{v:"Hire",ar:"يعيّن / يشغّل",f:"hire · hired · hired",t:"أول موظف",l:[
+["Our work grew, and we needed help.","شغلنا كبر، وكنا محتاجين مساعدة."],
+["We interviewed five electricians.","عملنا مقابلات لخمس كهربائية."],
+["We hired the one who asked the best questions.","عيّنا اللي سأل أحسن أسئلة."],
+["He learned fast and worked carefully.","اتعلم بسرعة واشتغل بدقة."],
+["Now he trains the new people we hire.","دلوقتي هو بيدرّب الناس الجديدة اللي بنعيّنها."],
+["Hire for attitude, train for skill.","عيّن على الأخلاق، ودرّب على المهارة."]]},
+{v:"Apologize",ar:"يعتذر",f:"apologize · apologized · apologized",t:"الاعتذار الصح",l:[
+["Our delivery was late by two days.","التوريد بتاعنا اتأخر يومين."],
+["The customer was very angry.","الزبون كان متضايق جدًا."],
+["I called him and apologized sincerely.","كلمته واعتذرتله بصدق."],
+["I explained the reason and gave him a discount.","شرحتله السبب واديته خصم."],
+["He accepted my apology and ordered again.","قبل اعتذاري وطلب تاني."],
+["A good apology can save a customer.","الاعتذار الكويس ممكن ينقذ زبون."]]},
+{v:"Remember",ar:"يفتكر",f:"remember · remembered · remembered",t:"اسم الزبون",l:[
+["Our old shop owner remembered every customer's name.","صاحب محلنا القديم كان بيفتكر اسم كل زبون."],
+["He remembered what they bought last time.","كان بيفتكر هما اشتروا إيه آخر مرة."],
+["Customers felt special in his shop.","الزباين كانوا بيحسوا إنهم مميزين في محله."],
+["I try to remember names like him.","بحاول أفتكر الأسامي زيه."],
+["I write notes after every visit.","بكتب ملاحظات بعد كل زيارة."],
+["People remember how you made them feel.","الناس بتفتكر إنت خليتهم يحسوا بإيه."]]},
+{v:"Practice",ar:"يتمرن",f:"practice · practiced · practiced",t:"التمرين اليومي",l:[
+["Laila wanted to speak English at work.","ليلى كانت عايزة تتكلم إنجليزي في الشغل."],
+["She practiced ten minutes every night.","كانت بتتمرن عشر دقايق كل ليلة."],
+["She practiced with videos and with this app.","اتمرنت بالفيديوهات وبالأبلكيشن ده."],
+["After three months, she spoke to a foreign client.","بعد تلات شهور، كلمت عميل أجنبي."],
+["He said: your English is very good!","قالها: الإنجليزي بتاعك كويس جدًا!"],
+["Practice does not make perfect; it makes progress.","التمرين مش بيخليك كامل، بيخليك تتقدم."]]},
+{v:"Choose",ar:"يختار",f:"choose · chose · chosen",t:"الاختيار",l:[
+["A customer could not choose between two cameras.","زبون مكانش عارف يختار بين كاميرتين."],
+["I asked him: where will you install it?","سألته: هتركبها فين؟"],
+["He said: outside, near the garage.","قال: برا، جنب الجراج."],
+["So he chose the camera with color night vision.","فاختار الكاميرا اللي بتصور ألوان بالليل."],
+["He was happy that he had chosen well.","كان مبسوط إنه اختار صح."],
+["Ask questions before you choose.","اسأل قبل ما تختار."]]},
+{v:"Fix",ar:"يصلّح",f:"fix · fixed · fixed",t:"تصليح سريع",l:[
+["The lights in a restaurant stopped at lunch time.","النور في مطعم قطع وقت الغدا."],
+["The owner called us in panic.","صاحبه كلمنا وهو متوتر جدًا."],
+["We arrived in twenty minutes.","وصلنا في عشرين دقيقة."],
+["We found a burned breaker and fixed it.","لقينا قاطع محروق وصلحناه."],
+["The restaurant opened again in one hour.","المطعم فتح تاني في ساعة."],
+["Fast and safe repairs build loyal customers.","التصليح السريع والآمن بيعمل زباين دايمين."]]},
+{v:"Measure",ar:"يقيس",f:"measure · measured · measured",t:"قيس مرتين",l:[
+["A new worker cut a cable too short.","عامل جديد قص كابل قصير قوي."],
+["We lost time and money.","ضيّعنا وقت وفلوس."],
+["The foreman told him: measure twice, cut once.","الريس قاله: قيس مرتين، واقطع مرة."],
+["Since that day, he measures everything twice.","من يومها، بيقيس كل حاجة مرتين."],
+["His work became clean and exact.","شغله بقى نضيف ومظبوط."],
+["Careful measuring prevents expensive mistakes.","القياس بدقة بيمنع غلطات غالية."]]},
+{v:"Order",ar:"يطلب",f:"order · ordered · ordered",t:"الطلبية الكبيرة",l:[
+["A hotel ordered two thousand LED lamps.","فندق طلب ألفين لمبة LED."],
+["We ordered them from the factory the same day.","طلبناهم من المصنع في نفس اليوم."],
+["We checked every box before delivery.","راجعنا كل كرتونة قبل التوريد."],
+["The hotel ordered again the next year.","الفندق طلب تاني السنة اللي بعدها."],
+["One good order can open many doors.","طلبية واحدة كويسة ممكن تفتح أبواب كتير."],
+["What would you like to order?","تحب تطلب إيه؟"]]},
+{v:"Learn",ar:"يتعلم",f:"learn · learned / learnt · learned / learnt",t:"اتعلم من غلطتك",l:[
+["Sami made a mistake in his first quotation.","سامي عمل غلطة في أول عرض سعر ليه."],
+["He forgot the cost of installation.","نسي تكلفة التركيب."],
+["He lost money on that job.","خسر فلوس في الشغلانة دي."],
+["But he learned a big lesson.","بس اتعلم درس كبير."],
+["Now he uses a checklist for every quotation.","دلوقتي بيستخدم قايمة مراجعة لكل عرض سعر."],
+["We learn more from mistakes than from success.","بنتعلم من الغلط أكتر من النجاح."]]},
+{v:"Keep",ar:"يحافظ على / يفضل",f:"keep · kept · kept",t:"الوعد",l:[
+["Our company kept every promise last year.","شركتنا حافظت على كل وعد السنة اللي فاتت."],
+["We kept our prices fair.","خلينا أسعارنا عادلة."],
+["We kept our sites clean and safe.","حافظنا على المواقع نضيفة وآمنة."],
+["Customers kept coming back.","الزباين فضلوا يرجعوا لنا."],
+["Keep your word, and your name will grow.","حافظ على كلمتك، واسمك هيكبر."],
+["Keep going, you are doing great!","كمّل، إنت ماشي كويس جدًا!"]]},
+{v:"Achieve",ar:"يحقق",f:"achieve · achieved · achieved",t:"الهدف السنوي",l:[
+["At the start of the year, we wrote one goal.","في أول السنة، كتبنا هدف واحد."],
+["We wanted to finish ten projects.","كنا عايزين نخلّص عشر مشاريع."],
+["Every month we checked our progress.","كل شهر كنا بنراجع تقدمنا."],
+["In December, we achieved twelve projects.","في ديسمبر، حققنا اتناشر مشروع."],
+["Writing a clear goal helped us achieve more.","كتابة هدف واضح ساعدتنا نحقق أكتر."],
+["What do you want to achieve this year?","عايز تحقق إيه السنة دي؟"]]}
+]);
+
+/* ===== مش عارفها: مراجعة بتتكرر ===== */
+var RVI=[1,3,7,14,30];
+function rkey(k,e){return k+"|"+e;}
+function inRv(k,e){return !!(S.rv&&S.rv[rkey(k,e)]);}
+function addRv(k,d){if(!S.rv)S.rv={};var key=rkey(k,d[0]);if(S.rv[key])delete S.rv[key];else S.rv[key]={k:k,d:d,l:0,due:Date.now()+864e5};save();}
+function dueList(){var now=Date.now(),r=[];if(!S.rv)return r;for(var key in S.rv){if(S.rv[key].due<=now)r.push(key);}return r;}
+function rvCount(){return S.rv?Object.keys(S.rv).length:0;}
+function brain(k,e){var on=inRv(k,e);return '<span class="brn'+(on?' on':'')+'" data-a="rv" data-k="'+k+'" data-e="'+escH(e)+'" role="button" aria-label="مش عارفها">🧠</span>';}
+function reviewPage(){
+  var h="";
+  if(!V.rq){V.rq=dueList();V.rshow=false;V.rdone=0;}
+  if(!V.rq.length){
+    var all=S.rv?Object.keys(S.rv).map(function(k){return S.rv[k];}):[];
+    all.sort(function(a,b){return a.due-b.due;});
+    h='<div class="end"><div class="s">🧠</div><h3>'+(V.rdone?'برافو! خلصت مراجعة النهارده 🎉':'مفيش حاجة عليها الدور النهارده')+'</h3><p>دوس 🧠 «مش عارفها» جنب أي كلمة أو جملة صعبة، وهترجعلك هنا: بكرة، وبعد 3 أيام، وأسبوع، وأسبوعين، وشهر.</p></div>';
+    if(all.length){h+='<div class="sec">في القايمة ('+all.length+')</div>';all.forEach(function(x){var d=Math.max(0,Math.ceil((x.due-Date.now())/864e5));h+='<div class="rvi"><b class="en">'+x.d[0]+'</b><span>'+escH(x.d[1]||"")+'</span><small>'+(d?'بعد '+d+' يوم':'النهارده')+'</small></div>';});}
+    app.innerHTML=head(true,'🧠 المراجعة')+h;return;
+  }
+  var it=S.rv[V.rq[0]];if(!it){V.rq.shift();return reviewPage();}
+  var d=it.d,isW=it.k==="w";
+  app.innerHTML=head(true,'🧠 المراجعة<small>فاضل '+V.rq.length+'</small>')+
+  '<div class="rvc"><div class="rlv">المرحلة '+(it.l+1)+' من 5</div>'+(isW&&d[2]?'<div class="em">'+pic(d)+'</div>':'')+'<div class="rw en">'+d[0]+'</div>'+
+  '<div class="shr"><button class="shb" data-a="rsay" data-v="US">🇺🇸</button><button class="shb" data-a="rsay" data-v="GB">🇬🇧</button><button class="shb alt" data-a="rsay" data-v="slow">🐢</button></div>'+
+  (V.rshow?'<div class="ra">'+escH(d[1]||"")+'</div><div class="row"><button class="btn rno" data-a="rans" data-v="0">❌ لسه</button><button class="btn rok" data-a="rans" data-v="1">✅ عرفتها</button></div>':'<div class="row"><button class="btn" data-a="rshow">👀 اعرض المعنى</button></div>')+'</div>';
+  if(!V.rshow)setTimeout(function(){say(d[0],false);},300);
+}
+/* ===== وضع الفيديو للقصص ===== */
+var VD=null;
+function storyEmo(st){var e=(EMO[st.v]||"").trim();return e||"📖";}
+function startVideo(){
+  var st=STORIES[V.si];if(!st)return;
+  try{speechSynthesis.cancel();}catch(x){}
+  VD={i:0,st:st,run:true,el:document.createElement("div")};
+  VD.el.className="vd";document.body.appendChild(VD.el);
+  drawVideo();playLine();
+}
+function drawVideo(){
+  if(!VD)return;var st=VD.st,ln=st.l[VD.i],k=0;
+  var words=ln[0].split(/(\s+)/).map(function(w){if(/^\s+$/.test(w))return w;return '<span class="vw">'+w+'</span>';}).join("");
+  var dots="";st.l.forEach(function(x,i){dots+='<i class="'+(i<VD.i?'d':i===VD.i?'c':'')+'"></i>';});
+  VD.el.innerHTML='<div class="vbg"><span>'+storyEmo(st)+'</span><span>✨</span><span>'+storyEmo(st)+'</span><span>⭐</span></div>'+
+  '<div class="vtop"><button data-v="x" aria-label="قفل">✕</button><div class="vt"><b class="en">'+st.v+'</b><small>'+st.t+'</small></div><button data-v="tr" aria-label="ترجمة">'+(V.tr?'ع ✓':'🌐')+'</button></div>'+
+  '<div class="vmid"><div class="vemo">'+storyEmo(st)+'</div><div class="vline en">'+words+'</div>'+(V.tr?'<div class="var">'+ln[1]+'</div>':'')+'</div>'+
+  '<div class="vbot"><div class="vdots">'+dots+'</div><div class="vctl"><button data-v="prev" aria-label="اللي قبلها">⏮</button><button data-v="pp" class="big" aria-label="تشغيل">'+(VD.run?'⏸':'▶️')+'</button><button data-v="next" aria-label="اللي بعدها">⏭</button></div></div>';
+  VD.el.onclick=function(e){var b=e.target.closest("[data-v]");if(!b||!VD)return;var v=b.getAttribute("data-v");
+    if(v==="x"){stopVideo();}
+    else if(v==="tr"){V.tr=!V.tr;drawVideo();}
+    else if(v==="pp"){VD.run=!VD.run;if(VD.run){if(VD.i>=VD.st.l.length-1&&VD.end){VD.i=0;VD.end=false;}drawVideo();playLine();}else{try{speechSynthesis.cancel();}catch(x){}drawVideo();}}
+    else if(v==="next"){if(VD.i<VD.st.l.length-1){VD.i++;drawVideo();if(VD.run)playLine();}}
+    else if(v==="prev"){if(VD.i>0){VD.i--;drawVideo();if(VD.run)playLine();}}
+  };
+}
+function hiWord(n){if(!VD)return;var all=VD.el.querySelectorAll(".vw");for(var i=0;i<all.length;i++)all[i].className="vw"+(i<n?" sd":i===n?" on":"");}
+function playLine(){
+  if(!VD||!TTS)return;var ln=VD.st.l[VD.i][0],idx=VD.i,got=false,tm=[];
+  try{speechSynthesis.cancel();}catch(x){}
+  var starts=[],re=/\S+/g,m;while((m=re.exec(ln)))starts.push(m.index);
+  var u=mk(ln,V.slow);
+  u.onboundary=function(ev){if(!VD||VD.i!==idx)return;got=true;tm.forEach(clearTimeout);var c=ev.charIndex,n=0;for(var i=0;i<starts.length;i++)if(starts[i]<=c)n=i;hiWord(n);};
+  u.onstart=function(){var per=(V.slow?560:380);starts.forEach(function(_,i){tm.push(setTimeout(function(){if(!got&&VD&&VD.i===idx)hiWord(i);},i*per));});};
+  u.onend=function(){tm.forEach(clearTimeout);if(!VD||VD.i!==idx||!VD.run)return;hiWord(starts.length);setTimeout(function(){if(!VD||!VD.run||VD.i!==idx)return;if(VD.i<VD.st.l.length-1){VD.i++;drawVideo();playLine();}else{VD.run=false;VD.end=true;drawVideo();}},700);};
+  setTimeout(function(){try{speechSynthesis.speak(u);}catch(x){}},250);
+}
+function stopVideo(){try{speechSynthesis.cancel();}catch(x){}if(VD&&VD.el)VD.el.remove();VD=null;}
+var TST=null;function toast(t){var d=document.getElementById("toast");if(!d){d=document.createElement("div");d.id="toast";document.body.appendChild(d);}d.textContent=t;d.className="on";clearTimeout(TST);TST=setTimeout(function(){d.className="";},2200);}
 function settingsBox(){
   var t='<div class="set"><div class="lb">🎨 شكل الأبلكيشن</div><div class="chips">';
   THS.forEach(function(x){t+='<button class="chip'+(S.th===x[0]?' on':'')+'" data-a="th" data-v="'+x[0]+'"><span class="sw" style="background:'+x[2]+'"></span>'+x[1].slice(x[1].indexOf(" ")+1)+'</button>';});
@@ -1085,7 +1347,7 @@ function storyPage(){
   app.innerHTML=head(true,'📖 '+st.t)+
   '<div class="vbox"><div class="vb en tw" data-a="tw" data-w="'+st.v+'">'+st.v+'</div><div class="vf en">'+st.f+'</div>'+(V.tr?'<div class="va">'+st.ar+'</div>':'')+'<div class="accr"><button class="shb" data-a="vsay" data-v="US">🇺🇸</button><button class="shb" data-a="vsay" data-v="GB">🇬🇧</button></div></div>'+
   '<div class="row"><button class="btn" data-a="sall">'+(V.playing?'⏹️ إيقاف':'▶️ اسمع القصة كلها')+'</button><button class="btn alt" data-a="trt">'+(V.tr?'🌐 إخفاء الترجمة':'🌐 ترجم القصة')+'</button></div>'+
-  '<div class="row" style="margin-top:-4px"><button class="btn alt" data-a="slow">'+(V.slow?'🐢 بطيء: شغّال':'🐢 بطيء: مقفول')+'</button></div>'+
+  '<div class="row" style="margin-top:-4px"><button class="btn vid" data-a="video">🎬 شغّلها فيديو</button><button class="btn alt" data-a="slow">'+(V.slow?'🐢 بطيء: شغّال':'🐢 بطيء: مقفول')+'</button></div>'+
   '<div class="cnt">💡 دوس على أي كلمة في القصة عشان تشوف معناها وتسمعها.</div>'+h+
   '<div class="row">'+(V.si>0?'<button class="btn alt" data-a="story" data-v="'+(V.si-1)+'">→ القصة اللي قبلها</button>':'')+(V.si<STORIES.length-1?'<button class="btn alt" data-a="story" data-v="'+(V.si+1)+'">القصة اللي بعدها ←</button>':'')+'</div>';
 }
@@ -1200,7 +1462,7 @@ function localHits(q){
   var k=q.trim().toLowerCase(),ws=[],ss=[];if(k.length<2)return {ws:ws,ss:ss};
   var isAr=/[؀-ۿ]/.test(k);
   var re=null;if(!isAr){try{re=new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");}catch(e){}}
-  function hit(en,ar){return isAr?ar.indexOf(k)>-1:(re?re.test(en):en.toLowerCase().indexOf(k)>-1);}
+  function hit(en,ar){en=en||"";ar=ar||"";return isAr?ar.indexOf(k)>-1:(re?re.test(en):en.toLowerCase().indexOf(k)>-1);}
   T.forEach(function(t){t.w.forEach(function(w){if(ws.length<12&&hit(w[0],w[1]))ws.push(w);});
     t.s.forEach(function(x){if(ss.length<8&&hit(x[0],x[1]))ss.push(x);});});
   return {ws:ws,ss:ss};
@@ -1234,7 +1496,7 @@ function hsearch(q){
   if(q.length<1){box.innerHTML="";box.className="";return;}
   var k=q.toLowerCase(),isAr=/[\u0600-\u06FF]/.test(k),re=null;
   if(!isAr){try{re=new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");}catch(e){}}
-  function m(en,ar){return isAr?(ar||"").indexOf(q)>-1:(re?re.test(en):en.toLowerCase().indexOf(k)>-1);}
+  function m(en,ar){en=en||"";return isAr?(ar||"").indexOf(q)>-1:(re?re.test(en):en.toLowerCase().indexOf(k)>-1);}
   var ws=[],seen={},ss=[],st=[],tp=[];
   T.forEach(function(t){
     if(m(t.en,t.ar))tp.push(t);
@@ -1256,7 +1518,7 @@ function hsearch(q){
   clearTimeout(V.hqT);V.hqT=setTimeout(function(){if(V.hq!==q)return;tr(q,function(j){var el=document.getElementById("hqt");if(el&&V.hq===q&&j)el.textContent=j.text;});},500);
 }
 function render(keep){
-  if(V.page==="home")home();else if(V.page==="topic")topic();else if(V.page==="saved")saved();else if(V.page==="stories")storiesPage();else if(V.page==="story")storyPage();else if(V.page==="tr")trPage();else quiz();
+  if(V.page==="home")home();else if(V.page==="topic")topic();else if(V.page==="saved")saved();else if(V.page==="stories")storiesPage();else if(V.page==="story")storyPage();else if(V.page==="review")reviewPage();else if(V.page==="tr")trPage();else quiz();
   if(V.page==="home"&&V.hq)hsearch(V.hq);
   if(!keep)window.scrollTo(0,0);
 }
@@ -1310,7 +1572,7 @@ function drawSheet(){
   if(SHS.n>=0){var x=SHS.c[SHS.n%SHS.c.length];sn='<div class="shs"><div class="en">'+x[0]+'</div><div class="ar">'+x[1]+'</div><div class="accr"><button class="shb" data-s="sayS">🔊 اسمع الجملة</button><button class="shb alt" data-s="sayS2">'+(S.acc==="GB"?"🇺🇸":"🇬🇧")+'</button></div></div>';}
   SH.innerHTML='<div class="shbg" data-s="close"></div><div class="shc"><button class="shx" data-s="close">✕</button>'+
   '<div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div>'+
-  '<div class="shr"><button class="shb" data-s="sayUS">🇺🇸 أمريكي</button><button class="shb" data-s="sayGB">🇬🇧 بريطاني</button><button class="shb alt" data-s="slowW">🐢 بطيء</button></div>'+sn+(SHS.c.length>1?'<div class="shr" style="margin-top:10px"><button class="shb sen2" data-s="next">💬 جملة تانية</button></div>':'')+
+  '<div class="shr"><button class="shb" data-s="sayUS">🇺🇸 أمريكي</button><button class="shb" data-s="sayGB">🇬🇧 بريطاني</button><button class="shb alt" data-s="slowW">🐢 بطيء</button></div>'+'<div class="shr" style="margin-top:8px"><button class="shb rvb'+(inRv("w",w[0])?' on':'')+'" data-s="rvw">'+(inRv("w",w[0])?'🧠 في المراجعة ✓':'🧠 مش عارفها — راجعها معايا')+'</button></div>'+sn+(SHS.c.length>1?'<div class="shr" style="margin-top:10px"><button class="shb sen2" data-s="next">💬 جملة تانية</button></div>':'')+
   (SHS.vf?'<div class="dsec"><div class="lb">🔁 تصريفات الفعل'+(SHS.vf.irregular?' — فعل شاذ':'')+'</div>'+formsHtml(SHS.vf)+'</div>':'')+
   (/^[A-Za-z][A-Za-z' -]*$/.test(w[0])?'<div class="shr" style="margin-top:10px"><button class="shb" data-s="dict">📘 القاموس الكامل: عيلة الكلمة والمعاني</button></div>':'')+'</div>';
   SH.className="on";
@@ -1320,6 +1582,7 @@ SH.addEventListener("click",function(e){
   var a=b.getAttribute("data-s");
   if(a==="spk"){say(b.getAttribute("data-t"),V.slow);return;}
   if(a==="dict"&&SHS){openWord(SHS.w[0]);return;}
+  if(a==="rvw"&&SHS){addRv("w",SHS.w);drawSheet();toast(inRv("w",SHS.w[0])?"🧠 اتضافت للمراجعة، هترجعلك بكرة":"اتشالت من المراجعة");return;}
   if(TW&&/^tw|^close$/.test(a)){
     if(a==="close"){SH.className="";try{speechSynthesis.cancel();}catch(x){}TW=null;return;}
     var tw=TW.dj&&TW.dj.word?TW.dj.word:TW.w;
@@ -1365,6 +1628,12 @@ app.addEventListener("click",function(e){
   else if(a==="sline"){var si=+b.getAttribute("data-i"),sl=STORIES[V.si].l[si];say(sl[0],V.slow);var el=document.getElementById("sl"+si);if(el){el.classList.add("pl");setTimeout(function(){el.classList.remove("pl");},1200);}}
   else if(a==="tw"){openWord(b.getAttribute("data-w"));}
   else if(a==="trt"){V.tr=!V.tr;render(true);}
+  else if(a==="rv"){e.stopPropagation();var rk=b.getAttribute("data-k"),re2=b.getAttribute("data-e"),rd=findItem(rk,re2);if(rd){addRv(rk,rd);var on2=inRv(rk,re2);b.classList.toggle("on",on2);toast(on2?"🧠 اتضافت للمراجعة، هترجعلك بكرة":"اتشالت من المراجعة");}}
+  else if(a==="review"){V.rq=null;V.page="review";render();}
+  else if(a==="rshow"){V.rshow=true;render(true);}
+  else if(a==="rsay"){var ri=V.rq&&S.rv[V.rq[0]],rv2=b.getAttribute("data-v");if(ri)say(ri.d[0],rv2==="slow",rv2==="slow"?null:rv2);}
+  else if(a==="rans"){var key2=V.rq.shift(),it2=S.rv[key2],okk=b.getAttribute("data-v")==="1";if(it2){if(okk){it2.l++;if(it2.l>=RVI.length){delete S.rv[key2];toast("🎓 اتعلمتها! اتشالت من المراجعة");}else it2.due=Date.now()+RVI[it2.l]*864e5;}else{it2.l=0;it2.due=Date.now()+864e5;V.rq.push(key2);}save();}V.rdone=(V.rdone||0)+1;V.rshow=false;beep(okk);render(true);}
+  else if(a==="video"){startVideo();}
   else if(a==="hclr"){V.hq="";var hq0=document.getElementById("hq");if(hq0){hq0.value="";hq0.focus();}hsearch("");}
   else if(a==="hsay"){e.stopPropagation();say(b.getAttribute("data-v"),false);}
   else if(a==="hsw"){var hw=V.hs.ws[+b.getAttribute("data-i")];if(hw)openSheet(hw);}

@@ -2776,6 +2776,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
  html body #view .rvi .who small{font-size:.72rem!important}
  html body #view .rvi p{font-size:.86rem!important;margin:8px 0 0!important}
 }
+.co-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.co-list>*{height:100%}.coband{align-items:stretch}
 </style>
 </head>
 <body>
@@ -4903,7 +4904,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715120', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715121', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -3768,7 +3768,7 @@ function trustStrip() {
 }
 function dxBand() {
   var f = ['dxF1', 'dxF2', 'dxF3', 'dxF4'];
-  return '<section class="sec tight" id="dialux"><div class="wrap"><div class="dx"><div class="dx-im"><img src="band-dialux-lux.webp" alt="' + esc(t('dxAlt')) + '" loading="lazy" width="1600" height="640"><span class="dx-tag">' + ic('lightbulb') + 'DIALux evo</span></div><div class="dx-tx"><span class="dx-k">' + t('dxK') + '</span><h2>' + t('dxH') + '</h2><p>' + t('dxP') + '</p><ul>' + f.map(function (k) { return '<li>' + ic('check') + t(k) + '</li>'; }).join('') + '</ul><div class="dx-b"><a class="btn amber" href="' + waLink(t('dxMsg')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('dxB1') + '</a><a class="btn line" href="#lighting">' + t('dxB2') + ic('arrow-right', 'fwd') + '</a></div></div></div></div></section>';
+  return '<section class="sec tight" id="dialux"><div class="wrap"><div class="dx"><div class="dx-im"><img src="band-dialux-lux.webp?v=2" alt="' + esc(t('dxAlt')) + '" loading="lazy" width="1600" height="640"><span class="dx-tag">' + ic('lightbulb') + 'DIALux evo</span></div><div class="dx-tx"><span class="dx-k">' + t('dxK') + '</span><h2>' + t('dxH') + '</h2><p>' + t('dxP') + '</p><ul>' + f.map(function (k) { return '<li>' + ic('check') + t(k) + '</li>'; }).join('') + '</ul><div class="dx-b"><a class="btn amber" href="' + waLink(t('dxMsg')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('dxB1') + '</a><a class="btn line" href="#lighting">' + t('dxB2') + ic('arrow-right', 'fwd') + '</a></div></div></div></div></section>';
 }
 Object.assign(T, { needH: ['ما احتياجك؟', 'What do you need?'], needP: ['اختار اللي محتاجه ونوريك الحل المناسب وإيه اللي بنجهزه لك.', 'Pick what you need and we show the right solution and what we prepare for you.'], needSee: ['استعرض القسم', 'Browse'], needAsk: ['اطلب معاينة', 'Request a survey'], needGet: ['اللي بنجهزه لك', 'What we prepare'] });
 function pickNeed(i) {
@@ -5076,7 +5076,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715143', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715144', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

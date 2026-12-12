@@ -2605,6 +2605,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .pgrid .wsz-h{grid-column:1/-1;font-weight:800;font-size:1rem;padding:10px 4px 2px;color:var(--amber-ink,#E39A12);border-bottom:1px solid rgba(var(--k-rgb,198,150,40),.25);margin-top:6px}
 .pol-g{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:16px}.pol-nav{display:flex;flex-direction:column;gap:6px}.pol-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.2);color:inherit;text-decoration:none;font-weight:600}.pol-nav a.on{background:rgba(245,185,66,.18);border-color:#f5b942}.pol-b h1{margin:0 0 12px}.pol-b ul{padding-inline-start:20px;line-height:2;margin:0 0 18px}.pol-b li{margin-bottom:4px}@media(max-width:760px){.pol-g{grid-template-columns:1fr}.pol-nav{flex-direction:row;overflow-x:auto}.pol-nav a{white-space:nowrap}}
 .pol-b{background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.18);border-radius:18px;padding:26px 28px;align-self:start}.pol-b h1{font-size:clamp(24px,2.6vw,30px);line-height:1.4;margin:0 0 6px;padding-bottom:14px;border-bottom:2px solid rgba(245,185,66,.5)}.pol-b ul{list-style:none;padding:0;margin:16px 0 22px;line-height:1.9}.pol-b li{position:relative;padding-inline-start:22px;margin-bottom:12px;font-size:17px;font-weight:500}.pol-b li:before{content:'';position:absolute;inset-inline-start:0;top:.75em;width:8px;height:8px;border-radius:50%;background:#f5b942}.pol-b p{font-size:17px;line-height:1.9}.pol-nav a{font-size:15.5px;padding:12px 14px}@media(max-width:760px){.pol-b{padding:18px 16px}.pol-b li,.pol-b p{font-size:16px}}
+.need-pn{grid-template-columns:1.1fr 1fr 320px}.need-img img{max-width:320px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.28);filter:none}@media (max-width:1250px) and (min-width:1101px){.need-pn{grid-template-columns:1.1fr 1fr 260px}.need-img img{max-width:260px}}
 </style>
 </head>
 <body>
@@ -4732,7 +4733,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715114', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715115', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

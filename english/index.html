@@ -1156,8 +1156,10 @@ function lookupVerb(w){
 function localHits(q){
   var k=q.trim().toLowerCase(),ws=[],ss=[];if(k.length<2)return {ws:ws,ss:ss};
   var isAr=/[؀-ۿ]/.test(k);
-  T.forEach(function(t){t.w.forEach(function(w){if(ws.length<12&&(isAr?w[1].indexOf(k)>-1:w[0].toLowerCase().indexOf(k)>-1))ws.push(w);});
-    t.s.forEach(function(x){if(ss.length<8&&(isAr?x[1].indexOf(k)>-1:x[0].toLowerCase().indexOf(k)>-1))ss.push(x);});});
+  var re=null;if(!isAr){try{re=new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");}catch(e){}}
+  function hit(en,ar){return isAr?ar.indexOf(k)>-1:(re?re.test(en):en.toLowerCase().indexOf(k)>-1);}
+  T.forEach(function(t){t.w.forEach(function(w){if(ws.length<12&&hit(w[0],w[1]))ws.push(w);});
+    t.s.forEach(function(x){if(ss.length<8&&hit(x[0],x[1]))ss.push(x);});});
   return {ws:ws,ss:ss};
 }
 function trPage(){

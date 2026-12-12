@@ -3571,54 +3571,44 @@ var PKG_SYS = [
 ];
 var PKG_CAT = { cameras: 'cctv', smart: 'smart', sound: 'sound', alarm: 'alarm', access: 'access', track: 'light', chandeliers: 'light', outdoor: 'light', led: 'light' };
 var BUNDLES = [
-  { id: 'home4', sys: 'cctv', svc: 'svc-cctv', n: 4, icon: 'house', tag: ['الأكثر طلباً', 'Most popular'], name: ['باقة منزلية · 4 كاميرات', 'Home kit · 4 cameras'], sub: ['للفيلات والشقق: مداخل، جراج، وصالة', 'Villas and apartments: entrances, garage and living room'],
-    items: [['cam-bullet-2mp', 2], ['cam-turret-2mp', 2], ['dvr-8', 1], ['hdd-2tb', 1], ['coax-rg59', 1]], extra: [['باور سابلاي للكاميرات (بيتحدد مع المهندس حسب المسافات)', 'Camera power supply (set with the engineer by distances)']] },
-  { id: 'start2', sys: 'cctv', svc: 'svc-cctv', n: 2, icon: 'cctv', pic: 'cam-turret-2mp', tag: ['عرض تركيبي', 'Install offer'], name: ['باقة بداية · 2 كاميرا دوم', 'Starter · 2 dome cameras'], sub: ['كاميرتين دوم 2 ميجا بالكابل والتسجيل والتركيب', 'Two 2 MP dome cameras with cable, recorder and installation'],
-    items: [['cam-turret-2mp', 2], ['coax-rg59', 1], ['dvr-4', 1], ['hdd-1tb', 1]], extra: [['تقدر تزوّد كاميرات بعدين على نفس الجهاز لحد 4', 'Add cameras later on the same recorder, up to 4']] },
-  { id: 'shop8', sys: 'cctv', svc: 'svc-cctv', n: 8, icon: 'store', tag: ['للمحلات والشركات', 'For shops and offices'], name: ['باقة تجارية · 8 كاميرات', 'Business kit · 8 cameras'], sub: ['للمحلات والمخازن والمكاتب: تغطية كاملة', 'Shops, stores and offices: full coverage'],
-    items: [['cam-bullet-2mp', 4], ['cam-turret-2mp', 4], ['dvr-8', 1], ['hdd-2tb', 1], ['coax-rg59', 2]], extra: [['باور سابلاي وتوصيلات كاملة (بتتحدد مع المهندس)', 'Power supply and full connectors (set with the engineer)'], ['ممكن ترقية الهارد لمساحة أكبر حسب مدة التسجيل اللي محتاجها', 'Hard disk can be upgraded for longer recording']] },
-  { id: 'wifi2', sys: 'cctv', svc: 'svc-cctv', n: 2, icon: 'smartphone', tag: ['بدون أسلاك', 'No wiring'], name: ['باقة اقتصادية · 2 كاميرا واي فاي', 'Budget kit · 2 Wi-Fi cameras'], sub: ['للشقق الصغيرة والمداخل، بتتابعها من الموبايل', 'Small flats and entrances, watched from your phone'],
-    items: [['cam-wifi-360', 2]], extra: [['كارت ذاكرة للتسجيل (اختياري)', 'Memory card for recording (optional)']] },
-  { id: 'smart-start', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'smartphone', pic: 'sw-2g', tag: ['بداية ذكية', 'Smart start'], name: ['باقة البداية · شقة صغيرة', 'Starter · small flat'], sub: ['تحكم في النور والأجهزة من الموبايل وبصوتك', 'Control lights and appliances from your phone and by voice'],
-    items: [['zigbee-hub', 1], ['sw-2g', 4], ['sw-1g', 2], ['smart-plug', 2], ['smart-pir', 1]], extra: [['تقدر تزوّد مفاتيح وأجهزة بعدين على نفس الجيتواي', 'Add more switches and devices later on the same hub']] },
-  { id: 'smart-flat', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'house-plug', pic: 'curtain-motor', tag: ['الأكثر طلباً', 'Most popular'], name: ['الشقة الذكية الكاملة', 'Full smart flat'], sub: ['نور وستاير وقفل بالبصمة وحساسات حركة', 'Lights, curtains, a fingerprint lock and motion sensors'],
-    items: [['zigbee-hub', 1], ['sw-3g', 4], ['sw-2g', 4], ['smart-plug', 3], ['smart-pir', 2], ['curtain-motor', 2], ['smart-lock', 1]], extra: [['سيناريوهات زي صباح الخير والسهرة والخروج بتتبرمج على التطبيق', 'Scenes such as morning, movie night and leaving set up in the app']] },
-  { id: 'smart-villa', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'building-2', pic: 'sw-3g', tag: ['للفيلات', 'For villas'], name: ['باقة الفيلا الذكية', 'Smart villa'], sub: ['تحكم في كل الأدوار من تطبيق واحد', 'Every floor controlled from one app'],
-    items: [['zigbee-hub', 2], ['sw-3g', 10], ['sw-2g', 8], ['smart-plug', 6], ['smart-pir', 6], ['curtain-motor', 4], ['smart-lock', 2]], extra: [['عدد المفاتيح بيتظبط على نقاط الفيلا بعد المعاينة', 'Switch count is matched to the villa after a survey']] },
-  { id: 'snd-shop', sys: 'sound', svc: 'svc-low', n: 6, icon: 'store', pic: 'ceil-spk-6w', tag: ['للمحلات والكافيهات', 'Shops and cafés'], name: ['صوت خلفي لمحل أو كافيه', 'Background music · shop or café'], sub: ['6 سماعات سقف وأمبليفاير بميكسر', '6 ceiling speakers and a mixer amplifier'],
-    items: [['mixer-amp-120', 1], ['ceil-spk-6w', 6], ['spk-cable', 1]] },
-  { id: 'snd-home', sys: 'sound', svc: 'svc-low', n: 10, icon: 'music', pic: 'wall-spk-20w', tag: ['للبيوت', 'For homes'], name: ['صوت للشقة أو الفيلا', 'Home audio'], sub: ['موسيقى موزّعة في كل الأوض', 'Music spread through every room'],
-    items: [['mixer-amp-120', 1], ['ceil-spk-6w', 8], ['wall-spk-20w', 2], ['spk-cable', 1]] },
-  { id: 'snd-hall', sys: 'sound', svc: 'svc-low', n: 8, icon: 'mic', pic: 'horn-spk-30w', tag: ['للقاعات والمساجد', 'Halls and mosques'], name: ['صوت قاعة أو مسجد', 'Hall or mosque sound'], sub: ['سماعات حائط وهورن خارجي وميكروفون', 'Wall speakers, outdoor horns and a microphone'],
-    items: [['mixer-amp-120', 1], ['wall-spk-20w', 6], ['horn-spk-30w', 2], ['gooseneck-mic', 1], ['spk-cable', 2]] },
-  { id: 'alm-home', sys: 'alarm', svc: 'svc-fire', n: 5, icon: 'shield-check', pic: 'alarm-gsm', tag: ['ضد السرقة', 'Anti-theft'], name: ['إنذار سرقة للشقة أو المحل', 'Burglar alarm · flat or shop'], sub: ['لوحة GSM بتتصل بيك وحساسات وسارينة', 'A GSM panel that calls you, sensors and a siren'],
-    items: [['alarm-gsm', 1], ['pir-wired', 4], ['siren-out', 1], ['alarm-cable', 1]] },
-  { id: 'alm-fire', sys: 'alarm', svc: 'svc-fire', n: 11, icon: 'flame', pic: 'fire-4z', tag: ['حماية مدنية', 'Fire safety'], name: ['إنذار حريق لمكتب أو محل', 'Fire alarm · office or shop'], sub: ['لوحة 4 زون وكواشف دخان وحرارة', 'A 4-zone panel with smoke and heat detectors'],
-    items: [['fire-4z', 1], ['smoke-det', 8], ['heat-det', 2], ['siren-out', 1], ['alarm-cable', 1]], extra: [['عدد الكواشف بيتحدد حسب المساحة بعد المعاينة', 'Detector count is set by the area after a survey']] },
-  { id: 'acc-intercom', sys: 'access', svc: 'svc-low', n: 3, icon: 'door-open', pic: 'intercom-monitor', tag: ['للبيوت', 'For homes'], name: ['إنتركم مرئي', 'Video intercom'], sub: ['تشوف وتكلم اللي على الباب وتفتحله', 'See, talk to and open for whoever is at the door'],
-    items: [['intercom-monitor', 1], ['door-station', 1], ['maglock-280', 1]] },
+  { id: 'start2', sys: 'cctv', svc: 'svc-cctv', n: 2, icon: 'cctv', pic: 'hik-ds-2ce16d0t-lpts', tag: ['عرض تركيبي', 'Install offer'], name: ['باقة بداية · 2 كاميرا', 'Starter · 2 cameras'], sub: ['كاميرتين هيكفيجن 2 ميجا بصوت، جهاز تسجيل 4 قنوات والكابل', 'Two Hikvision 2 MP cameras with audio, a 4-channel recorder and cable'],
+    items: [['hik-ds-2ce16d0t-lpts', 2], ['hik-ds-7104hghi-m1-t-2k', 1], ['coax-rg59', 1]], extra: [['الهارد ديسك بيتحدد حسب مدة التسجيل اللي محتاجها', 'Hard disk chosen by how long you need to record'], ['تقدر تزوّد كاميرات بعدين على نفس الجهاز لحد 4', 'Add cameras later on the same recorder, up to 4']] },
+  { id: 'home4', sys: 'cctv', svc: 'svc-cctv', n: 4, icon: 'house', pic: 'hik-ds-2ce10dv0t-lps', tag: ['الأكثر طلباً', 'Most popular'], name: ['باقة منزلية · 4 كاميرات', 'Home kit · 4 cameras'], sub: ['للفيلات والشقق: مداخل، جراج، وصالة، وألوان بالليل', 'Villas and flats: entrances, garage and living room, colour at night'],
+    items: [['hik-ds-2ce10dv0t-lps', 2], ['hik-ds-2ce16d0t-lpts', 2], ['hik-ds-7104hghi-m1-t-2k', 1], ['coax-rg59', 1]], extra: [['الهارد ديسك بيتحدد حسب مدة التسجيل', 'Hard disk chosen by recording time'], ['باور سابلاي للكاميرات بيتحدد مع المهندس حسب المسافات', 'Camera power supply set with the engineer by distances']] },
+  { id: 'shop8', sys: 'cctv', svc: 'svc-cctv', n: 8, icon: 'store', pic: 'hik-ds-2ce72uf3t-e', tag: ['للمحلات والشركات', 'For shops and offices'], name: ['باقة تجارية · 8 كاميرات', 'Business kit · 8 cameras'], sub: ['للمحلات والمخازن والمكاتب: تغطية كاملة جوه وبره', 'Shops, stores and offices: full cover inside and out'],
+    items: [['hik-ds-2ce10dv0t-lps', 4], ['hik-ds-2ce72uf3t-e', 4], ['hik-ds-7108hghi-m1-t-2k', 1], ['coax-rg59', 2]], extra: [['الهارد ديسك بيتحدد حسب مدة التسجيل', 'Hard disk chosen by recording time'], ['باور سابلاي وتوصيلات كاملة بتتحدد مع المهندس', 'Power supply and connectors set with the engineer']] },
+  { id: 'smart-start', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'smartphone', pic: 'moes-727121', tag: ['بداية ذكية', 'Smart start'], name: ['باقة البداية · شقة صغيرة', 'Starter · small flat'], sub: ['تحكم في النور والبرايز من الموبايل وبصوتك', 'Lights and sockets from your phone and by voice'],
+    items: [['moes-080209', 1], ['moes-727121', 4], ['moes-770811', 2], ['moes-839099', 1]], extra: [['تقدر تزوّد مفاتيح وأجهزة بعدين على نفس الجيتواي', 'Add switches and devices later on the same hub']] },
+  { id: 'smart-flat', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'house-plug', pic: 'moes-779387', tag: ['الأكثر طلباً', 'Most popular'], name: ['الشقة الذكية الكاملة', 'Full smart flat'], sub: ['نور وستاير وتكييف وقفل بالبصمة وحساسات', 'Lights, curtains, AC, a fingerprint lock and sensors'],
+    items: [['moes-080209', 1], ['moes-727121', 8], ['moes-770811', 3], ['moes-839099', 2], ['moes-779387', 2], ['moes-105233', 2], ['smart-lock-1', 1]], extra: [['سيناريوهات زي صباح الخير والسهرة والخروج بتتبرمج على التطبيق', 'Scenes such as morning, movie night and leaving set up in the app']] },
+  { id: 'smart-villa', sys: 'smart', svc: 'svc-smart', n: 1, icon: 'building-2', pic: 'moes-608187', tag: ['للفيلات', 'For villas'], name: ['باقة الفيلا الذكية', 'Smart villa'], sub: ['كل الأدوار من شاشة واحدة ومن الموبايل', 'Every floor from one panel and your phone'],
+    items: [['moes-608187', 1], ['moes-080209', 1], ['moes-727121', 18], ['moes-770811', 6], ['moes-839099', 6], ['moes-741073', 4], ['moes-105233', 4], ['smart-lock-1', 2]], extra: [['عدد المفاتيح بيتظبط على نقاط الفيلا بعد المعاينة', 'Switch count is matched to the villa after a survey']] },
+  { id: 'acc-intercom', sys: 'access', svc: 'svc-low', n: 2, icon: 'door-open', pic: 'hz-i-371393', tag: ['للبيوت', 'For homes'], name: ['إنتركم صوتي وكالون كهربا', 'Audio intercom and electric lock'], sub: ['تكلم اللي على الباب وتفتحله من جوه', 'Talk to whoever is at the door and open from inside'],
+    items: [['hz-i-371393', 1], ['hz-i-890241', 1]] },
+  { id: 'acc-building', sys: 'access', svc: 'svc-low', n: 5, icon: 'building-2', pic: 'hz-i-727489', tag: ['للعمارات', 'For buildings'], name: ['إنتركم عمارة · 4 شقق', 'Building intercom · 4 flats'], sub: ['لوحة باب 4 خطوط بالسماعات وكالون كهربا', 'A 4-button door panel with handsets and an electric lock'],
+    items: [['hz-i-727489', 1], ['hz-i-890241', 1]] },
   { id: 'acc-fp', sys: 'access', svc: 'svc-low', n: 2, icon: 'fingerprint', pic: 'fp-terminal', tag: ['للشركات', 'For offices'], name: ['بصمة حضور وانصراف وفتح باب', 'Fingerprint attendance and door'], sub: ['جهاز بصمة وقفل مغناطيسي للمكتب', 'A fingerprint terminal and a magnetic lock'],
     items: [['fp-terminal', 1], ['maglock-280', 1]] },
   { id: 'acc-face', sys: 'access', svc: 'svc-low', n: 2, icon: 'scan-face', pic: 'face-terminal', tag: ['من غير لمس', 'Touch-free'], name: ['دخول بالتعرف على الوجه', 'Face recognition entry'], sub: ['مناسب للشركات والعمارات', 'For offices and buildings'],
     items: [['face-terminal', 1], ['maglock-280', 1]] },
-  { id: 'lt-decor', sys: 'light', svc: 'svc-light', n: 12, icon: 'store', pic: 'mag-spot-7', tag: ['ديكور جاهز', 'Ready decor'], name: ['باقة تراك ديكور · شقة أو محل', 'Track decor kit · flat or shop'], sub: ['مجرى ماجنتك 1 متر بسبوتات 7 وات ولينير 12 وات، مع التركيب', '1 m magnetic rails with 7 W spots and 12 W linears, installed'],
-    items: [['mag-rail-1m', 3], ['mag-spot-7', 6], ['mag-linear-12', 3]], extra: [['عدد المجاري والسبوتات بيتظبط على مقاس المكان بعد المعاينة', 'Rail and spot count is matched to the space after a survey']] },
-  { id: 'lt-living', sys: 'light', svc: 'svc-light', n: 10, icon: 'lamp-wall-down', pic: 'mag-spot-12', tag: ['مودرن', 'Modern'], name: ['إضاءة صالة ماجنتك', 'Magnetic-track living room'], sub: ['مجرى ماجنتك بسبوتات ولينير وشريط مخفي', 'A magnetic rail with spots, linears and hidden strips'],
-    items: [['mag-rail-2m', 2], ['mag-spot-12', 6], ['mag-linear-24', 2], ['ledstrip-5m', 2]] },
-  { id: 'lt-flat', sys: 'light', svc: 'svc-light', n: 44, icon: 'lightbulb', pic: 'downlight-12', tag: ['شقة كاملة', 'Whole flat'], name: ['إضاءة LED لشقة كاملة', 'LED lighting for a whole flat'], sub: ['سبوتات سقف وشرايط مخفية وأباليك', 'Ceiling spots, hidden strips and wall lights'],
-    items: [['downlight-12', 30], ['downlight-18', 10], ['ledstrip-5m', 6], ['sconce-1', 4]] },
-  { id: 'lt-garden', sys: 'light', svc: 'svc-light', n: 20, icon: 'trees', pic: 'updown-10', tag: ['واجهات وحدائق', 'Façades and gardens'], name: ['إضاءة حديقة وواجهة', 'Garden and façade lighting'], sub: ['أبليك أب داون وسبايكات وأعمدة وكشافات', 'Up/down lights, spikes, bollards and floodlights'],
-    items: [['updown-10', 6], ['spike-7', 8], ['pole-60', 4], ['flood-50', 2]] }
+  { id: 'lt-decor', sys: 'light', svc: 'svc-light', n: 12, icon: 'store', pic: 'tec-spot-7', tag: ['ديكور جاهز', 'Ready decor'], name: ['باقة تراك ماجنتك · شقة أو محل', 'Magnetic track kit · flat or shop'], sub: ['3 متر مجرى ماجنتك بسبوتات 7 وات ولينير 12 وات ومحوّل', '3 m of magnetic rail with 7 W spots, 12 W linears and a driver'],
+    items: [['tec-track-surface', 3], ['tec-spot-7', 6], ['tec-bar-12', 3], ['la-1101101', 1]], extra: [['عدد المجاري والسبوتات بيتظبط على مقاس المكان بعد المعاينة', 'Rail and spot count is matched to the space after a survey']] },
+  { id: 'lt-living', sys: 'light', svc: 'svc-light', n: 14, icon: 'lamp-wall-down', pic: 'tec-bar-24', tag: ['مودرن', 'Modern'], name: ['إضاءة صالة ماجنتك وشريط مخفي', 'Living room: magnetic track and hidden strip'], sub: ['مجرى غاطس بسبوتات ولينير، وشريط ليد مخفي في الجبس', 'A recessed rail with spots and linears, plus a hidden LED strip'],
+    items: [['tec-track-recessed-in', 4], ['tec-spot-10', 6], ['tec-bar-24', 2], ['la-1101101', 1], ['la-1100492-70', 2], ['la-1100719-1', 1]] },
+  { id: 'lt-flat', sys: 'light', svc: 'svc-light', n: 46, icon: 'lightbulb', pic: 'la-10042', tag: ['شقة كاملة', 'Whole flat'], name: ['إضاءة LED لشقة كاملة', 'LED lighting for a whole flat'], sub: ['سبوتات سقف ضد التوهج وشرايط مخفية وأباليك', 'Anti-glare ceiling spots, hidden strips and wall lights'],
+    items: [['la-10042', 30], ['la-10044', 10], ['la-1100492-70', 6], ['la-1100721-1', 2], ['hz-n-9790813864257', 4]] },
+  { id: 'lt-garden', sys: 'light', svc: 'svc-light', n: 20, icon: 'trees', pic: 'la-1100988', tag: ['واجهات وحدائق', 'Façades and gardens'], name: ['إضاءة حديقة وواجهة', 'Garden and façade lighting'], sub: ['أبليك أب داون وسبايكات وأعمدة وكشافات', 'Up/down lights, spikes, bollards and floodlights'],
+    items: [['hz-o-419009', 6], ['hz-o-513089', 8], ['la-1100988', 4], ['hz-l-060929', 2]] }
 ];
 var BINST = {}, PKG = { sel: 'cctv' };
-function bundleItems(b) { return b.items.map(function (x) { return { p: prod(x[0]), q: x[1] }; }).filter(function (x) { return x.p && x.p.price; }); }
+function bundleItems(b) { var l = b.items.map(function (x) { return { p: prod(x[0]), q: x[1] }; }); return l.every(function (x) { return x.p && x.p.price; }) ? l : []; }
 function bundleSvc(b) { return (CAT.services || []).filter(function (x) { return x.id === (b && b.svc || 'svc-cctv'); })[0] || null; }
 function bundleBase(b) { return bundleItems(b).reduce(function (s, x) { return s + x.p.price * x.q; }, 0); }
 function bundleTotal(b) { var t0 = bundleBase(b), sv = bundleSvc(b); if (BINST[b.id] && sv && sv.price) t0 += sv.price * b.n; return t0; }
 function bundleCard(b) {
   var its = bundleItems(b); if (!its.length) return '';
-  var sv = bundleSvc(b), pic = (b.pic && prod(b.pic)) || its[0].p;
-  return '<article class="bnd" data-bnd="' + b.id + '"><div class="bnd-h"><span class="bnd-ic">' + ic(b.icon) + '</span><div><span class="bnd-tag">' + A(b.tag) + '</span><h3>' + A(b.name) + '</h3><p>' + A(b.sub) + '</p></div><img src="' + esc(img(pic.img)) + '" alt="" loading="lazy"></div>' +
+  var sv = bundleSvc(b), pic = [b.pic].concat(its.map(function (x) { return x.p.id; })).map(prod).filter(function (p) { return p && p.img && !noPh(p); })[0] || its[0].p;
+  return '<article class="bnd" data-bnd="' + b.id + '"><div class="bnd-h"><span class="bnd-ic">' + ic(b.icon) + '</span><div><span class="bnd-tag">' + A(b.tag) + '</span><h3>' + A(b.name) + '</h3><p>' + A(b.sub) + '</p></div><img class="bnd-pic" src="' + esc(pcut(thumb(img(pic.img)))) + '" alt="" loading="lazy"></div>' +
     '<ul class="bnd-l">' + its.map(function (x) { return '<li><a href="#p-' + esc(x.p.id) + '"><b>' + x.q + '×</b> ' + esc(L(x.p.name)) + '</a><span>' + fmt(x.p.price * x.q) + '</span></li>'; }).join('') +
     (b.extra || []).map(function (e) { return '<li class="ex">' + ic('check') + A(e) + '</li>'; }).join('') + '</ul>' +
     (sv ? '<label class="bnd-inst"><input type="checkbox" data-binst="' + b.id + '"' + (BINST[b.id] ? ' checked' : '') + '><span><b>' + t('bInst') + '</b><small>' + esc(L(sv.name)) + ' · ' + (sv.price ? fmt(sv.price) + ' ' + t('egp') + ' × ' + b.n + ' = ' + fmt(sv.price * b.n) + ' ' + t('egp') : t('afterSurvey')) + '</small></span></label>' : '') +
@@ -5086,7 +5076,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715141', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715142', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

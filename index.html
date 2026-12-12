@@ -2911,6 +2911,14 @@ html body .cs .cs-tx b,html body .cs .cs-tx small{text-align:center!important;wi
 }
 /* service page hero: a real photo fills its side, rounded */
 html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:18px!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+/* home promo bands (cameras / lighting) on phones: big photo on top, text under it */
+@media (max-width:860px){
+ html body #view .promo{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:12px 12px 16px!important}
+ html body #view .promo img,html body #view .promo img.ph-real{order:-1;width:100%!important;max-width:none!important;height:230px!important;aspect-ratio:auto!important;object-fit:contain!important;background:#fff!important;border-radius:16px!important;padding:14px!important;box-sizing:border-box!important;margin:0!important}
+ html body #view .promo>div{padding:0 6px}
+ html body #view .promo h3{font-size:1.15rem!important}
+ html body #view .promo p{font-size:.84rem!important}
+}
 </style>
 </head>
 <body>
@@ -5042,7 +5050,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715137', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715138', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

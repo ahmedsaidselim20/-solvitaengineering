@@ -2611,6 +2611,124 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .pol-g{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:16px}.pol-nav{display:flex;flex-direction:column;gap:6px}.pol-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.2);color:inherit;text-decoration:none;font-weight:600}.pol-nav a.on{background:rgba(245,185,66,.18);border-color:#f5b942}.pol-b h1{margin:0 0 12px}.pol-b ul{padding-inline-start:20px;line-height:2;margin:0 0 18px}.pol-b li{margin-bottom:4px}@media(max-width:760px){.pol-g{grid-template-columns:1fr}.pol-nav{flex-direction:row;overflow-x:auto}.pol-nav a{white-space:nowrap}}
 .pol-b{background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.18);border-radius:18px;padding:26px 28px;align-self:start}.pol-b h1{font-size:clamp(24px,2.6vw,30px);line-height:1.4;margin:0 0 6px;padding-bottom:14px;border-bottom:2px solid rgba(245,185,66,.5)}.pol-b ul{list-style:none;padding:0;margin:16px 0 22px;line-height:1.9}.pol-b li{position:relative;padding-inline-start:22px;margin-bottom:12px;font-size:17px;font-weight:500}.pol-b li:before{content:'';position:absolute;inset-inline-start:0;top:.75em;width:8px;height:8px;border-radius:50%;background:#f5b942}.pol-b p{font-size:17px;line-height:1.9}.pol-nav a{font-size:15.5px;padding:12px 14px}@media(max-width:760px){.pol-b{padding:18px 16px}.pol-b li,.pol-b p{font-size:16px}}
 .need-pn{grid-template-columns:1.1fr 1fr 320px}.need-img img{max-width:320px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.28);filter:none}@media (max-width:1250px) and (min-width:1101px){.need-pn{grid-template-columns:1.1fr 1fr 260px}.need-img img{max-width:260px}}
+
+/* ===== compact phone layout (app-like): less empty scroll, same content ===== */
+@media (max-width:760px){
+ html body #view .sec{padding-block:24px!important}
+ html body #view .sec.tight{padding-block:16px!important}
+ html body #view .band .wrap.sec{padding-block:24px!important}
+ html body #view .sh{margin-bottom:12px!important;gap:10px!important}
+ html body #view .sh h2{font-size:1.32rem!important;line-height:1.3!important;margin:0!important}
+ html body #view .sh p{font-size:.8rem!important;line-height:1.55!important;margin-top:4px!important}
+ html body #view .sh .more{flex:none;align-self:flex-start}
+
+ /* ما احتياجك: 4 small tiles per row */
+ html body #view .need{padding:16px!important}
+ html body #view .need-h{font-size:1.25rem!important;margin-bottom:4px!important}
+ html body #view .need-p{font-size:.8rem!important;margin-bottom:12px!important}
+ html body #view .need-chips{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important;margin-bottom:12px!important}
+ html body #view .need-chips button,html body #view .need-chips button:nth-child(n){grid-column:span 3!important;width:auto!important;margin:0!important}
+ html body #view .need-chips button:nth-child(n+5):nth-last-child(-n+3){grid-column:span 4!important}
+ html body #view .need-chips button{min-height:0!important;height:auto!important;padding:9px 3px 8px!important;gap:5px!important;border-radius:12px!important;flex-direction:column!important}
+ html body #view .need-chips .nc-ic{width:30px!important;height:30px!important;border-radius:9px!important}
+ html body #view .need-chips .nc-ic .ico{width:16px!important;height:16px!important}
+ html body #view .need-chips .nc-t{font-size:.64rem!important;line-height:1.3!important}
+ html body #view .need-pn.on{gap:12px!important}
+ html body #view .need-pn h3{font-size:1.1rem!important;margin-bottom:4px!important}
+ html body #view .need-pn p{font-size:.8rem!important;line-height:1.6!important;margin-bottom:10px!important}
+ html body #view .need-ls{gap:6px!important}
+ html body #view .need-ls li{padding:8px 10px!important;gap:8px!important}
+ html body #view .need-ls li b{font-size:.82rem!important}
+ html body #view .need-ls li small{font-size:.72rem!important;line-height:1.45!important}
+
+ /* shop by department: 3 category tiles visible per row */
+ html body #view .depts{gap:16px!important}
+ html body #view .dept-h{margin-bottom:8px!important}
+ html body #view .depts .shelf{gap:8px!important;grid-auto-columns:calc((100% - 16px)/3)!important}
+ html body #view .depts .shelf .ctile{flex:0 0 calc((100% - 16px)/3)!important;width:auto!important;min-width:0!important}
+ html body #view .depts .ctile .tx{padding:7px 6px 8px!important}
+ html body #view .depts .ctile h4{font-size:.72rem!important;line-height:1.35!important;padding:5px 4px!important;min-height:0!important}
+ html body #view .depts .ctile small{font-size:.66rem!important}
+
+ /* labour tiles */
+ html body #view #labor-home .shelf{gap:8px!important;grid-auto-columns:calc((100% - 16px)/3)!important}
+ html body #view #labor-home .ctile{flex:0 0 calc((100% - 16px)/3)!important;width:auto!important;min-width:0!important}
+ html body #view #labor-home .ctile .tx{padding:7px 6px 8px!important}
+ html body #view #labor-home .ctile h4{font-size:.72rem!important;line-height:1.35!important;padding:5px 4px!important}
+ html body #view #labor-home .ctile small{font-size:.64rem!important}
+
+ /* DIALux */
+ html body #view .dx-im,html body #view .dx-im img{height:150px!important}
+ html body #view .dx-tx{padding:16px!important}
+ html body #view .dx-tx h2,html body #view .dx-tx h3{font-size:1.2rem!important}
+ html body #view .dx-tx p{font-size:.8rem!important;line-height:1.6!important;margin-bottom:10px!important}
+ html body #view .dx-tx li{font-size:.78rem!important;padding-block:2px!important}
+
+ /* systems we build: 2-column cards */
+ html body #view .svc-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ html body #view .svc{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important}
+ html body #view .svc .im{width:100%!important;height:104px!important;min-height:0!important;flex:none!important;order:-1}
+ html body #view .svc .im{position:relative!important;overflow:hidden!important;display:block!important}
+ html body #view .svc .im img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;padding:8px!important;transform:none!important}
+ html body #view .svc .tx{padding:10px 10px 11px!important;gap:4px!important;flex:1}
+ html body #view .svc h3{font-size:.86rem!important;line-height:1.35!important;gap:5px!important;margin:0!important}
+ html body #view .svc h3 .ico{width:15px!important;height:15px!important;flex:none}
+ html body #view .svc p{font-size:.72rem!important;line-height:1.5!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ html body #view .svc .go{font-size:.74rem!important;margin-top:auto!important;padding-top:4px}
+
+ html body #view .svc:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row!important}
+ html body #view .svc:last-child:nth-child(odd) .im{width:38%!important;height:auto!important;min-height:110px!important;order:0}
+ /* steps: 3 on top, 2 below */
+ html body #view .steps{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+ html body #view .step{grid-column:span 2!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:3px!important;padding:12px 6px 11px!important;border-radius:14px!important;background:rgba(255,255,255,.03);border:1px solid rgba(242,193,78,.16)}
+ html body #view .step:nth-child(4),html body #view .step:nth-child(5){grid-column:span 3!important}
+ html body #view .step::after{display:none!important}
+ html body #view .step .dot{width:38px!important;height:38px!important;border-radius:11px!important;grid-row:auto!important;margin-bottom:3px}
+ html body #view .step .dot .ico{width:18px!important;height:18px!important}
+ html body #view .step .n{font-size:.66rem!important}
+ html body #view .step h3{font-size:.8rem!important;line-height:1.35!important;margin:0!important}
+ html body #view .step p{font-size:.68rem!important;line-height:1.45!important;margin:0!important}
+ html body #view .band .sh[style]{margin-top:22px!important}
+
+ /* sectors: 2 per row */
+ html body #view .sectors{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html body #view .sector{flex-direction:column!important;gap:7px!important;padding:12px!important;border-radius:14px!important}
+ html body #view .sector .ic{width:34px!important;height:34px!important;border-radius:10px!important}
+ html body #view .sector .ic .ico{width:17px!important;height:17px!important}
+ html body #view .sector h3{font-size:.86rem!important;margin-bottom:2px!important}
+ html body #view .sector p{font-size:.7rem!important;line-height:1.5!important}
+
+ /* about: register details in two columns */
+ html body #view .about{gap:12px!important}
+ html body #view .lead-card,html body #view .reg{padding:16px!important}
+ html body #view .reg dl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 12px!important;margin:0!important}
+ html body #view .reg dl > div{padding:9px 0!important;min-width:0}
+ html body #view .reg dl > div:nth-child(1),html body #view .reg dl > div:nth-child(2),html body #view .reg dl > div:nth-child(n+7){grid-column:1 / -1}
+ html body #view .reg dt{font-size:.7rem!important;margin-bottom:2px!important}
+ html body #view .reg dd{font-size:.84rem!important;line-height:1.5!important}
+ html body #view .reg-top{margin-bottom:6px!important}
+
+ /* contact form: name + phone side by side, service + type side by side */
+ html body #view .contact{gap:12px!important}
+ html body #view .c-card,html body #view .form{padding:16px!important}
+ html body #view .form .row2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ html body #view .form .fld{gap:5px!important;margin-bottom:10px!important;font-size:.8rem!important}
+ html body #view .form textarea{min-height:76px!important;height:76px!important}
+ html body #view .c-line{padding:10px 12px!important}
+ /* promo cards (cameras / lighting) */
+ html body #view .promos{gap:10px!important}
+ html body #view .promo{padding:14px!important;gap:12px!important;min-height:0!important;align-items:center!important}
+ html body #view .promo h3{font-size:1.02rem!important;line-height:1.4!important;margin:2px 0 4px!important}
+ html body #view .promo p{font-size:.76rem!important;line-height:1.55!important;margin:0 0 8px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ html body #view .promo .k{font-size:.7rem!important}
+ html body #view .promo img{width:92px!important;height:92px!important;flex:none!important;border-radius:14px!important}
+ html body #view .promo .btn{padding:6px 12px!important;font-size:.76rem!important;min-height:0!important}
+ /* CEO card */
+ html body #view .who .av{width:76px!important;height:76px!important}
+ html body #view .who{gap:6px!important}
+ html body #view .ceo-name .nm{font-size:1.25rem!important}
+ html body #view .lead-card > p{font-size:.8rem!important;line-height:1.6!important;margin-block:8px!important}
+}
 </style>
 </head>
 <body>
@@ -4738,7 +4856,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715118', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715119', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

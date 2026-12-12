@@ -1890,6 +1890,14 @@ html[data-fam="dk"] .bnd-tag{background:rgba(var(--k-rgb),.14);color:var(--amber
 .rq-n{font:700 1rem var(--f-display);color:var(--amber);min-width:34px}
 .rq b{display:block;font-size:.95rem}.rq small{color:var(--muted);font-size:.8rem}
 
+.wcalc{background:var(--surface);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:18px;padding:16px;margin:0 0 16px}
+.wcalc h3{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0 0 12px}
+.wc-r{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.wcalc label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;color:var(--muted)}
+.wcalc select,.wcalc input{padding:10px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.15));background:var(--tile);color:inherit;font:inherit}
+.wc-big{margin:14px 0 6px;font-size:1rem}.wc-big b{font-size:1.5rem;color:var(--primary-ink)}
+.wc-pr{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}.wc-pr b{white-space:nowrap}
+.wc-b{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.wc-n{color:var(--muted);font-size:.74rem}
 .pc-brand{margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:.7rem;font-weight:700}
 html[data-fam="dk"] .pc-brand{background:rgba(var(--k-rgb),.14);color:var(--amber-ink)}
 .chips.brands{margin:0 0 12px}
@@ -3586,6 +3594,32 @@ function wireOrder(list) {
   var out = list.slice(); pos.forEach(function (i, k) { if (k < ws.length) out[i] = ws[k]; else out[i] = null; });
   return out.filter(function (p) { return p; });
 }
+/* ---------- wire size calculator (wires section) ---------- */
+var WCALC = { load: 'sock', len: 15 };
+var WLOAD = [['lights', 'إنارة (دوائر الإضاءة)', 'Lighting circuits', 1.5], ['sock', 'بريزات عادية', 'Normal sockets', 2.5], ['washer', 'غسالة', 'Washing machine', 2.5], ['ac1', 'تكييف 1.5 حصان', 'AC 1.5 HP', 2.5], ['ac2', 'تكييف 2.25 حصان', 'AC 2.25 HP', 4], ['heater', 'سخان كهربائي', 'Water heater', 4], ['ac3', 'تكييف 3 حصان', 'AC 3 HP', 6], ['oven', 'فرن / بوتاجاز كهرباء', 'Electric oven / cooker', 6], ['sub', 'تغذية لوحة فرعية', 'Sub-panel feeder', 10]];
+var WLAD = [1.5, 2.5, 4, 6, 10, 16, 25];
+function wcalcRes() {
+  var ld = WLOAD.filter(function (x) { return x[0] === WCALC.load; })[0] || WLOAD[1], len = Math.max(1, Math.min(500, parseFloat(WCALC.len) || 1)), i = WLAD.indexOf(ld[3]);
+  i += len > 40 ? 2 : len > 20 ? 1 : 0; i = Math.min(i, WLAD.length - 1);
+  var want = WLAD[i], pool = CAT.products.filter(function (p) { if (!isWC(p) || !p.stock || !p.price) return false; var x = wcInfo(p); return !x.cable && x.size < 999; });
+  pool.forEach(function (p) { p._w = wcInfo(p); });
+  var sizes = pool.map(function (p) { return p._w.size; }).filter(function (v, k, a) { return a.indexOf(v) === k && v >= want; }).sort(function (a, b) { return a - b; });
+  var use = sizes.length ? sizes[0] : null, cand = use == null ? [] : pool.filter(function (p) { return p._w.size === use; }).sort(function (a, b) { return a._w.bo - b._w.bo || a.price - b.price; }),
+    meters = Math.ceil(len * 3), rolls = Math.ceil(meters / 100);
+  return { ld: ld, len: len, want: want, use: use, p: cand[0] || null, meters: meters, rolls: rolls };
+}
+function wcalcOut() {
+  var r = wcalcRes(), p = r.p;
+  return '<div class="wc-big">' + A2('المقاس المناسب', 'Suggested size') + ': <b class="ltr">' + r.want + ' ' + A2('مم', 'mm') + '</b></div>' +
+    '<p>' + A2('تحتاج حوالي ' + r.meters + ' متر (3 أسلاك: فاز ونيوترال وأرضي) = ' + r.rolls + ' لفة 100 متر.', 'About ' + r.meters + ' m needed (3 wires: phase, neutral, earth) = ' + r.rolls + ' roll(s) of 100 m.') + '</p>' +
+    (p ? '<div class="wc-pr"><span>' + esc(L(p.name)) + '</span><b>' + fmt(p.price * r.rolls) + ' ' + t('egp') + '</b></div><div class="wc-b"><button class="btn amber sm" type="button" data-wcadd="' + esc(p.id) + '|' + r.rolls + '">' + ic('shopping-cart') + A2('أضف للسلة', 'Add to cart') + '</button><a class="btn wa sm" target="_blank" rel="noopener" href="' + waLink(A2('السلام عليكم، عايز سلك ' + r.want + ' مم، حوالي ' + r.meters + ' متر (' + r.rolls + ' لفة) للجهاز: ' + r.ld[1], 'Hello, I need ' + r.want + ' mm wire, about ' + r.meters + ' m (' + r.rolls + ' rolls) for: ' + r.ld[2])) + '">' + ic('message-circle') + A2('اسأل المهندس', 'Ask an engineer') + '</a></div>' : '<div class="wc-b"><a class="btn wa sm" target="_blank" rel="noopener" href="' + waLink(A2('السلام عليكم، عايز سلك ' + r.want + ' مم، حوالي ' + r.meters + ' متر للجهاز: ' + r.ld[1], 'Hello, I need ' + r.want + ' mm wire, about ' + r.meters + ' m for: ' + r.ld[2])) + '">' + ic('message-circle') + A2('اسأل عن السعر', 'Ask for the price') + '</a></div>') +
+    '<small class="wc-n">' + A2('تقدير استرشادي حسب الأحمال الشائعة والمسافة، والمهندس بيراجعه قبل التنفيذ.', 'A guide based on common loads and run length; our engineer checks it before work starts.') + '</small>';
+}
+function wcalcHtml() {
+  return '<div class="wcalc"><h3>' + ic('zap') + A2('حاسبة مقاس السلك', 'Wire size calculator') + '</h3><div class="wc-r"><label>' + A2('الجهاز أو الدائرة', 'Appliance / circuit') + '<select data-wc="load">' + WLOAD.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === WCALC.load ? ' selected' : '') + '>' + A2(x[1], x[2]) + '</option>'; }).join('') + '</select></label><label>' + A2('المسافة (متر)', 'Distance (m)') + '<input type="number" inputmode="decimal" min="1" max="500" data-wc="len" value="' + esc(WCALC.len) + '"></label></div><div id="wcOut">' + wcalcOut() + '</div></div>';
+}
+document.addEventListener('input', function (e) { var el = e.target; if (!el.hasAttribute || !el.hasAttribute('data-wc')) return; WCALC[el.getAttribute('data-wc')] = el.value; var o = $('wcOut'); if (o) o.innerHTML = wcalcOut(); });
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wcadd]'); if (!b) return; var a = b.getAttribute('data-wcadd').split('|'); addToCart(a[0], +a[1] || 1); });
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
@@ -3605,7 +3639,7 @@ function fillShop(catId, deptId) {
     tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
     if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
-  bar = tiles + bar;
+  bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
   g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + shown.map(card).join('') + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
@@ -4613,7 +4647,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715094', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715095', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

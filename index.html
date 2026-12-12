@@ -2816,6 +2816,32 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
  html body .pgrid .pc-acts button,html body .pgrid .pc-acts a{width:30px!important;height:30px!important}
  html body .pgrid .pc-acts .ico{width:16px!important;height:16px!important}
 }
+/* desktop product card: same compact layout as the phone card, bigger photo */
+@media (min-width:761px){
+ html body .pgrid .pc{display:flex!important;flex-direction:column!important}
+ html body .pgrid .pc-im.plate,html body .pgrid .pc-im,html body .pgrid.three .pc-im.plate{aspect-ratio:1/1!important}
+ html body .pgrid .pc-b,html body .pgrid.three .pc-b,html body .pgrid.three.d-s .pc-b{flex:1 1 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto minmax(16px,auto) auto auto 1fr auto!important;align-content:start!important;column-gap:8px!important;row-gap:4px!important;padding:10px 12px 12px!important}
+ html body .pgrid .pc-b > *{grid-column:1 / -1;min-width:0}
+ html body .pgrid .pc-b > .pc-cat{grid-row:1}
+ html body .pgrid .pc-b > .pc-name{grid-row:2}
+ html body .pgrid .pc-b > .pc-for{grid-row:3}
+ html body .pgrid .pc-b > .pc-rt{grid-row:4}
+ html body .pgrid .pc-b > .pc-pr,html body .pgrid .pc-b > .pc-st{grid-row:5}
+ html body .pgrid .pc-b > .qbox,html body .pgrid .pc-b > .pc-add{grid-row:7;align-self:end}
+ html body .pgrid .pc-cat{font-size:.72rem!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .pgrid .pc-name{font-size:.9rem!important;line-height:1.4!important;margin:0!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+ html body .pgrid .pc-for{font-size:.74rem!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+ html body .pgrid .pc-rt{margin:0!important;line-height:1!important}
+ html body .pgrid .pc-rt .rt{font-size:.74rem!important}
+ html body .pgrid .pc-rt .rt-n,html body .pgrid .pc-unit{display:none!important}
+ html body .pgrid .pc-pr{grid-column:1!important;align-self:center!important;padding:4px 0 0!important;margin:0!important;gap:0 5px!important;align-items:baseline!important;flex-wrap:wrap!important}
+ html body .pgrid .pc-pr .price{font-size:1.15rem!important;line-height:1.15!important}
+ html body .pgrid .pc-st{grid-column:2!important;align-self:center!important;justify-self:end!important;margin:4px 0 0!important;font-size:.68rem!important;padding:2px 8px 2px 6px!important;border-radius:999px;background:rgba(34,160,90,.12);white-space:nowrap}
+ html body .pgrid .pc-st .ico{width:12px!important;height:12px!important}
+ html body .pgrid .pc-add,html body .pgrid.three .pc-add{margin-top:8px!important;height:36px!important;min-height:0!important;padding:0 12px!important;font-size:.8rem!important;border-radius:11px!important}
+ html body .pgrid .qbox{margin-top:8px!important}
+ html body .pgrid .qbox .pc-add{margin-top:0!important}
+}
 </style>
 </head>
 <body>
@@ -4943,7 +4969,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715125', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715126', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

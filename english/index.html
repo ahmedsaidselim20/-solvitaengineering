@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="إنجليزي بسهولة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<script>window.IMG_BASE="/";</script>
+<script>window.IMG_BASE="/";window.APP_V="1797113739";</script>
 
 <meta name="claude:search" content="Interactive English-learning app for Arabic speakers in a warm dark theme, levels A1 to B2 plus electrical engineering and business English sections. Tap any picture card to hear the English word or sentence spoken aloud, learn hundreds of words, verbs and everyday conversation sentences (introductions, shopping, phone calls, business, travel), and play short listening and picture quizzes to earn stars. Colorful mobile-first cards, like a simple Duolingo-style vocabulary and phrase trainer.">
 <style>
@@ -35,14 +35,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* v4: phone polish + a real computer layout */
 html body .wod .em .emo.m2{font-size:22px;letter-spacing:0}
 html body .srch input{padding-inline-end:64px;text-overflow:ellipsis}
+html body #hq:placeholder-shown,html body #trq:placeholder-shown{direction:rtl;text-align:right}
 html body .logo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:24px}
 @media (max-width:380px){html body .logo{font-size:21px}html body .pill{padding:6px 10px;font-size:13px}}
 @media (min-width:900px){
 html body{font-size:17px}
-html body .wrap{max-width:1120px;padding-top:24px}
+html body .wrap{max-width:none;padding:24px clamp(24px,4vw,64px) 48px}
 html body .top{margin-bottom:20px}
 html body .logo{font-size:30px}
-html body .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 html body .hero2{padding:24px 26px}
 html body .hero2 .st{max-width:640px}
 html body .hero2 b{font-size:26px}.hero2 p{font-size:16px;margin:4px 0 0}
@@ -59,7 +60,7 @@ html body .trbox textarea{font-size:20px}
 html body .q,html body .end{max-width:720px;margin-inline:auto}
 html body .opts{max-width:720px;margin-inline:auto}
 }
-@media (min-width:1300px){html body .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 @media (hover:hover){.tc:hover,.wc:hover,.qa button:hover,.stc:hover,.sen:hover,.sl:hover{border-color:var(--pri)}}
 </style>
 <div class="wrap" id="app"></div>
@@ -1345,6 +1346,11 @@ app.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey)return
 render();
 })();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/english/sw.js",{scope:"/english/"}).catch(function(){});</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/english/sw.js",{scope:"/english/",updateViaCache:"none"}).then(function(r){window.__swr=r;}).catch(function(){});
+(function(){var busy=false;function open(){var sh=document.getElementById("sheet");return sh&&sh.className==="on";}
+function chk(){if(busy||!window.APP_V)return;busy=true;fetch("/english/v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){busy=false;t=(t||"").trim();if(t&&/^[0-9]+$/.test(t)&&t!==window.APP_V){try{window.__swr&&window.__swr.update();}catch(e){}if(open()){setTimeout(chk,15000);return;}location.reload();}}).catch(function(){busy=false;});}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});window.addEventListener("focus",chk);setInterval(chk,120000);setTimeout(chk,3000);})();
+</script>
 </body>
 </html>

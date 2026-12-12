@@ -2,6 +2,15 @@
   "framework": null,
   "headers": [
     {
+      "source": "/english/(|index.html|v.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/english/sw.js",
       "headers": [
         {

@@ -2484,6 +2484,11 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
  .cs-hero.stk .cs-pics,.cs-hero.stk.d-power .cs-pics,.cs-hero.stk.d-light .cs-pics{inset-inline:0!important;width:100%!important;top:auto!important;bottom:10px!important;height:118px!important;padding:0 8px!important;justify-content:space-evenly!important;align-items:center;gap:0}
  .cs-hero.stk .cs-pics i,.cs-hero.stk .cs-pics i:nth-child(n){width:30%!important;height:auto!important;margin:0!important}
  .cs-hero.stk.d-power .cs-pics i,.cs-hero.stk.d-power .cs-pics i:nth-child(n),.cs-hero.stk.d-light .cs-pics i,.cs-hero.stk.d-light .cs-pics i:nth-child(n){width:23.5%!important}
+ /* bigger product photos in the banner (the renders have empty margins, so the photo is scaled up inside its slot) */
+ .cs-hero.stk{height:244px!important}
+ .cs-hero.stk .cs-pics,.cs-hero.stk.d-power .cs-pics,.cs-hero.stk.d-light .cs-pics{height:140px!important;bottom:8px!important}
+ .cs-hero.stk .cs-pics img{transform:scale(1.2);transform-origin:50% 55%}
+ .cs-hero.stk.d-power .cs-pics img,.cs-hero.stk.d-light .cs-pics img{transform:scale(1.35)}
 }
 
 @media (max-width:760px){
@@ -4409,8 +4414,8 @@ function openCats() {
   if ($('catSheet')) return closeCats();
   var ds = csDepts(); if (!ds.length) return;
   if (CS.d < 0 || CS.d >= ds.length) { var h = location.hash.slice(1), cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : null, dd = h.indexOf('d-') === 0 ? h.slice(2) : cc && cc.dept; CS.d = Math.max(0, ds.findIndex(function (o) { return o.x.id === dd; })); }
-  var lone = loneCats(), more = lone.map(function (y) { return ['#cat-' + y.id, y.icon || 'package', catName(y)]; })
-    .concat([['#packages', 'package', t('bNav')], ['#labor', 'hard-hat', t('labor')], projList().length ? ['#projects', 'images', t('projects')] : null, ['#services', 'wrench', t('services')], ['#calc', 'zap', A2('حاسبة التأسيس', 'Wiring calculator')], ['#about', 'building-2', t('aboutNav')], ['#contact', 'clipboard-list', t('survey')]]).filter(Boolean);
+  var lone = loneCats(), more = [['#shop', 'store', t('all')]].concat(lone.map(function (y) { return ['#cat-' + y.id, y.icon || 'package', catName(y)]; }))
+    .concat([['#packages', 'package', t('bNav')], ['#labor', 'hard-hat', t('labor')], projList().length ? ['#projects', 'images', t('projects')] : null, ['#services', 'wrench', t('services')], ['#calc', 'zap', A2('حاسبة التأسيس', 'Wiring calculator')], ['#policy-shipping', 'car', A2('الشحن والمرتجعات', 'Shipping & returns')], ['#about', 'building-2', t('aboutNav')], ['#contact', 'clipboard-list', t('survey')]]).filter(Boolean);
   var el = document.createElement('div'); el.id = 'catSheet'; el.className = 'cs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', LANG === 'ar' ? 'الأقسام' : 'Categories');
   el.innerHTML = '<div class="cs-top"><div><b>' + (LANG === 'ar' ? 'تسوّق بالقسم' : 'Shop by category') + '</b><small>' + CAT.products.length + ' ' + t('products') + ' · ' + (LANG === 'ar' ? 'توريد وتركيب' : 'supply & install') + '</small></div><button type="button" class="cs-x" data-cats aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
     '<div class="cs-tabs" role="tablist">' + ds.map(function (o, i) { return '<button type="button" role="tab" data-csd="' + i + '" class="' + (i === CS.d ? 'on' : '') + '" style="--dc:' + o.c + '">' + ic(o.x.icon || 'package') + '<span>' + esc(catName(o.x)) + '</span></button>'; }).join('') + '</div>' +
@@ -4733,7 +4738,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715117', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715118', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

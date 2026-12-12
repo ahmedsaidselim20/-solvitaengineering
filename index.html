@@ -2904,6 +2904,11 @@ html body #view #labor-home .shelf .ctile .im img{mix-blend-mode:normal!importan
 /* categories sheet: section name + count centred in the tile */
 html body .cs .cs-tx{align-items:center!important;justify-content:center!important;text-align:center!important}
 html body .cs .cs-tx b,html body .cs .cs-tx small{text-align:center!important;width:100%}
+/* DIALux band: photo spans the full card width on phones */
+@media (max-width:860px){
+ html body #view #dialux .dx-im{width:100%!important;height:auto!important;aspect-ratio:16/9!important;justify-self:stretch!important}
+ html body #view #dialux .dx-im img{width:100%!important;height:100%!important;object-fit:cover!important}
+}
 </style>
 </head>
 <body>
@@ -5035,7 +5040,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715134', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715135', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

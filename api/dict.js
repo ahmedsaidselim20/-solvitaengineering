@@ -36,7 +36,7 @@ module.exports = async (req, res) => {
     'You are an English learner\'s dictionary like the Oxford Learner\'s Dictionary, for an Egyptian learner (level A2-B1).',
     'Word: "' + w + '". If it is an inflected form (went, built, houses, better, making), give the entry of its base word (lemma) and say so.',
     'Reply with JSON only, exactly this shape (leave a field empty or [] when it does not apply):',
-    '{"word": base word, "from": "" or a note in Egyptian Arabic like "ماضي الفعل go" when the input was an inflected form,',
+    '{"word": base word, (ipa_us/ipa_uk are for the base word) "from": "" or a note in Egyptian Arabic like "ماضي الفعل go" when the input was an inflected form,',
     ' "ipa_us": "/.../", "ipa_uk": "/.../", "pos": ["verb","noun",...],',
     ' "verb": {"base":"","third":"(he/she/it form)","past":"","pp":"(past participle)","ing":"","irregular":true|false},',
     ' "noun": {"singular":"","plural":""}, "adj": {"comparative":"","superlative":""},',

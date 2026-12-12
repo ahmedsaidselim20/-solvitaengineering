@@ -31,6 +31,37 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </style>
 </head>
 <body>
+<style>
+/* v4: phone polish + a real computer layout */
+html body .wod .em .emo.m2{font-size:22px;letter-spacing:0}
+html body .srch input{padding-inline-end:64px;text-overflow:ellipsis}
+html body .logo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:24px}
+@media (max-width:380px){html body .logo{font-size:21px}html body .pill{padding:6px 10px;font-size:13px}}
+@media (min-width:900px){
+html body{font-size:17px}
+html body .wrap{max-width:1120px;padding-top:24px}
+html body .top{margin-bottom:20px}
+html body .logo{font-size:30px}
+html body .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body .hero2{padding:24px 26px}
+html body .hero2 .st{max-width:640px}
+html body .hero2 b{font-size:26px}.hero2 p{font-size:16px;margin:4px 0 0}
+html body .hero2 .st div{padding:12px 6px;font-size:13px}.hero2 .st div i{font-size:24px}
+html body .srch input{font-size:18px;padding:14px 16px}
+html body .qa{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html body .qa button{padding:18px 8px 16px;font-size:17px}.qa button span{font-size:34px}.qa button small{font-size:13px}
+html body .lvs{flex-wrap:wrap;overflow:visible}
+html body .lvs button{padding:10px 18px;font-size:16px}
+html body .sen,html body .sl{padding:16px 18px}
+html body .stc{display:inline-block;width:calc(33.333% - 8px);margin:0 4px 10px;vertical-align:top}
+html body .shc{top:40px;max-width:640px;max-height:calc(100vh - 80px)}
+html body .trbox textarea{font-size:20px}
+html body .q,html body .end{max-width:720px;margin-inline:auto}
+html body .opts{max-width:720px;margin-inline:auto}
+}
+@media (min-width:1300px){html body .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (hover:hover){.tc:hover,.wc:hover,.qa button:hover,.stc:hover,.sen:hover,.sl:hover{border-color:var(--pri)}}
+</style>
 <div class="wrap" id="app"></div>
 
 <style>

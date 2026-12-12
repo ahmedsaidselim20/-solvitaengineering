@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنجليزي بسهولة</title>
+<meta name="theme-color" content="#1b1613">
+<link rel="manifest" href="/english/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/english/apple-touch-icon.png">
+<link rel="icon" href="/english/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي بسهولة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<script>window.IMG_BASE="/";</script>
+
+<meta name="claude:search" content="Interactive English-learning app for Arabic speakers in a warm dark theme, levels A1 to B2 plus electrical engineering and business English sections. Tap any picture card to hear the English word or sentence spoken aloud, learn hundreds of words, verbs and everyday conversation sentences (introductions, shopping, phone calls, business, travel), and play short listening and picture quizzes to earn stars. Colorful mobile-first cards, like a simple Duolingo-style vocabulary and phrase trainer.">
+<style>
+:root,html[data-th="warm"]{color-scheme:dark;--bg:#1b1613;--ink:#f6ecdc;--mut:#bfae96;--card:#2a221c;--pri:#f5a524;--pri2:#ffcc66;--gold:#ffb703;--ok:#43c585;--bad:#ff6b81;--line:#3c3128;--soft:#3a2c1c;--glow:#4a3217;--hero1:#8a5513;--hero2:#c98a2b;--heroink:#fff8ea;--g1:#f5a524;--g2:#ffcc66;--onpri:#2a1a05;--okbg:#17352a;--nobg:#3b1d26;--pimg:#f3eadb;--fav:#7d6b55;--mark:rgba(245,165,36,.25)}
+html[data-th="dark"]{color-scheme:dark;--bg:#0d0e11;--ink:#f1f2f5;--mut:#a3a8b3;--card:#191b20;--pri:#f5a524;--pri2:#ffc759;--gold:#ffb703;--ok:#43c585;--bad:#ff6b81;--line:#2b2e35;--soft:#24262d;--glow:#22252c;--hero1:#262930;--hero2:#3a3f4b;--heroink:#f4f5f8;--g1:#f5a524;--g2:#ffcc66;--onpri:#221502;--okbg:#14302a;--nobg:#351b24;--pimg:#eceef2;--fav:#6c7180;--mark:rgba(245,165,36,.22)}
+html[data-th="white"]{color-scheme:light;--bg:#f4f5f9;--ink:#151922;--mut:#5b6271;--card:#ffffff;--pri:#e08700;--pri2:#9a5800;--gold:#e0a100;--ok:#16884f;--bad:#cc2f55;--line:#e1e4eb;--soft:#fff1da;--glow:#ffe3b8;--hero1:#f3a640;--hero2:#e57b17;--heroink:#2a1704;--g1:#ffb547;--g2:#f39a1e;--onpri:#2a1a05;--okbg:#e2f5ea;--nobg:#fde5ec;--pimg:#f6f1e8;--fav:#b3aca0;--mark:rgba(224,135,0,.2)}
+html[data-th="blue"]{color-scheme:dark;--bg:#0a1730;--ink:#eaf1ff;--mut:#a9b9d6;--card:#12264a;--pri:#5b95ff;--pri2:#a3c6ff;--gold:#ffc94d;--ok:#43c585;--bad:#ff6b81;--line:#22406f;--soft:#1a3563;--glow:#1d4280;--hero1:#1f4fa8;--hero2:#3d7bf0;--heroink:#f2f7ff;--g1:#5b95ff;--g2:#8fbaff;--onpri:#04122b;--okbg:#123a2c;--nobg:#3a1830;--pimg:#eef3fb;--fav:#6e83a8;--mark:rgba(91,149,255,.3)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 340px at 50% -80px,var(--glow) 0,transparent 70%),var(--bg);color:var(--ink);min-height:100vh;line-height:1.5;font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 70px}
+.en{direction:ltr;unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{font-size:27px;font-weight:800;letter-spacing:-.3px;flex:1;line-height:1.25}
+.logo small{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:15px;font-weight:700;white-space:nowrap}
+.back{background:var(--card);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:20px;display:grid;place-items:center;flex:none}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--heroink);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.hero b{font-size:20px}
+.hero p{margin:6px 0 0;opacity:.95;font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tab{padding:10px 4px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:18px}
+.tab small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.tab.on{border-color:var(--pri);background:var(--soft);color:var(--pri2)}
+.cnt{color:var(--mut);font-size:14px;margin:0 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tc{background:var(--card);border-radius:20px;padding:16px 10px 12px;text-align:center;border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .12s}
+.tc:active{transform:scale(.96)}
+.tc .ic{font-size:46px;line-height:1.1}
+.tc b{display:block;margin-top:6px;font-size:17px;line-height:1.35}
+.tc .e{font-size:14px;color:var(--mut)}
+.tc .n{font-size:13px;color:var(--mut);margin-top:2px}
+.stars{margin-top:4px;font-size:17px;letter-spacing:2px;min-height:24px}
+.wc{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:14px 8px 12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3);position:relative;transition:transform .12s,background .2s;width:100%}
+.wc:active{transform:scale(.95)}
+.wc.pl{background:var(--soft);border-color:var(--pri)}
+.wc .em{font-size:60px;line-height:1.1}
+.wc .w{font-size:23px;font-weight:800;margin-top:6px;color:var(--pri2);line-height:1.25}
+.wc .a{font-size:16px;color:var(--mut)}
+.wc .sp{position:absolute;top:8px;inset-inline-start:10px;font-size:16px;opacity:.55}
+.sec{margin:22px 2px 10px;font-size:19px;font-weight:800}
+.sen{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px;width:100%;text-align:start;transition:background .2s}
+.sen.pl{background:var(--soft);border-color:var(--pri)}
+.sen .sp{font-size:24px}
+.sen .t{flex:1}
+.sen .t .en{font-size:19px;font-weight:700;line-height:1.35}
+.sen .t .ar{font-size:15px;color:var(--mut)}
+.row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;padding:14px;border-radius:16px;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onpri);box-shadow:0 8px 18px rgba(245,165,36,.22)}
+.btn.alt{background:var(--card);color:var(--pri2);border:2px solid var(--pri);box-shadow:none}
+.btn:active{transform:scale(.97)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff8c42);border-radius:99px;transition:width .3s}
+.q{background:var(--card);border-radius:22px;border:1px solid var(--line);padding:18px 12px;text-align:center;margin-bottom:14px}
+.q .big{font-size:90px;line-height:1.1}
+.q .hint{color:var(--mut);font-size:16px;margin-bottom:8px}
+.listen{width:100px;height:100px;border-radius:50%;font-size:44px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onpri);box-shadow:0 10px 22px rgba(245,165,36,.3);margin:6px auto;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opts.one{grid-template-columns:1fr}
+.op{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 8px;font-size:23px;font-weight:800;min-height:84px;transition:background .15s,border-color .15s}
+.op.txt{font-size:18px;font-weight:700;min-height:64px;text-align:center;line-height:1.4}
+.op .em{font-size:46px;line-height:1.1;display:block}
+.op.ok{background:var(--okbg);border-color:var(--ok)}
+.op.no{background:var(--nobg);border-color:var(--bad)}
+.op:disabled{cursor:default}
+.fb{text-align:center;font-weight:800;font-size:18px;min-height:30px;margin:4px 0 8px;line-height:1.4}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.end{text-align:center;background:var(--card);border-radius:24px;border:1px solid var(--line);padding:26px 16px}
+.end .s{font-size:56px;letter-spacing:6px}
+.end h3{margin:8px 0 2px;font-size:23px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;margin-bottom:12px}
+.fav{position:absolute;top:6px;inset-inline-end:10px;font-size:24px;color:var(--fav);padding:2px 4px;line-height:1}
+.fav.on{color:var(--gold)}
+.sen .fav{position:static;font-size:26px}
+.wc .em{min-height:96px;display:grid;place-items:center}
+#sheet{display:none}#sheet.on{display:block}
+.shbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90}
+.shc{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--card);border-top:2px solid var(--pri);border-radius:26px 26px 0 0;padding:18px 16px 24px;text-align:center;max-height:88vh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.5);animation:shup .22s ease-out}
+@keyframes shup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.shc .em{font-size:96px;line-height:1.1;min-height:130px;display:grid;place-items:center}
+.shc .em img{width:150px;height:150px;object-fit:contain}
+.shc .w{font-size:32px;font-weight:800;color:var(--pri2);margin-top:4px}
+.shc .a{font-size:20px;color:var(--mut);margin-bottom:12px}
+.shx{position:absolute;top:10px;inset-inline-start:12px;background:var(--soft);color:var(--ink);border:0;border-radius:50%;width:38px;height:38px;font-size:18px}
+.shr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.shb{border:0;border-radius:16px;padding:13px 16px;font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onpri);font-family:inherit}
+.shb.alt{background:var(--soft);color:var(--pri2)}
+.shb.sen2{background:#3d7a4f;color:#fff}
+.shb:active{transform:scale(.96)}
+.shs{margin-top:14px;background:var(--soft);border-radius:18px;padding:14px}
+.shs .en{font-size:22px;font-weight:700;direction:ltr;color:var(--pri2)}
+.shs .ar{font-size:18px;color:var(--mut);margin:6px 0 10px}
+
+.emo.m2{font-size:.72em;letter-spacing:2px;white-space:nowrap}
+.op .emo.m2{font-size:.7em}
+.pimg{width:92px;height:92px;object-fit:contain;background:var(--pimg);border-radius:20px;padding:6px}
+.q .pimg{width:150px;height:150px}
+.op .pimg{width:84px;height:84px}
+.tile{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--heroink);font-size:38px;font-weight:800;font-family:system-ui,Arial,sans-serif}
+.q .tile{width:110px;height:110px;font-size:56px}
+.bigbtn{width:100%;margin:0 0 14px;padding:13px;border-radius:16px;background:var(--card);border:2px dashed var(--pri);color:var(--pri2);font-weight:800;font-size:17px}
+.empty{color:var(--mut);text-align:center;padding:24px 8px}
+.wc .ex{font-size:13px;line-height:1.4;color:var(--mut);margin-top:6px;padding:6px 6px 0;border-top:1px dashed var(--line);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
+.set .lb{font-size:14px;color:var(--mut);margin:0 2px 8px;font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips.two{grid-template-columns:repeat(2,1fr)}
+.chip{padding:9px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:14px;line-height:1.3}
+.chip.on{border-color:var(--pri);background:var(--soft);color:var(--pri2)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:4px;border:1px solid rgba(127,127,127,.5)}
+.set .tip{font-size:13px;color:var(--mut);margin:8px 2px 0}
+.pill.acc{cursor:pointer}
+.storybtn{width:100%;margin:0 0 14px;padding:15px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--heroink);font-weight:800;font-size:18px;text-align:start;display:flex;align-items:center;gap:12px}
+.storybtn small{display:block;font-weight:500;font-size:14px;opacity:.9}
+.stc{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.stc .vb{font-size:22px;font-weight:800;color:var(--pri2)}
+.stc .va{font-size:15px;color:var(--mut)}
+.stc .vt{font-size:16px;font-weight:700;margin-top:4px}
+.vbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;text-align:center}
+.vbox .vb{font-size:34px;font-weight:800;color:var(--pri2)}
+.vbox .vf{font-size:16px;color:var(--mut);margin-top:2px}
+.vbox .va{font-size:18px;margin-top:4px}
+mark{background:var(--mark);color:var(--pri2);border-radius:6px;padding:0 3px;font-weight:800}
+.accr{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.shs .shb.alt{background:var(--card);border:2px solid var(--line)}
+</style>
+<script>
+(function(){
+"use strict";
+/* ===== البيانات: كلمات "English|عربي|emoji;..." وجمل "English|عربي;..." ===== */
+var RAW=[
+/* ---------- A1 ---------- */
+["greet","A1","تحيات وكلمات مهذبة","Greetings","👋",
+"Hello|مرحبًا|👋;Hi|أهلاً|🙋;Good morning|صباح الخير|🌅;Good afternoon|مساء الخير (بعد الضهر)|🌤️;Good evening|مساء الخير|🌆;Good night|تصبح على خير|🌙;Goodbye|مع السلامة|🫡;Thank you|شكرًا|🙏;Please|من فضلك|🥺;Sorry|آسف|😔;Yes|نعم|✅;No|لا|❌;Welcome|أهلاً بيك|🤝",
+"Hello, how are you?|أهلاً، إزيّك؟;I am fine, thank you.|أنا بخير، شكرًا.;And you?|وإنت؟;Nice to meet you.|اتشرفت بمعرفتك.;See you tomorrow.|أشوفك بكرة.;Have a nice day!|يوم سعيد!;You are welcome.|العفو.;Good luck!|بالتوفيق!"],
+["intro","A1","تعريف بنفسك","About me","🙋‍♂️","",
+"My name is Ahmed.|اسمي أحمد.;I am from Egypt.|أنا من مصر.;I live in Cairo.|أنا ساكن في القاهرة.;I am twenty-five years old.|عندي خمسة وعشرين سنة.;I work in an electrical shop.|بشتغل في محل كهرباء.;I have one sister.|عندي أخت واحدة.;I speak a little English.|باتكلم إنجليزي شوية.;I am learning English.|باتعلم إنجليزي.;What is your name?|اسمك إيه؟;Where are you from?|إنت منين؟;What do you do?|بتشتغل إيه؟;Can I have your phone number?|ممكن رقم تليفونك؟"],
+["num","A1","الأرقام من 1 إلى 20","Numbers","🔢",
+"One|واحد|1️⃣;Two|اتنين|2️⃣;Three|تلاتة|3️⃣;Four|أربعة|4️⃣;Five|خمسة|5️⃣;Six|ستة|6️⃣;Seven|سبعة|7️⃣;Eight|تمانية|8️⃣;Nine|تسعة|9️⃣;Ten|عشرة|🔟;Eleven|حداشر|1️⃣1️⃣;Twelve|اتناشر|1️⃣2️⃣;Thirteen|تلاتاشر|1️⃣3️⃣;Fourteen|أربعتاشر|1️⃣4️⃣;Fifteen|خمستاشر|1️⃣5️⃣;Sixteen|ستاشر|1️⃣6️⃣;Seventeen|سبعتاشر|1️⃣7️⃣;Eighteen|تمنتاشر|1️⃣8️⃣;Nineteen|تسعتاشر|1️⃣9️⃣;Twenty|عشرين|2️⃣0️⃣;Hundred|مية|💯;Thousand|ألف|🔢",
+"I need ten meters of cable.|محتاج عشرة متر كابل.;It costs fifty pounds.|بخمسين جنيه.;Call me at nine o'clock.|كلمني الساعة تسعة.;There are twelve months in a year.|السنة فيها اتناشر شهر.;This is number five.|ده رقم خمسة.;I have two brothers.|عندي أخّين."],
+["col","A1","الألوان","Colors","🎨",
+"Red|أحمر|🔴;Blue|أزرق|🔵;Green|أخضر|🟢;Yellow|أصفر|🟡;Orange|برتقالي|🟠;Purple|بنفسجي|🟣;Black|أسود|⚫;White|أبيض|⚪;Brown|بُنّي|🟤;Pink|وردي|🩷;Gray|رمادي|🩶;Gold|دهبي|🥇;Silver|فضي|🥈",
+"What color is it?|لونه إيه؟;I want the red one.|عايز الأحمر.;Do you have it in white?|عندك منه بالأبيض؟;The wire is black.|السلك أسود.;I like dark colors.|بحب الألوان الغامقة.;The apple is red.|التفاحة حمرا."],
+["fam","A1","العيلة","Family","👨‍👩‍👧",
+"Mother|أم|👩;Father|أب|👨;Parents|الأبوين|👪;Son|ابن|🧒;Daughter|بنت|👧;Brother|أخ|👦;Sister|أخت|👱‍♀️;Baby|طفل رضيع|👶;Grandfather|جدّ|👴;Grandmother|جدّة|👵;Uncle|عم / خال|👨‍🦱;Aunt|عمّة / خالة|👩‍🦱;Husband|جوز|🤵;Wife|مراة|👰;Friend|صديق|🧑‍🤝‍🧑;Neighbor|جار|🏘️",
+"This is my mother.|دي أمي.;I love my family.|بحب عيلتي.;He is my friend.|هو صاحبي.;Do you have brothers or sisters?|عندك إخوات؟;My father works hard.|أبويا بيشتغل كتير.;We are a big family.|إحنا عيلة كبيرة."],
+["fru","A1","الفواكه","Fruits","🍎",
+"Apple|تفاح|🍎;Banana|موز|🍌;Orange|برتقال|🍊;Grapes|عنب|🍇;Watermelon|بطيخ|🍉;Strawberry|فراولة|🍓;Lemon|ليمون|🍋;Mango|مانجو|🥭;Pear|كمثرى|🍐;Peach|خوخ|🍑;Cherry|كرز|🍒;Pineapple|أناناس|🍍;Coconut|جوز هند|🥥;Kiwi|كيوي|🥝",
+"I want an apple.|عايز تفاحة.;She likes mango.|هي بتحب المانجو.;Bananas are yellow.|الموز أصفر.;Fruit is healthy.|الفاكهة صحية.;How much is a kilo of oranges?|كيلو البرتقال بكام؟"],
+["veg","A1","الخضار","Vegetables","🥕",
+"Tomato|طماطم|🍅;Potato|بطاطس|🥔;Onion|بصل|🧅;Carrot|جزر|🥕;Cucumber|خيار|🥒;Garlic|تُوم|🧄;Corn|درة|🌽;Pepper|فلفل|🌶️;Eggplant|باذنجان|🍆;Lettuce|خس|🥬;Broccoli|بروكلي|🥦;Mushroom|مشروم|🍄",
+"I need tomatoes and onions.|محتاج طماطم وبصل.;Do you have fresh vegetables?|عندك خضار طازة؟;I do not like onions.|مش بحب البصل.;The potatoes are cheap today.|البطاطس رخيصة النهارده."],
+["ani","A1","الحيوانات","Animals","🐱",
+"Cat|قطة|🐱;Dog|كلب|🐶;Bird|عصفور|🐦;Fish|سمكة|🐟;Horse|حصان|🐴;Cow|بقرة|🐮;Lion|أسد|🦁;Camel|جمل|🐪;Sheep|خروف|🐑;Goat|معزة|🐐;Chicken|فرخة|🐔;Duck|بطة|🦆;Rabbit|أرنب|🐰;Monkey|قرد|🐵;Elephant|فيل|🐘;Snake|تعبان|🐍",
+"The cat is sleeping.|القطة نايمة.;I see a bird.|شايف عصفور.;The lion is big.|الأسد كبير.;Do you have a dog?|عندك كلب؟;I am afraid of snakes.|بخاف من التعابين."],
+["food","A1","الأكل والشرب","Food & Drinks","🍞",
+"Bread|عيش|🍞;Water|مياه|💧;Milk|لبن|🥛;Tea|شاي|🍵;Coffee|قهوة|☕;Egg|بيضة|🥚;Rice|رز|🍚;Chicken meat|فراخ|🍗;Meat|لحمة|🥩;Cheese|جبنة|🧀;Sugar|سكر|🍬;Salt|ملح|🧂;Oil|زيت|🫒;Juice|عصير|🧃;Soup|شوربة|🍲;Pizza|بيتزا|🍕;Sandwich|ساندوتش|🥪;Salad|سلطة|🥗;Cake|تورتة|🍰;Ice cream|آيس كريم|🍦;Honey|عسل|🍯",
+"I am hungry.|أنا جعان.;I am thirsty.|أنا عطشان.;Can I have some water?|ممكن شوية مياه؟;It is delicious!|لذيذ!;No sugar, please.|من غير سكر من فضلك.;I do not eat meat.|مش باكل لحمة.;I want a cup of tea.|عايز كوباية شاي.;I eat bread and cheese.|باكل عيش وجبنة."],
+["body","A1","جسم الإنسان","Body","🖐️",
+"Face|وش|😀;Hair|شعر|💇;Eye|عين|👁️;Ear|ودن|👂;Nose|مناخير|👃;Mouth|بوق|👄;Tooth|سنّة|🦷;Tongue|لسان|👅;Neck|رقبة|🦒;Arm|دراع|💪;Hand|إيد|✋;Finger|صباع|👆;Leg|رجل|🦵;Foot|قدم|🦶;Heart|قلب|❤️;Stomach|معدة|🫃",
+"I wash my hands.|بغسل إيديا.;My head hurts.|راسي بتوجعني.;Open your mouth.|افتح بقّك.;My leg hurts.|رجلي بتوجعني.;Close your eyes.|اقفل عينك."],
+["home","A1","البيت","Home","🏠",
+"House|بيت|🏠;Door|باب|🚪;Window|شباك|🪟;Bed|سرير|🛏️;Chair|كرسي|🪑;Sofa|كنبة|🛋️;Key|مفتاح|🔑;Phone|تليفون|📱;TV|تليفزيون|📺;Fridge|تلاجة|🧊;Washing machine|غسالة|🧺;Mirror|مراية|🪞;Clock|ساعة حيطة|🕐;Lamp|أباجورة|🛋️",
+"This is my house.|ده بيتي.;Open the door, please.|افتح الباب من فضلك.;Where is my key?|فين مفتاحي؟;Close the window.|اقفل الشباك.;The TV is on.|التليفزيون شغال."],
+["elec","A1","شغل الكهرباء (كلمات شغلك)","Electrical","💡",
+"Light bulb|لمبة|💡;Plug|فيشة|🔌;Battery|بطارية|🔋;Fan|مروحة|🌀;Camera|كاميرا|📷;Lock|قفل|🔒;Tools|عدّة|🔧;Hammer|شاكوش|🔨;Cable|كابل|🪢;Screwdriver|مفك|🪛;Ladder|سلّم|🪜;Saw|منشار|🪚;Magnet|مغناطيس|🧲;Remote|ريموت|🎛️",
+"I sell lights and cables.|أنا ببيع إنارة وكابلات.;Do you need a plug?|محتاج فيشة؟;This camera is new.|الكاميرا دي جديدة.;Turn on the light.|شغّل النور.;Turn off the fan.|اقفل المروحة.;Do you have a screwdriver?|عندك مفك؟"],
+["days","A1","الأيام والوقت","Days & Time","📅",
+"Monday|الإتنين|📅;Tuesday|التلات|🗓️;Wednesday|الأربع|📆;Thursday|الخميس|🧾;Friday|الجمعة|🕌;Saturday|السبت|🛍️;Sunday|الحد|☀️;Today|النهارده|🌞;Tomorrow|بكرة|🌅;Yesterday|إمبارح|⏮️;Morning|الصبح|🌄;Evening|المسا|🌇;Night|الليل|🌃;Week|أسبوع|🔁;Year|سنة|🎆;Hour|ساعة|🕐;Minute|دقيقة|⏱️",
+"What time is it?|الساعة كام؟;It is half past three.|الساعة تلاتة ونص.;I wake up at seven.|بصحى الساعة سبعة.;The shop opens at ten.|المحل بيفتح الساعة عشرة.;See you on Friday.|أشوفك يوم الجمعة.;I am free tomorrow.|أنا فاضي بكرة.;I was here yesterday.|كنت هنا إمبارح."],
+["vb1","A1","أفعال أساسية","Basic verbs","🔤",
+"Go|يروح|➡️;Come|ييجي|🏃‍♂️;Have|يمتلك / عنده|🤲;Want|يعوز|🙋;Need|يحتاج|🆘;Like|يحب (يعجبه)|👍;Love|يحب (حب كبير)|❤️;Eat|ياكل|🍽️;Drink|يشرب|🥤;Sleep|ينام|😴;Walk|يمشي|🚶;Sit|يقعد|🪑;Stand|يقف|🧍;Open|يفتح|🔓;Close|يقفل|🔒;Give|يدّي|🎁;Take|ياخد|✊;See|يشوف|👀;Hear|يسمع|👂;Say|يقول|💬;Know|يعرف|🧠;Think|يفكّر|💭",
+"I want to go home.|عايز أروح البيت.;I need your help.|محتاج مساعدتك.;I like this shop.|بحب المحل ده.;Please sit down.|اتفضل اقعد.;Can you open the door?|ممكن تفتح الباب؟;I do not know.|مش عارف.;I think it is good.|أعتقد إنه كويس.;Give me a minute.|ادّيني دقيقة."],
+["adj1","A1","صفات أساسية","Basic adjectives","🌈",
+"Big|كبير|🐘;Small|صغير|🐜;Hot|سخن|♨️;Cold|ساقع|🧊;New|جديد|🆕;Old|قديم|🕰️;Good|كويس|👍;Bad|وحش|👎;Happy|سعيد|😀;Sad|حزين|😢;Fast|سريع|🐇;Slow|بطيء|🐢;Tall|طويل|🦒;Short|قصير|📏;Clean|نضيف|🧼;Dirty|وسخ|🦠;Heavy|تقيل|🏋️;Lightweight|خفيف|🪶;Cheap|رخيص|🏷️;Expensive|غالي|💎;Easy|سهل|😎;Difficult|صعب|😰",
+"It is very big.|ده كبير قوي.;This is too expensive.|ده غالي قوي.;The price is cheap.|السعر رخيص.;I am very tired.|أنا تعبان قوي.;It is easy.|ده سهل.;It is not difficult.|مش صعب."],
+["ques","A1","كلمات السؤال","Questions","❓",
+"What|إيه|❓;Where|فين|📍;Who|مين|🧑;When|إمتى|⏰;Why|ليه|🤔;How|إزاي|🛠️;How much|بكام|💰;How many|كام|🔢;Which|أنهي|👆",
+"What is this?|ده إيه؟;Where is the bathroom?|فين الحمّام؟;Who is he?|هو مين؟;When do you open?|بتفتحوا إمتى؟;Why are you late?|ليه اتأخرت؟;How do you say this in English?|بتقول ده إزاي بالإنجليزي؟;How much is it?|بكام ده؟;How many do you need?|محتاج كام؟"],
+["surv","A1","جمل لازمة للتواصل","Survival phrases","🆘","",
+"Excuse me.|لو سمحت.;I do not understand.|مش فاهم.;Can you repeat that, please?|ممكن تعيد تاني؟;Speak slowly, please.|اتكلم ببطء من فضلك.;What does this mean?|ده معناه إيه؟;How do you spell it?|بتتهجّاه إزاي؟;I do not speak English well.|مش باتكلم إنجليزي كويس.;Can you help me?|ممكن تساعدني؟;Do you speak Arabic?|بتتكلم عربي؟;Just a moment, please.|لحظة من فضلك.;I am lost.|أنا تايه.;Where is the nearest pharmacy?|فين أقرب صيدلية؟;Call the police!|نادي البوليس!;I need a doctor.|محتاج دكتور."],
+/* ---------- A2 ---------- */
+["place","A2","الأماكن","Places","🏙️",
+"School|مدرسة|🏫;Hospital|مستشفى|🏥;Mosque|مسجد|🕌;Shop|محل|🏪;Bank|بنك|🏦;Airport|مطار|✈️;Park|حديقة|🌳;Restaurant|مطعم|🍽️;Supermarket|سوبرماركت|🛒;Office|مكتب|🏢;Cinema|سينما|🎬;Post office|مكتب بريد|📮;Police station|قسم شرطة|🚔;Gym|جيم|🏋️",
+"Where is the bank?|فين البنك؟;I am going to the shop.|أنا رايح المحل.;The hospital is near here.|المستشفى قريبة من هنا.;I work in an office.|باشتغل في مكتب.;Let's meet at the park.|نتقابل في الحديقة."],
+["clo","A2","الملابس","Clothes","👕",
+"Shirt|قميص|👕;Shoes|جزمة|👟;Hat|طاقية|🧢;Dress|فستان|👗;Jacket|جاكت|🧥;Glasses|نضارة|👓;Socks|شرابات|🧦;Trousers|بنطلون|👖;Scarf|إيشارب|🧣;Gloves|جوانتي|🧤;Watch|ساعة إيد|⌚;Bag|شنطة|👜",
+"I need new shoes.|محتاج جزمة جديدة.;She wears a red dress.|هي لابسة فستان أحمر.;How much is this shirt?|القميص ده بكام؟;Can I try it on?|ممكن أقيسه؟;It is too small.|صغير عليا قوي."],
+["wea","A2","الطقس","Weather","⛅",
+"Sun|شمس|☀️;Rain|مطر|🌧️;Cloud|سحابة|☁️;Snow|تلج|❄️;Wind|هواء|💨;Hot weather|حرّ|🔥;Cold weather|برد|🥶;Storm|عاصفة|⛈️;Fog|شبورة|🌫️;Rainbow|قوس قزح|🌈;Thunder|رعد|⚡;Umbrella|شمسية|☂️",
+"It is hot today.|النهارده حر.;It is raining.|الدنيا بتمطّر.;I like sunny days.|بحب الأيام المشمسة.;What is the weather like?|الجو عامل إزاي؟;Take an umbrella.|خد شمسية."],
+["tra","A2","المواصلات","Transport","🚗",
+"Car|عربية|🚗;Bus|أتوبيس|🚌;Train|قطر|🚆;Plane|طيارة|✈️;Bicycle|عجلة|🚲;Ship|مركب|🚢;Taxi|تاكسي|🚕;Truck|عربية نقل|🚚;Motorcycle|موتوسيكل|🏍️;Metro|مترو|🚇;Ambulance|إسعاف|🚑;Fuel|بنزين|⛽",
+"I go to work by car.|بروح الشغل بالعربية.;The train is late.|القطر متأخر.;Call a taxi, please.|نادي تاكسي من فضلك.;Where is the bus stop?|فين موقف الأتوبيس؟;I need to fill the car with fuel.|محتاج أملا العربية بنزين."],
+["verb","A2","أفعال يومية","Daily verbs","🏃",
+"Wake up|يصحى|⏰;Wash|يغسل|🧼;Brush|يفرّش|🪥;Cook|يطبخ|🍳;Clean|ينضّف|🧹;Drive|يسوق|🚘;Buy|يشتري|🛒;Sell|يبيع|💵;Pay|يدفع|💳;Call|يتصل|📞;Wait|يستنى|⌛;Help|يساعد|🤝;Learn|يتعلم|📚;Teach|يعلّم|👩‍🏫;Ask|يسأل|🙋‍♂️;Answer|يجاوب|💬;Start|يبدأ|▶️;Finish|يخلّص|🏁;Try|يجرّب|🧪;Win|يكسب|🏆;Run|يجري|🏃;Read|يقرا|📖;Write|يكتب|✍️;Work|يشتغل|💼;Play|يلعب|⚽",
+"I work every day.|باشتغل كل يوم.;I read a book at night.|بقرا كتاب بالليل.;We play football on Friday.|بنلعب كورة يوم الجمعة.;I cook dinner at home.|بطبخ العشا في البيت.;Please wait here.|استنى هنا من فضلك.;She teaches English.|هي بتدرّس إنجليزي.;I start work at nine.|ببدأ الشغل الساعة تسعة.;Let me try.|سيبني أجرّب."],
+["shop","A2","في المحل والشراء","Shopping","🛍️",
+"Price|سعر|💰;Cheap offer|عرض رخيص|🏷️;Discount|خصم|🔖;Cash|كاش|💵;Card|كارت|💳;Receipt|إيصال|🧾;Plastic bag|كيس|🛍️;Size|مقاس|📏;Change|الباقي|🪙;Offer|عرض|🎁;Quality|جودة|🏅;Customer|زبون|🙋",
+"How much is this?|ده بكام؟;Do you have a smaller size?|عندك مقاس أصغر؟;I will take it.|هاخده.;Can I pay by card?|ممكن أدفع بالكارت؟;Do you have anything cheaper?|عندك حاجة أرخص؟;Can I have a receipt?|ممكن إيصال؟;Is there any discount?|فيه خصم؟;Keep the change.|خلّي الباقي."],
+["rest","A2","في المطعم","Restaurant","🍽️",
+"Menu|منيو|📋;Waiter|جرسون|🤵;Bill|الحساب|💸;Table|ترابيزة|🪑;Order|يطلب|📝;Spoon|معلقة|🥄;Fork|شوكة|🍴;Knife|سكينة|🔪;Plate|طبق|🍽️;Glass|كوباية|🥃;Napkin|فوطة|🧻",
+"A table for two, please.|ترابيزة لاتنين من فضلك.;Can I see the menu?|ممكن أشوف المنيو؟;I would like the chicken, please.|عايز الفراخ من فضلك.;What do you recommend?|بتنصحني بإيه؟;The bill, please.|الحساب من فضلك.;Is this spicy?|ده حرّاق؟;Water, please.|مياه من فضلك.;It was delicious, thank you.|كان لذيذ، شكرًا."],
+["dir","A2","الاتجاهات","Directions","🧭",
+"Left|شمال|⬅️;Right|يمين|➡️;Straight|على طول|⬆️;Near|قريب|📍;Far|بعيد|🔭;Corner|ناصية|↪️;Street|شارع|🛣️;Map|خريطة|🗺️;Stop|قف|🛑;Traffic light|إشارة مرور|🚦;Bridge|كوبري|🌉;Station|محطة|🚉;Behind|ورا|🔙;Opposite|قدّام (مقابل)|🔁",
+"Turn left at the corner.|لف شمال عند الناصية.;Go straight ahead.|امشي على طول.;It is on your right.|هيبقى على إيدك اليمين.;How far is it?|بعيد قد إيه؟;Is it far from here?|بعيد من هنا؟;It is next to the bank.|جنب البنك.;Where is the nearest station?|فين أقرب محطة؟;Can you show me on the map?|ممكن تورّيني على الخريطة؟"],
+["mon","A2","الشهور","Months","🗓️",
+"January|يناير|❄️;February|فبراير|💘;March|مارس|🌸;April|أبريل|🌦️;May|مايو|🌼;June|يونيو|☀️;July|يوليو|🏖️;August|أغسطس|🌞;September|سبتمبر|🍂;October|أكتوبر|🎃;November|نوفمبر|🍁;December|ديسمبر|🎄",
+"My birthday is in May.|عيد ميلادي في مايو.;It is cold in January.|الجو برد في يناير.;See you next month.|أشوفك الشهر الجاي.;I travel every summer.|بسافر كل صيف.;The shop is closed on Friday.|المحل مقفول يوم الجمعة."],
+["room","A2","أجزاء البيت","Rooms","🛋️",
+"Kitchen|مطبخ|🍳;Bathroom|حمّام|🚿;Bedroom|أوضة نوم|🛏️;Living room|ريسبشن|🛋️;Garden|جنينة|🌷;Roof|سطح|🔝;Floor|أرضية|🟫;Wall|حيطة|🧱;Stairs|سلّم|🪜;Elevator|أسانسير|🛗;Balcony|بلكونة|🌇;Garage|جراج|🚘",
+"The kitchen is clean.|المطبخ نضيف.;I live on the third floor.|ساكن في الدور التالت.;The elevator is broken.|الأسانسير عطلان.;Come into the living room.|ادخل الريسبشن.;The bathroom is on the left.|الحمّام على الشمال."],
+["job","A2","الوظائف","Jobs","👷",
+"Doctor|دكتور|👨‍⚕️;Teacher|مدرّس|👩‍🏫;Engineer|مهندس|👷;Driver|سواق|🚖;Cook|طبّاخ|👨‍🍳;Police officer|ظابط شرطة|👮;Farmer|فلاح|👨‍🌾;Pilot|طيّار|👨‍✈️;Electrician|كهربائي|⚡;Salesman|بائع|🧑‍💼;Accountant|محاسب|🧮;Lawyer|محامي|⚖️;Painter|نقّاش|🎨;Carpenter|نجّار|🪚;Mechanic|ميكانيكي|🔧",
+"I am an engineer.|أنا مهندس.;He is a doctor.|هو دكتور.;She works as a teacher.|هي بتشتغل مدرّسة.;I work in sales.|بشتغل في المبيعات.;My brother is a driver.|أخويا سواق."],
+["phn","A2","التليفون","Phone","📞",
+"Call|مكالمة|📞;Message|رسالة|💬;Number|رقم|🔢;Contact|جهة اتصال|📇;Voice message|رسالة صوتية|🎙️;Missed call|مكالمة فايتة|📵;Ring|رنّة|🔔;Answer|يرد|🤙;Busy line|الخط مشغول|🚫;Signal|شبكة|📶",
+"Can I have your number?|ممكن رقمك؟;Call me later.|كلمني بعدين.;I missed your call.|فاتتني مكالمتك.;Please send me a message.|ابعتلي رسالة من فضلك.;The signal is weak.|الشبكة ضعيفة."],
+["hlt","A2","الصحة","Health","💊",
+"Sick|عيّان|🤒;Pain|وجع|😣;Medicine|دوا|💊;Fever|حمّى|🌡️;Cough|كحّة|😷;Headache|صداع|🤕;Tired|تعبان|😴;Hungry|جعان|😋;Thirsty|عطشان|🥵;Pharmacy|صيدلية|⚕️;Doctor visit|كشف|👨‍⚕️;Injury|إصابة|🩹;Allergy|حساسية|🤧;Healthy|صحي|🥦",
+"I do not feel well.|مش حاسس إني كويس.;I have a headache.|عندي صداع.;I need some medicine.|محتاج دوا.;Where is the pharmacy?|فين الصيدلية؟;You should rest.|لازم ترتاح.;Take this twice a day.|خد ده مرتين في اليوم."],
+["feel","A2","المشاعر","Feelings","😊",
+"Happy|مبسوط|😀;Sad|زعلان|😢;Angry|متضايق / غضبان|😠;Afraid|خايف|😨;Excited|متحمّس|🤩;Bored|زهقان|🥱;Surprised|مندهش|😲;Proud|فخور|🥹;Lonely|وحيد|😔;Nervous|متوتر|😬;Relaxed|مرتاح|😌;Confused|محتار|😕",
+"I am so happy today.|أنا مبسوط قوي النهارده.;Why are you angry?|ليه متضايق؟;I am a little nervous.|أنا متوتر شوية.;Do not be afraid.|متخافش.;I am proud of you.|أنا فخور بيك."],
+/* ---------- B1 ---------- */
+["work","B1","الشغل والتجارة","Work & Business","💼",
+"Meeting|اجتماع|🤝;Customer|عميل|👥;Supplier|مورّد|🏭;Order|أوردر|📦;Invoice|فاتورة|🧾;Contract|عقد|📄;Warranty|ضمان|🛡️;Delivery|توصيل|🚚;Stock|مخزون|🗄️;Profit|ربح|📈;Loss|خسارة|📉;Discount|خصم|🏷️;Payment|دفع|💳;Deadline|ميعاد نهائي|⏳;Salary|مرتب|💰;Manager|مدير|👔;Budget|ميزانية|🧮;Sample|عيّنة|🧪",
+"Can I speak to the manager?|ممكن أكلّم المدير؟;We offer a one-year warranty.|بنقدم ضمان سنة.;The delivery will take two days.|التوصيل هياخد يومين.;I will send you the invoice.|هبعتلك الفاتورة.;Can you give me a discount?|ممكن تدّيني خصم؟;The order is ready.|الأوردر جاهز.;We are out of stock.|المخزون خلص عندنا.;This is the final price.|ده آخر سعر.;How would you like to pay?|عايز تدفع إزاي؟;Please check the quantities.|من فضلك راجع الكميات."],
+["elec2","B1","كهرباء متقدمة","Electrical 2","⚡",
+"Voltage|فولت|⚡;Current|تيار|〰️;Circuit breaker|قاطع|🔘;Fuse|فيوز|💥;Meter|عدّاد|📟;Generator|مولّد|🔄;Transformer|محوّل|🔁;Solar panel|لوح شمسي|☀️;Socket|بريزة|🔌;Switch|مفتاح|🎚️;Wire|سلك|➰;LED lamp|لمبة ليد|🔆;Short circuit|ماس كهربائي|🔥;Earth wire|سلك أرضي|🌍;Insulation|عزل|🧤;Spark|شرارة|✨",
+"The circuit breaker tripped.|القاطع فصل.;Turn off the power first.|اقفل الكهرباء الأول.;This cable is for outdoor use.|الكابل ده للاستخدام الخارجي.;Do you need LED lights?|محتاج إنارة ليد؟;The voltage is two hundred and twenty.|الفولت 220.;Check the wiring, please.|راجع التوصيلات من فضلك.;This is dangerous.|ده خطر.;I will install it tomorrow.|هركّبه بكرة."],
+["call","B1","المكالمات التليفونية","Phone calls","☎️","",
+"Hello, this is Solvita Engineering.|ألو، هنا سولفيتا الهندسية.;How can I help you?|أقدر أساعدك إزاي؟;Could you hold on, please?|ممكن تستنى على الخط؟;I will call you back.|هرجع أكلمك.;Sorry, the line is bad.|آسف، الخط وحش.;Can I leave a message?|ممكن أسيب رسالة؟;Please send me a message on WhatsApp.|ابعتلي رسالة على واتساب.;Thank you for calling.|شكرًا على اتصالك.;Could you speak louder?|ممكن تتكلم أعلى؟;I will send you the details.|هبعتلك التفاصيل."],
+["trav","B1","السفر","Travel","🧳",
+"Passport|جواز سفر|🛂;Ticket|تذكرة|🎫;Luggage|شنطة سفر|🧳;Hotel|فندق|🏨;Reservation|حجز|📝;Flight|رحلة طيران|🛫;Visa|تأشيرة|🪪;Customs|جمارك|🛃;Gate|بوابة|🚪;Delay|تأخير|🕒;Tourist|سائح|📸;Beach|شاطئ|🏖️;Mountain|جبل|⛰️",
+"I have a reservation.|عندي حجز.;Where is gate number five?|فين بوابة رقم خمسة؟;My flight is delayed.|رحلتي متأخرة.;How much is a ticket to Alexandria?|بكام التذكرة للإسكندرية؟;Can you recommend a good hotel?|ممكن ترشّحلي فندق كويس؟;I would like a room for two nights.|عايز أوضة لمدة ليلتين.;Where can I exchange money?|فين أصرّف فلوس؟"],
+["vb3","B1","أفعال مهمة","Useful verbs","🧠",
+"Decide|يقرر|✅;Choose|يختار|👆;Prefer|يفضّل|💖;Explain|يشرح|🗣️;Agree|يوافق|🤝;Disagree|يختلف|🙅;Suggest|يقترح|💡;Invite|يعزم|💌;Refuse|يرفض|🚫;Accept|يقبل|👍;Remember|يفتكر|🧠;Forget|ينسى|🤷;Believe|يصدّق|🙏;Hope|يتمنّى|🌈;Allow|يسمح|🟢;Remind|يفكّر حد|🔔;Improve|يحسّن|📈;Travel|يسافر|✈️;Borrow|يستلف|🤲;Lend|يسلّف|🫴",
+"I decided to learn English.|قررت أتعلم إنجليزي.;I prefer tea to coffee.|بفضّل الشاي عن القهوة.;Can you explain this to me?|ممكن تشرحلي ده؟;I agree with you.|أنا موافقك.;I do not remember his name.|مش فاكر اسمه.;Could you lend me a pen?|ممكن تسلّفني قلم؟;I hope you feel better.|أتمنى تبقى أحسن.;They invited us to dinner.|عزمونا على العشا."],
+["adj2","B1","صفات مهمة","Useful adjectives","🌟",
+"Important|مهم|❗;Dangerous|خطر|⚠️;Safe|آمن|🛟;Comfortable|مريح|🛋️;Polite|مؤدب|🎩;Busy|مشغول|🏃;Free|فاضي / مجاني|🆓;Ready|جاهز|✅;Sure|متأكد|💯;Possible|ممكن|🙆;Impossible|مستحيل|🙅‍♂️;Strong|قوي|💪;Weak|ضعيف|🫥;Rich|غني|🤑;Poor|فقير|🥺;Quiet|هادي|🤫;Noisy|دوشة|📢;Kind|طيب|🤗;Lazy|كسلان|🦥;Honest|أمين|😇",
+"It is very important.|ده مهم قوي.;I am busy right now.|أنا مشغول دلوقتي.;Are you sure?|متأكد؟;It is not possible today.|مش ممكن النهارده.;He is a very kind man.|هو راجل طيب قوي.;The room is quiet and comfortable.|الأوضة هادية ومريحة."],
+["tech","B1","التكنولوجيا","Technology","💻",
+"Computer|كمبيوتر|💻;App|تطبيق|📲;Update|تحديث|🔄;Download|ينزّل|⬇️;Upload|يرفع|⬆️;Website|موقع|🌐;Account|حساب|👤;Password|باسورد|🔑;Email|إيميل|📧;Screen|شاشة|🖥️;Charger|شاحن|🔋;Photo|صورة|📸;Video|فيديو|🎥;Wi-Fi|واي فاي|📶;Printer|طابعة|🖨️;Keyboard|كيبورد|⌨️;Mouse|ماوس|🖱️",
+"Do you have Wi-Fi?|عندكم واي فاي؟;What is the password?|الباسورد إيه؟;I will send you the photo.|هبعتلك الصورة.;The app needs an update.|التطبيق محتاج تحديث.;My phone battery is low.|بطارية تليفوني ضعيفة.;Please check your email.|راجع إيميلك من فضلك.;I forgot my password.|نسيت الباسورد."],
+["past","B1","الماضي (أفعال شاذة)","Past tense","⏮️",
+"Went|راح (go)|🚶;Saw|شاف (see)|👀;Ate|أكل (eat)|🍽️;Drank|شرب (drink)|🥤;Bought|اشترى (buy)|🛒;Came|جه (come)|🏃;Took|أخد (take)|✊;Gave|ادّى (give)|🎁;Made|عمل (make)|🛠️;Said|قال (say)|💬;Knew|عرف (know)|🧠;Wrote|كتب (write)|✍️;Spoke|اتكلم (speak)|🗣️;Slept|نام (sleep)|😴;Paid|دفع (pay)|💳;Sold|باع (sell)|💵;Met|قابل (meet)|🤝;Left|مشي (leave)|🚪;Found|لقى (find)|🔍;Lost|ضيّع (lose)|😟",
+"Yesterday I went to the market.|إمبارح رحت السوق.;I bought a new phone.|اشتريت تليفون جديد.;She said hello.|هي قالت أهلاً.;We met last week.|اتقابلنا الأسبوع اللي فات.;I did not see him.|ماشفتوش.;Did you eat?|أكلت؟;He sold the car.|هو باع العربية.;I lost my keys.|ضيّعت مفاتيحي."],
+["conv","B1","محادثة: خطط ونصايح","Conversation","💬","",
+"I will call you tomorrow.|هكلمك بكرة.;If it rains, I will stay at home.|لو مطرت هفضل في البيت.;You should see a doctor.|المفروض تروح لدكتور.;I have been here for two hours.|أنا هنا بقالي ساعتين.;What are you going to do?|هتعمل إيه؟;I am going to start a new project.|هبدأ مشروع جديد.;Would you like some tea?|تحب شاي؟;Could you do me a favor?|ممكن تعمللي خدمة؟;I used to live in Cairo.|كنت ساكن في القاهرة زمان.;Let me think about it.|سيبني أفكر.;I am looking forward to it.|متشوّق له.;It depends on the price.|ده يتوقف على السعر."],
+/* ---------- B2 ---------- */
+["biz","B2","مراسلات الشغل الرسمية","Formal business","📑","",
+"We would be happy to provide a quotation.|يسعدنا نقدّم عرض سعر.;Please find the invoice attached.|مرفق الفاتورة.;I am writing to confirm our meeting.|بكتب لأأكد اجتماعنا.;We apologize for the inconvenience.|بنعتذر عن الإزعاج.;Could you please clarify the terms?|ممكن توضح الشروط؟;We are unable to meet this deadline.|مش هنقدر نلتزم بالميعاد ده.;The goods will be delivered within three working days.|البضاعة هتتسلّم خلال تلات أيام عمل.;We look forward to doing business with you.|متطلعين للتعامل معاكم.;Kindly let us know your decision by Thursday.|برجاء إبلاغنا بقرارك يوم الخميس.;I would like to make a complaint.|أودّ أقدّم شكوى.;The payment is due at the end of the month.|الدفع مستحق آخر الشهر.;We can offer a bulk discount.|ممكن نقدّم خصم كميات."],
+["neg","B2","التفاوض","Negotiation","🤝","",
+"This is out of our budget.|ده برّه ميزانيتنا.;We can meet you halfway.|ممكن نتنازل بالنص.;Let us discuss the details.|خلينا نناقش التفاصيل.;That sounds reasonable.|ده كلام معقول.;I am afraid I cannot accept that.|للأسف مقدرش أقبل ده.;Could we reconsider the price?|ممكن نعيد النظر في السعر؟;We need to think it over.|لازم نفكّر فيه.;It is a deal.|اتفقنا.;Let me check with my team.|هراجع مع فريقي.;What is the lead time?|مدة التجهيز كام؟"],
+["opin","B2","الرأي والنقاش","Opinions","🗨️","",
+"In my opinion, it is a good idea.|من وجهة نظري، فكرة كويسة.;I completely agree.|موافق تمامًا.;I see your point, but I disagree.|فاهم وجهة نظرك، لكن مش موافق.;On the one hand, it is cheap.|من ناحية، هو رخيص.;As far as I know, he is right.|على حد علمي، هو معاه حق.;To be honest, I do not like it.|بصراحة، مش عاجبني.;That makes sense.|ده منطقي.;I am not convinced.|مش مقتنع.;It is up to you.|الأمر ليك.;We have to be realistic.|لازم نكون واقعيين."],
+["idm","B2","تعبيرات وأمثال","Idioms","🎭","",
+"A piece of cake.|حاجة سهلة جدًا.;Break the ice.|اكسر الجمود.;Once in a blue moon.|مرة كل فين وفين.;Better late than never.|أحسن متأخر من ما يجيش.;Time is money.|الوقت من دهب.;The ball is in your court.|الكورة في ملعبك.;Back to square one.|رجعنا لنقطة الصفر.;Actions speak louder than words.|الأفعال أبلغ من الأقوال.;Do not judge a book by its cover.|متحكمش من المظهر.;Hit the nail on the head.|أصبت كبد الحقيقة.;Every cloud has a silver lining.|في كل محنة منحة.;Let us call it a day.|يلا نكتفي بكده النهارده."],
+["vb4","B2","أفعال متقدمة","Advanced verbs","🚀",
+"Achieve|يحقق|🏆;Develop|يطوّر|🌱;Require|يتطلب|📋;Provide|يوفّر|🎁;Maintain|يصون|🔧;Confirm|يأكّد|✔️;Deliver|يسلّم|🚚;Negotiate|يتفاوض|🤝;Cancel|يلغي|❌;Postpone|يؤجّل|⏳;Recommend|يرشّح|👍;Complain|يشتكي|😤;Apologize|يعتذر|🙇;Compare|يقارن|⚖️;Install|يركّب|🛠️;Repair|يصلّح|🔨;Replace|يستبدل|🔄;Measure|يقيس|📏;Manage|يدير|🗂️;Increase|يزيد|📈;Reduce|يقلّل|📉",
+"We need to replace the cable.|لازم نستبدل الكابل.;Can you install it today?|تقدر تركّبه النهارده؟;I would like to cancel my order.|عايز ألغي الأوردر.;We will confirm the delivery.|هنأكد التسليم.;They are developing a new product.|بيطوّروا منتج جديد.;Please compare the prices.|من فضلك قارن الأسعار.;I apologize for the delay.|أعتذر عن التأخير."],
+["adj3","B2","صفات وظروف متقدمة","Advanced words","✨",
+"Reliable|يُعتمد عليه|🔒;Efficient|فعّال|⚙️;Available|متاح|🟢;Flexible|مرن|🤸;Significant|ملحوظ|📊;Essential|أساسي|⭐;Suitable|مناسب|👌;Durable|متين|🧱;Affordable|سعره مناسب|💵;Genuine|أصلي|✅;Defective|معيب|🚫;Urgent|عاجل|🚨;Careful|حريص|🧐;Approximately|تقريبًا|≈;Actually|في الحقيقة|🤷;Probably|على الأرجح|🔮",
+"This product is genuine and durable.|المنتج ده أصلي ومتين.;The item is defective.|القطعة معيبة.;It is an urgent request.|ده طلب عاجل.;Is this model available?|الموديل ده متاح؟;It is probably a good idea.|غالبًا فكرة كويسة.;Approximately two hundred pounds.|تقريبًا ميتين جنيه."],
+["conn","B2","كلمات الربط","Connectors","🔗",
+"However|لكن / مع ذلك|🔀;Therefore|لذلك|➡️;Although|رغم إن|🙄;Moreover|علاوة على ذلك|➕;Unless|إلا إذا|🚫;Despite|رغم|💪;Meanwhile|في الأثناء دي|⏱️;Otherwise|وإلا|↩️;Because|لأن|💡;So|عشان كده|🔗;Besides|بالإضافة|🧩;Instead|بدلًا من|🔁",
+"It is expensive, but it is good quality.|غالي، لكن جودته كويسة.;I was tired. However, I finished the work.|كنت تعبان. ومع ذلك خلّصت الشغل.;Although it was late, we kept working.|رغم إن الوقت اتأخر، كمّلنا شغل.;Unless you pay today, we cannot deliver.|إلا لو دفعت النهارده، مش هنقدر نسلّم.;He did not come because he was sick.|مجاش لأنه كان عيّان."],
+/* ---------- هندسة كهرباء ---------- */
+["ecab","ENG","الكابلات والأسلاك","Cables & wires","🪢",
+"Cable|كابل|🪢;Wire|سلك|➰;Conductor|موصّل|🧵;Copper|نحاس|🟠;Aluminum|ألومنيوم|⚪;Insulation|عزل|🧤;Cross-section|مقطع|⭕;Core|فرع (core)|🔘;Armored cable|كابل مدرّع|🛡️;Flexible cable|كابل مرن|🌀;Extension cord|وصلة|🔌;Cable tray|حامل كابلات|🪜;Conduit|ماسورة كهرباء|🚰;Junction box|علبة تفريع|📦;Cable gland|جلند|🔩;Terminal|طرف توصيل|🔗",
+"What is the cross-section of this cable?|مقطع الكابل ده كام؟;I need three-core copper cable.|محتاج كابل نحاس تلات أفرع.;How many meters do you need?|محتاج كام متر؟;This cable is armored and outdoor rated.|الكابل ده مدرّع ويصلح برّه.;Use two point five millimeter wire for sockets.|استخدم سلك 2.5 مللي للبرايز.;The cable is too thin for this load.|الكابل رفيع على الحِمل ده.;Strip the insulation carefully.|شيل العزل بحرص."],
+["eprot","ENG","أجهزة الحماية واللوحات","Protection & panels","🔘",
+"Circuit breaker|قاطع|🔘;Fuse|فيوز|💥;RCD|قاطع تسريب|🛡️;Surge protector|حماية من الصواعق|🌩️;Overload|حِمل زائد|📈;Short circuit|ماس كهربائي|🔥;Earthing|تأريض|🌍;Distribution board|لوحة توزيع|🗄️;Main switch|مفتاح رئيسي|🎚️;Contactor|كونتاكتور|🧲;Relay|ريلاي|🔁;Timer|تايمر|⏲️;Sensor|حساس|📡;Meter|عدّاد|📟;Phase|فاز|🔺;Neutral|نيوترال|⚪;Ground|أرضي|🌱",
+"The breaker keeps tripping.|القاطع بيفصل كل شوية.;Is the system properly earthed?|السيستم متأرّض كويس؟;Install an RCD for safety.|ركّب قاطع تسريب للأمان.;The load is more than the rating.|الحِمل أكبر من القدرة المقررة.;Check the distribution board.|افحص لوحة التوزيع.;Never touch live wires.|متلمسش الأسلاك الحيّة أبدًا.;Switch off the main switch before work.|اقفل المفتاح الرئيسي قبل الشغل."],
+["elig","ENG","الإنارة","Lighting","🔆",
+"LED|ليد|🔆;Spotlight|سبوت لايت|🔦;Chandelier|نجفة|🕯️;Floodlight|كشّاف|🏟️;Strip light|شريط ليد|🎞️;Downlight|سبوت غاطس|⬇️;Wall light|أبليك|🧱;Street light|عمود إنارة|🏙️;Dimmer|ديمر|🔅;Driver|درايفر|🔋;Warm white|أبيض دافي|🟡;Cool white|أبيض بارد|⚪;Daylight|ضوء نهار|🌞;Watt|وات|💡;Lumen|لومن|✨;Emergency light|إنارة طوارئ|🚨",
+"Do you want warm or cool white?|عايز أبيض دافي ولا بارد؟;This lamp is twelve watts.|اللمبة دي 12 وات.;How many lumens is it?|كام لومن؟;It is dimmable.|بتتعتّم (ديمر).;The driver is included.|الدرايفر مرفق.;This light is waterproof.|الإنارة دي ضد المياه.;LED saves electricity.|الليد بيوفّر كهربا.;We have a three-year warranty on lights.|عندنا ضمان تلات سنين على الإنارة."],
+["ecctv","ENG","كاميرات وأمان","CCTV & security","📷",
+"Camera|كاميرا|📷;Recorder|جهاز تسجيل|📼;Hard disk|هارد|💽;Night vision|رؤية ليلية|🌙;Motion detection|كشف حركة|🏃;Alarm|إنذار|🚨;Fire alarm|إنذار حريق|🧯;Smoke detector|حساس دخان|💨;Intercom|إنتركم|📞;Door lock|قفل باب|🔒;Fingerprint|بصمة|👆;Access control|تحكّم دخول|🪪;Remote access|مشاهدة عن بُعد|📱;Resolution|وضوح الصورة|🖼️;Power supply|مصدر تغذية|🔋",
+"How many cameras do you need?|محتاج كام كاميرا؟;This camera has night vision.|الكاميرا دي فيها رؤية ليلية.;You can watch from your phone.|تقدر تشوف من موبايلك.;The recorder keeps thirty days.|الجهاز بيحفظ تلاتين يوم.;We will install and configure everything.|هنركّب ونظبط كل حاجة.;The alarm is not working.|الإنذار مش شغال."],
+["etool","ENG","العدّة والقياس","Tools & testing","🔧",
+"Multimeter|مالتيميتر|📟;Pliers|بنسة|🔧;Wire stripper|قصّافة أسلاك|✂️;Drill|مثقاب|🛠️;Wrench|مفتاح ربط|🔩;Tape measure|متر قياس|📏;Level|ميزان مياه|📐;Tester|كشّاف تيار|🔍;Insulating tape|شريط عازل|🩹;Cable ties|رباطات|🧷;Gloves|جوانتي|🧤;Safety helmet|خوذة|⛑️;Safety glasses|نضارة أمان|🥽;Ladder|سلّم|🪜",
+"Pass me the pliers.|ناولني البنسة.;Measure the voltage with a multimeter.|قِس الفولت بالمالتيميتر.;Wear gloves and a helmet.|البس جوانتي وخوذة.;Drill a hole in the wall.|اعمل خرم في الحيطة.;Is the line live? Test it first.|الخط عليه كهربا؟ اختبره الأول."],
+["esite","ENG","جمل الموقع والتركيب","Site & installation","🏗️","",
+"When can you start the work?|تقدر تبدأ الشغل إمتى؟;How long will the installation take?|التركيب هياخد قد إيه؟;The work will be finished in two days.|الشغل هيخلص في يومين.;We need access to the roof.|محتاجين نطلع على السطح.;Where do you want the panel?|عايز اللوحة فين؟;Please turn off the power for one hour.|من فضلك اقفل الكهرباء ساعة.;We found a fault in the wiring.|لقينا عطل في التوصيلات.;This needs to be replaced.|ده لازم يتغيّر.;Everything is working now.|كل حاجة شغالة دلوقتي.;Please test it and tell me.|جرّبه وقولّي.;We will clean up after the work.|هننضّف بعد الشغل.;Do you have the plans?|عندك الرسومات؟;I will send you the quotation today.|هبعتلك عرض السعر النهارده.;The price includes materials and labor.|السعر شامل الخامات والمصنعية."],
+["esol","ENG","طاقة شمسية وبدائل","Solar & backup","☀️",
+"Solar panel|لوح شمسي|☀️;Inverter|إنفرتر|🔁;Battery bank|بطاريات|🔋;Charge controller|منظّم شحن|🎛️;Generator|مولّد|🏭;UPS|يو بي إس|🔌;Power cut|قطع كهرباء|🌑;Backup|احتياطي|♻️;Capacity|سعة|📦;Output|خرج|📤;Input|دخل|📥;Efficiency|كفاءة|⚙️;Mounting|تثبيت|🔩;Grid|الشبكة العامة|🕸️;Saving|توفير|💰",
+"The inverter converts DC to AC.|الإنفرتر بيحوّل DC لـ AC.;How many hours of backup do you need?|محتاج احتياطي كام ساعة؟;Solar panels reduce your bill.|الألواح بتقلل الفاتورة.;The battery capacity is five kilowatt hours.|سعة البطارية 5 كيلو وات ساعة.;What happens during a power cut?|إيه اللي بيحصل وقت قطع الكهرباء؟"],
+["eunit","ENG","وحدات وأرقام فنية","Units & specs","📐",
+"Volt|فولت|⚡;Ampere|أمبير|🌊;Watt|وات|💡;Kilowatt|كيلو وات|🔆;Ohm|أوم|Ω;Hertz|هرتز|〰️;Meter|متر|📏;Millimeter|مللي|📐;Length|طول|↔️;Width|عرض|↕️;Height|ارتفاع|🏗️;Weight|وزن|⚖️;Power|قدرة|💪;Frequency|تردد|📶;Single phase|فاز واحد|1️⃣;Three phase|تلات فاز|3️⃣",
+"Single phase or three phase?|فاز واحد ولا تلات فاز؟;It works at two hundred twenty volts.|بيشتغل على 220 فولت.;The power is two kilowatts.|القدرة اتنين كيلو وات.;What is the length of the cable?|طول الكابل كام؟;The current is sixteen amperes.|التيار 16 أمبير."],
+/* ---------- بيزنس ---------- */
+["bsales","BIZ","المبيعات وخدمة العميل","Sales & service","🛎️",
+"Customer|عميل|🙋;Quotation|عرض سعر|📄;Price list|قائمة أسعار|📋;Order|طلب|📦;Invoice|فاتورة|🧾;Receipt|إيصال|🗒️;Stock|مخزون|🗄️;In stock|متوفّر|✅;Out of stock|غير متوفّر|❌;Delivery|توصيل|🚚;Warranty|ضمان|🛡️;Return|مرتجع|↩️;Refund|استرجاع فلوس|💸;Discount|خصم|🏷️;Installment|تقسيط|🗓️;Cash on delivery|دفع عند الاستلام|💵",
+"Welcome to Solvita Engineering.|أهلاً بيك في سولفيتا الهندسية.;What are you looking for?|بتدوّر على إيه؟;We have it in stock.|متوفر عندنا.;It will be available next week.|هيتوفر الأسبوع الجاي.;I can offer you a better price for a large order.|أقدر أديك سعر أحسن للكمية الكبيرة.;This item has a one-year warranty.|القطعة دي عليها ضمان سنة.;You can return it within seven days.|تقدر ترجّعها خلال سبع أيام.;We deliver all over Cairo.|بنوصّل في كل القاهرة.;Delivery is free for orders over five thousand pounds.|التوصيل مجاني للأوردرات فوق 5000 جنيه.;Do you need an invoice?|محتاج فاتورة؟;How would you like to pay?|عايز تدفع إزاي؟;Thank you for your business.|شكرًا على تعاملك معانا."],
+["bquote","BIZ","عروض الأسعار والدفع","Quotes & payment","💲",
+"Quantity|كمية|🔢;Unit price|سعر الوحدة|💲;Total|الإجمالي|➕;Tax|ضريبة|🏛️;VAT|ضريبة قيمة مضافة|📊;Down payment|دفعة مقدمة|💰;Balance|المتبقي|⚖️;Bank transfer|تحويل بنكي|🏦;Due date|ميعاد الاستحقاق|📅;Overdue|متأخر السداد|⏰;Terms|الشروط|📜;Estimate|تقدير|🧮;Labor|مصنعية|👷;Materials|خامات|🧱;Profit margin|هامش الربح|📈",
+"This quotation is valid for fifteen days.|عرض السعر ده ساري لمدة 15 يوم.;The total includes fourteen percent VAT.|الإجمالي شامل ضريبة 14%.;We need a fifty percent down payment.|محتاجين دفعة مقدمة 50%.;The balance is due on delivery.|المتبقي عند التسليم.;Please transfer the amount to our bank account.|من فضلك حوّل المبلغ على حسابنا البنكي.;The invoice is overdue.|الفاتورة متأخرة السداد.;Prices may change without notice.|الأسعار ممكن تتغير بدون إشعار.;Can you send me a detailed quotation?|ممكن تبعتلي عرض سعر تفصيلي؟"],
+["bsup","BIZ","الموردين والاستيراد","Suppliers & import","🚢",
+"Supplier|مورّد|🏭;Manufacturer|مصنّع|⚙️;Distributor|موزّع|🚛;Shipment|شحنة|📦;Container|حاوية|🚢;Customs clearance|تخليص جمركي|🛃;Import|استيراد|📥;Export|تصدير|📤;Brand|ماركة|🏷️;Catalogue|كتالوج|📚;Sample|عيّنة|🧪;Minimum order|أقل كمية للطلب|🔻;Lead time|مدة التجهيز|⏱️;Wholesale|جملة|🏬;Retail|قطاعي|🛒",
+"Could you send us your catalogue?|ممكن تبعتلنا الكتالوج بتاعكم؟;What is the minimum order quantity?|أقل كمية للطلب كام؟;What is your best wholesale price?|أحسن سعر جملة عندكم كام؟;When will the shipment arrive?|الشحنة هتوصل إمتى؟;We would like to become your distributor in Egypt.|نحب نبقى موزّعكم في مصر.;Can you send a sample first?|ممكن تبعتوا عيّنة الأول؟;Please confirm the delivery date.|من فضلك أكّد ميعاد التسليم.;The goods arrived damaged.|البضاعة وصلت تالفة."],
+["bmail","BIZ","جمل الإيميلات","Business emails","✉️","",
+"Dear Sir or Madam,|السيد/السيدة المحترم/ة،;Thank you for your inquiry.|شكرًا على استفسارك.;I am writing regarding your order.|بكتب بخصوص طلبك.;Please find attached the quotation.|مرفق عرض السعر.;Could you please confirm receipt?|ممكن تأكد الاستلام؟;I look forward to hearing from you.|بنتظر ردك.;Best regards,|مع أطيب التحيات،;Please let me know if you have any questions.|لو عندك أي سؤال قولّي.;Sorry for the late reply.|آسف على التأخير في الرد.;We will get back to you shortly.|هنرد عليك قريب.;As discussed, we will send the goods on Monday.|زي ما اتفقنا، هنبعت البضاعة يوم الإتنين.;Please reply as soon as possible.|من فضلك رد في أقرب وقت."],
+["bpitch","BIZ","تعريف بالشركة وإقناع العميل","Company pitch","🏢","",
+"Solvita Engineering supplies electrical and lighting products.|سولفيتا الهندسية بتوفّر منتجات كهرباء وإنارة.;We work with trusted brands.|بنتعامل مع ماركات موثوقة.;All our products are genuine.|كل منتجاتنا أصلية.;We provide installation and after-sales service.|بنقدّم تركيب وخدمة ما بعد البيع.;Our prices are competitive.|أسعارنا تنافسية.;We can supply the whole project.|نقدر نورّد المشروع كله.;Quality is our priority.|الجودة أولويتنا.;We deliver on time.|بنسلّم في الميعاد.;You can visit our showroom.|تقدر تزور معرضنا.;Follow us on social media.|تابعنا على السوشيال ميديا.;Let me show you our latest products.|خليني أوريك أحدث منتجاتنا.;We would love to work with you.|هيسعدنا نشتغل معاك."],
+
+/* ===== مفردات جديدة بالصور الحقيقية (هندسة) ===== */
+["ecam","ENG","كاميرات ومعدات المراقبة","Cameras & recorders","📷",
+"Bullet camera|كاميرا بوليت|-;Dome camera|كاميرا دوم|-;PTZ camera|كاميرا متحركة PTZ|-;Wi-Fi camera|كاميرا واي فاي|-;DVR|جهاز تسجيل DVR|-;NVR|جهاز تسجيل NVR|-;Hard disk|هارد تخزين|-;Monitor|شاشة مراقبة|-;PoE switch|سويتش PoE|-",
+"We have bullet and dome cameras.|عندنا كاميرات بوليت ودوم.;This PTZ camera can rotate and zoom.|الكاميرا دي بتلف وبتعمل زوم.;The DVR records all cameras.|جهاز DVR بيسجّل كل الكاميرات.;You need a two terabyte hard disk.|محتاج هارد 2 تيرا.;The camera gets power from the PoE switch.|الكاميرا بتاخد كهربا من سويتش PoE.;Which resolution do you prefer?|تفضّل أنهي دقة؟"],
+["esec","ENG","الإنذار والتحكم في الدخول","Alarm & access","🚨",
+"Alarm panel|لوحة إنذار|-;Fire alarm|إنذار حريق|-;Smoke detector|حساس دخان|-;Heat detector|حساس حرارة|-;Siren|سارينة|-;Motion sensor|حساس حركة|-;Fingerprint|بصمة|-;Face recognition|تعرّف على الوجه|-;Door lock|قفل باب ذكي|-;Magnetic lock|قفل مغناطيسي|-;Door station|بانل إنتركم|-;Gateway|بوابة ذكية|-",
+"The alarm panel has eight zones.|لوحة الإنذار فيها تمن مناطق.;The smoke detector is on the ceiling.|حساس الدخان في السقف.;The siren is very loud.|السارينة عالية قوي.;Use a fingerprint to open the door.|استخدم البصمة لفتح الباب.;This lock works with face recognition.|القفل ده بيشتغل بالتعرّف على الوجه.;The magnetic lock holds the door shut.|القفل المغناطيسي بيثبّت الباب."],
+["ebrk","ENG","القواطع واللوحات والتأريض","Breakers & earthing","🔘",
+"Circuit breaker|قاطع (فاز واحد)|-;Three-pole breaker|قاطع تلات فاز|-;RCD|قاطع تسريب|-;Distribution board|لوحة توزيع|-;Lightning arrester|مانعة صواعق|-;Earth rod|وتد تأريض|-;UPS|UPS|-",
+"Choose a twenty-amp breaker.|اختار قاطع 20 أمبير.;This board has twelve ways.|اللوحة دي فيها 12 خط.;The RCD protects people from shock.|قاطع التسريب بيحمي الناس من الكهربا.;Drive the earth rod into the ground.|اغرس وتد التأريض في الأرض.;The UPS gives ten minutes of backup.|الـ UPS بيدّي عشر دقايق احتياطي."],
+["esw","ENG","المفاتيح والبرايز","Switches & sockets","🔌",
+"Socket|بريزة|-;Double socket|بريزة مزدوجة|-;Switch|مفتاح|-;Double switch|مفتاحين|-;Smart switch|مفتاح ذكي (لمس)|-;Two-gang smart switch|مفتاح ذكي اتنين|-;Three-gang smart switch|مفتاح ذكي تلاتة|-;Data socket|بريزة داتا|-;Plug|فيشة|-",
+"Do you want a white or black switch?|عايز مفتاح أبيض ولا أسود؟;This is a double socket.|دي بريزة مزدوجة.;The smart switch works by touch.|المفتاح الذكي بيشتغل باللمس.;I need a data socket for the internet.|محتاج بريزة داتا للإنترنت.;The plug does not fit this socket.|الفيشة مش مظبوطة على البريزة دي."],
+["ewire","ENG","أنواع الكابلات بالصور","Cable types","🪢",
+"Power cable|كابل كهرباء|-;Black wire|سلك أسود|-;Blue wire|سلك أزرق|-;Red wire|سلك أحمر|-;White wire|سلك أبيض|-;Earth wire|سلك أرضي|-;Coaxial cable|كابل كواكس|-;Cat6 cable|كابل Cat6|-;Fiber cable|كابل فايبر|-;Phone cable|كابل تليفون|-;Speaker cable|كابل سماعات|-;RG6 cable|كابل RG6|-",
+"Red is for the live wire.|الأحمر للفاز.;Blue is for the neutral wire.|الأزرق للنيوترال.;The earth wire is green and yellow.|السلك الأرضي أخضر وأصفر.;Use Cat6 cable for the network.|استخدم كابل Cat6 للشبكة.;This coaxial cable is for the camera.|الكابل ده كواكس للكاميرا.;We sell cable by the roll.|بنبيع الكابل بالرول."],
+["econd","ENG","المواسير والتراي والتثبيت","Conduit & fixing","🚰",
+"PVC pipes|مواسير PVC|-;Grey pipes|مواسير رمادي|-;Flexible conduit|فليكس|-;Metal flexible conduit|فليكس معدن|-;Hose|خرطوم|-;Elbow|كوع|-;EMT pipe|ماسورة EMT|-;Round box|علبة دائرية|-;Square box|علبة مربعة|-;IP box|علبة ضد المياه|-;Cable tray|كابل تراي|-;Tray elbow|كوع تراي|-;Tray tee|تي تراي|-;Saddle clips|كلبسات|-;Wall plug|فيشر|-",
+"We use PVC pipes inside the wall.|بنستخدم مواسير PVC جوّه الحيطة.;This box is waterproof.|العلبة دي ضد المياه.;Fix the cable tray to the ceiling.|ثبّت الكابل تراي في السقف.;Use wall plugs and screws.|استخدم فيشر ومسامير.;I need ten saddle clips.|محتاج عشر كلبسات.;The flexible conduit protects the wires.|الفليكس بيحمي الأسلاك."],
+["elamp","ENG","أنواع وحدات الإنارة","Light fittings","🔆",
+"Chandelier|نجفة|-;Pendant light|مدلّاة|-;Downlight|سبوت غاطس|-;Wall light|أبليك|-;Up-down light|أبليك أعلى وأسفل|-;Track light|سبوت على ترام|-;Magnetic spotlight|سبوت مغناطيسي|-;Magnetic track|ماجنتيك تراك|-;LED strip|شريط ليد|-;Garden pole light|عمود حديقة|-;Garden spike light|سبوت حديقة|-;Floodlight|كشّاف|-;LED panel|بانيل ليد|-",
+"This chandelier is for the living room.|النجفة دي للريسبشن.;Install the downlights in the ceiling.|ركّب السبوتات في السقف.;We have a magnetic track system.|عندنا نظام ماجنتيك تراك.;The LED strip goes behind the TV.|شريط الليد بيتحط ورا التليفزيون.;Use pole lights in the garden.|استخدم أعمدة إنارة في الجنينة.;The floodlight is for outdoor use.|الكشّاف للاستخدام الخارجي."],
+["eaudio","ENG","الصوت والأنظمة الذكية","Audio & smart","🔊",
+"Speaker|سماعة|-;Ceiling speaker|سماعة سقف|-;Amplifier|أمبليفاير|-;Microphone|ميكروفون|-;Horn speaker|سماعة هورن|-;Curtain motor|موتور ستارة|-;Gateway|بوابة ذكية|-",
+"The ceiling speakers are connected to the amplifier.|سماعات السقف متوصلة بالأمبليفاير.;Test the microphone, please.|جرّب الميكروفون من فضلك.;The curtain motor works with the app.|موتور الستارة بيشتغل بالتطبيق.;This system controls the whole house.|السيستم ده بيتحكم في البيت كله."],
+["etrb","ENG","تشخيص الأعطال","Troubleshooting","🛠️","",
+"The device does not turn on.|الجهاز مش بيشتغل.;Have you checked the power supply?|فحصت مصدر الكهرباء؟;The breaker trips when I turn it on.|القاطع بيفصل لما بشغّله.;There is no signal.|مفيش إشارة.;The camera image is blurry.|صورة الكاميرا مش واضحة.;It stopped working suddenly.|وقف فجأة.;It makes a strange noise.|بيطلع صوت غريب.;It is overheating.|بيسخن زيادة.;I smell something burning.|شامم ريحة حريق.;Try restarting the device.|جرّب تعمل ريستارت للجهاز.;The cable is damaged.|الكابل متضرر.;This part needs to be replaced.|القطعة دي لازم تتغيّر.;The warranty does not cover this.|الضمان مش بيغطي ده.;We will send a technician tomorrow.|هنبعت فني بكرة.;Is it still under warranty?|لسه تحت الضمان؟"],
+["bmeet","BIZ","الاجتماعات","Meetings","🗓️","",
+"Let us start the meeting.|خلينا نبدأ الاجتماع.;What is on the agenda?|إيه جدول الأعمال؟;Could you share your screen?|ممكن تشارك شاشتك؟;I would like to add something.|عايز أضيف حاجة.;Let us move on to the next point.|خلينا ننتقل للنقطة اللي بعدها.;We need to make a decision.|لازم ناخد قرار.;Who is responsible for this?|مين المسؤول عن ده؟;Let us set a deadline.|خلينا نحدد ميعاد نهائي.;I will send the minutes.|هبعت محضر الاجتماع.;Is everyone on board?|الكل موافق؟;Thank you all for your time.|شكرًا لوقتكم كلكم."],
+/* ===== مفردات عامة جديدة ===== */
+["sch","A1","المدرسة والمكتب","School & office","📚",
+"Book|كتاب|📖;Pen|قلم حبر|🖊️;Pencil|قلم رصاص|✏️;Paper|ورقة|📄;School bag|شنطة مدرسة|🎒;Scissors|مقص|✂️;Ruler|مسطرة|📏;Computer|كمبيوتر|💻;Calendar|تقويم|📅;Letter|جواب|✉️;Notebook|كراسة|📓;Folder|فولدر|📁;Paper clip|مشبك|📎;Calculator|آلة حاسبة|🧮;Globe|كرة أرضية|🌍;Magnifier|عدسة مكبّرة|🔍",
+"I need a pen and paper.|محتاج قلم وورقة.;Open your book.|افتح كتابك.;Where is my notebook?|فين الكراسة بتاعتي؟;Can I borrow your ruler?|ممكن أستلف مسطرتك؟;Put it in the folder.|حطّه في الفولدر."],
+["hob","A1","الهوايات والرياضة","Hobbies & sports","⚽",
+"Football|كورة قدم|⚽;Basketball|كورة سلة|🏀;Swimming|سباحة|🏊;Cycling|ركوب عجل|🚴;Music|موسيقى|🎵;Guitar|جيتار|🎸;Piano|بيانو|🎹;Drawing|رسم|🎨;Gaming|ألعاب فيديو|🎮;Fishing|صيد سمك|🎣;Camping|تخييم|⛺;Photography|تصوير|📷;Chess|شطرنج|♟️;Tennis|تنس|🎾;Boxing|ملاكمة|🥊;Running|جري|🏃;Yoga|يوجا|🧘;Dancing|رقص|💃",
+"I like football.|بحب الكورة.;Do you play any sport?|بتلعب أي رياضة؟;I play the guitar.|بعزف جيتار.;We go swimming on Fridays.|بنروح نسبح يوم الجمعة.;My hobby is photography.|هوايتي التصوير."],
+["nat","A1","الطبيعة","Nature","🌳",
+"Tree|شجرة|🌳;Flower|وردة|🌸;Sea|بحر|🌊;River|نهر|🏞️;Mountain|جبل|⛰️;Desert|صحرا|🏜️;Moon|قمر|🌙;Star|نجمة|⭐;Earth|الأرض|🌍;Fire|نار|🔥;Rock|حجر|🪨;Leaf|ورقة شجر|🍃;Island|جزيرة|🏝️;Volcano|بركان|🌋;Sky|سما|🌌;Sunset|غروب|🌅",
+"The sea is beautiful.|البحر جميل.;I love the desert at night.|بحب الصحرا بالليل.;Look at the stars!|بص على النجوم!;The river is long.|النهر طويل.;We sat under a tree.|قعدنا تحت شجرة."],
+["snk","A1","وجبات سريعة وحلويات","Snacks","🍔",
+"Burger|برجر|🍔;Hot dog|هوت دوج|🌭;Fries|بطاطس مقلية|🍟;Popcorn|فشار|🍿;Donut|دوناتس|🍩;Chocolate|شيكولاتة|🍫;Biscuit|بسكويت|🍪;Nuts|مكسرات|🥜;Noodles|نودلز|🍜;Pancake|بانكيك|🥞;Croissant|كرواسون|🥐;Taco|تاكو|🌮;Sushi|سوشي|🍣;Pasta|مكرونة|🍝;Falafel|فلافل|🧆;Candy|حلوى|🍬",
+"I want a burger and fries.|عايز برجر وبطاطس.;Do you like chocolate?|بتحب الشيكولاتة؟;I will have pasta.|هاكل مكرونة.;Do you have falafel?|عندكم فلافل؟"],
+["dly","A1","أغراض يومية","Daily items","🧼",
+"Soap|صابون|🧼;Toothbrush|فرشاة أسنان|🪥;Shower|دش|🚿;Toilet|تواليت|🚽;Bathtub|بانيو|🛁;Sponge|إسفنجة|🧽;Broom|مقشة|🧹;Bucket|جردل|🪣;Basket|سلّة|🧺;Candle|شمعة|🕯️;Umbrella|شمسية|☂️;Ring|خاتم|💍;Gift|هدية|🎁;Balloon|بالون|🎈;Wallet|محفظة|👛;Baby bottle|رضّاعة|🍼",
+"I take a shower every morning.|باخد دش كل يوم الصبح.;Where is the soap?|فين الصابون؟;This is a gift for you.|دي هدية ليك.;Please bring a bucket.|هات جردل من فضلك."],
+["act","A1","أفعال بالصور","Action verbs","🤸",
+"Swim|يعوم|🏊;Dance|يرقص|💃;Sing|يغني|🎤;Draw|يرسم|🎨;Climb|يتسلّق|🧗;Jump|يقفز|🤸;Fly|يطير|🛫;Laugh|يضحك|😂;Cry|يعيّط|😭;Smile|يبتسم|😊;Hug|يحضن|🤗;Clap|يصقّف|👏;Wave|يلوّح|👋;Pray|يدعي|🤲;Shop|يتسوّق|🛍️;Fish|يصطاد|🎣;Take a photo|يصوّر|📸;Type|يكتب بالكيبورد|⌨️;Listen|يسمع باهتمام|🎧",
+"I can swim.|أنا بعرف أعوم.;She loves to sing.|هي بتحب تغني.;Do not cry.|متعيّطش.;Please smile.|ابتسم من فضلك.;Let me take a photo.|خليني أصوّر."],
+["vb1b","A1","أفعال أساسية 2","More basic verbs","🔤",
+"Make|يعمل / يصنع|-;Get|يجيب / يحصل|-;Put|يحط|-;Bring|يجيب معاه|-;Send|يبعت|-;Use|يستخدم|-;Find|يلاقي|-;Look|يبص|-;Tell|يحكي / يقول لـ|-;Show|يوري|-;Keep|يحتفظ|-;Leave|يسيب / يمشي|-;Stay|يفضل|-;Turn|يلف|-;Move|يحرّك|-;Pull|يشد|-;Push|يزق|-;Hold|يمسك|-;Cut|يقطع|-;Break|يكسر|-;Fix|يصلّح|-;Build|يبني|-;Fill|يملا|-;Pick|يلقط / يختار|-;Carry|يشيل|-;Throw|يرمي|-",
+"Put it on the table.|حطّه على الترابيزة.;Bring me some water.|هاتلي شوية مياه.;Send me the photo.|ابعتلي الصورة.;Can you show me?|ممكن توريني؟;Do not break it.|متكسّرهوش.;Can you fix this?|تقدر تصلّح ده؟;Please push the door.|ادفع الباب من فضلك.;Carry this box, please.|شيل الصندوق ده من فضلك."],
+["city","A2","المدينة","City","🏙️",
+"Building|عمارة|🏢;Factory|مصنع|🏭;Tower|برج|🗼;Bridge|كوبري|🌉;Fountain|نافورة|⛲;Castle|قلعة|🏰;Hotel|فندق|🏨;Church|كنيسة|⛪;Market|سوق|🏪;Road|طريق|🛣️;Traffic|زحمة|🚦;Square|ميدان|🏛️;Statue|تمثال|🗽;Skyline|أفق المدينة|🌆;Stadium|استاد|🏟️;Library|مكتبة|📚",
+"The city is very crowded.|المدينة زحمة قوي.;I work in that tall building.|باشتغل في العمارة العالية دي.;There is heavy traffic today.|فيه زحمة جامدة النهارده.;The factory is far from the city.|المصنع بعيد عن المدينة."],
+["wild","A2","حيوانات برية","Wild animals","🐅",
+"Tiger|نمر|🐅;Bear|دبّ|🐻;Wolf|ذئب|🐺;Fox|ثعلب|🦊;Giraffe|زرافة|🦒;Zebra|حمار وحشي|🦓;Deer|غزال|🦌;Crocodile|تمساح|🐊;Panda|باندا|🐼;Kangaroo|كنغر|🦘;Donkey|حمار|🫏;Pig|خنزير|🐷;Mouse|فأر|🐭;Gorilla|غوريلا|🦍;Hippo|فرس النهر|🦛;Rhino|وحيد القرن|🦏",
+"The tiger is dangerous.|النمر خطير.;I saw a giraffe at the zoo.|شفت زرافة في جنينة الحيوان.;The fox is clever.|الثعلب ذكي.;A mouse is in the kitchen.|فيه فأر في المطبخ."],
+["sea","A2","حيوانات البحر والطيور","Sea animals & birds","🐬",
+"Whale|حوت|🐋;Dolphin|دولفين|🐬;Shark|قرش|🦈;Crab|سلطعون|🦀;Octopus|أخطبوط|🐙;Turtle|سلحفاة|🐢;Eagle|نسر|🦅;Owl|بومة|🦉;Parrot|ببغاء|🦜;Penguin|بطريق|🐧;Dove|حمامة|🕊️;Peacock|طاووس|🦚;Shrimp|جمبري|🦐;Seal|فقمة|🦭",
+"The dolphin is smart.|الدولفين ذكي.;Sharks live in the sea.|القروش بتعيش في البحر.;The eagle flies high.|النسر بيطير عالي.;I like shrimp.|بحب الجمبري."],
+["plant","A2","نباتات وحشرات","Plants & insects","🌻",
+"Plant|نبات|🪴;Seed|بذرة|🌱;Rose|وردة جوري|🌹;Sunflower|دوّار الشمس|🌻;Cactus|صبّار|🌵;Palm tree|نخلة|🌴;Wheat|قمح|🌾;Bee|نحلة|🐝;Butterfly|فراشة|🦋;Ant|نملة|🐜;Spider|عنكبوت|🕷️;Mosquito|ناموسة|🦟;Frog|ضفدعة|🐸;Tractor|جرّار|🚜;Farm|مزرعة|🏡;Grass|حشيش|🌿",
+"Water the plants.|اسقي النباتات.;A bee is on the flower.|فيه نحلة على الوردة.;I hate mosquitoes.|بكره الناموس.;The farm has many trees.|المزرعة فيها شجر كتير."],
+["opp","A2","الأضداد","Opposites","↔️",
+"Open|مفتوح|-;Closed|مقفول|-;Full|مليان|-;Empty|فاضي|-;Early|بدري|-;Late|متأخر|-;Correct|صح|-;Wrong|غلط|-;True|حقيقي|-;False|كدب|-;Hard|صلب|-;Soft|ناعم|-;Wet|مبلول|-;Dry|ناشف|-;Bright|منوّر|-;Dark|غامق / ضلمة|-;Near|قريب|-;Far|بعيد|-;Up|فوق|-;Down|تحت|-;Inside|جوّه|-;Outside|بَرّه|-;Same|نفس|-;Different|مختلف|-",
+"The shop is open.|المحل مفتوح.;The box is empty.|الصندوق فاضي.;You are right.|إنت صح.;This is wrong.|ده غلط.;It is too late.|الوقت اتأخر قوي.;The room is dark.|الأوضة ضلمة."],
+["vb2b","A2","أفعال شائعة","Common verbs","🔤",
+"Meet|يقابل|-;Visit|يزور|-;Join|ينضم|-;Follow|يتبع|-;Change|يغيّر|-;Check|يتأكد / يفحص|-;Count|يعد|-;Create|ينشئ|-;Fall|يقع|-;Grow|يكبر / ينمو|-;Guess|يخمّن|-;Happen|يحصل|-;Hurt|يوجع|-;Lift|يرفع|-;Mix|يخلط|-;Notice|يلاحظ|-;Offer|يعرض|-;Pass|يعدّي / يناول|-;Plan|يخطط|-;Practice|يتمرّن|-;Prepare|يجهّز|-;Press|يضغط|-;Print|يطبع|-;Promise|يوعد|-;Protect|يحمي|-;Receive|يستلم|-;Rest|يرتاح|-;Return|يرجع|-;Save|يوفّر / يحفظ|-;Share|يشارك|-;Shout|يزعق|-;Spend|يصرف / يقضي|-;Study|يذاكر|-;Touch|يلمس|-;Wear|يلبس|-;Worry|يقلق|-",
+"I will visit you tomorrow.|هزورك بكرة.;Please check the cable.|من فضلك افحص الكابل.;Do not worry.|متقلقش.;Can you print this?|ممكن تطبع ده؟;I need to rest.|محتاج أرتاح.;We share the cost.|بنتقاسم التكلفة.;Wear your helmet.|البس الخوذة.;I study English every day.|باذاكر إنجليزي كل يوم."],
+["adv","B1","كلمات الوقت والتكرار","Time & frequency","⏳",
+"Always|دايمًا|-;Usually|عادةً|-;Often|كتير|-;Sometimes|أحيانًا|-;Rarely|نادرًا|-;Never|أبدًا|-;Already|بالفعل|-;Yet|لسه / حتى الآن|-;Still|لسه|-;Soon|قريب|-;Later|بعدين|-;Recently|مؤخرًا|-;Suddenly|فجأة|-;Finally|أخيرًا|-;Again|تاني|-;Almost|تقريبًا|-;Immediately|فورًا|-;Nowadays|الأيام دي|-;Tonight|الليلة|-",
+"I always drink tea in the morning.|دايمًا بشرب شاي الصبح.;He is never late.|هو مش بيتأخر أبدًا.;I have already eaten.|أنا أكلت فعلًا.;I will be there soon.|هبقى هناك قريب.;Suddenly the lights went out.|فجأة النور قطع.;We usually open at ten.|احنا عادة بنفتح الساعة عشرة."],
+["prep","B1","حروف الجر","Prepositions","📍",
+"In|في|-;On|على|-;At|عند|-;Under|تحت|-;Over|فوق|-;Between|بين|-;Behind|ورا|-;In front of|قدّام|-;Next to|جنب|-;Above|أعلى من|-;Below|أسفل من|-;Inside|جوّه|-;Outside|برّه|-;Through|من خلال|-;Across|عبر|-;Along|على طول|-;Around|حوالين|-;Against|ضد|-;Toward|ناحية|-;Without|من غير|-;With|مع|-;Until|لحد|-;During|أثناء|-;Since|من وقت|-",
+"The key is on the table.|المفتاح على الترابيزة.;The cable is under the floor.|الكابل تحت الأرضية.;The shop is between the bank and the pharmacy.|المحل بين البنك والصيدلية.;I waited until nine.|استنيت لحد تسعة.;We worked during the night.|اشتغلنا أثناء الليل.;Do not leave without me.|متمشيش من غيري."],
+["qty","B1","كلمات الكمية","Quantities","🔢",
+"All|كل|-;Some|بعض|-;Many|كتير (معدود)|-;Much|كتير (غير معدود)|-;Few|قليل (معدود)|-;Little|قليل (غير معدود)|-;Enough|كفاية|-;Every|كل (واحد)|-;None|ولا واحد|-;Both|الاتنين|-;Another|واحد تاني|-;More|أكتر|-;Less|أقل|-;Most|معظم|-;Several|كذا|-;A lot of|كتير قوي|-;Half|نص|-;Double|ضعف|-;Whole|كامل|-;Each|كل واحد|-",
+"I need some cables.|محتاج كام كابل.;How much do you need?|محتاج كام؟;There are many options.|فيه اختيارات كتير.;We have enough stock.|عندنا مخزون كفاية.;Both prices are good.|السعرين كويسين.;Half of the order is ready.|نص الأوردر جاهز.;This is twice the price.|ده ضعف السعر."],
+["chat","B1","كلام يومي ومجاملات","Small talk","😊","",
+"How was your day?|يومك كان عامل إزاي؟;Long time no see.|ما شفناكش من زمان.;What are you up to?|بتعمل إيه؟;Make yourself at home.|اعتبر نفسك في بيتك.;It was nice talking to you.|كان لطيف إني اتكلمت معاك.;Congratulations!|مبروك!;Happy birthday!|كل سنة وإنت طيب!;I am so sorry to hear that.|آسف قوي لما سمعت كده.;Take care.|خلّي بالك من نفسك.;That is very kind of you.|ده من ذوقك.;No problem.|ولا يهمك.;Never mind.|مش مشكلة.;I am just looking, thanks.|بتفرج بس، شكرًا.;Could you give me a hand?|ممكن تساعدني؟;It is my pleasure.|ده يسعدني.;Let us keep in touch.|خلينا على تواصل."],
+["inv","B1","دعوات ومواعيد","Plans & invitations","📅","",
+"Are you free on Friday?|إنت فاضي يوم الجمعة؟;Would you like to join us?|تحب تنضم لينا؟;What time suits you?|إيه الميعاد المناسب ليك؟;Let us meet at six.|خلينا نتقابل الساعة ستة.;I am afraid I cannot make it.|للأسف مش هقدر أجي.;Can we change the time?|ممكن نغيّر الميعاد؟;I will be there on time.|هبقى هناك في الميعاد.;Sorry, I am running late.|آسف، أنا متأخر.;I will let you know.|هبلغك.;See you then.|أشوفك وقتها."],
+["phr","B2","أفعال مركّبة (Phrasal verbs)","Phrasal verbs","🧩",
+"Turn on|يشغّل|-;Turn off|يطفّي|-;Look for|يدوّر على|-;Look after|يهتم بـ|-;Give up|يستسلم|-;Find out|يكتشف|-;Set up|يجهّز / يركّب|-;Pick up|يلتقط / يستلم|-;Put on|يلبس|-;Take off|يخلع / تقلع (طيارة)|-;Carry out|ينفّذ|-;Run out of|يخلص منه|-;Come back|يرجع|-;Go on|يكمّل|-;Hold on|يستنى|-;Call back|يرجع يتصل|-;Sign up|يسجّل|-;Fill in|يملا (استمارة)|-;Check in|يسجّل وصول|-;Break down|يتعطّل|-;Plug in|يوصّل بالكهربا|-;Cut off|يقطع|-;Hand in|يسلّم|-;Work out|يحسبها / ينجح|-",
+"Turn off the lights, please.|اطفّي النور من فضلك.;I am looking for a cable.|بدوّر على كابل.;We ran out of stock.|المخزون خلص منّا.;The generator broke down.|المولّد اتعطّل.;Please plug it in.|من فضلك وصّله بالكهربا.;Hold on, I will check.|استنى، هتأكد.;Fill in this form.|املا الاستمارة دي.;We set up the cameras yesterday.|ركّبنا الكاميرات إمبارح."],
+["abs","B2","كلمات مجرّدة مهمة","Abstract nouns","💭",
+"Opportunity|فرصة|-;Experience|خبرة|-;Responsibility|مسؤولية|-;Solution|حل|-;Problem|مشكلة|-;Advantage|ميزة|-;Disadvantage|عيب|-;Result|نتيجة|-;Reason|سبب|-;Knowledge|معرفة|-;Skill|مهارة|-;Ability|قدرة|-;Decision|قرار|-;Challenge|تحدّي|-;Goal|هدف|-;Plan|خطة|-;Progress|تقدّم|-;Success|نجاح|-;Failure|فشل|-;Risk|مخاطرة|-;Benefit|فايدة|-;Cost|تكلفة|-;Effort|مجهود|-;Chance|احتمال / فرصة|-",
+"This is a great opportunity.|دي فرصة عظيمة.;I have ten years of experience.|عندي عشر سنين خبرة.;What is the main problem?|إيه المشكلة الأساسية؟;We found a solution.|لقينا حل.;The advantage is the low price.|الميزة هي السعر المنخفض.;It is a big risk.|دي مخاطرة كبيرة.;What is your goal?|إيه هدفك؟;Success needs hard work.|النجاح بيحتاج شغل كتير."],
+["fin","B2","المال والبنوك","Money & banking","🏦",
+"Loan|قرض|-;Interest|فايدة|-;Deposit|وديعة / عربون|-;Account balance|رصيد الحساب|-;Credit card|كارت ائتمان|-;Insurance|تأمين|-;Fine|غرامة|-;Fee|رسوم|-;Income|دخل|-;Expense|مصروف|-;Savings|مدخرات|-;Investment|استثمار|-;Debt|دين|-;Cheque|شيك|-;Exchange rate|سعر الصرف|-;Withdraw|يسحب|-;Transfer|يحوّل|-;Currency|عملة|-;Tax return|إقرار ضريبي|-;Accountant|محاسب|-",
+"I would like to open an account.|عايز أفتح حساب.;What is the exchange rate today?|سعر الصرف النهارده كام؟;I need a loan for the shop.|محتاج قرض للمحل.;There is a small fee.|فيه رسوم بسيطة.;Please transfer the money today.|من فضلك حوّل الفلوس النهارده.;I would like to withdraw cash.|عايز أسحب كاش.;My savings are small."],
+
+/* ===== أفعال وكلمات إضافية بصور ===== */
+["mv","A1","أفعال الحركة","Movement verbs","🏃",
+"Run|يجري|🏃💨;Walk|يمشي|🚶;Jump|يقفز|🤸;Climb|يتسلّق|🧗;Swim|يعوم|🏊;Fly|يطير|🛫;Enter|يدخل|🚪➡️;Exit|يخرج|🚪⬅️;Arrive|يوصل|🛬;Depart|يسافر / يغادر|🛫;Return|يرجع|🔙;Follow|يتبع|👣;Turn|يلف|↪️;Stop|يقف|🛑;Start|يبدأ|▶️;Hurry|يستعجل|🏃⏱️;Wait|يستنى|⌛;Cross|يعدّي|🚶🚦;Drive|يسوق|🚘;Ride|يركب|🚴;Slide|يزحلق|🛝;Roll|يتدحرج|🛞;Dive|يغطس|🤿;Crawl|يزحف|🐛",
+"I run every morning.|باجري كل يوم الصبح.;Please stop here.|وقّف هنا من فضلك.;We arrive at six.|بنوصل الساعة ستة.;Turn right at the light.|لف يمين عند الإشارة.;He can swim very fast.|بيعرف يعوم بسرعة."],
+["rt","A1","الروتين اليومي","Daily routine","⏰",
+"Wake up|يصحى|⏰;Brush teeth|يفرّش سنانه|🪥;Take a shower|ياخد دش|🚿;Get dressed|يلبس هدومه|👕;Eat breakfast|يفطر|🍳;Make tea|يعمل شاي|🍵;Go to work|يروح الشغل|💼🚶;Have lunch|يتغدى|🍛;Wash dishes|يغسل المواعين|🍽️🧼;Sweep|يكنس|🧹;Water plants|يسقي النباتات|🪴💧;Feed the cat|يأكّل القطة|🐱🍽️;Lock the door|يقفل الباب بالمفتاح|🔒🚪;Watch TV|يتفرج على التليفزيون|📺;Listen to music|يسمع موسيقى|🎧;Charge the phone|يشحن التليفون|🔋📱;Do homework|يعمل الواجب|📝📚;Have dinner|يتعشى|🍽️🌙;Set the alarm|يظبط المنبّه|⏰✅;Go to bed|ينام (يروح السرير)|🛏️",
+"I wake up at six.|بصحى الساعة ستة.;I have breakfast at seven.|بفطر الساعة سبعة.;I go to work by bus.|بروح الشغل بالأتوبيس.;I watch TV in the evening.|بتفرج على التليفزيون بالليل.;I go to bed at eleven.|بنام الساعة إحداشر."],
+["cm","A1","أفعال التواصل","Communication verbs","💬",
+"Speak|يتكلم|🗣️;Talk|يتحدث|💬;Listen|يسمع|👂;Call|يتصل|📞;Text|يبعت رسالة|💬📱;Ask|يسأل|🙋❓;Answer|يرد|💬✅;Explain|يشرح|🗣️🖍️;Shout|يزعق|📢;Whisper|يهمس|🤫;Greet|يسلّم|👋;Thank|يشكر|🙏;Apologize|يعتذر|🙇;Read|يقرا|📖;Write|يكتب|✍️;Email|يبعت إيميل|📧;Reply|يرد على|↩️💬;Repeat|يعيد|🔁🗣️;Translate|يترجم|🌐🔤;Pronounce|ينطق|🗣️🔊;Introduce|يعرّف|🤝🧑;Describe|يوصف|🖼️🗣️;Discuss|يناقش|🗣️🗣️;Tell a story|يحكي قصة|📖🗣️",
+"Can you speak slowly?|ممكن تتكلم ببطء؟;I will call you tonight.|هكلمك الليلة.;Please repeat the word.|من فضلك أعد الكلمة.;I write a message to him.|بكتبله رسالة.;Let me introduce my friend.|خليني أعرّفك على صاحبي."],
+["wk","A2","أفعال الشغل","Work verbs","💼",
+"Work|يشتغل|💼;Sell|يبيع|💵📦;Buy|يشتري|🛒;Pay|يدفع|💳;Order|يطلب|📝📦;Deliver|يوصّل|🚚;Connect|يوصّل (كهربا)|🔌🔗;Disconnect|يفصل|🔌✂️;Test|يختبر|🧪⚡;Weigh|يوزن|⚖️;Load|يحمّل|📦⬆️;Unload|يفرّغ|📦⬇️;Pack|يغلّف / يعبّي|📦🎁;Open the shop|يفتح المحل|🏪🔓;Close the shop|يقفل المحل|🏪🔒;Discuss|يتناقش|🗣️🗣️;Design|يصمّم|✏️📐;Draw plans|يرسم مخطط|📐🖊️;Paint|يدهن|🎨🖌️;Drill|يخرق|🛠️🧱;Screw|يربط بمسمار|🔩🪛;Stack|يرصّ|📦📦📦;Count|يعد|🔢👆;Sort|يرتّب|🗂️🔀;Label|يكتب ملصق|🏷️✍️;Record|يسجّل|📼🔴;Check stock|يراجع المخزون|🗄️✅;Make an offer|يعمل عرض|📄💲;Close a deal|يقفل صفقة|🤝✅;Serve customers|يخدم الزبائن|🙋🛎️;Answer calls|يرد على المكالمات|📞✅",
+"I sell cables and lights.|ببيع كابلات وإنارة.;We deliver on Saturday.|بنوصّل يوم السبت.;Please count the boxes.|من فضلك عُدّ الصناديق.;I will test the circuit.|هختبر الدائرة.;We pack the orders in the afternoon.|بنغلّف الأوردرات بعد الضهر."],
+["th","A2","أفعال التفكير والإحساس","Thinking & feeling verbs","🧠",
+"Understand|يفهم|💡🧠;Imagine|يتخيّل|💭✨;Dream|يحلم|💤✨;Wonder|يتساءل|🤔;Hate|يكره|😡;Trust|يثق|🤝🔒;Enjoy|يستمتع|😄🎉;Miss|يشتاق|💔;Feel|يحس|🤲❤️;Smell|يشم|👃🌸;Taste|يدوق|👅🍋;Notice|يلاحظ|👀❗;Doubt|يشك|🤨;Regret|يندم|😞;Admire|يعجب بـ|🤩;Respect|يحترم|🙇🤝;Fear|يخاف|😨;Hurry|يستعجل|⏱️🏃;Relax|يرتاح|😌;Laugh|يضحك|😂;Cry|يعيّط|😭;Smile|يبتسم|😊;Blush|يتكسف|😳;Surprise|يفاجئ|🎁😲;Compliment|يجامل|🌟🗣️;Care|يهتم|🤲💖;Hope|يتمنى|🌈🤞;Wish|يتمنى (حلم)|🌠",
+"I understand you.|أنا فاهمك.;I miss my family.|واحشني أهلي.;I trust him.|أنا واثق فيه.;I enjoy this work.|بستمتع بالشغل ده.;Do not be shy.|متتكسفش."],
+["kit","A2","المطبخ","Kitchen","🍳",
+"Pot|حلة|🍲;Pan|طاسة|🍳;Kettle|غلّاية|🫖;Plate|طبق|🍽️;Cup|كوباية|☕;Bowl|طبق عميق|🥣;Knife|سكينة|🔪;Spoon|معلقة|🥄;Fork|شوكة|🍴;Chopsticks|عيدان أكل|🥢;Bottle|إزازة|🍾;Jar|برطمان|🫙;Fridge|تلاجة|🧊;Oven|فرن|🔥🍞;Microwave|ميكروويف|📟🍲;Blender|خلّاط|🥤🌀;Toaster|محمّصة|🍞⚡;Dishwasher|غسالة أطباق|🍽️💦;Cutting board|ألواح تقطيع|🔪🪵;Salt shaker|ملّاحة|🧂",
+"The pot is on the stove.|الحلة على البوتاجاز.;Cut the bread with a knife.|قطّع العيش بالسكينة.;Put the plates on the table.|حط الأطباق على الترابيزة.;The kettle is hot.|الغلّاية سخنة."],
+["fur","A2","الأثاث والأجهزة","Furniture","🛋️",
+"Table|ترابيزة|🍽️🪑;Desk|مكتب|🖥️🪑;Shelf|رف|📚🗄️;Wardrobe|دولاب|🚪👕;Drawer|درج|🗃️;Curtain|ستارة|🪟🎭;Carpet|سجادة|🟫🧶;Pillow|مخدة|🛏️😴;Blanket|بطانية|🛌🧣;Lamp|أباجورة|🛋️💡;Painting|لوحة|🖼️;Vase|مزهرية|🏺🌹;Bookcase|مكتبة كتب|📚🗄️;Mattress|مرتبة|🛏️;Armchair|فوتيه|🛋️;Bench|مقعد|🪑🌳;Stool|كرسي صغير|🪑;Mirror|مراية|🪞",
+"The desk is near the window.|المكتب جنب الشباك.;I need a new mattress.|محتاج مرتبة جديدة.;Put the books on the shelf.|حط الكتب على الرف.;The curtain is blue.|الستارة زرقا."],
+["cl2","A2","ملابس إضافية","More clothes","🧥",
+"Sweater|بلوفر|🧶👕;Coat|معطف|🧥;Boots|بوت|🥾;Sandals|صندل|🩴;Tie|كرافتة|👔;Necklace|عقد|📿;Crown|تاج|👑;Lipstick|روج|💄;Backpack|شنطة ضهر|🎒;Suitcase|شنطة سفر|🧳;Mask|كمامة|😷;Pajamas|بيجاما|🛌👕;Swimsuit|مايوه|🩱;Uniform|يونيفورم|👮👕;Belt|حزام|👖🪢;Handbag|شنطة يد|👜",
+"I wear a tie to work.|بلبس كرافتة في الشغل.;These boots are warm.|البوت ده دافي.;She has a red handbag.|هي معاها شنطة يد حمرا.;Pack your suitcase.|جهّز شنطة سفرك."],
+["med","A2","في المستشفى","Hospital","🏥",
+"Nurse|ممرضة|🧑‍⚕️;Ambulance|إسعاف|🚑;Stethoscope|سماعة طبيب|🩺;Syringe|حقنة|💉;Pill|حباية|💊;X-ray|أشعة|🩻;Bandage|رباط جرح|🩹;Wheelchair|كرسي متحرك|🧑‍🦽;Blood|دم|🩸;Bone|عظمة|🦴;Brain|مخ|🧠;Lungs|رئتين|🫁;Heart organ|قلب (عضو)|🫀;Thermometer|ترمومتر|🌡️;Microscope|ميكروسكوب|🔬;Test tube|أنبوبة تحليل|🧪;Emergency|طوارئ|🚨🏥;Operating room|عمليات|🏥🔪;Waiting room|انتظار|🪑⏳;Prescription|روشتة|📝💊",
+"The nurse gives me a shot.|الممرضة بتديني حقنة.;I need an X-ray.|محتاج أشعة.;Call an ambulance!|نادي الإسعاف!;Take this pill with water.|خد الحباية دي بمياه."],
+["car","A2","السيارة","Car parts","🚗",
+"Tire|كاوتش|🛞;Engine|موتور|⚙️🚗;Car battery|بطارية العربية|🔋🚗;Fuel|بنزين|⛽;Brake|فرامل|🛑🦶;Horn|كلاكس|📯;Mirror|مراية|🪞🚗;Seat|كرسي|💺;Seat belt|حزام أمان|💺🔗;Door|باب|🚪🚗;Window|زجاج|🪟🚗;Headlight|كشّاف أمامي|🚗💡;Wipers|مساحات|🌧️🧽;Garage|جراج|🏚️🚗;Mechanic|ميكانيكي|🔧👨;Gear|ناقل حركة|⚙️🕹️;Trunk|شنطة العربية|🚗🧳;Steering wheel|دركسيون|🛞🧑;Road sign|علامة طريق|🛣️🪧;Speed|سرعة|🚗💨",
+"Fill the tank with fuel.|املا التانك بنزين.;Fasten your seat belt.|اربط حزام الأمان.;The tire is flat.|الكاوتش مفرّغ.;The engine is noisy.|الموتور صوته عالي."],
+["mus","A2","الآلات الموسيقية","Instruments","🎻",
+"Violin|كمان|🎻;Trumpet|ترومبيت|🎺;Saxophone|ساكسفون|🎷;Drum|طبلة|🥁;Flute|ناي|🪈;Banjo|بانجو|🪕;Accordion|أكورديون|🪗;Microphone stage|ميكروفون غنا|🎤;Headphones|سماعات|🎧;Radio|راديو|📻;Music note|نوتة|🎼;Concert|حفلة|🎶🏟️",
+"He plays the violin.|هو بيعزف كمان.;I love this song.|بحب الأغنية دي.;The drum is loud.|الطبلة صوتها عالي.;We went to a concert.|رحنا حفلة."],
+["mat","A2","الأشكال والمواد","Shapes & materials","🔷",
+"Circle|دايرة|⭕;Square|مربع|🟥;Triangle|مثلث|🔺;Diamond|معيّن|🔷;Line|خط|➖;Cross|علامة ضرب|✖️;Arrow|سهم|➡️;Wood|خشب|🪵;Metal|معدن|🔩;Glass|زجاج|🪟;Plastic|بلاستيك|🧴;Stone|حجر|🪨;Brick|طوب|🧱;Leather|جلد|👜;Gold|دهب|🥇;Silver|فضة|🥈;Paper|ورق|📄;Rubber|مطّاط|🛞;Cotton|قطن|🧶;Sand|رمل|🏖️",
+"The table is square.|الترابيزة مربعة.;This ring is gold.|الخاتم ده دهب.;The box is made of wood.|الصندوق مصنوع من الخشب.;The wall is made of brick.|الحيطة مبنية بالطوب."],
+["gad","A2","الأجهزة الإلكترونية","Gadgets","📱",
+"Laptop|لاب توب|💻;Tablet|تابلت|📱🔲;Smartphone|موبايل|📱;Smartwatch|ساعة ذكية|⌚;Television|تليفزيون|📺;Printer|طابعة|🖨️;Speaker device|سماعة بلوتوث|🔊;Power bank|باور بانك|🔋📱;USB stick|فلاشة|💾;Keyboard|كيبورد|⌨️;Mouse|ماوس|🖱️;Router|راوتر|📡;Joystick|دراع ألعاب|🕹️;Flashlight|كشّاف يد|🔦;Satellite|قمر صناعي|🛰️;Telescope|تلسكوب|🔭;Radio device|راديو|📻;Camera device|كاميرا تصوير|📷",
+"My laptop is slow.|اللاب توب بتاعي بطيء.;Charge the power bank.|اشحن الباور بانك.;Do you have a USB stick?|معاك فلاشة؟;The router is in the living room.|الراوتر في الريسبشن."],
+["job2","A2","وظائف إضافية","More jobs","👩‍🚒",
+"Nurse job|ممرضة|🧑‍⚕️;Firefighter|رجل إطفاء|🧑‍🚒;Judge|قاضي|🧑‍⚖️;Scientist|عالم|🧑‍🔬;Artist|فنان|🧑‍🎨;Singer|مطرب|🧑‍🎤;Astronaut|رائد فضاء|🧑‍🚀;Waiter|جرسون|🤵;Barber|حلاق|💈;Tailor|خيّاط|🧵✂️;Plumber|سبّاك|🪠;Guard|حارس|💂;Soldier|جندي|🪖;Cashier|كاشير|🧾💵;Baker|خبّاز|🥖;Butcher|جزّار|🥩🔪;Fisherman|صياد|🎣;Programmer|مبرمج|🧑‍💻;Photographer|مصوّر|📷🧑;Secretary|سكرتير|🗂️🧑",
+"My uncle is a firefighter.|عمّي رجل إطفاء.;She is a great singer.|هي مطربة رائعة.;The baker makes fresh bread.|الخبّاز بيعمل عيش طازة.;He works as a programmer.|هو بيشتغل مبرمج."],
+["sp2","A2","معدات رياضية ولعب","Sports gear","🏅",
+"Ball|كورة|⚽;Racket|مضرب|🎾;Bat|مضرب بيسبول|🏏;Goal|مرمى|🥅;Medal|ميدالية|🏅;Trophy|كأس|🏆;Skateboard|لوح تزلج|🛹;Ski|تزلج|⛷️;Dumbbell|دمبل|🏋️;Target|هدف|🎯;Dice|زهر|🎲;Playing cards|ورق لعب|🃏;Kite|طيارة ورق|🪁;Puzzle|بازل|🧩;Teddy bear|دبدوب|🧸;Yo-yo|يويو|🪀",
+"He won a gold medal.|هو كسب ميدالية دهب.;Pass the ball to me.|ناولني الكورة.;I play cards with my friends.|بلعب ورق مع صحابي.;The kids fly a kite.|الأطفال بيطيّروا طيارة ورق."],
+["spv","B1","أفعال الرياضة والنشاط","Sports verbs","🏋️",
+"Play|يلعب|⚽;Win|يكسب|🏆;Lose|يخسر|😞;Train|يتدرّب|🏋️;Exercise|يتمرّن|🤸;Kick|يشوط|⚽🦶;Throw|يرمي|🤾;Catch|يمسك|🧤⚾;Hit|يضرب|🏏;Shoot|يصوّب|🎯;Race|يتسابق|🏁🏃;Skate|يتزلّج|⛸️;Ski|يتزلّج على التلج|⛷️;Surf|يركب الموج|🏄;Dive|يغوص|🤿;Hike|يتمشّى في الجبل|🥾;Camp|يخيّم|⛺;Explore|يستكشف|🧭;Photograph|يصوّر|📸;Bake|يخبز|🍞🔥;Garden|يزرع|🌱🧑‍🌾;Collect|يجمع|🗃️✨;Fish for|يصطاد|🎣🐟;Paddle|يجدّف|🛶",
+"We played football all afternoon.|لعبنا كورة طول العصر.;I train three times a week.|بتدرّب تلات مرات في الأسبوع.;Who won the race?|مين كسب السباق؟;He likes to hike in the mountains.|بيحب يتمشى في الجبال."],
+["hmv","B1","أفعال البيت والمطبخ","Home verbs","🧺",
+"Rent|يأجّر / يستأجر|🏠🔑;Burn|يحرق|🔥;Melt|يدوّب|🫠;Freeze|يتجمّد|🥶🧊;Boil|يغلي|♨️🍲;Pour|يصب|🫗;Slice|يقطّع شرايح|🔪🍞;Peel|يقشّر|🍌;Wrap|يلفّ|🎁;Tie|يربط|🪢;Fold|يطوي|👕🗂️;Hang|يعلّق|🖼️📌;Drop|يوقّع|⬇️;Hide|يخبّي|🙈;Search|يفتّش|🔍;Kiss|يبوس|😘;Iron|يكوي|👔♨️;Vacuum|يكنس كهربائي|🧹⚡;Repair|يصلّح|🔨;Decorate|يزيّن|🎄🖼️;Dust|ينفّض التراب|🪶🧹;Polish|يلمّع|✨🪞;Squeeze|يعصر|🍋✊;Stir|يقلّب|🥄🥣;Chop|يفرم|🔪🥬;Fry|يقلي|🍳🔥;Bake bread|يخبز عيش|🍞;Grill|يشوي|🍖🔥",
+"Boil the water first.|اغلي المياه الأول.;Peel the banana.|قشّر الموزة.;Hang the picture on the wall.|علّق الصورة على الحيطة.;Do not burn the food.|متحرقش الأكل.;I rent a flat in Cairo.|باستأجر شقة في القاهرة."],
+["vb5","B1","أفعال متنوعة","Mixed verbs","🧩",
+"Allow|يسمح|✅🚪;Appear|يظهر|✨👀;Disappear|يختفي|💨❓;Attack|يهاجم|⚔️;Defend|يدافع|🛡️;Bend|يثني|↪️🔩;Blow|ينفخ|💨😮;Bounce|يطقّ|⚽⬆️;Bite|يعضّ|🦷🍎;Chase|يجري ورا|🏃👣;Collect|يلمّ|🗃️;Cover|يغطّي|🧣;Dig|يحفر|⛏️🕳️;Float|يطفو|🛟🌊;Guard|يحرس|💂🛡️;Heal|يتعافى|🩹💚;Hunt|يصطاد|🏹🦌;Knock|يخبّط|✊🚪;Lean|يسند|🧍🧱;Melt ice|يدوّب تلج|🧊🫠;Pack bags|يجهّز شنط|🧳📦;Pour tea|يصب شاي|🫖🍵;Roll up|يلفّ|📜;Shake|يهز|🤝🥤;Sink|يغرق|⚓🌊;Spin|يلف حوالين نفسه|🌀;Splash|يرش|💦;Stretch|يمدّ|🙆;Swing|يتأرجح|🎢;Tear|يقطّع (ورقة)|📄✂️;Tip|يدّي بقشيش|💵🙏;Wave goodbye|يلوّح مودّع|👋🚪",
+"Knock on the door first.|خبّط على الباب الأول.;The ship will sink.|المركب هتغرق.;Shake the bottle.|هزّ الإزازة.;Dig a hole in the garden.|احفر حفرة في الجنينة.;He gave the waiter a tip.|ادّى الجرسون بقشيش."],
+["vb6","B2","أفعال متقدمة 2","Advanced verbs 2","🚀",
+"Improve|يحسّن|📈⬆️;Invent|يخترع|💡⚙️;Discover|يكتشف|🔭✨;Prove|يثبت|✅📄;Solve|يحل|🧩✅;Analyze|يحلل|📊🔬;Predict|يتوقّع|🔮;Organize|ينظّم|🗂️✨;Arrange|يرتّب موعد|📅🤝;Schedule|يجدول|🗓️⏱️;Approve|يوافق رسميًا|✅📄;Reject|يرفض|🚫📄;Forbid|يمنع|🔴🚫;Supply|يورّد|🚚📦;Distribute|يوزّع|📦➡️🏪;Insist|يصرّ|💪☝️;Warn|يحذّر|⚠️🗣️;Advise|ينصح|🧑‍🏫💡;Persuade|يقنع|🗣️🙂;Argue|يتخانق / يجادل|🗯️🗯️;Blame|يلوم|👉😠;Forgive|يسامح|🕊️🤝;Encourage|يشجّع|💪🙂;Support|يدعم|🤝🏗️;Remove|يشيل|🗑️;Include|يشمل|➕📦;Exclude|يستثني|➖;Contain|يحتوي|📦🔍;Estimate|يقدّر|🧮❓;Inspect|يفحص|🔍📋;Operate|يشغّل|⚙️🕹️;Upgrade|يرقّي|⬆️💻;Perform|يؤدّي|🎭✅;Reveal|يكشف|🎭➡️🌟;Struggle|يكافح|😤🧗;Survive|ينجو|🏝️💪;Trade|يتاجر|🔁💵;Withdraw cash|يسحب كاش|🏧💵;Waste|يضيّع (وقت/فلوس)|💸🗑️",
+"We need to organize the files.|لازم ننظّم الملفات.;The manager approved the plan.|المدير وافق على الخطة.;I warn you about the risk.|بحذّرك من المخاطرة.;They supply us with cables.|بيوردولنا كابلات.;Please inspect the panel.|من فضلك افحص اللوحة."],
+["evb","ENG","أفعال الكهرباء والتركيب","Electrical verbs","🔧",
+"Wire|يمدّ أسلاك|➰🏠;Switch on|يشغّل|💡✅;Switch off|يطفّي|💡❌;Strip|يقشّر العزل|✂️🪢;Tighten|يشدّ|🔧⬆️;Loosen|يفكّ|🔧⬇️;Unscrew|يفكّ المسمار|🔩↩️;Insulate|يعزل|🧤🪢;Ground|يؤرّض|🌍⚡;Charge|يشحن|🔋⚡;Discharge|يفرّغ الشحنة|🔋⬇️;Overheat|يسخن زيادة|🌡️🔥;Trip|يفصل|⚡🔘;Burn out|يتحرق|💥💡;Mount|يثبّت|🔩🏠;Maintain|يصون|🔧🗓️;Calibrate|يعاير|🎚️📏;Configure|يظبط الإعدادات|⚙️💻;Program|يبرمج|💻⌨️;Monitor|يراقب|🖥️👀;Detect|يكشف|📡✅;Lock|يقفل|🔒;Unlock|يفتح القفل|🔓;Dim|يعتّم|🔅;Brighten|ينوّر أكتر|🔆;Pull a cable|يشدّ كابل|🪢🧲;Solder|يلحم|🔥🔧;Crimp|يكبس طرف|🔧🔗;Test the circuit|يختبر الدائرة|⚡🧪;Reset|يرجّع للمصنع|🔄⚙️;Shut down|يقفل الجهاز|⏻❌;Restart|يعيد التشغيل|🔄⏻;Plug|يوصّل فيشة|🔌➡️;Unplug|يشيل الفيشة|🔌⬅️;Extend|يطوّل|↔️🪢",
+"Strip the wire and tighten the screw.|قشّر السلك وشدّ المسمار.;Switch off the power, then unplug it.|اقفل الكهربا ثم شيل الفيشة.;The fuse burned out.|الفيوز اتحرق.;I will mount the camera on the wall.|هثبّت الكاميرا على الحيطة.;Please reset the device.|من فضلك رجّع الجهاز للمصنع."],
+["eapp","ENG","الأجهزة الكهربائية المنزلية","Home appliances","🧺",
+"Air conditioner|تكييف|❄️🏠;Water heater|سخّان|🚿♨️;Washing machine|غسالة|🧺🌀;Refrigerator|ثلاجة|🧊🚪;Freezer|ديب فريزر|❄️🧊;Microwave oven|ميكروويف|📟🍲;Oven|فرن|🔥🍞;Vacuum cleaner|مكنسة كهربائية|🧹⚡;Blender|خلّاط|🥤🌀;Toaster|محمّصة|🍞⚡;Electric kettle|غلّاية كهربائية|🫖⚡;Hair dryer|سشوار|💇💨;Heater|دفاية|♨️🔥;Ceiling fan|مروحة سقف|🌀🏠;Iron|مكواة|👔♨️;Dishwasher|غسالة أطباق|🍽️💦;Television|تليفزيون|📺;Rice cooker|حلة رز|🍚⚡",
+"The air conditioner is not cooling.|التكييف مش بيبرّد.;Turn on the water heater.|شغّل السخّان.;The washing machine is noisy.|الغسالة صوتها عالي.;This heater uses a lot of power.|الدفاية دي بتاخد كهربا كتير."],
+["bvb","BIZ","أفعال البيزنس","Business verbs","💼",
+"Quote|يعطي عرض سعر|📄💲;Invoice|يفوتر|🧾✍️;Ship|يشحن|🚚📦;Refund|يرد فلوس|💸↩️;Charge a fee|يحاسب برسوم|💵🏷️;Owe|مديون|💸😟;Earn|يكسب|💰📈;Invest|يستثمر|📈💼;Advertise|يعلن|📣📺;Promote|يروّج|📣🏷️;Hire|يعيّن|🧑‍💼✅;Train staff|يدرّب الموظفين|🎓🧑‍🤝‍🧑;Supervise|يشرف|👀🧑‍💼;Report|يقدّم تقرير|📊📑;Present|يعرض (برزنتيشن)|📽️🗣️;Sign|يوقّع|✍️📄;Follow up|يتابع|🔁📞;Attend|يحضر|🧑‍🤝‍🧑;Budget|يحدد ميزانية|🧮💰;Negotiate a price|يتفاوض على سعر|🤝💲;Expand|يوسّع|🏪➡️🏬;Launch|يطلق|🚀🆕;Sell out|تخلص كمياته|📦❌;Renew|يجدّد|🔄📄;Terminate|ينهي العقد|📄✂️;Collect payment|يحصّل فلوس|💵🤲;Offer a discount|يقدّم خصم|🏷️🎁;Place an order|يعمل أوردر|📦✍️;Track a shipment|يتتبّع الشحنة|📦🛰️;Handle a complaint|يتعامل مع شكوى|😤🤝",
+"We ship all orders on Sunday.|بنشحن كل الأوردرات يوم الحد.;I will sign the contract today.|هوقّع العقد النهارده.;Can we offer a discount?|نقدر نقدّم خصم؟;Please follow up with the customer.|من فضلك تابع مع العميل.;We want to expand our shop.|عايزين نوسّع المحل."],
+["bmk","BIZ","التسويق والإدارة","Marketing & admin","📣",
+"Market|السوق / التسويق|📊🏪;Target customer|العميل المستهدف|🎯🙋;Campaign|حملة|📣🗓️;Social media|سوشيال ميديا|📱👍;Website|موقع|🌐💻;Logo|لوجو|🎨®️;Slogan|شعار كلامي|💬✨;Competitor|منافس|🆚🏪;Demand|طلب|📈🙋;Supply chain|سلسلة الإمداد|🏭➡️🚚➡️🏪;Revenue|إيرادات|💰📊;Employee|موظف|🧑‍💼;Team|فريق|🧑‍🤝‍🧑;Boss|مدير / ريّس|👔;Interview|مقابلة|🎙️🧑‍💼;CV|سيرة ذاتية|📄🧑;Training|تدريب|🎓;Task|مهمة|✅📋;Report doc|تقرير|📑;Showroom|معرض|🏬✨;Brochure|بروشور|📰;Review|تقييم|⭐⭐⭐⭐⭐",
+"We advertise on social media.|بنعلن على السوشيال ميديا.;Our team is small but strong.|فريقنا صغير بس قوي.;The campaign starts on Monday.|الحملة بتبدأ يوم الإتنين.;Please read our reviews.|من فضلك اقرا تقييماتنا."]
+
+];
+
+var LV=[["A1","A1","مبتدئ"],["A2","A2","أساسي"],["B1","B1","متوسط"],["B2","B2","فوق المتوسط"],["ENG","⚡","هندسة كهرباء"],["BIZ","💼","بيزنس"]];
+var T=RAW.map(function(r){
+  return {id:r[0],lv:r[1],ar:r[2],en:r[3],ic:r[4],
+    w:r[5]?r[5].split(";").map(function(x){return x.split("|");}):[],
+    s:r[6]?r[6].split(";").map(function(x){return x.split("|");}):[]};
+});
+
+/* ===== الصور: صور حقيقية لمنتجات سولفيتا + إيموجي للأشياء الملموسة فقط ===== */
+var IMG={"Camera":"bullet","Bullet camera":"bullet","Dome camera":"turret","PTZ camera":"ptz","Wi-Fi camera":"wificam","Recorder":"dvr","DVR":"dvr","NVR":"nvr","Hard disk":"hdd","Monitor":"monitor","PoE switch":"poe","Alarm panel":"alarmpanel","Alarm":"alarmpanel","Fire alarm":"firepanel","Smoke detector":"smoke","Heat detector":"heat","Siren":"siren","Motion sensor":"pir","Fingerprint":"fingerprint","Face recognition":"face","Door lock":"lock","Lock":"lock","Magnetic lock":"maglock","Door station":"doorstation","Intercom":"doorstation","Gateway":"gateway","Circuit breaker":"mcb1","Three-pole breaker":"mcb3","RCD":"rcd","Distribution board":"db","Lightning arrester":"arrester","Earth rod":"earthrod","UPS":"ups","Socket":"socket","Double socket":"socket2","Switch":"switch","Double switch":"switch2","Smart switch":"sw1","Two-gang smart switch":"sw2","Three-gang smart switch":"sw3","Data socket":"datasock","Plug":"eplug","Cable":"powercable","Power cable":"powercable","Wire":"wire-black","Black wire":"wire-black","Blue wire":"wire-blue","Red wire":"wire-red","White wire":"wire-white","Earth wire":"wire-earth","Coaxial cable":"coax","Cat6 cable":"cat6","Fiber cable":"fiber","Phone cable":"phonecable","Speaker cable":"spkcable","RG6 cable":"rg6","PVC pipes":"pipes-white","Grey pipes":"pipes-grey","Flexible conduit":"flex","Metal flexible conduit":"flexmetal","Hose":"hose","Elbow":"elbow","EMT pipe":"emt","Round box":"roundbox","Square box":"squarebox","IP box":"ipbox","Junction box":"squarebox","Cable tray":"tray","Tray elbow":"trayelbow","Tray tee":"traytee","Saddle clips":"saddle","Wall plug":"fischer","Chandelier":"chandelier","Pendant light":"pendant","Downlight":"downlight","Wall light":"sconce","Up-down light":"updown","Track light":"track","Magnetic spotlight":"magspot","Spotlight":"magspot","Magnetic track":"magrail","LED strip":"ledstrip","Strip light":"ledstrip","Garden pole light":"pole","Garden spike light":"spike","Floodlight":"flood","LED panel":"panel","Ceiling speaker":"ceilspk","Speaker":"wallspk","Amplifier":"amp","Microphone":"mic","Horn speaker":"horn","Curtain motor":"curtain"};
+var EMOS="Go=➡️🚶;Come=🏃⬅️;Have=🤲📦;Want=🙋🍰;Need=🆘;Like=👍;Love=❤️;Eat=🍽️;Drink=🥤;Sleep=😴;Walk=🚶;Sit=🪑;Stand=🧍;Open=🔓🚪;Close=🔒🚪;Give=🎁🤲;Take=🤲📦;See=👀;Hear=👂;Say=🗣️💬;Know=🧠💡;Think=🤔💭;Big=🐘;Small=🐜;Hot=♨️🔥;Cold=🧊🥶;New=🆕✨;Old=🕰️👴;Good=👍😊;Bad=👎😞;Happy=😀;Sad=😢;Fast=🐇💨;Slow=🐢;Tall=🦒;Short=📏⬇️;Clean=🧼✨;Dirty=🦠;Heavy=🏋️;Lightweight=🪶;Cheap=🏷️💵;Expensive=💎💰;Easy=😎👌;Difficult=😰🧗;What=❓;Where=📍🗺️;Who=🧑❓;When=⏰❓;Why=🤔❓;How=🛠️❓;How much=💰❓;How many=🔢❓;Which=👆❓;Monday=2️⃣📅;Tuesday=3️⃣📅;Wednesday=4️⃣📅;Thursday=5️⃣📅;Friday=🕌;Saturday=🛍️;Sunday=1️⃣📅;Today=🌞📍;Tomorrow=🌅➡️;Yesterday=⬅️🌇;Morning=🌄;Evening=🌇;Night=🌃;Week=🗓️7️⃣;Year=🎆📆;Hour=🕐;Minute=⏱️;Decide=✅🤔;Choose=👆🛒;Prefer=💖👍;Explain=🗣️🖍️;Agree=🤝👍;Disagree=🙅💬;Suggest=💡🗣️;Invite=💌🎉;Refuse=✋🚫;Accept=🤲✅;Remember=🧠🔁;Forget=🤷❓;Believe=🙏💭;Hope=🌈🤞;Allow=✅🚪;Remind=🔔🧠;Improve=📈⬆️;Travel=✈️🧳;Borrow=🤲⬅️💵;Lend=💵➡️🤲;Important=❗⭐;Dangerous=⚠️☠️;Safe=🛟🔒;Comfortable=🛋️😌;Polite=🎩🙇;Busy=🏃💼;Free=🆓;Ready=✅🏁;Sure=💯;Possible=🙆;Impossible=🙅‍♂️;Strong=💪;Weak=🥀;Rich=🤑💰;Poor=🥺🪙;Quiet=🤫;Noisy=📢🔊;Kind=🤗💖;Lazy=🦥😴;Honest=😇🤝;Achieve=🏆🎯;Develop=🌱📈;Require=📋❗;Provide=🎁🤲;Maintain=🔧🛠️;Confirm=✔️📩;Deliver=🚚📦;Negotiate=🤝💬;Cancel=❌📅;Postpone=⏳📅;Recommend=👍🗣️;Complain=😤📢;Apologize=🙇😔;Compare=⚖️;Install=🛠️🔌;Repair=🔨🔧;Replace=🔄;Measure=📏;Manage=🗂️👔;Increase=📈;Reduce=📉;Reliable=🔒👍;Efficient=⚙️⚡;Available=🟢✅;Flexible=🤸;Significant=📊❗;Essential=⭐🔑;Suitable=👌🧩;Durable=🧱💪;Affordable=💵👍;Genuine=✅🏅;Defective=🚫🔧;Urgent=🚨⏰;Careful=🧐🐾;Approximately=≈;Actually=🤷💡;Probably=🔮🤔;However=🔀;Therefore=➡️✅;Although=🙄↔️;Moreover=➕➕;Unless=🚫❓;Despite=💪🌧️;Meanwhile=⏱️↔️⏱️;Otherwise=↩️⚠️;Because=💡➡️;So=🔗➡️;Besides=➕🧩;Instead=🔁;Went=🚶➡️;Saw=👀;Ate=🍽️😋;Drank=🥤;Bought=🛒💳;Came=🏃⬅️;Took=🤲📦;Gave=🎁🤲;Made=🛠️✨;Said=🗣️💬;Knew=🧠💡;Wrote=✍️;Spoke=🗣️;Slept=😴💤;Paid=💳✅;Sold=💵📦;Met=🤝;Left=🚪➡️;Found=🔍✅;Lost=🔍❓;Meeting=🤝🏢;Customer=🙋🛒;Supplier=🏭📦;Order=📦📝;Invoice=🧾;Contract=📄✍️;Warranty=🛡️📃;Delivery=🚚;Stock=🗄️📦;Profit=📈💰;Loss=📉;Discount=🏷️%;Payment=💳;Deadline=⏳🗓️;Salary=💰📅;Manager=👔;Budget=🧮💰;Sample=🧪📦;Quantity=🔢📦;Unit price=💲1️⃣;Total=➕💰;Tax=🏛️💸;VAT=📊%;Down payment=💰🤝;Balance=⚖️💰;Bank transfer=🏦➡️;Due date=📅⏰;Overdue=⏰❗;Terms=📜;Estimate=🧮;Labor=👷;Materials=🧱🔩;Profit margin=📈%;Manufacturer=⚙️🏭;Distributor=🚛;Shipment=📦🚢;Container=🚢📦;Customs clearance=🛃;Import=📥🚢;Export=📤🚢;Brand=🏷️®️;Catalogue=📚;Minimum order=🔻📦;Lead time=⏱️📦;Wholesale=🏬📦;Retail=🛒🏪;Quotation=📄💲;Price list=📋💲;Receipt=🧾✅;In stock=✅📦;Out of stock=❌📦;Return=↩️📦;Refund=💸↩️;Installment=🗓️💳;Cash on delivery=💵🚚;Conductor=🧵⚡;Copper=🟠;Aluminum=⚪🔩;Insulation=🧤;Cross-section=⭕📏;Core=🔘;Armored cable=🛡️🪢;Flexible cable=🌀🪢;Extension cord=🔌🪢;Conduit=🚰;Junction box=📦🔌;Cable gland=🔩;Terminal=🔗🔩;Fuse=💥🔌;Surge protector=🌩️🛡️;Overload=📈⚠️;Short circuit=⚡🔥;Earthing=🌍⚡;Main switch=🎚️;Contactor=🧲⚡;Relay=🔁⚡;Timer=⏲️;Sensor=📡;Meter=📟;Phase=🔺;Neutral=⚪;Ground=🌱;Dimmer=🔅🎚️;Driver=🔋🔆;Warm white=🟡💡;Cool white=⚪💡;Daylight=🌞💡;Watt=💡;Lumen=✨💡;Emergency light=🚨💡;Street light=🏙️💡;LED=🔆;Night vision=🌙👁️;Motion detection=🏃📡;Access control=🪪🚪;Remote access=📱🌐;Resolution=🖼️🔍;Power supply=🔋🔌;Solar panel=☀️🔲;Inverter=🔁⚡;Battery bank=🔋🔋;Charge controller=🎛️🔋;Generator=🏭⚡;Power cut=🌑⚡;Backup=♻️🔋;Capacity=📦🔋;Output=📤⚡;Input=📥⚡;Efficiency=⚙️📈;Mounting=🔩🏠;Grid=🕸️⚡;Saving=💰🔋;Volt=⚡;Ampere=🌊⚡;Kilowatt=🔆;Ohm=Ω;Hertz=〰️;Millimeter=📐;Length=↔️📏;Width=↕️📏;Height=🏗️📏;Weight=⚖️;Power=💪⚡;Frequency=📶;Single phase=1️⃣🔌;Three phase=3️⃣🔌;Closed=🔒🚪;Full=🥛✅;Empty=🥛❌;Early=🌅⏰;Late=🌃⏰;Correct=✅;Wrong=❌;True=✔️📖;False=✖️🤥;Hard=🧱;Soft=🧸;Wet=💦;Dry=🏜️;Bright=☀️💡;Dark=🌑;Near=📍🚶;Far=🔭🏔️;Up=⬆️;Down=⬇️;Inside=📥🏠;Outside=🌳;Same=🟰;Different=🔀;Make=🛠️✨;Get=🤲⬅️;Put=🤲⬇️;Bring=🚶📦;Send=📤✉️;Use=🔧🤲;Find=🔍✅;Look=👀;Tell=🗣️👂;Show=👉🖼️;Keep=🔒🤲;Leave=👋🚪;Stay=🧍🏠;Turn=↪️;Move=↔️📦;Pull=🧲⬅️;Push=👉🚪;Hold=🤲;Cut=✂️;Break=💥;Fix=🔧✅;Build=🏗️;Fill=🥛⬆️;Pick=👆;Carry=🏋️📦;Throw=🤾🗑️;Meet=🤝;Visit=🏠🚶;Join=🧩➕;Follow=👣;Change=🔄;Check=✅🔍;Count=🔢👆;Create=✨🆕;Fall=🍂⬇️;Grow=🌱📈;Guess=🎲❓;Happen=⚡❗;Hurt=🤕;Lift=🏋️⬆️;Mix=🥣;Notice=👀❗;Offer=🎁🤲;Pass=🤲➡️;Plan=📋🗓️;Practice=🔁💪;Prepare=📋🧰;Press=👇🔘;Print=🖨️;Promise=🤞;Protect=🛡️;Receive=📥🤲;Rest=😌🛋️;Save=💾💰;Share=🤝🍰;Shout=📢😠;Spend=💸;Study=📚✏️;Touch=☝️;Wear=👕🧢;Worry=😟;Always=🔁✅;Usually=📅🔁;Often=🔂;Sometimes=🌗;Rarely=🌑🔁;Never=🚫🔁;Already=✅⏮️;Yet=⏳❓;Still=⏸️;Soon=🔜;Later=⏭️;Recently=🆕⏮️;Suddenly=⚡❗;Finally=🏁✅;Again=🔄;Almost=🤏;Immediately=🚀⏱️;Nowadays=📅📱;Tonight=🌃⭐;In=📦🔵;On=🏐🪑;At=📍;Under=⬇️🪑;Over=⬆️🌉;Between=◀️🔵▶️;Behind=🔙;In front of=🔜;Next to=🧍🧍;Above=☁️⬆️;Below=⬇️🌊;Through=🚇;Across=↔️🌉;Along=🛣️➡️;Around=🔄🌳;Against=🧱↔️;Toward=🚶➡️🏠;Without=🚫;With=🤝;Until=⏳🔚;During=⏱️🎬;Since=📅➡️;All=💯;Some=🍎🍎;Many=🍎🍎🍎🍎🍎;Much=💧💧💧;Few=🍎;Little=💧;Enough=✅🍽️;Every=🔁👥;None=🚫;Both=✌️;Another=➕1️⃣;More=➕;Less=➖;Most=📊🔝;Several=🔢❓;A lot of=🍎🍎🍎🍎🍎;Half=🌓;Double=2️⃣✖️;Whole=🍕;Each=👆👥;Turn on=💡✅;Turn off=💡❌;Look for=🔍👀;Look after=🤲👶;Give up=🏳️;Find out=🔎💡;Set up=🧰🛠️;Pick up=🤲⬆️;Put on=🧥⬇️;Take off=🧥⬆️;Carry out=📋✅;Run out of=🪫;Come back=🔙;Go on=▶️;Hold on=✋⏳;Call back=📞↩️;Sign up=📝✍️;Fill in=📝🖊️;Check in=🏨🧳;Break down=🚗💥;Plug in=🔌✅;Cut off=✂️🔌;Hand in=📄➡️🤲;Work out=🧮✅;Opportunity=🚪💡;Experience=🎖️📚;Responsibility=🧑‍💼📋;Solution=🧩✅;Problem=❗🧩;Advantage=➕👍;Disadvantage=➖👎;Result=📊✅;Reason=❓💡;Knowledge=🧠📚;Skill=🛠️🎯;Ability=💪🧠;Decision=✅🤔;Challenge=🧗🏔️;Goal=🎯;Progress=📈🚶;Success=🏆🎉;Failure=📉😞;Risk=⚠️🎲;Benefit=🎁💰;Cost=💸🏷️;Effort=💪😓;Chance=🎲🍀;Loan=🏦➡️💵;Interest=📈💵;Deposit=🏦⬇️💵;Account balance=🏦🧾;Credit card=💳;Insurance=🛡️🏠;Fine=🚫💸;Fee=💵🏷️;Income=💰⬇️;Expense=💸⬆️;Savings=🐖💰;Investment=📈💼;Debt=📉💳;Cheque=🧾✍️;Exchange rate=💱;Withdraw=🏧💵;Transfer=🏦↔️🏦;Currency=💱;Tax return=🧾🏛️;Accountant=🧮👔;Corner=🧱↪️;Opposite=↔️🏪;Cheap offer=🏷️💵;Quality=🏅✨;Please=🙏;Welcome=🤝🏠;Try=🤞🔧;Ask=🙋❓;Answer=💬✅;Lamp=💡;Allergy=🤧🌼;Delay=⏰🛫;Neighbor=🏘️🧑";
+var EMO={};EMOS.split(";").forEach(function(x){var k=x.indexOf("=");if(k>0)EMO[x.slice(0,k).trim()]=x.slice(k+1).trim();});
+var SENTS="Owe=I owe him some money.|أنا مديونله بشوية فلوس.;Sell out=The lamps will sell out soon.|اللمبات هتخلص كمياتها قريب.;Hello=Hello, how are you?|أهلاً، إزيك؟;Hi=Hi! Nice to see you.|أهلاً! سعيد إني شفتك.;Good morning=Good morning, Mr. Ahmed.|صباح الخير يا أستاذ أحمد.;Good afternoon=Good afternoon, can I help you?|مساء الخير، أقدر أساعدك؟;Good evening=Good evening, welcome to our shop.|مساء الخير، أهلاً بيك في محلنا.;Good night=Good night, see you tomorrow.|تصبح على خير، نتقابل بكرة.;Goodbye=Goodbye, have a nice day.|مع السلامة، يوم سعيد.;Thank you=Thank you for your help.|شكرًا على مساعدتك.;Please=Please, sit down.|من فضلك، اتفضل اقعد.;Sorry=Sorry, I am late.|آسف، أنا متأخر.;Yes=Yes, I understand.|أيوه، أنا فاهم.;No=No, thank you.|لا، شكرًا.;Welcome=Welcome to Solvita Engineering.|أهلاً بيك في سولفيتا الهندسية.;One=I need one cable.|محتاج كابل واحد.;Two=I have two brothers.|عندي أخّين.;Three=We need three switches.|محتاجين تلات مفاتيح.;Four=There are four rooms.|فيه أربع أوض.;Five=Give me five minutes.|ادّيني خمس دقايق.;Six=I wake up at six.|بصحى الساعة ستة.;Seven=The shop opens at seven.|المحل بيفتح الساعة سبعة.;Eight=I work eight hours.|بشتغل تمان ساعات.;Nine=Nine boxes are ready.|تسع صناديق جاهزة.;Ten=Ten lamps, please.|عشر لمبات، من فضلك.;Eleven=It is eleven o'clock.|الساعة إحداشر.;Twelve=I have twelve pens.|معايا اتناشر قلم.;Thirteen=He is thirteen years old.|عنده تلاتاشر سنة.;Fourteen=There are fourteen students.|فيه أربعتاشر طالب.;Fifteen=Wait fifteen minutes.|استنى خمستاشر دقيقة.;Sixteen=She is sixteen.|عمرها ستاشر سنة.;Seventeen=I live on floor seventeen.|ساكن في الدور السبعتاشر.;Eighteen=He turns eighteen today.|هيتم تمنتاشر سنة النهارده.;Nineteen=Nineteen people came.|تسعتاشر شخص جم.;Twenty=It costs twenty pounds.|بعشرين جنيه.;Hundred=One hundred meters of cable.|مية متر كابل.;Thousand=It costs one thousand pounds.|بألف جنيه.;Monday=I work on Monday.|بشتغل يوم الإتنين.;Tuesday=The meeting is on Tuesday.|الاجتماع يوم التلات.;Wednesday=We deliver on Wednesday.|بنوصّل يوم الأربع.;Thursday=See you on Thursday.|نتقابل يوم الخميس.;Friday=Friday is a day off.|الجمعة إجازة.;Saturday=The shop is open on Saturday.|المحل مفتوح يوم السبت.;Sunday=Sunday is the first work day.|الحد أول يوم شغل.;Today=I am busy today.|أنا مشغول النهارده.;Tomorrow=I will call you tomorrow.|هكلمك بكرة.;Yesterday=I met him yesterday.|قابلته إمبارح.;Morning=I drink tea in the morning.|بشرب شاي الصبح.;Evening=We eat dinner in the evening.|بنتعشى بالمسا.;Night=I sleep at night.|بنام بالليل.;Week=I work six days a week.|بشتغل ستة أيام في الأسبوع.;Year=This year was great.|السنة دي كانت حلوة.;Hour=The trip takes one hour.|الرحلة بتاخد ساعة.;Minute=Wait one minute, please.|استنى دقيقة من فضلك.;What=What is your name?|اسمك إيه؟;Where=Where is the bathroom?|فين الحمّام؟;Who=Who is that man?|مين الراجل ده؟;When=When does the shop open?|المحل بيفتح إمتى؟;Why=Why are you late?|ليه إنت متأخر؟;How=How does it work?|بيشتغل إزاي؟;How much=How much is this cable?|الكابل ده بكام؟;How many=How many boxes do you need?|محتاج كام صندوق؟;Which=Which one do you want?|أنهي واحد عايز؟;Left=Turn left at the corner.|لف شمال عند الناصية.;Right=The bank is on the right.|البنك على اليمين.;Straight=Go straight for two minutes.|امشي على طول دقيقتين.;Near=The station is near here.|المحطة قريبة من هنا.;Far=The airport is far.|المطار بعيد.;Corner=The shop is on the corner.|المحل على الناصية.;Street=I live on this street.|ساكن في الشارع ده.;Map=Open the map on your phone.|افتح الخريطة على تليفونك.;Stop=Stop at the red light.|قف عند الإشارة الحمرا.;Traffic light=The traffic light is red.|إشارة المرور حمرا.;Bridge=Cross the bridge.|اعدّي الكوبري.;Station=Where is the train station?|فين محطة القطر؟;Behind=The garden is behind the house.|الجنينة ورا البيت.;Opposite=The pharmacy is opposite the bank.|الصيدلية قدّام البنك.;January=It is cold in January.|الجو برد في يناير.;February=My birthday is in February.|عيد ميلادي في فبراير.;March=Spring starts in March.|الربيع بيبدأ في مارس.;April=I travel in April.|بسافر في أبريل.;May=May is a warm month.|مايو شهر دافي.;June=School ends in June.|المدرسة بتخلص في يونيو.;July=July is very hot.|يوليو حر قوي.;August=We go to the sea in August.|بنروح البحر في أغسطس.;September=School starts in September.|المدرسة بتبدأ في سبتمبر.;October=October is a nice month.|أكتوبر شهر لطيف.;November=It rains in November.|بتمطّر في نوفمبر.;December=December is the last month.|ديسمبر آخر شهر.;Went=Yesterday he went to work.|إمبارح هو راح الشغل.;Saw=I saw him yesterday.|شفته إمبارح.;Ate=She ate lunch at home.|هي اتغدت في البيت.;Drank=He drank a cup of tea.|هو شرب كوباية شاي.;Bought=I bought a new phone.|اشتريت موبايل جديد.;Came=They came late.|هم جُم متأخر.;Took=He took the bus.|هو ركب الأتوبيس.;Gave=She gave me the key.|هي ادّتني المفتاح.;Made=We made a good plan.|عملنا خطة كويسة.;Said=He said yes.|هو قال أيوه.;Knew=I knew the answer.|كنت عارف الإجابة.;Wrote=She wrote a letter.|هي كتبت جواب.;Spoke=He spoke with the manager.|هو اتكلم مع المدير.;Slept=I slept for eight hours.|نمت تمان ساعات.;Paid=I paid the bill.|دفعت الحساب.;Sold=We sold all the lamps.|بعنا كل اللمبات.;Met=I met my friend.|قابلت صاحبي.;Left=They left at six.|هم مشيوا الساعة ستة.;Found=I found my keys.|لقيت مفاتيحي.;Lost=I lost my phone.|ضيّعت موبايلي.;However=The price is high; however, the quality is great.|السعر عالي، لكن الجودة ممتازة.;Therefore=It was cheap; therefore, I bought two.|كان رخيص، لذلك اشتريت اتنين.;Although=Although it is late, I will work.|رغم إن الوقت متأخر، هشتغل.;Moreover=It is cheap. Moreover, it is strong.|رخيص. وعلاوة على كده قوي.;Unless=I will go unless it rains.|هروح إلا إذا مطرت.;Despite=Despite the rain, we worked.|رغم المطر، اشتغلنا.;Meanwhile=Meanwhile, I will check the stock.|في الأثناء دي، هراجع المخزون.;Otherwise=Hurry, otherwise we will be late.|استعجل، وإلا هنتأخر.;Because=I am late because of traffic.|أنا متأخر عشان الزحمة.;So=It is cold, so I wear a coat.|الجو برد، عشان كده بلبس معطف.;Besides=Besides cables, we sell lamps.|بالإضافة للكابلات، بنبيع لمبات.;Instead=Take tea instead of coffee.|خد شاي بدل القهوة.;Volt=This device uses 220 volt.|الجهاز ده بيشتغل على 220 فولت.;Ampere=The breaker is 16 ampere.|القاطع ده 16 أمبير.;Watt=This bulb is 9 watt.|اللمبة دي 9 وات.;Kilowatt=The heater uses one kilowatt.|الدفاية بتستهلك كيلو وات.;Ohm=Resistance is measured in ohm.|المقاومة بتتقاس بالأوم.;Hertz=The frequency is 50 hertz.|التردد 50 هرتز.;Meter=I need ten meters of wire.|محتاج عشرة متر سلك.;Millimeter=The cable is 2.5 millimeter.|الكابل ده 2.5 مللي.;Length=What is the length of the cable?|طول الكابل كام؟;Width=Check the width of the box.|راجع عرض الصندوق.;Height=The height is two meters.|الارتفاع متران.;Weight=The weight is five kilos.|الوزن خمس كيلو.;Power=What is the power of this motor?|قدرة الموتور ده كام؟;Frequency=The frequency is 50 hertz.|التردد 50 هرتز.;Single phase=This is a single phase breaker.|ده قاطع فاز واحد.;Three phase=We need a three phase supply.|محتاجين تيار تلات فاز.;Always=I always drink tea in the morning.|أنا دايمًا بشرب شاي الصبح.;Usually=I usually walk to work.|أنا عادةً بمشي للشغل.;Often=We often eat out.|بنتغدى برّه كتير.;Sometimes=Sometimes I work late.|أحيانًا بشتغل متأخر.;Rarely=He rarely watches TV.|هو نادرًا بيتفرج على التليفزيون.;Never=I never smoke.|أنا أبدًا مبدخّنش.;Already=I already finished.|أنا خلّصت بالفعل.;Yet=I have not finished yet.|لسه مخلّصتش.;Still=He is still at work.|هو لسه في الشغل.;Soon=I will see you soon.|هشوفك قريب.;Later=I will call you later.|هكلمك بعدين.;Recently=I recently moved.|أنا اتنقلت مؤخرًا.;Suddenly=Suddenly, the lights went out.|فجأة النور قطع.;Finally=Finally, we arrived.|أخيرًا وصلنا.;Again=Please say it again.|من فضلك قولها تاني.;Almost=I am almost ready.|أنا تقريبًا جاهز.;Immediately=Call me immediately.|كلمني فورًا.;Nowadays=Nowadays everyone has a phone.|الأيام دي كل واحد معاه موبايل.;Tonight=What are you doing tonight?|هتعمل إيه الليلة؟;In=The keys are in the bag.|المفاتيح في الشنطة.;On=The book is on the table.|الكتاب على الترابيزة.;At=I am at home.|أنا في البيت.;Under=The cat is under the chair.|القطة تحت الكرسي.;Over=The lamp is over the table.|الأباجورة فوق الترابيزة.;Between=The shop is between the bank and the pharmacy.|المحل بين البنك والصيدلية.;In front of=The car is in front of the house.|العربية قدّام البيت.;Next to=Sit next to me.|اقعد جنبي.;Above=The cable is above the door.|الكابل فوق الباب.;Below=Write your name below.|اكتب اسمك تحت.;Inside=The phone is inside the box.|التليفون جوّه الصندوق.;Outside=Wait outside, please.|استنى برّه من فضلك.;Through=We walked through the park.|مشينا من خلال الحديقة.;Across=He swam across the river.|هو عام عبر النهر.;Along=We walked along the street.|مشينا على طول الشارع.;Around=Walk around the building.|لف حوالين العمارة.;Against=Do not lean against the wall.|متسندش على الحيطة.;Toward=He walked toward me.|هو مشي ناحيتي.;Without=Tea without sugar, please.|شاي من غير سكر من فضلك.;With=I live with my family.|أنا عايش مع أهلي.;Until=Wait until six.|استنى لحد ستة.;During=Do not talk during the meeting.|متتكلمش أثناء الاجتماع.;Since=I have worked here since 2020.|أنا بشتغل هنا من سنة 2020.;All=All the lights are on.|كل الأنوار شغالة.;Some=I need some water.|محتاج شوية مياه.;Many=There are many people here.|فيه ناس كتير هنا.;Much=I do not have much time.|معنديش وقت كتير.;Few=I have a few friends.|عندي كام صاحب.;Little=There is little milk.|فيه لبن قليل.;Enough=That is enough, thank you.|كده كفاية، شكرًا.;Every=Every day I walk.|كل يوم بمشي.;None=None of them came.|ولا واحد فيهم جه.;Both=Both rooms are clean.|الأوضتين نضاف.;Another=Give me another one.|ادّيني واحد تاني.;More=I want more tea.|عايز شاي أكتر.;Less=Use less water.|استخدم مياه أقل.;Most=Most shops close at ten.|معظم المحلات بتقفل الساعة عشرة.;Several=I called him several times.|كلمته كذا مرة.;A lot of=We sold a lot of cables.|بعنا كابلات كتير قوي.;Half=Cut it in half.|اقطعه نصين.;Double=I need a double socket.|محتاج بريزة مزدوجة.;Whole=I ate the whole cake.|أكلت الكيكة كلها.;Each=Each box costs ten pounds.|كل صندوق بعشرة جنيه.;Turn on=Turn on the light, please.|شغّل النور من فضلك.;Turn off=Turn off the heater.|طفّي الدفاية.;Look for=I am looking for my keys.|بدوّر على مفاتيحي.;Look after=She looks after the kids.|هي بتهتم بالأطفال.;Give up=Do not give up.|متستسلمش.;Find out=I will find out the price.|هعرف السعر.;Set up=We set up the cameras today.|ركّبنا الكاميرات النهارده.;Pick up=Pick up the order at five.|استلم الأوردر الساعة خمسة.;Put on=Put on your coat.|البس المعطف.;Take off=Take off your shoes.|اخلع جزمتك.;Carry out=We carry out the plan.|بننفّذ الخطة.;Run out of=We ran out of cables.|الكابلات خلصت منّا.;Come back=Come back tomorrow.|ارجع بكرة.;Go on=Please go on.|من فضلك كمّل.;Hold on=Hold on, one minute.|استنى دقيقة.;Call back=I will call you back.|هرجع أتصل بيك.;Sign up=Sign up on our website.|سجّل على موقعنا.;Fill in=Fill in this form.|املا الاستمارة دي.;Check in=We check in at two.|بنسجّل وصول الساعة اتنين.;Break down=The car broke down.|العربية اتعطلت.;Plug in=Plug in the charger.|وصّل الشاحن بالكهربا.;Cut off=They cut off the power.|قطعوا الكهربا.;Hand in=Hand in your report.|سلّم تقريرك.;Work out=I work out the total.|بحسب الإجمالي.;Opportunity=This is a great opportunity.|دي فرصة ممتازة.;Experience=I have ten years of experience.|عندي عشر سنين خبرة.;Responsibility=It is my responsibility.|ده مسؤوليتي.;Solution=We found a solution.|لقينا حل.;Problem=I have a problem with the lamp.|عندي مشكلة في اللمبة.;Advantage=The advantage is the low price.|الميزة هي السعر الرخيص.;Disadvantage=The disadvantage is the size.|العيب هو الحجم.;Result=The result is good.|النتيجة كويسة.;Reason=What is the reason?|إيه السبب؟;Knowledge=Knowledge is power.|المعرفة قوة.;Skill=Speaking is an important skill.|التكلّم مهارة مهمة.;Ability=He has the ability to learn fast.|عنده قدرة إنه يتعلم بسرعة.;Decision=It was a hard decision.|كان قرار صعب.;Challenge=This job is a big challenge.|الشغل ده تحدّي كبير.;Goal=My goal is to learn English.|هدفي إني أتعلم إنجليزي.;Plan=We have a plan for tomorrow.|عندنا خطة لبكرة.;Progress=You are making progress.|إنت بتتقدّم.;Success=Hard work brings success.|الشغل الجاد بيجيب النجاح.;Failure=Failure teaches us.|الفشل بيعلّمنا.;Risk=There is a risk of fire.|فيه خطر حريق.;Benefit=What is the benefit?|إيه الفايدة؟;Cost=What is the cost?|التكلفة كام؟;Effort=Thank you for your effort.|شكرًا على مجهودك.;Chance=Give me a chance.|ادّيني فرصة.;Loan=I need a bank loan.|محتاج قرض من البنك.;Interest=The interest is high.|الفايدة عالية.;Deposit=I paid a deposit.|دفعت عربون.;Account balance=Check your account balance.|راجع رصيد حسابك.;Credit card=Do you accept credit cards?|بتقبلوا كروت ائتمان؟;Insurance=We have car insurance.|عندنا تأمين على العربية.;Fine=He paid a fine.|هو دفع غرامة.;Fee=There is a small fee.|فيه رسوم بسيطة.;Income=My income is good.|دخلي كويس.;Expense=Rent is my biggest expense.|الإيجار أكبر مصروف عندي.;Savings=I keep my savings in the bank.|بحط مدخراتي في البنك.;Investment=This is a good investment.|ده استثمار كويس.;Debt=I want to pay my debt.|عايز أسدد ديني.;Cheque=Please sign the cheque.|من فضلك وقّع الشيك.;Exchange rate=What is the exchange rate today?|سعر الصرف النهارده كام؟;Withdraw=I want to withdraw money.|عايز أسحب فلوس.;Transfer=I will transfer the money today.|هحوّل الفلوس النهارده.;Currency=Which currency do you use?|بتستخدم أنهي عملة؟;Tax return=We file our tax return.|بنقدّم الإقرار الضريبي.;Accountant=The accountant checks the invoices.|المحاسب بيراجع الفواتير.;Approximately=It takes approximately one hour.|بياخد تقريبًا ساعة.;Actually=Actually, I like this one.|في الحقيقة، أنا بحب ده.;Probably=It will probably rain.|على الأرجح هتمطّر.;Sure=I am sure about it.|أنا متأكد منه.;Free=I am free today.|أنا فاضي النهارده.;Busy=I am busy now.|أنا مشغول دلوقتي.;Ready=I am ready.|أنا جاهز.;Polite=He is very polite.|هو مؤدب جدًا.;Kind=She is kind to everyone.|هي طيبة مع الكل.;Lazy=Do not be lazy.|متكسلش.;Honest=He is an honest man.|هو راجل أمين.;Rich=He is a rich man.|هو راجل غني.;Poor=The family is poor.|الأسرة فقيرة.;Quiet=The street is quiet.|الشارع هادي.;Noisy=The class is noisy.|الفصل دوشة.;Strong=He is very strong.|هو قوي جدًا.;Weak=The signal is weak.|الإشارة ضعيفة.;Careful=Be careful with electricity.|خلّي بالك من الكهربا.;Possible=Is it possible?|هل ده ممكن؟;Impossible=It is impossible today.|مستحيل النهارده.;Important=This is important.|ده مهم.;Dangerous=High voltage is dangerous.|الجهد العالي خطر.;Safe=This place is safe.|المكان ده آمن.;Comfortable=The chair is comfortable.|الكرسي مريح.;Up=Look up!|بص فوق!;Down=Sit down, please.|اقعد من فضلك.;Same=We have the same phone.|معانا نفس الموبايل.;Different=These two are different.|الاتنين دول مختلفين.;Happy=I am happy today.|أنا مبسوط النهارده.;Sad=Why are you sad?|ليه إنت زعلان؟;Angry=He is angry.|هو غضبان.;";
+var NOEMO={vb1:1,adj1:1,ques:1,days:1,vb3:1,adj2:1,vb4:1,adj3:1,conn:1,past:1,work:1,bquote:1,bsup:1,bsales:1,ecab:1,eprot:1,elig:1,ecctv:1,esol:1,eunit:1,vb1b:1,opp:1,vb2b:1,adv:1,prep:1,qty:1,phr:1,abs:1,fin:1};
+var WEAK={dir:["Near","Far","Corner","Behind","Opposite"],shop:["Offer","Quality","Customer","Cheap offer"],greet:["Please","Welcome"],verb:["Try","Ask","Answer"],home:["Lamp"],hlt:["Allergy"],trav:["Delay"],fam:["Neighbor"]};
+T.forEach(function(t){
+  t.w.forEach(function(w){
+    var im=IMG[w[0]],e=w[2];
+    if(im){w[2]="img:"+im;return;}
+    var over=NOEMO[t.id]||(WEAK[t.id]&&WEAK[t.id].indexOf(w[0])>-1);
+    if(over||!e||e==="-"){w[2]=EMO[w[0]]||((e&&e!=="-")?e:"-");}
+  });
+});
+function pic(w){
+  var e=w[2];
+  if(e.indexOf("img:")===0)return '<img class="pimg" src="'+(window.IMG_BASE||"img/")+e.slice(4)+'.webp" alt="" loading="lazy">';
+  if(e==="-")return '<span class="tile">'+w[0].charAt(0).toUpperCase()+'</span>';
+  return '<span class="emo'+(e.length>5?' m2':'')+'">'+e+'</span>';
+}
+
+/* ===== الحالة والتخزين ===== */
+var KEY="eng-easy-v1", S={stars:{},heard:0,fav:{},th:"warm",acc:"US"};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.stars){S=o;if(!S.fav)S.fav={};if(!S.th)S.th="warm";if(!S.acc)S.acc="US";}}}catch(e){}
+var THS=[["warm","🔥 ورم","#c98a2b"],["white","⚪ أبيض","#ffffff"],["dark","🌙 دارك","#1a1c21"],["blue","🔵 أزرق","#3d7bf0"]];
+function applyTh(){document.documentElement.setAttribute("data-th",S.th);var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);}m.content={warm:"#1b1613",white:"#f4f5f9",dark:"#0d0e11",blue:"#0a1730"}[S.th]||"#1b1613";}
+applyTh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var V={page:"home",lv:"A1",tid:null,slow:false,q:null,playing:false};
+var app=document.getElementById("app");
+
+/* ===== الصوت ===== */
+var TTS=("speechSynthesis" in window);
+function pick(acc){
+  var vs=speechSynthesis.getVoices(),re=acc==="GB"?/^en[-_]GB/i:/^en[-_]US/i;
+  var pref=acc==="GB"?/Daniel|Kate|Serena|Arthur|Google UK|Libby|Sonia|Ryan|Martha|Oliver|Stephanie|Hazel|George|Susan/i:/Samantha|Google US|Aaron|Allison|Ava|Zira|Jenny|Alex|Nicky|Aria|Guy|Joelle|Evan/i;
+  for(var i=0;i<vs.length;i++){if(re.test(vs[i].lang)&&pref.test(vs[i].name))return vs[i];}
+  for(var j=0;j<vs.length;j++){if(re.test(vs[j].lang))return vs[j];}
+  if(acc==="GB")return null;
+  for(var k=0;k<vs.length;k++){if(/^en/i.test(vs[k].lang))return vs[k];}
+  return null;
+}
+function hasGB(){try{return speechSynthesis.getVoices().some(function(v){return /^en[-_]GB/i.test(v.lang);});}catch(e){return false;}}
+function mk(txt,slow,acc){
+  acc=acc||S.acc||"US";
+  var u=new SpeechSynthesisUtterance(txt);
+  u.lang=acc==="GB"?"en-GB":"en-US";u.rate=slow?0.55:0.88;
+  var v=pick(acc);if(v)u.voice=v;
+  return u;
+}
+function say(txt,slow,acc){
+  if(!TTS)return;
+  try{speechSynthesis.cancel();V.playing=false;speechSynthesis.speak(mk(txt,slow,acc));}catch(e){}
+}
+function sayAll(list){
+  if(!TTS)return;
+  try{
+    speechSynthesis.cancel();V.playing=true;
+    list.forEach(function(x,i){
+      var u=mk(x,V.slow);
+      if(i===list.length-1)u.onend=function(){V.playing=false;if(V.page==="topic"||V.page==="story")render(true);};
+      speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+if(TTS){try{speechSynthesis.getVoices();}catch(e){}}
+var AC=null;
+function beep(ok){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    var t=AC.currentTime,seq=ok?[660,880]:[220,170];
+    seq.forEach(function(f,i){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type="sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+      g.gain.setValueAtTime(0.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(.18,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.2);
+      o.start(t+i*.12);o.stop(t+i*.12+.22);
+    });
+  }catch(e){}
+}
+
+/* ===== أدوات ===== */
+function byId(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function starsOf(id){var n=S.stars[id]||0;return n?("⭐".repeat(n)+"☆".repeat(3-n)):"☆☆☆";}
+function totalStars(){var n=0;for(var k in S.stars)n+=S.stars[k];return n;}
+function fkey(k,e){return k+"|"+e;}
+function isFav(k,e){return !!S.fav[fkey(k,e)];}
+function star(k,e){var on=isFav(k,e);return '<span class="fav'+(on?' on':'')+'" data-a="fav" data-k="'+k+'" data-e="'+e+'" role="button" aria-label="احفظ">'+(on?'★':'☆')+'</span>';}
+function findItem(k,e){
+  for(var i=0;i<T.length;i++){var arr=k==="w"?T[i].w:T[i].s;for(var j=0;j<arr.length;j++)if(arr[j][0]===e)return arr[j];}
+  return null;
+}
+function favList(k){var r=[];for(var key in S.fav){if(S.fav[key].k===k)r.push(S.fav[key].d);}return r;}
+function favCount(){return Object.keys(S.fav).length;}
+function counts(){var w=0,s=0;T.forEach(function(t){w+=t.w.length;s+=t.s.length;});return [w,s];}
+
+/* ===== الشاشات ===== */
+function head(withBack,title){
+  return '<div class="top">'+(withBack?'<button class="back" data-a="'+(V.page==="story"?"stories":"home")+'" aria-label="رجوع">➜</button>':'')+
+  '<div class="logo">'+title+'</div><button class="pill acc" data-a="acc" aria-label="غيّر النطق">'+(S.acc==="GB"?"🇬🇧 UK":"🇺🇸 US")+'</button><div class="pill">⭐ '+totalStars()+'</div></div>';
+}
+function home(){
+  var tabs='<div class="tabs">';
+  LV.forEach(function(l){tabs+='<button class="tab'+(V.lv===l[0]?' on':'')+'" data-a="lv" data-v="'+l[0]+'">'+l[1]+'<small>'+l[2]+'</small></button>';});
+  tabs+='</div>';
+  var cards="",nT=0;
+  T.forEach(function(t){
+    if(t.lv!==V.lv)return;nT++;
+    var meta=(t.w.length?t.w.length+' كلمة':'')+(t.w.length&&t.s.length?' • ':'')+(t.s.length?t.s.length+' جملة':'');
+    cards+='<button class="tc" data-a="topic" data-v="'+t.id+'"><div class="ic">'+t.ic+'</div><b>'+t.ar+'</b><div class="e en">'+t.en+'</div><div class="n">'+meta+'</div><div class="stars">'+starsOf(t.id)+'</div></button>';
+  });
+  var c=counts();
+  var note=TTS?'':'<div class="note">⚠️ المتصفح ده مش بيشغّل الصوت. افتح الصفحة من Safari أو Chrome عشان تسمع النطق.</div>';
+  app.innerHTML=head(false,'إنجليزي بسهولة<small>اتعلم بالصور والصوت 🎧</small>')+
+  '<div class="hero"><b>أهلاً يا أحمد 👋</b><p>'+c[0]+' كلمة و '+c[1]+' جملة: مستويات A1 إلى B2 + هندسة كهرباء + بيزنس. اضغط على أي كلمة أو جملة تسمع نطقها، وبعدين جرّب التمرين واجمع النجوم.</p></div>'+
+  settingsBox()+'<button class="storybtn" data-a="stories"><span style="font-size:34px">📖</span><span>قصص الأفعال القوية<small>'+STORIES.length+' قصة قصيرة، كل قصة حوالين فعل مهم</small></span></button>'+'<button class="bigbtn" data-a="saved">⭐ محفوظاتي ('+favCount()+') — راجع واحفظ</button>'+note+tabs+'<div class="cnt">'+nT+' موضوع في المستوى '+V.lv+'</div><div class="grid">'+cards+'</div>';
+}
+function topic(){
+  var t=byId(V.tid),h="",sn="";
+  t.w.forEach(function(w,i){
+    var ex=sentCands(w)[0];h+='<button class="wc" data-a="word" data-i="'+i+'">'+star("w",w[0])+'<span class="sp">🔊</span><div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div>'+(ex?'<div class="ex en">'+ex[0]+'</div>':'')+'</button>';
+  });
+  t.s.forEach(function(s,i){
+    sn+='<button class="sen" data-a="sen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+s[0]+'</div><div class="ar">'+s[1]+'</div></div>'+star("s",s[0])+'</button>';
+  });
+  app.innerHTML=head(true,t.ic+' '+t.ar)+
+  '<div class="row"><button class="btn alt" data-a="slow">'+(V.slow?'🐢 النطق البطيء: شغّال':'🐢 النطق البطيء: مقفول')+'</button>'+
+  (t.w.length?'<button class="btn alt" data-a="all">'+(V.playing?'⏹️ إيقاف':'▶️ اسمع كل الكلمات')+'</button>':'')+'</div>'+
+  (t.w.length?'<div class="sec">كلمات 🔤 ('+t.w.length+')</div><div class="grid">'+h+'</div>':'')+
+  (t.s.length?'<div class="sec">جُمل 💬 ('+t.s.length+')</div>'+sn:'')+
+  '<div class="row"><button class="btn" data-a="quiz">🎯 ابدأ التمرين</button></div>';
+}
+function saved(){
+  var ws=favList("w"),ss=favList("s"),h="",sn="";
+  ws.forEach(function(w,i){h+='<button class="wc" data-a="sword" data-i="'+i+'">'+star("w",w[0])+'<span class="sp">🔊</span><div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div></button>';});
+  ss.forEach(function(s,i){sn+='<button class="sen" data-a="ssen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+s[0]+'</div><div class="ar">'+s[1]+'</div></div>'+star("s",s[0])+'</button>';});
+  var n=ws.length+ss.length;
+  app.innerHTML=head(true,'⭐ محفوظاتي<small>اضغط النجمة جنب أي كلمة أو جملة عشان تحفظها هنا</small>')+
+  (n?'':'<div class="empty">لسه مفيش حاجة محفوظة.<br>افتح أي موضوع واضغط ☆ جنب الكلمات والجمل المهمة ليك.</div>')+
+  (n>=4?'<div class="row"><button class="btn" data-a="squiz">🎯 تمرين على محفوظاتي</button></div>':'')+
+  (ws.length?'<div class="sec">كلمات 🔤 ('+ws.length+')</div><div class="grid">'+h+'</div>':'')+
+  (ss.length?'<div class="sec">جُمل 💬 ('+ss.length+')</div>'+sn:'');
+}
+function mkQuiz(t){
+  var qs=[],words=t.w,sents=t.s;
+  var nw=words.length>=4?(sents.length?5:8):0;
+  var ns=sents.length>=4?(nw?3:8):0;
+  var pw=words.filter(function(w){return w[2]!=="-";});
+  shuffle(words).slice(0,nw).forEach(function(w){
+    if(w[2]==="-"){
+      var o=shuffle(words.filter(function(x){return x!==w&&x[1]!==w[1];})).slice(0,3).map(function(x){return [x[0],x[1]];});
+      qs.push({k:"s",s:[w[0],w[1]],opts:shuffle(o.concat([[w[0],w[1]]]))});
+    }else{
+      var pc=shuffle(pw.filter(function(x){return x!==w&&x[2]!==w[2];})).slice(0,3);
+      var type=(pc.length>=3&&Math.random()<.5)?"hear":"see";
+      var others=type==="hear"?pc:shuffle(words.filter(function(x){return x!==w&&x[0]!==w[0];})).slice(0,3);
+      qs.push({k:"w",w:w,type:type,opts:shuffle(others.concat([w]))});
+    }
+  });
+  shuffle(sents).slice(0,ns).forEach(function(x){
+    var others=shuffle(sents.filter(function(y){return y!==x;})).slice(0,3);
+    qs.push({k:"s",s:x,opts:shuffle(others.concat([x]))});
+  });
+  return {t:t,qs:shuffle(qs),i:0,ok:0,ans:false};
+}
+function quiz(){
+  var Q=V.q;
+  if(Q.i>=Q.qs.length){
+    var n=Q.qs.length,st=Q.ok>=n?3:(Q.ok>=n-2?2:(Q.ok>=1?1:0));
+    if(Q.t.id!=="saved"&&st>(S.stars[Q.t.id]||0)){S.stars[Q.t.id]=st;save();}
+    var msg=st===3?"ممتاز يا بطل! 🏆":(st===2?"شاطر جدًا! 👏":"كويس، كمّل وهتبقى أحسن 💪");
+    app.innerHTML=head(true,'نتيجتك')+'<div class="end"><div class="s">'+("⭐".repeat(st)||"🌱")+'</div><h3>'+msg+'</h3><p>جاوبت صح '+Q.ok+' من '+n+'</p>'+
+    '<div class="row"><button class="btn alt" data-a="'+(Q.t.id==="saved"?"saved":"topic")+'" data-v="'+Q.t.id+'">راجع الكلمات</button><button class="btn" data-a="'+(Q.t.id==="saved"?"squiz":"quiz")+'">جرّب تاني 🔁</button></div></div>';
+    return;
+  }
+  var q=Q.qs[Q.i],pct=Math.round(Q.i/Q.qs.length*100),body="",opts="",cls="opts";
+  if(q.k==="s"){
+    body='<div class="hint">'+(q.s[0].split(" ").length<=3?"اسمع الكلمة واختار معناها":"اسمع الجملة واختار معناها")+'</div><button class="listen" data-a="rep" aria-label="سماع">🔊</button>';
+    cls="opts one";
+    q.opts.forEach(function(o){opts+='<button class="op txt" data-a="ans" data-w="'+o[0]+'">'+o[1]+'</button>';});
+  }else if(q.type==="hear"){
+    body='<div class="hint">اسمع الكلمة واختار الصورة الصح</div><button class="listen" data-a="rep" aria-label="سماع">🔊</button>';
+    q.opts.forEach(function(o){opts+='<button class="op" data-a="ans" data-w="'+o[0]+'"><span class="em">'+pic(o)+'</span></button>';});
+  }else{
+    body='<div class="hint">إيه اسم الصورة دي بالإنجليزي؟</div><div class="big">'+pic(q.w)+'</div>';
+    q.opts.forEach(function(o){opts+='<button class="op en" data-a="ans" data-w="'+o[0]+'">'+o[0]+'</button>';});
+  }
+  app.innerHTML=head(true,'تمرين: '+Q.t.ar)+'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="q">'+body+'</div><div class="fb" id="fb"></div><div class="'+cls+'">'+opts+'</div>';
+  if(q.k==="s"||q.type==="hear")setTimeout(function(){say(q.k==="s"?q.s[0]:q.w[0],false);},250);
+}
+var STORIES=[
+{v:"Achieve",ar:"يحقق",f:"achieve · achieved · achieved",t:"حلم المحل",l:[
+["Omar had a big dream: his own electrical shop.","عمر كان عنده حلم كبير: محل كهرباء بتاعه."],
+["Every day, he saved a little money.","كل يوم كان بيحوّش شوية فلوس."],
+["He worked hard and learned from every job.","اشتغل جامد واتعلم من كل شغلانة."],
+["After five years, he achieved his dream.","بعد خمس سنين، حقق حلمه."],
+["Now he tells young workers: you can achieve anything.","دلوقتي بيقول للشباب: تقدر تحقق أي حاجة."],
+["Small steps every day achieve big goals.","الخطوات الصغيرة كل يوم بتحقق أهداف كبيرة."]]},
+{v:"Build",ar:"يبني",f:"build · built · built",t:"بيت العيلة",l:[
+["My father built our house with his own hands.","أبويا بنى بيتنا بإيده."],
+["He started with strong walls.","بدأ بحيطان قوية."],
+["Then he built the stairs and the roof.","بعدين بنى السلم والسقف."],
+["It took two years to build it.","أخد سنتين عشان يبنيه."],
+["He always says: build slowly, but build right.","دايمًا بيقول: ابني بالراحة، بس ابني صح."],
+["Today I want to build a business like that.","النهارده أنا عايز أبني بيزنس بنفس الطريقة."]]},
+{v:"Decide",ar:"يقرر",f:"decide · decided · decided",t:"القرار الصعب",l:[
+["Sara had two job offers.","سارة جالها عرضين شغل."],
+["One paid more, but the other taught more.","واحد بيدفع أكتر، بس التاني بيعلّم أكتر."],
+["She could not decide for a week.","مقدرتش تقرر لمدة أسبوع."],
+["Finally, she decided to choose the second job.","في الآخر، قررت تختار الشغلانة التانية."],
+["One year later, she got a better salary.","بعد سنة، أخدت مرتب أحسن."],
+["Good decisions need time and a clear mind.","القرارات الكويسة محتاجة وقت ودماغ رايقة."]]},
+{v:"Improve",ar:"يحسّن",f:"improve · improved · improved",t:"إنجليزي أحسن كل يوم",l:[
+["Ahmed wanted to improve his English.","أحمد كان عايز يحسّن الإنجليزي بتاعه."],
+["He listened to ten new words every morning.","كان بيسمع عشر كلمات جديدة كل صبح."],
+["He spoke with customers in English.","كان بيتكلم مع الزباين بالإنجليزي."],
+["Every month, his English improved a little.","كل شهر، الإنجليزي بتاعه كان بيتحسن شوية."],
+["Now he can explain a product in English.","دلوقتي يقدر يشرح منتج بالإنجليزي."],
+["If you practice every day, you will improve.","لو بتتمرن كل يوم، هتتحسن."]]},
+{v:"Solve",ar:"يحل",f:"solve · solved · solved",t:"النور اللي بيقطع",l:[
+["A customer called: the lights keep turning off.","زبون اتصل: النور كل شوية بيقطع."],
+["The technician checked the panel carefully.","الفني بص على اللوحة بالراحة."],
+["He found a loose wire in a breaker.","لقى سلك سايب في قاطع."],
+["He tightened it and solved the problem.","ربطه وحل المشكلة."],
+["The customer was happy and called him again.","الزبون كان مبسوط واتصل بيه تاني."],
+["Every problem has a solution if you look closely.","كل مشكلة ليها حل لو بصيت كويس."]]},
+{v:"Manage",ar:"يدير",f:"manage · managed · managed",t:"إدارة الفريق",l:[
+["Karim manages a team of six electricians.","كريم بيدير فريق من ستة كهربائية."],
+["Every morning, he gives each one a task.","كل صبح بيدي كل واحد مهمة."],
+["He manages the time and the materials.","بيدير الوقت والخامات."],
+["Last month, the team finished two buildings early.","الشهر اللي فات، الفريق خلّص عمارتين بدري."],
+["A good manager listens more than he talks.","المدير الكويس بيسمع أكتر ما بيتكلم."],
+["Can you manage a big project?","تقدر تدير مشروع كبير؟"]]},
+{v:"Lead",ar:"يقود",f:"lead · led · led",t:"القائد",l:[
+["When the boss was sick, Mona led the project.","لما المدير كان تعبان، منى قادت المشروع."],
+["She led the meetings and made the plans.","قادت الاجتماعات وعملت الخطط."],
+["The team trusted her and worked well.","الفريق وثق فيها واشتغل كويس."],
+["The project finished on time.","المشروع خلص في ميعاده."],
+["Now she leads the whole department.","دلوقتي هي بتقود القسم كله."],
+["To lead people, you must show them the way.","عشان تقود الناس، لازم توريهم الطريق."]]},
+{v:"Negotiate",ar:"يتفاوض",f:"negotiate · negotiated · negotiated",t:"السعر الكويس",l:[
+["We needed five hundred meters of cable.","كنا محتاجين خمسمية متر كابل."],
+["The first price was too high.","السعر الأولاني كان عالي قوي."],
+["I negotiated with the supplier for an hour.","اتفاوضت مع المورد ساعة."],
+["I said: we will buy every month from you.","قلتله: هنشتري منك كل شهر."],
+["He agreed to give us a ten percent discount.","وافق يدينا خصم عشرة في المية."],
+["Always negotiate with a smile and a clear offer.","دايمًا اتفاوض بابتسامة وعرض واضح."]]},
+{v:"Persuade",ar:"يقنع",f:"persuade · persuaded · persuaded",t:"إقناع الزبون",l:[
+["The customer wanted the cheapest lamps.","الزبون كان عايز أرخص لمبات."],
+["I showed him that LED lamps save electricity.","وريته إن لمبات الـ LED بتوفر كهربا."],
+["I explained the warranty and the long life.","شرحتله الضمان والعمر الطويل."],
+["Finally, I persuaded him to buy LED.","في الآخر، أقنعته يشتري LED."],
+["Three months later, he thanked me for his low bill.","بعد تلات شهور، شكرني على الفاتورة القليلة."],
+["Facts persuade people better than pressure.","الحقايق بتقنع الناس أحسن من الضغط."]]},
+{v:"Deliver",ar:"يسلّم / يوصّل",f:"deliver · delivered · delivered",t:"التسليم في الميعاد",l:[
+["We promised to deliver the order on Sunday.","وعدنا نسلّم الطلب يوم الحد."],
+["On Saturday, the truck broke down.","يوم السبت، العربية عطلت."],
+["We rented another truck that night.","أجّرنا عربية تانية بالليل."],
+["We delivered everything on Sunday morning.","سلّمنا كل حاجة الحد الصبح."],
+["The client said: you always deliver.","العميل قال: إنتو دايمًا بتسلّموا."],
+["Deliver what you promise, and people will trust you.","سلّم اللي وعدت بيه، والناس هتثق فيك."]]},
+{v:"Trust",ar:"يثق",f:"trust · trusted · trusted",t:"الثقة",l:[
+["A new customer did not trust us at first.","زبون جديد مكانش واثق فينا في الأول."],
+["We gave him a fair price and a warranty.","اديناه سعر عادل وضمان."],
+["We finished the job clean and on time.","خلّصنا الشغل نضيف وفي ميعاده."],
+["Now he trusts us with all his buildings.","دلوقتي بيثق فينا في كل عماراته."],
+["Trust takes years to build and one minute to lose.","الثقة بتاخد سنين عشان تتبني ودقيقة عشان تضيع."],
+["Do you trust your team?","إنت واثق في فريقك؟"]]},
+{v:"Overcome",ar:"يتغلب على",f:"overcome · overcame · overcome",t:"الخوف من الكلام",l:[
+["Youssef was afraid to speak English.","يوسف كان خايف يتكلم إنجليزي."],
+["He thought people would laugh at him.","كان فاكر الناس هتضحك عليه."],
+["He started with one sentence a day.","بدأ بجملة واحدة كل يوم."],
+["Slowly, he overcame his fear.","بالراحة، اتغلب على خوفه."],
+["Last week, he gave a presentation in English.","الأسبوع اللي فات، قدّم عرض بالإنجليزي."],
+["You can overcome any fear with practice.","تقدر تتغلب على أي خوف بالتمرين."]]},
+{v:"Create",ar:"يصنع / يعمل",f:"create · created · created",t:"فكرة جديدة",l:[
+["Nour created a simple app for her shop.","نور عملت أبلكيشن بسيط لمحلها."],
+["Customers can see the prices on their phones.","الزباين يقدروا يشوفوا الأسعار على موبايلاتهم."],
+["The app created many new orders.","الأبلكيشن جاب طلبات جديدة كتير."],
+["Then she created a page on social media.","بعدين عملت صفحة على السوشيال ميديا."],
+["Her small idea created a big business.","فكرتها الصغيرة عملت بيزنس كبير."],
+["What will you create this year?","هتعمل إيه السنة دي؟"]]},
+{v:"Grow",ar:"يكبر / يكبّر",f:"grow · grew · grown",t:"الشركة بتكبر",l:[
+["Our company started with two people.","شركتنا بدأت باتنين."],
+["We grew slowly, one customer at a time.","كبرنا بالراحة، زبون ورا زبون."],
+["Now we have twenty workers.","دلوقتي عندنا عشرين عامل."],
+["We want to grow into new cities.","عايزين نكبر في مدن جديدة."],
+["To grow, you must learn every day.","عشان تكبر، لازم تتعلم كل يوم."],
+["A business grows when its people grow.","البيزنس بيكبر لما ناسه بتكبر."]]},
+{v:"Install",ar:"يركّب",f:"install · installed · installed",t:"كاميرات الفيلا",l:[
+["We installed eight cameras in a villa.","ركّبنا تمن كاميرات في فيلا."],
+["First, we planned where each camera goes.","الأول، خططنا كل كاميرا هتتحط فين."],
+["Then we installed the cables and the recorder.","بعدين ركّبنا الكابلات والريكوردر."],
+["Finally, we installed the app on the owner's phone.","في الآخر، نزّلنا الأبلكيشن على موبايل صاحب الفيلا."],
+["Now he can watch his home from anywhere.","دلوقتي يقدر يشوف بيته من أي حتة."],
+["A good installation looks clean and simple.","التركيب الكويس شكله نضيف وبسيط."]]},
+{v:"Protect",ar:"يحمي",f:"protect · protected · protected",t:"الحماية",l:[
+["The earth wire protects people from shocks.","سلك الأرضي بيحمي الناس من الكهربا."],
+["The breaker protects the cables from fire.","القاطع بيحمي الكابلات من الحريق."],
+["The camera protects the shop at night.","الكاميرا بتحمي المحل بالليل."],
+["Last year, a good breaker protected our building.","السنة اللي فاتت، قاطع كويس حمى عمارتنا."],
+["Always protect yourself with gloves and boots.","دايمًا احمي نفسك بالجوانتي والبوت."],
+["Safety first protects everyone.","الأمان أولًا بيحمي الكل."]]},
+{v:"Prepare",ar:"يجهّز",f:"prepare · prepared · prepared",t:"قبل الاجتماع",l:[
+["I had an important meeting with a big client.","كان عندي اجتماع مهم مع عميل كبير."],
+["The night before, I prepared the prices.","الليلة اللي قبلها، جهزت الأسعار."],
+["I prepared samples and photos of our work.","جهزت عينات وصور من شغلنا."],
+["In the meeting, I answered every question.","في الاجتماع، جاوبت على كل سؤال."],
+["We won the project because I was prepared.","كسبنا المشروع عشان كنت جاهز."],
+["If you prepare well, you will feel confident.","لو جهزت كويس، هتحس بثقة."]]},
+{v:"Focus",ar:"يركّز",f:"focus · focused · focused",t:"التركيز",l:[
+["Hany tried to do ten things at once.","هاني كان بيحاول يعمل عشر حاجات مرة واحدة."],
+["Nothing was finished well.","مفيش حاجة كانت بتخلص كويس."],
+["His manager said: focus on one task.","مديره قاله: ركّز على حاجة واحدة."],
+["He focused on one job every hour.","ركّز على شغلانة واحدة كل ساعة."],
+["His work became faster and better.","شغله بقى أسرع وأحسن."],
+["Focus is a power that few people use.","التركيز قوة ناس قليلة بتستخدمها."]]},
+{v:"Invest",ar:"يستثمر",f:"invest · invested · invested",t:"الاستثمار في نفسك",l:[
+["Ali invested his first salary in a course.","علي استثمر أول مرتب ليه في كورس."],
+["He learned lighting design on DIALux.","اتعلم تصميم الإضاءة على DIALux."],
+["Then he invested in good tools.","بعدين استثمر في عدّة كويسة."],
+["His income grew every year.","دخله كان بيزيد كل سنة."],
+["The best investment is in your own skills.","أحسن استثمار هو في مهاراتك."],
+["Where will you invest your time?","هتستثمر وقتك في إيه؟"]]},
+{v:"Commit",ar:"يلتزم",f:"commit · committed · committed",t:"الالتزام",l:[
+["Mariam committed to study thirty minutes a day.","مريم التزمت تذاكر نص ساعة كل يوم."],
+["Some days she was tired, but she studied.","أيام كانت تعبانة، بس كانت بتذاكر."],
+["She never missed a day for six months.","مفوّتتش ولا يوم لمدة ست شهور."],
+["She passed the exam with a high score.","نجحت في الامتحان بدرجة عالية."],
+["Commitment is doing it even when you don't feel like it.","الالتزام إنك تعملها حتى لو مش جايلك مزاج."],
+["Are you committed to your goal?","إنت ملتزم بهدفك؟"]]},
+{v:"Expand",ar:"يوسّع",f:"expand · expanded · expanded",t:"فرع جديد",l:[
+["Our shop was too small for our products.","محلنا كان صغير على منتجاتنا."],
+["We decided to expand.","قررنا نوسّع."],
+["We expanded into the shop next door.","وسّعنا في المحل اللي جنبنا."],
+["Then we expanded online with a website.","بعدين وسّعنا أونلاين بموقع."],
+["Now we sell to customers in many cities.","دلوقتي بنبيع لزباين في مدن كتير."],
+["Expand only when your base is strong.","وسّع بس لما أساسك يكون قوي."]]},
+{v:"Complete",ar:"يكمّل / يخلّص",f:"complete · completed · completed",t:"آخر نقطة",l:[
+["The building had three hundred electrical points.","العمارة كان فيها تلتمية نقطة كهربا."],
+["We completed one floor every week.","كنا بنخلّص دور كل أسبوع."],
+["On the last day, we tested every point.","آخر يوم، جربنا كل نقطة."],
+["We completed the project and got paid.","خلّصنا المشروع وأخدنا فلوسنا."],
+["The owner asked us for his next building.","صاحب العمارة طلبنا في العمارة اللي بعدها."],
+["Complete what you start.","خلّص اللي بتبدأه."]]},
+{v:"Explain",ar:"يشرح",f:"explain · explained · explained",t:"اشرح ببساطة",l:[
+["The customer did not understand the quotation.","الزبون مفهمش عرض السعر."],
+["I explained each item in simple words.","شرحتله كل بند بكلام بسيط."],
+["I explained why the cable size matters.","شرحتله ليه مقاس الكابل مهم."],
+["He understood and signed the contract.","فهم ومضى العقد."],
+["If you can explain it simply, you understand it well.","لو تقدر تشرحها ببساطة، يبقى فاهمها كويس."],
+["Can you explain this to me again?","ممكن تشرحهالي تاني؟"]]},
+{v:"Earn",ar:"يكسب",f:"earn · earned · earned",t:"الكسب بالتعب",l:[
+["Mahmoud earned his first money at sixteen.","محمود كسب أول فلوس ليه وهو عنده ستاشر سنة."],
+["He helped an electrician after school.","كان بيساعد كهربائي بعد المدرسة."],
+["He earned a little, but he learned a lot.","كسب شوية، بس اتعلم كتير."],
+["Today he earns well from his own projects.","النهارده بيكسب كويس من مشاريعه."],
+["He earned the respect of everyone around him.","كسب احترام كل اللي حواليه."],
+["Respect is earned, not given.","الاحترام بيتكسب، مش بيتدّى."]]},
+{v:"Recommend",ar:"يرشّح / ينصح بـ",f:"recommend · recommended · recommended",t:"الزبون المبسوط",l:[
+["A happy customer recommended us to his friend.","زبون مبسوط رشّحنا لصاحبه."],
+["His friend called and asked for a visit.","صاحبه اتصل وطلب معاينة."],
+["We recommended LED panels for his office.","نصحناه بلمبات بانل LED لمكتبه."],
+["He liked the result and recommended us too.","عجبته النتيجة ورشّحنا هو كمان."],
+["Good work is the best advertising.","الشغل الكويس أحسن إعلان."],
+["Which product do you recommend?","تنصحني بأنهي منتج؟"]]}
+];
+
+function settingsBox(){
+  var t='<div class="set"><div class="lb">🎨 شكل الأبلكيشن</div><div class="chips">';
+  THS.forEach(function(x){t+='<button class="chip'+(S.th===x[0]?' on':'')+'" data-a="th" data-v="'+x[0]+'"><span class="sw" style="background:'+x[2]+'"></span>'+x[1].slice(x[1].indexOf(" ")+1)+'</button>';});
+  t+='</div><div class="lb" style="margin-top:12px">🔊 النطق</div><div class="chips two">'+
+  '<button class="chip'+(S.acc!=="GB"?' on':'')+'" data-a="accv" data-v="US">🇺🇸 أمريكي</button>'+
+  '<button class="chip'+(S.acc==="GB"?' on':'')+'" data-a="accv" data-v="GB">🇬🇧 بريطاني</button></div>'+
+  (TTS&&S.acc==="GB"&&!hasGB()?'<div class="tip">⚠️ جهازك مفيهوش صوت بريطاني لسه. على الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← English ← اختار صوت UK زي Daniel.</div>':'')+'</div>';
+  return t;
+}
+function vforms(st){
+  var b=st.f.split(" · "),v=b[0],out={};
+  b.forEach(function(x){out[x]=1;});
+  out[v+"s"]=1;out[v+"es"]=1;out[v.replace(/e$/,"")+"ing"]=1;out[v+"ing"]=1;out[v.replace(/e$/,"")+"ment"]=1;out[v+"ment"]=1;
+  if(/e$/.test(v)){out[v.slice(0,-1)+"ion"]=1;out[v.slice(0,-1)+"ions"]=1;}
+  if(v==="decide"){out.decisions=1;out.decision=1;}
+  if(v==="lead"){out.leader=1;out.leads=1;}if(v==="manage"){out.manager=1;}if(v==="invest"){out.investment=1;}if(v==="install"){out.installation=1;}if(v==="solve"){out.solution=1;}
+  return Object.keys(out).sort(function(a,b){return b.length-a.length;});
+}
+function hl(line,st){
+  var fs=vforms({f:st.f.toLowerCase()}).map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");});
+  return line.replace(new RegExp("\\b("+fs.join("|")+")\\b","gi"),"<mark>$1</mark>");
+}
+function storiesPage(){
+  var h="";
+  STORIES.forEach(function(st,i){h+='<button class="stc" data-a="story" data-v="'+i+'"><div class="vb en">'+st.v+'</div><div class="va">'+st.ar+' · '+st.f+'</div><div class="vt">📖 '+st.t+'</div></button>';});
+  app.innerHTML=head(true,'📖 قصص الأفعال القوية<small>اسمع القصة، وركّز على الفعل الملوّن</small>')+h;
+}
+function storyPage(){
+  var st=STORIES[V.si],h="";
+  st.l.forEach(function(x,i){h+='<button class="sen" data-a="sline" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+hl(x[0],st)+'</div><div class="ar">'+x[1]+'</div></div></button>';});
+  app.innerHTML=head(true,'📖 '+st.t)+
+  '<div class="vbox"><div class="vb en">'+st.v+'</div><div class="vf en">'+st.f+'</div><div class="va">'+st.ar+'</div><div class="accr"><button class="shb" data-a="vsay" data-v="US">🇺🇸</button><button class="shb" data-a="vsay" data-v="GB">🇬🇧</button></div></div>'+
+  '<div class="row"><button class="btn" data-a="sall">'+(V.playing?'⏹️ إيقاف':'▶️ اسمع القصة كلها')+'</button><button class="btn alt" data-a="slow">'+(V.slow?'🐢 بطيء: شغّال':'🐢 بطيء: مقفول')+'</button></div>'+h+
+  '<div class="row">'+(V.si>0?'<button class="btn alt" data-a="story" data-v="'+(V.si-1)+'">→ القصة اللي قبلها</button>':'')+(V.si<STORIES.length-1?'<button class="btn alt" data-a="story" data-v="'+(V.si+1)+'">القصة اللي بعدها ←</button>':'')+'</div>';
+}
+function render(keep){
+  if(V.page==="home")home();else if(V.page==="topic")topic();else if(V.page==="saved")saved();else if(V.page==="stories")storiesPage();else if(V.page==="story")storyPage();else quiz();
+  if(!keep)window.scrollTo(0,0);
+}
+
+
+var SENT={};SENTS.split(";").forEach(function(x){var k=x.indexOf("=");if(k<1)return;var v=x.slice(k+1).split("|");if(v.length>1)SENT[x.slice(0,k).trim()]=[v[0].trim(),v[1].trim()];});
+var WT={};T.forEach(function(t){t.w.forEach(function(w){if(!WT[w[0]])WT[w[0]]=t.id;});});
+var ALLS=[];T.forEach(function(t){t.s.forEach(function(x){ALLS.push([x[0],x[1],t.id]);});});
+var VERBT={vb1:1,vb3:1,vb4:1,vb1b:1,vb2b:1,vb5:1,vb6:1,mv:1,rt:1,cm:1,wk:1,th:1,spv:1,hmv:1,evb:1,bvb:1,verb:1,act:1,phr:1};
+var ADJT={adj1:1,adj2:1,adj3:1,opp:1,col:1};
+function lcw(w){return (/[A-Z].*[A-Z]/.test(w)||/^[A-Z]-/.test(w))?w:w.toLowerCase();}
+function esc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function sentCands(w){
+  var en=w[0],ar=(w[1]||"").split(" / ")[0].replace(/\s*\(.*?\)\s*/g,"").trim(),id=WT[en]||"",out=[],seen={};
+  function add(a,b){if(a&&!seen[a]){seen[a]=1;out.push([a,b]);}}
+  if(SENT[en])add(SENT[en][0],SENT[en][1]);
+  var re;try{re=new RegExp("(^|[^A-Za-z])"+esc(en.toLowerCase())+"(s|es|ed|d|ing)?([^A-Za-z]|$)","i");}catch(x){re=null;}
+  if(re){
+    ALLS.filter(function(x){return re.test(x[0]);})
+      .sort(function(a,b){return (a[2]===id?0:1)-(b[2]===id?0:1)||a[0].length-b[0].length;})
+      .slice(0,2).forEach(function(x){add(x[0],x[1]);});
+  }
+  var l=lcw(en);
+  if(id==="past"){add("Yesterday he "+l+" there.","إمبارح هو "+ar+" هناك.");}
+  else if(VERBT[id]){
+    if(ar.charAt(0)==="ي"){var a2="أ"+ar.slice(1);
+      add("I want to "+l+".","عايز "+a2+".");
+      add("Can you "+l+"?","تقدر "+ar.replace(/^ي/,"ت")+"؟");
+      add("Please "+l+" now.","من فضلك "+a2+" دلوقتي.");}
+    else add("I know how to "+l+".","أنا عارف معنى: "+ar+".");
+  }
+  else if(id==="feel"){add("I am "+l+".","أنا "+ar+".");add("Are you "+l+"?","إنت "+ar+"؟");}
+  else if(ADJT[id]){add("It is "+l+".","ده "+ar+".");if(id!=="col"&&id!=="opp")add("This is very "+l+".","ده "+ar+" قوي.");}
+  else{
+    var pl=/[^s]s$/i.test(en)&&!/(us|ss|is)$/i.test(en),dt=pl?"these ":"this ";
+    add("I am looking for "+dt+l+".","أنا بدوّر على "+ar+".");
+    add("Do you have "+dt+l+"?","عندك "+ar+"؟");
+    add("I need "+dt+l+".","محتاج "+ar+".");
+  }
+  return out;
+}
+var SH=document.createElement("div");SH.id="sheet";document.body.appendChild(SH);
+var SHS=null;
+function openSheet(w){
+  SHS={w:w,n:0,c:sentCands(w)};if(!SHS.c.length)SHS.n=-1;
+  drawSheet();
+  say(w[0],V.slow);S.heard++;save();
+}
+function drawSheet(){
+  var w=SHS.w,sn="";
+  if(SHS.n>=0){var x=SHS.c[SHS.n%SHS.c.length];sn='<div class="shs"><div class="en">'+x[0]+'</div><div class="ar">'+x[1]+'</div><div class="accr"><button class="shb" data-s="sayS">🔊 اسمع الجملة</button><button class="shb alt" data-s="sayS2">'+(S.acc==="GB"?"🇺🇸":"🇬🇧")+'</button></div></div>';}
+  SH.innerHTML='<div class="shbg" data-s="close"></div><div class="shc"><button class="shx" data-s="close">✕</button>'+
+  '<div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div>'+
+  '<div class="shr"><button class="shb" data-s="sayUS">🇺🇸 أمريكي</button><button class="shb" data-s="sayGB">🇬🇧 بريطاني</button><button class="shb alt" data-s="slowW">🐢 بطيء</button></div>'+sn+(SHS.c.length>1?'<div class="shr" style="margin-top:10px"><button class="shb sen2" data-s="next">💬 جملة تانية</button></div>':'')+'</div>';
+  SH.className="on";
+}
+SH.addEventListener("click",function(e){
+  var b=e.target.closest("[data-s]");if(!b||!SHS)return;
+  var a=b.getAttribute("data-s");
+  if(a==="close"){SH.className="";try{speechSynthesis.cancel();}catch(x){}SHS=null;}
+  else if(a==="sayW")say(SHS.w[0],false);
+  else if(a==="sayUS")say(SHS.w[0],false,"US");
+  else if(a==="sayGB")say(SHS.w[0],false,"GB");
+  else if(a==="sayS2")say(SHS.c[SHS.n%SHS.c.length][0],V.slow,S.acc==="GB"?"US":"GB");
+  else if(a==="slowW")say(SHS.w[0],true);
+  else if(a==="next"){SHS.n++;drawSheet();say(SHS.c[SHS.n%SHS.c.length][0],V.slow);}
+  else if(a==="sayS")say(SHS.c[SHS.n%SHS.c.length][0],V.slow);
+});
+
+/* ===== الأحداث ===== */
+app.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.getAttribute("data-a"),t;
+  if(a==="home"){try{speechSynthesis.cancel();}catch(x){}V.playing=false;V.page="home";render();}
+  else if(a==="saved"){V.page="saved";render();}
+  else if(a==="fav"){
+    var k=b.getAttribute("data-k"),e=b.getAttribute("data-e"),key=fkey(k,e);
+    if(S.fav[key])delete S.fav[key];else{var d=findItem(k,e);if(d)S.fav[key]={k:k,d:d};}
+    save();
+    var on=!!S.fav[key];
+    if(V.page==="saved"){render(true);}
+    else{b.classList.toggle("on",on);b.textContent=on?"★":"☆";}
+  }
+  else if(a==="sword"){var ww=favList("w")[+b.getAttribute("data-i")];if(ww)openSheet(ww);}
+  else if(a==="ssen"){var sx=favList("s")[+b.getAttribute("data-i")];if(sx)say(sx[0],V.slow);}
+  else if(a==="squiz"){V.q=mkQuiz({id:"saved",ar:"محفوظاتي",w:favList("w"),s:favList("s")});V.page="quiz";render();}
+  else if(a==="lv"){V.lv=b.getAttribute("data-v");render();}
+  else if(a==="th"){S.th=b.getAttribute("data-v");save();applyTh();render(true);}
+  else if(a==="accv"){S.acc=b.getAttribute("data-v");save();render(true);say(S.acc==="GB"?"Hello, this is British English.":"Hello, this is American English.",false);}
+  else if(a==="acc"){S.acc=S.acc==="GB"?"US":"GB";save();render(true);say(S.acc==="GB"?"British accent.":"American accent.",false);}
+  else if(a==="stories"){try{speechSynthesis.cancel();}catch(x){}V.playing=false;V.page="stories";render();}
+  else if(a==="story"){try{speechSynthesis.cancel();}catch(x){}V.playing=false;V.si=+b.getAttribute("data-v");V.page="story";render();}
+  else if(a==="sline"){var sl=STORIES[V.si].l[+b.getAttribute("data-i")];say(sl[0],V.slow);b.classList.add("pl");setTimeout(function(){b.classList.remove("pl");},900);}
+  else if(a==="vsay"){say(STORIES[V.si].v,false,b.getAttribute("data-v"));}
+  else if(a==="sall"){if(V.playing){try{speechSynthesis.cancel();}catch(x){}V.playing=false;render(true);}else{sayAll(STORIES[V.si].l.map(function(x){return x[0];}));render(true);}}
+  else if(a==="topic"){V.tid=b.getAttribute("data-v");V.page="topic";render();}
+  else if(a==="slow"){V.slow=!V.slow;render(true);}
+  else if(a==="all"){
+    if(V.playing){try{speechSynthesis.cancel();}catch(x){}V.playing=false;render(true);}
+    else{t=byId(V.tid);sayAll(t.w.map(function(w){return w[0];}));render(true);}
+  }
+  else if(a==="word"){
+    t=byId(V.tid);var w=t.w[+b.getAttribute("data-i")];
+    openSheet(w);
+  }
+  else if(a==="sen"){
+    t=byId(V.tid);say(t.s[+b.getAttribute("data-i")][0],V.slow);
+    b.classList.add("pl");setTimeout(function(){b.classList.remove("pl");},900);
+  }
+  else if(a==="quiz"){V.q=mkQuiz(byId(V.tid));V.page="quiz";render();}
+  else if(a==="rep"){var cq=V.q.qs[V.q.i];say(cq.k==="s"?cq.s[0]:cq.w[0],false);}
+  else if(a==="ans"){
+    var Q=V.q;if(Q.ans)return;Q.ans=true;
+    var q=Q.qs[Q.i],key=q.k==="s"?q.s[0]:q.w[0];
+    var right=b.getAttribute("data-w")===key;
+    if(right)Q.ok++;
+    beep(right);
+    var fb=document.getElementById("fb");
+    fb.className="fb "+(right?"ok":"no");
+    fb.textContent=right?"صح! 🎉":(q.k==="s"?"المعنى الصح: "+q.s[1]:"الإجابة الصح: "+q.w[0]+" - "+q.w[1]);
+    Array.prototype.forEach.call(app.querySelectorAll(".op"),function(x){
+      x.disabled=true;
+      if(x.getAttribute("data-w")===key)x.classList.add("ok");
+      else if(x===b)x.classList.add("no");
+    });
+    if(q.k==="s"||q.type==="see")setTimeout(function(){say(key,false);},350);
+    setTimeout(function(){Q.i++;Q.ans=false;if(V.page==="quiz")render();},q.k==="s"?2600:1600);
+  }
+});
+render();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/english/sw.js",{scope:"/english/"}).catch(function(){});</script>
+</body>
+</html>

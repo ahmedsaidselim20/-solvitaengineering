@@ -2523,7 +2523,7 @@ html[data-rt="inner"] #fabBack{width:42px!important;height:42px!important;left:1
 .pgrid .pc-acts .ico{width:15px!important;height:15px!important}
 .pgrid .pc-b,.pgrid.three .pc-b{padding:8px 10px 10px!important;gap:3px!important}
 .pgrid .pc-cat{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.64rem!important;letter-spacing:.02em;color:var(--muted)}
-.pgrid .pc-brand{order:-1;margin:0!important;font-size:.62rem!important;padding:2px 7px!important;border-radius:999px;background:linear-gradient(135deg,#F6C453,#E39A12)!important;color:#1b1405!important}
+.pgrid .pc-brand{margin:0!important;font-size:.62rem!important;padding:2px 7px!important;border-radius:999px;background:linear-gradient(135deg,#F6C453,#E39A12)!important;color:#1b1405!important}
 .pgrid .pc-name,.pgrid.three .pc-name{font-size:.84rem!important;line-height:1.35!important;min-height:2.7em!important;font-weight:700}
 .pgrid .pc-rt{min-height:13px;gap:4px;margin-top:0}
 .pgrid .pc-rt svg,.pgrid .pc-rt .ico{width:11px!important;height:11px!important}
@@ -4592,7 +4592,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715087', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715088', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

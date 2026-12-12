@@ -2602,6 +2602,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .pc-for{display:block;margin-top:3px;font-size:.74rem;line-height:1.35;color:var(--amber-ink,#E39A12);opacity:.9}
 .pgrid .pc-cat{display:flex;flex-wrap:wrap;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:4px}
 .ai-fb{display:flex;gap:6px;margin-top:6px}.ai-fb button{background:none;border:1px solid rgba(128,128,128,.3);border-radius:999px;padding:2px 9px;font-size:.85rem;cursor:pointer;opacity:.7}.ai-fb button.on{opacity:1;background:rgba(245,185,66,.25);border-color:#f5b942}.ld-fb p{margin:4px 0;font-size:.8rem;opacity:.85}.ld-fb span{opacity:.8}
+.pgrid .wsz-h{grid-column:1/-1;font-weight:800;font-size:1rem;padding:10px 4px 2px;color:var(--amber-ink,#E39A12);border-bottom:1px solid rgba(var(--k-rgb,198,150,40),.25);margin-top:6px}
 </style>
 </head>
 <body>
@@ -3645,6 +3646,18 @@ function wcInfo(p) {
   return { bo: bo, cable: cable ? 1 : 0, cores: cores, size: size == null ? 999 : size, col: col, flex: /مرن|شعر/.test(n) ? 1 : 0, n: n };
 }
 function isWC(p) { var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
+/* wires: every size starts its own row with a small title, all its colours after it */
+function wireRows(arr) {
+  var last = '', out = '';
+  arr.forEach(function (p) {
+    if (isWC(p)) {
+      var x = wcInfo(p), k = [x.bo, x.cable, x.cores, x.size].join('|');
+      if (x.size < 999 && k !== last) { last = k; out += '<div class="wsz-h">' + (x.cable ? (LANG === 'ar' ? 'كابل ' : 'Cable ') + (x.cores > 1 ? x.cores + '×' : '') + x.size + (LANG === 'ar' ? ' مم' : ' mm') : (LANG === 'ar' ? 'سلك ' : 'Wire ') + x.size + (LANG === 'ar' ? ' مم' : ' mm')) + '</div>'; }
+    } else last = '';
+    out += card(p);
+  });
+  return out;
+}
 function wireOrder(list) {
   var pos = [], ws = [], seen = {};
   list.forEach(function (p, i) { if (isWC(p)) { pos.push(i); ws.push(p); } });
@@ -3702,7 +3715,7 @@ function fillShop(catId, deptId) {
     if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
   bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
-  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + shown.map(card).join('') + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
+  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + wireRows(shown) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
 function vProduct(id) {
@@ -4709,7 +4722,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715105', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715106', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

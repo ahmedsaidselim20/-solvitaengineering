@@ -77,5 +77,18 @@
       "source": "/img/cat/:code.jpg",
       "destination": "/api/osa?img=:code"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path((?!api/|img/|p/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "solvitaengineering.vercel.app"
+        }
+      ],
+      "destination": "https://www.solvitaengineering.com/:path",
+      "permanent": true
+    }
   ]
 }

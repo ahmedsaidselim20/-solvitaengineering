@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
     }
     const [{ photos, pending }, vals, cats, logv] = await Promise.all([
       collect(),
-      api(tok, '/values/' + encodeURIComponent(TAB + '!A1:N1000')),
+      api(tok, '/values/' + encodeURIComponent(TAB + '!A1:N6000')),
       api(tok, '/values/' + encodeURIComponent('categories!A1:D100')),
       api(tok, '/values/' + encodeURIComponent(LOG + '!A1:I2000'))
     ]);
@@ -62,7 +62,8 @@ module.exports = async (req, res) => {
     const byCode = {}, keys = {};
     rows.slice(1).forEach((r, i) => { const code = norm(r[cCode]).toLowerCase(); if (code) byCode[code] = { row: i + 2, img: norm(r[cImg]) }; keys[norm(r[cCat]) + '|' + prodKey(norm(r[cAr]) + ' ' + norm(r[cEn]))] = code; });
     const col = String.fromCharCode(65 + cImg), updates = [], appended = [], taken = {}, logNew = [];
-    const fill = (code, fileId) => { const p = byCode[code]; if (!p || taken[code] || /^https?:/.test(p.img)) return; taken[code] = 1; updates.push({ range: TAB + '!' + col + p.row, values: [[link(fileId)]] }); };
+    // a photo the owner dropped in the inbox («ارمي هنا») replaces a maker link; anything else only fills an empty photo
+    const fill = (code, fileId, owner) => { const p = byCode[code]; if (!p || taken[code]) return; if (/^https?:/.test(p.img) && !(owner && !/drive\.google|googleusercontent/.test(p.img))) return; taken[code] = 1; updates.push({ range: TAB + '!' + col + p.row, values: [[link(fileId)]] }); };
     Object.keys(photos).forEach(c => fill(c, photos[c]));
     const logged = {}; (logv.values || []).slice(1).forEach(r => { if (r[0]) logged[r[0]] = { cat: r[1], code: norm(r[3]).toLowerCase(), confidence: +r[4] || 0, name_ar: r[5] || '', name_en: r[6] || '', specs: r[7] || '', desc_ar: r[8] || '' }; });
     // new photos: ask Gemini (one at a time, a few per run, within the time limit)
@@ -78,14 +79,14 @@ module.exports = async (req, res) => {
     }
     pending.forEach(x => {
       const l = logged[x.id]; if (!l) return;
-      if (l.code && l.confidence >= 0.5) fill(l.code, x.id);
+      if (l.code && l.confidence >= 0.5) fill(l.code, x.id, x.cat === 'inbox');
       const ck = x.cat === 'inbox' ? (l.section || l.cat || '') : x.cat;
       if (l.code && l.confidence >= 0.5) {} else if (!l.code && l.confidence >= 0.5 && l.name_ar && catName[ck]) {
         const sec = catName[ck], k = sec + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));
         if (keys[k] !== undefined) { if (keys[k]) { fill(keys[k], x.id); if (l.fresh) l.code = keys[k]; } }
         else { const code = slug(l.name_en, x.id); keys[k] = code; if (l.fresh) l.code = code; appended.push([code, sec, l.name_ar, l.name_en || l.name_ar, '', '', 'قطعة', 'piece', 'نعم', 'لا', link(x.id), l.desc_ar || '', '', l.specs || '']); }
       }
-      if (l.fresh) logNew.push([x.id, x.cat === 'inbox' ? (l.section || 'inbox') : x.cat, x.name, l.code || '', String(l.confidence || 0), l.name_ar || '', l.name_en || '', l.specs || '', l.desc_ar || '']);
+      if (l.fresh) logNew.push([x.id, x.cat === 'inbox' ? (l.section || 'inbox') : x.cat, x.name, l.code || '', +l.confidence || 0, l.name_ar || '', l.name_en || '', l.specs || '', l.desc_ar || '']);
     });
     if (logNew.length) await api(tok, '/values/' + encodeURIComponent(LOG + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: logNew }) });
     if (updates.length) await api(tok, '/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: updates }) });

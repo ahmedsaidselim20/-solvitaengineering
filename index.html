@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#060d1a">
 <script>(function(){var d=document.documentElement,s="navy";try{s=localStorage.getItem("solvita-skin")||"navy"}catch(e){}if(!/^(navy|sand|lux|intl|blue)$/.test(s))s="navy";var k=/^(navy|lux)$/.test(s);d.setAttribute("data-skin",s);d.setAttribute("data-theme",k?"dark":"light");if(s!=="blue")d.setAttribute("data-fam",k?"dk":"lt")})()</script>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2596,6 +2597,8 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .iv-off{position:fixed;left:-10000px;top:0;width:794px;background:#fff}
 @media (max-width:640px){.iv-hd{flex-wrap:wrap;padding:14px}.iv-tag{margin:0;width:100%;display:flex;justify-content:space-between;align-items:center}.iv-bd{padding:14px 10px}.iv-meta{grid-template-columns:1fr}.iv-sum{flex-direction:column}.iv-tot{width:100%}.iv-tb{font-size:.76rem}.iv-tb th,.iv-tb td{padding:5px 2px}}
 @media print{body.pinv>*:not(#ivPrint){display:none!important}body.pinv #ivPrint{display:block!important}body.pinv{background:#fff!important;padding:0!important}#ivPrint .iv-paper{box-shadow:none;border-radius:0}#ivPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.iv-noprint{display:none}@page{size:A4;margin:0}}
+.rmapp{display:none;background:none;border:0;color:var(--muted,#8a94a7);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:4px 0}html.is-app .rmapp{display:inline-block}
+.rm-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.rm-bx{background:var(--panel,#0f1a2e);color:var(--text,#e8edf5);border:1px solid rgba(255,255,255,.12);border-radius:16px;max-width:420px;width:100%;padding:20px;text-align:center}.rm-bx .rm-e{font-size:3rem;line-height:1}.rm-bx h3{margin:8px 0 4px}.rm-bx p{margin:0 0 12px;opacity:.8;font-size:.9rem}.rm-op{display:flex;flex-direction:column;gap:8px;text-align:start;margin-bottom:10px}.rm-op label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer}.rm-bx textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;padding:8px;font:inherit;box-sizing:border-box}.rm-bt{display:flex;gap:8px;margin-top:12px}.rm-bt button{flex:1;padding:10px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}.rm-send{background:#25d366;color:#08210f}.rm-stay{background:var(--amber,#f5b942);color:var(--on-amber,#1a1204)}.rm-how{display:block;margin-top:10px;font-size:.78rem;opacity:.7}
 </style>
 </head>
 <body>
@@ -2892,6 +2895,23 @@ function setupInstall() {
   else INST_T = setTimeout(instBanner, 4000);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 }
+
+/* "remove the app" - browsers give no signal on uninstall, so the owner asks why on a button inside the installed app; the answer goes to WhatsApp (no server work) */
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-rmapp]'), ov = document.querySelector('.rm-ov');
+  if (b) {
+    var rs = [['مش محتاجه', 'Do not need it'], ['بطيء أو بيهنج', 'Slow'], ['مش لاقي اللي عايزه', 'Cannot find what I need'], ['الأسعار', 'Prices'], ['السبب حاجة تانية', 'Something else']];
+    var d = document.createElement('div'); d.className = 'rm-ov';
+    d.innerHTML = '<div class="rm-bx" dir="' + (LANG === 'ar' ? 'rtl' : 'ltr') + '"><div class="rm-e">😢</div><h3>' + A2('زعلانين إنك همسحنا', 'Sad to see you go') + '</h3><p>' + A2('قولنا ليه عشان نتحسن؟', 'Tell us why so we can improve') + '</p><div class="rm-op">' + rs.map(function (r, i) { return '<label><input type="radio" name="rmr" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' + A2(r[0], r[1]) + '</label>'; }).join('') + '</div><textarea id="rmTxt" placeholder="' + esc(A2('اكتب رأيك (اختياري)', 'Your feedback (optional)')) + '"></textarea><div class="rm-bt"><button type="button" class="rm-send" data-rmsend>' + A2('ابعت رأيي', 'Send feedback') + '</button><button type="button" class="rm-stay" data-rmstay>' + A2('هفضل معاكم', 'I will stay') + '</button></div><span class="rm-how">' + A2('لحذف التطبيق: اضغط مطولاً على الأيقونة واختار إزالة.', 'To remove: long-press the icon and choose Remove.') + '</span></div>';
+    document.body.appendChild(d); return;
+  }
+  if (!ov) return;
+  if (ev.target.closest('[data-rmstay]') || ev.target === ov) { ov.remove(); return; }
+  if (ev.target.closest('[data-rmsend]')) {
+    var r = ov.querySelector('input[name=rmr]:checked'), why = r ? ['مش محتاجه', 'بطيء أو بيهنج', 'مش لاقي اللي عايزه', 'الأسعار', 'السبب حاجة تانية'][+r.value] : '', tx = (ov.querySelector('#rmTxt').value || '').trim();
+    window.open(waLink('😢 رأي عميل قبل حذف التطبيق\nالسبب: ' + why + (tx ? '\n' + tx : '')), '_blank'); ov.remove();
+  }
+});
 function showInstall() { document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = false; }); }
 document.addEventListener('click', function (ev) {
   var c = ev.target.closest('[data-copy]');
@@ -3144,7 +3164,7 @@ function footer() {
     '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
     '<div><h4>' + t('services') + '</h4><ul>' + SYS.map(function (s) { return '<li><a href="#' + s.id + '">' + A(s.t) + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li>' + (EMERG && EMERG !== TEL.replace('+2', '') ? '<li class="emerg">' + t('emerg') + ': <a href="tel:+2' + EMERG + '" class="ltr">' + EMERG.slice(0, 4) + ' ' + EMERG.slice(4, 7) + ' ' + EMERG.slice(7) + '</a></li>' : '') + '<li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="#reviews">' + t('coRevTitle') + '</a></li><li><a href="#rate">' + t('rateUs') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
-    '<div class="wrap cr"><span>' + t('rights') + '</span><span>' + t('legal') + '</span></div></footer>';
+    '<div class="wrap cr"><span>' + t('rights') + '</span><span>' + t('legal') + '</span><button type="button" class="rmapp" data-rmapp>' + A2('إزالة التطبيق', 'Remove the app') + '</button></div></footer>';
 }
 
 /* ---------- views ---------- */
@@ -4647,7 +4667,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715098', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715099', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

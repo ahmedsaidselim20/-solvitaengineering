@@ -67,7 +67,7 @@ module.exports = async (req, res) => {
     Object.keys(photos).forEach(c => fill(c, photos[c]));
     const logged = {}; (logv.values || []).slice(1).forEach(r => { if (r[0]) logged[r[0]] = { cat: r[1], code: norm(r[3]).toLowerCase(), confidence: +r[4] || 0, name_ar: r[5] || '', name_en: r[6] || '', specs: r[7] || '', desc_ar: r[8] || '' }; });
     // new photos: ask Gemini (one at a time, a few per run, within the time limit)
-    const T0 = Date.now(), secs = {}; let asked = 0;
+    const T0 = Date.now(), secs = {}, errs = []; let asked = 0;
     for (const x of pending.slice(0, 400)) {
       if (logged[x.id]) continue;
       if (Date.now() - T0 > 30000 || asked >= 6) break;
@@ -75,11 +75,11 @@ module.exports = async (req, res) => {
         secs[x.cat] = secs[x.cat] || await sectionProducts(x.cat);
         const l = await labelPhoto(x.id, x.cat, x.name, secs[x.cat]); asked++;
         logged[x.id] = Object.assign({ cat: x.cat, fresh: true, fname: x.name }, l);
-      } catch (e) { if (/429|busy/.test(String(e.message))) break; }
+      } catch (e) { errs.push(String(e.message || e).slice(0, 120)); if (/429|busy/.test(String(e.message))) break; }
     }
     pending.forEach(x => {
       const l = logged[x.id]; if (!l) return;
-      if (l.code && l.confidence >= 0.5) fill(l.code, x.id, x.cat === 'inbox');
+      if (l.code && l.confidence >= 0.5) fill(l.code, x.id, x.cat === 'inbox' && l.confidence >= 0.9);
       const ck = x.cat === 'inbox' ? (l.section || l.cat || '') : x.cat;
       if (l.code && l.confidence >= 0.5) {} else if (!l.code && l.confidence >= 0.5 && l.name_ar && catName[ck]) {
         const sec = catName[ck], k = sec + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));
@@ -91,7 +91,7 @@ module.exports = async (req, res) => {
     if (logNew.length) await api(tok, '/values/' + encodeURIComponent(LOG + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: logNew }) });
     if (updates.length) await api(tok, '/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: updates }) });
     if (appended.length) await api(tok, '/values/' + encodeURIComponent(TAB + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: appended }) });
-    res.end(JSON.stringify({ ok: true, photosFilled: updates.length, newProducts: appended.map(r => r[2]), labelled: asked, left: pending.filter(x => !logged[x.id]).length }));
+    res.end(JSON.stringify({ ok: true, photosFilled: updates.length, newProducts: appended.map(r => r[2]), labelled: asked, errors: errs, left: pending.filter(x => !logged[x.id]).length }));
   } catch (e) {
     let who = ''; try { who = JSON.parse(raw).client_email || ''; } catch (x) {}
     LAST = 0; res.statusCode = 502; res.end(JSON.stringify({ error: 'sync', as: who, detail: String(e.message || e).slice(0, 200) }));

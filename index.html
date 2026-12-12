@@ -2778,6 +2778,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 }
 .co-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.co-list>*{height:100%}.coband{align-items:stretch}
 .co-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.co-list .rvi{display:flex;flex-direction:column;justify-content:flex-start;padding:18px 20px}.co-list .rvi p{font-size:.98rem;line-height:1.8}.co-list .rv-add{align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:inherit;border:1px dashed rgba(245,185,66,.55);background:rgba(245,185,66,.06);transition:transform .2s,border-color .2s}.co-list .rv-add:hover{transform:translateY(-3px);border-color:#f5b942}.co-list .rv-add .ico{width:30px;height:30px;color:#f5b942}.co-list .rv-add b{font-size:1.05rem}.co-list .rv-add small{color:var(--muted);font-size:.84rem}@media(max-width:1000px){.co-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.pgrid .pc-im.plate{aspect-ratio:1/.88!important}.pgrid .pc-b{gap:4px!important;padding-top:10px!important}.pgrid .pc-add{margin-top:6px!important;padding:9px 12px!important}@media(min-width:1100px){.pgrid.three .pc-im.plate{aspect-ratio:1/.88!important}.pgrid.three .pc-b{padding:11px 14px 14px!important;gap:4px!important}}
 </style>
 </head>
 <body>
@@ -4905,7 +4906,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715122', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715123', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -3547,7 +3547,7 @@ var PTIC = { 'لوحات إنذار الحريق': 'layout-grid', 'كواشف و
 function ptype(p) {
   /* wires & cables: one sub-section per maker (Elsewedy, Cairo Cables, ...), Elsewedy first */
   var wc = catOf(p.cat);
-  if (wc && /أسلاك وكابلات/.test(catName(wc)) && p.brand) {
+  if (wc && /أسلاك وكابلات/.test(catName(wc)) && p.brand && /سلك|كابل/.test((p.name && p.name.ar) || '') && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')) {
     var bk = String(p.brand).trim(), ba = bnd(bk) || bk, ord = /elsewedy|السويدي/i.test(bk) ? 1 : /cairo|القاهرة/i.test(bk) ? 2 : 3;
     PTIC[ba] = PTIC[ba] || 'cable';
     return { ar: ba, en: bk.replace(/\s*(electric|cables?)$/i, ''), o: ord };
@@ -4599,7 +4599,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715091', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715092', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

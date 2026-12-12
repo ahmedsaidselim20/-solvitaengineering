@@ -63,7 +63,7 @@ module.exports = async (req, res) => {
     rows.slice(1).forEach((r, i) => { const code = norm(r[cCode]).toLowerCase(); if (code) byCode[code] = { row: i + 2, img: norm(r[cImg]) }; keys[norm(r[cCat]) + '|' + prodKey(norm(r[cAr]) + ' ' + norm(r[cEn]))] = code; });
     const col = String.fromCharCode(65 + cImg), updates = [], appended = [], taken = {}, logNew = [];
     // a photo the owner dropped in the inbox («ارمي هنا») replaces a maker link; anything else only fills an empty photo
-    const fill = (code, fileId, owner) => { const p = byCode[code]; if (!p || taken[code]) return; if (/^https?:/.test(p.img) && !(owner && !/drive\.google|googleusercontent/.test(p.img))) return; taken[code] = 1; updates.push({ range: TAB + '!' + col + p.row, values: [[link(fileId)]] }); };
+    const fill = (code, fileId, owner) => { code = String(code || "").toLowerCase(); const p = byCode[code]; if (!p || taken[code]) return; if (/^https?:/.test(p.img) && !(owner && !/drive\.google|googleusercontent/.test(p.img))) return; taken[code] = 1; updates.push({ range: TAB + '!' + col + p.row, values: [[link(fileId)]] }); };
     Object.keys(photos).forEach(c => fill(c, photos[c]));
     const logged = {}; (logv.values || []).slice(1).forEach(r => { if (r[0]) logged[r[0]] = { cat: r[1], code: norm(r[3]).toLowerCase(), confidence: +r[4] || 0, name_ar: r[5] || '', name_en: r[6] || '', specs: r[7] || '', desc_ar: r[8] || '' }; });
     // new photos: ask Gemini (one at a time, a few per run, within the time limit)

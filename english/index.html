@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="إنجليزي بسهولة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<script>window.IMG_BASE="/";window.APP_V="1797113957";</script>
+<script>window.IMG_BASE="/";window.APP_V="1797114406";</script>
 
 <meta name="claude:search" content="Interactive English-learning app for Arabic speakers in a warm dark theme, levels A1 to B2 plus electrical engineering and business English sections. Tap any picture card to hear the English word or sentence spoken aloud, learn hundreds of words, verbs and everyday conversation sentences (introductions, shopping, phone calls, business, travel), and play short listening and picture quizzes to earn stars. Colorful mobile-first cards, like a simple Duolingo-style vocabulary and phrase trainer.">
 <style>
@@ -1423,7 +1423,9 @@ render();
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/english/sw.js",{scope:"/english/",updateViaCache:"none"}).then(function(r){window.__swr=r;}).catch(function(){});
 (function(){var busy=false;function open(){var sh=document.getElementById("sheet");return sh&&sh.className==="on";}
-function chk(){if(busy||!window.APP_V)return;busy=true;fetch("/english/v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){busy=false;t=(t||"").trim();if(t&&/^[0-9]+$/.test(t)&&t!==window.APP_V){try{window.__swr&&window.__swr.update();}catch(e){}if(open()){setTimeout(chk,15000);return;}location.reload();}}).catch(function(){busy=false;});}
+function go(t){var k="eng-reload-"+t,n=0;try{n=+(sessionStorage.getItem(k)||0);}catch(e){}if(n>=2)return;try{sessionStorage.setItem(k,n+1);}catch(e){}location.replace(location.pathname+"?u="+t);}
+function chk(){if(busy||!window.APP_V)return;busy=true;fetch("/english/v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){busy=false;t=(t||"").trim();if(t&&/^[0-9]+$/.test(t)&&t!==window.APP_V){try{window.__swr&&window.__swr.update();}catch(e){}if(open()){setTimeout(chk,15000);return;}setTimeout(function(){go(t);},800);}}).catch(function(){busy=false;});}
+if("serviceWorker" in navigator){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!open()){try{if(sessionStorage.getItem("eng-cc"))return;sessionStorage.setItem("eng-cc","1");}catch(e){}location.reload();}});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});window.addEventListener("focus",chk);setInterval(chk,120000);setTimeout(chk,3000);})();
 </script>
 </body>

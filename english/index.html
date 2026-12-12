@@ -1074,7 +1074,7 @@ var POSA={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"ظرف",preposi
 var TW=null,DC={};
 function dictGet(w,cb){
   var k=w.toLowerCase();if(DC[k]){cb(DC[k]);return;}
-  var done=false,to=setTimeout(function(){if(!done){done=true;cb(null);}},15000);
+  var done=false,to=setTimeout(function(){if(!done){done=true;cb(null);}},30000);
   try{fetch(DAPI+"?w="+encodeURIComponent(k)).then(function(r){return r.ok?r.json():null;}).then(function(j){if(done)return;done=true;clearTimeout(to);if(j&&j.word)DC[k]=j;cb(j&&j.word?j:null);}).catch(function(){if(!done){done=true;clearTimeout(to);cb(null);}});}catch(e){done=true;cb(null);}
 }
 function openWord(w){
@@ -1108,6 +1108,7 @@ function drawWord(){
   if(d)h+=dictHtml(d);
   else if(x.d===0)h+='<div class="ld">⏳ بيجيب التصريفات وعيلة الكلمة…</div>';
   else if(!d&&!ONLINE)h+='<div class="ld">القاموس الكامل شغال في نسخة الموبايل: solvitaengineering.com/english</div>';
+  if(!d&&x.d===-1&&ONLINE)h+='<div class="ld">القاموس الكامل اتأخر. <button class="shb alt" data-s="twRetry">🔁 جرّب تاني</button></div>';
   if(!d&&x.d===-1){var lf=lookupVerb(x.w);if(lf)h+='<div class="dsec"><div class="lb">🔁 تصريفات الفعل</div>'+formsHtml(lf)+'</div>';}
   if(x.net===0&&!mean.length)h+='<div class="ld">⏳ بيترجم…</div>';
   if((d||x.j)&&ONLINE)h+='<div class="src">المصدر: '+[x.j?escH(x.j.engine):"",d?"Gemini":""].filter(Boolean).join(" + ")+'</div>';
@@ -1220,6 +1221,7 @@ SH.addEventListener("click",function(e){
     if(a==="close"){SH.className="";try{speechSynthesis.cancel();}catch(x){}TW=null;return;}
     var tw=TW.dj&&TW.dj.word?TW.dj.word:TW.w;
     if(a==="twUS")say(tw,false,"US");else if(a==="twGB")say(tw,false,"GB");else if(a==="twSlow")say(tw,true);
+    else if(a==="twRetry"){var ww=TW.w;openWord(ww);return;}
     else if(a==="twTr"){var q=TW.w;SH.className="";TW=null;runTr(q);}
     return;
   }

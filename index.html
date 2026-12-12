@@ -2601,6 +2601,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .rm-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.rm-bx{background:var(--panel,#0f1a2e);color:var(--text,#e8edf5);border:1px solid rgba(255,255,255,.12);border-radius:16px;max-width:420px;width:100%;padding:20px;text-align:center}.rm-bx .rm-e{font-size:3rem;line-height:1}.rm-bx h3{margin:8px 0 4px}.rm-bx p{margin:0 0 12px;opacity:.8;font-size:.9rem}.rm-op{display:flex;flex-direction:column;gap:8px;text-align:start;margin-bottom:10px}.rm-op label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer}.rm-bx textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;padding:8px;font:inherit;box-sizing:border-box}.rm-bt{display:flex;gap:8px;margin-top:12px}.rm-bt button{flex:1;padding:10px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}.rm-send{background:#25d366;color:#08210f}.rm-stay{background:var(--amber,#f5b942);color:var(--on-amber,#1a1204)}.rm-how{display:block;margin-top:10px;font-size:.78rem;opacity:.7}
 .pc-for{display:block;margin-top:3px;font-size:.74rem;line-height:1.35;color:var(--amber-ink,#E39A12);opacity:.9}
 .pgrid .pc-cat{display:flex;flex-wrap:wrap;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:4px}
+.ai-fb{display:flex;gap:6px;margin-top:6px}.ai-fb button{background:none;border:1px solid rgba(128,128,128,.3);border-radius:999px;padding:2px 9px;font-size:.85rem;cursor:pointer;opacity:.7}.ai-fb button.on{opacity:1;background:rgba(245,185,66,.25);border-color:#f5b942}.ld-fb p{margin:4px 0;font-size:.8rem;opacity:.85}.ld-fb span{opacity:.8}
 </style>
 </head>
 <body>
@@ -4465,7 +4466,7 @@ function aiMsgHtml(m) {
   if (m.role === 'user') return '<div class="ai-m me"><div class="b">' + aiText(m.content) + '</div></div>';
   return '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(m.content) +
     ((m.products || []).length ? '<div class="ai-ps">' + m.products.map(aiMini).join('') + '</div>' : '') +
-    ((m.services || []).length ? '<div class="ai-svcs">' + m.services.map(aiSvc).join('') + '</div>' : '') + '</div></div>';
+    ((m.services || []).length ? '<div class="ai-svcs">' + m.services.map(aiSvc).join('') + '</div>' : '') + (aiOwner() || !m.content ? '' : '<div class="ai-fb"><button type="button" data-aifb="up" class="' + (m.fb === 'up' ? 'on' : '') + '" aria-label="👍">👍</button><button type="button" data-aifb="down" class="' + (m.fb === 'down' ? 'on' : '') + '" aria-label="👎">👎</button></div>') + '</div></div>';
 }
 function aiChips() {
   var last = AI.msgs.length ? AI.msgs[AI.msgs.length - 1] : null;
@@ -4708,7 +4709,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715104', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715105', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5287,7 +5288,7 @@ function drawLeads() {
     var ph = String(x.phone || '').replace(/[^\d+]/g, ''), wa = ph ? 'https://wa.me/' + ph.replace(/^\+/, '').replace(/^0/, '20') : '';
     var items = (x.products || []).map(prod).filter(Boolean).map(function (p) { return '<a href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>'; }).join('، ');
     return '<article class="ld' + (x.lead ? ' hot' : '') + '"><div class="ld-h"><b>' + esc(x.name || t('ldGuest')) + '</b>' + (x.lead ? '<span class="ld-tag">' + ic('star-f') + t('ldHot') + '</span>' : '') + '<small>' + ldTime(x) + '</small></div>' +
-      (x.summary ? '<p class="ld-s">' + esc(x.summary) + '</p>' : '') +
+      (x.summary ? '<p class="ld-s">' + esc(x.summary) + '</p>' : '') + (x.fb && x.fb.length ? '<div class="ld-fb">' + x.fb.map(function (f) { return '<p>' + (f.r === 'up' ? '👍' : '👎') + ' <span>' + esc(f.a) + '</span></p>'; }).join('') + '</div>' : '') +
       '<ul class="ld-q">' + (x.asks || []).slice(-5).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
       (items ? '<p class="ld-p">' + ic('package') + items + '</p>' : '') +
       '<div class="ld-c">' + (x.phone ? '<span dir="ltr">' + esc(x.phone) + '</span>' : '') + (x.email ? '<span dir="ltr">' + esc(x.email) + '</span>' : '') + (wa ? '<a class="btn wa sm" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a>' : '') + '</div></article>';
@@ -5310,6 +5311,15 @@ document.addEventListener('click', function (e) {
   var h = (location.hash || '').slice(1); fillShop(/^cat-/.test(h) ? h.slice(4) : '', /^d-/.test(h) ? h.slice(2) : '');
 });
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ldcsv]')) { e.preventDefault(); leadsCsv(); } });
+/* customer feedback on the assistant's answers: kept inside the chat's own log document (no new collection) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-aifb]'); if (!b || aiOwner()) return;
+  var row = b.closest('.ai-m'), all = [].slice.call(document.querySelectorAll('.ai-m.bot')), i = all.indexOf(row), bots = AI.msgs.filter(function (m) { return m.role === 'assistant'; }), m = bots[i];
+  if (!m) return; var v = b.getAttribute('data-aifb'); m.fb = m.fb === v ? '' : v;
+  [].forEach.call(row.querySelectorAll('[data-aifb]'), function (x) { x.classList.toggle('on', x.getAttribute('data-aifb') === m.fb); });
+  if (m.fb === 'down') { try { toast(LANG === 'ar' ? 'شكراً، هنحسّن الرد 🙏' : 'Thanks, we will improve it 🙏'); } catch (er) {} } else if (m.fb === 'up') { try { toast(LANG === 'ar' ? 'سعداء إن الرد أفادك 😊' : 'Glad it helped 😊'); } catch (er) {} }
+  aiLog();
+});
 /* the page writes the customer's chat to the log: what they asked, the need summary, the suggested items and their contact if signed in */
 function aiLog() {
   if (!FB.db || aiOwner() || !AI.msgs.some(function (m) { return m.role === 'user'; })) return;
@@ -5317,7 +5327,7 @@ function aiLog() {
   var asks = AI.msgs.filter(function (m) { return m.role === 'user'; }).map(function (m) { return String(m.content).slice(0, 300); }).slice(-12);
   var ids = []; AI.msgs.forEach(function (m) { (m.products || []).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
   var pf = FB.prof || {}, u = FB.user;
-  var doc = { asks: asks, summary: String(AI.summary || '').slice(0, 400), products: ids.slice(0, 12).map(function (x) { return String(x).slice(0, 60); }), lead: !!AI.leadSent || !!AI.lead,
+  var doc = { asks: asks, summary: String(AI.summary || '').slice(0, 400), products: ids.slice(0, 12).map(function (x) { return String(x).slice(0, 60); }), lead: !!AI.leadSent || !!AI.lead, fb: AI.msgs.filter(function (m) { return m.role === 'assistant' && m.fb; }).map(function (m) { return { r: m.fb, a: String(m.content || '').slice(0, 220) }; }).slice(-8),
     name: String(pf.name || (u && u.displayName) || '').slice(0, 60), phone: String(pf.phone || '').slice(0, 30), email: String((u && u.email) || '').slice(0, 100), uid: u ? u.uid : '',
     updated: firebase.firestore.FieldValue.serverTimestamp() };
   FB.db.collection('leads').doc(AI.lid).set(doc, { merge: true }).catch(function () {});

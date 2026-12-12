@@ -3124,7 +3124,7 @@ var MAKER = /^(https:\/\/(img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyu
 // bump PCUT_V whenever api/pcut.js changes how photos are made, so no visitor keeps an old cached photo
 var PCUT_V = 15;
 function realPh(id, cat, fb) { var P = CAT.products || [], p = P.filter(function (x) { return x.id === id && /^https?:\/\//.test(String(x.img || '')); })[0] || P.filter(function (x) { return x.cat === cat && /^https?:\/\//.test(String(x.img || '')); })[0]; return p ? pcut(thumb(img(p.img))) : img(fb); }
-var SYSPH = { 'smart-home': '/img/cat/home-panel.webp', 'sound': '/p/kd85wejver.webp', 'power': '/p/26c11ajfj2l.webp', 'lighting': '/p/1g12pn909h0.webp' };
+var SYSPH = { 'smart-home': '/img/cat/home-panel.webp?v=715112', 'sound': '/p/kd85wejver.webp', 'power': '/p/26c11ajfj2l.webp', 'lighting': '/p/1g12pn909h0.webp' };
 function sysPhoto(s) { if (SYSPH[s.id]) return SYSPH[s.id]; var fb = img('lib:' + s.img); var c0 = s.cats && s.cats.length ? catOf(s.cats[0]) : null; if (c0 && /^https?:\/\//.test(String(c0.img || ''))) return pcut(thumb(img(c0.img))); for (var i = 0; i < (s.cats || []).length; i++) { var l = CAT.products.filter(function (p) { return p.cat === s.cats[i] && /^https?:\/\//.test(String(p.img || '')); }); if (l.length) return pcut(thumb(img(l[0].img))); } return fb; }
 function cyrb(s) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0, ch; i < s.length; i++) { ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
 /* photos made ahead of time by tools/bake.js: p/<hash>.webp is the white-plate photo, p/no-<hash>.webp (never exists) is a photo that cannot be shown cleanly */
@@ -4742,7 +4742,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715111', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715112', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -147,6 +147,34 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 mark{background:var(--mark);color:var(--pri2);border-radius:6px;padding:0 3px;font-weight:800}
 .accr{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .shs .shb.alt{background:var(--card);border:2px solid var(--line)}
+.sl{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px}
+.sl.pl{background:var(--soft);border-color:var(--pri)}
+.sl .sp{font-size:22px;flex:none;padding:2px}
+.sl .t{flex:1}
+.sl .en{font-size:20px;font-weight:600;line-height:1.6}
+.sl .ar{font-size:16px;color:var(--mut);margin-top:4px;line-height:1.6}
+.tw{cursor:pointer;border-radius:5px;padding:0 1px}
+.tw:active,.tw.on{background:var(--mark)}
+.tw.vm{color:var(--pri2);font-weight:800;border-bottom:2px solid var(--pri)}
+.trbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
+.trbox textarea,.srch input{width:100%;box-sizing:border-box;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;font:inherit;font-size:18px;resize:vertical}
+.trbox textarea:focus,.srch input:focus{outline:none;border-color:var(--pri)}
+.srch{display:flex;gap:8px;margin-bottom:14px}
+.srch input{flex:1;font-size:17px}
+.srch button{flex:none;width:54px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onpri);font-size:22px}
+.trres{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.trres .main{font-size:22px;font-weight:800;color:var(--pri2);line-height:1.5}
+.trres .lb{font-size:13px;color:var(--mut);font-weight:700;margin:12px 0 6px}
+.alt{display:flex;flex-wrap:wrap;gap:6px}
+.alt span,.alt button{background:var(--soft);border-radius:999px;padding:5px 11px;font-size:16px}
+.src{font-size:12px;color:var(--mut);margin-top:10px}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mini button{background:var(--soft);border-radius:12px;padding:7px 11px;font-weight:700;font-size:15px}
+.shm{background:var(--soft);border-radius:16px;padding:12px;margin-top:12px;text-align:start}
+.shm .lb{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.shm .m{font-size:20px;font-weight:800;color:var(--ink)}
+.shm .alt span{background:var(--card)}
+
 </style>
 <script>
 (function(){
@@ -617,7 +645,7 @@ function home(){
   var note=TTS?'':'<div class="note">⚠️ المتصفح ده مش بيشغّل الصوت. افتح الصفحة من Safari أو Chrome عشان تسمع النطق.</div>';
   app.innerHTML=head(false,'إنجليزي بسهولة<small>اتعلم بالصور والصوت 🎧</small>')+
   '<div class="hero"><b>أهلاً يا أحمد 👋</b><p>'+c[0]+' كلمة و '+c[1]+' جملة: مستويات A1 إلى B2 + هندسة كهرباء + بيزنس. اضغط على أي كلمة أو جملة تسمع نطقها، وبعدين جرّب التمرين واجمع النجوم.</p></div>'+
-  settingsBox()+'<button class="storybtn" data-a="stories"><span style="font-size:34px">📖</span><span>قصص الأفعال القوية<small>'+STORIES.length+' قصة قصيرة، كل قصة حوالين فعل مهم</small></span></button>'+'<button class="bigbtn" data-a="saved">⭐ محفوظاتي ('+favCount()+') — راجع واحفظ</button>'+note+tabs+'<div class="cnt">'+nT+' موضوع في المستوى '+V.lv+'</div><div class="grid">'+cards+'</div>';
+  '<div class="srch"><input id="hq" type="search" placeholder="ترجم أو دوّر: كلمة أو جملة، عربي أو إنجليزي" dir="auto" enterkeyhint="search"><button data-a="hsearch" aria-label="ترجم">🔎</button></div>'+settingsBox()+'<button class="storybtn" data-a="stories"><span style="font-size:34px">📖</span><span>قصص الأفعال القوية<small>'+STORIES.length+' قصة قصيرة، كل قصة حوالين فعل مهم</small></span></button>'+'<button class="bigbtn" data-a="trgo0">🔎 المترجم — ترجم أي كلمة أو جملة</button><button class="bigbtn" data-a="saved">⭐ محفوظاتي ('+favCount()+') — راجع واحفظ</button>'+note+tabs+'<div class="cnt">'+nT+' موضوع في المستوى '+V.lv+'</div><div class="grid">'+cards+'</div>';
 }
 function topic(){
   var t=byId(V.tid),h="",sn="";
@@ -898,15 +926,105 @@ function storiesPage(){
   app.innerHTML=head(true,'📖 قصص الأفعال القوية<small>اسمع القصة، وركّز على الفعل الملوّن</small>')+h;
 }
 function storyPage(){
-  var st=STORIES[V.si],h="";
-  st.l.forEach(function(x,i){h+='<button class="sen" data-a="sline" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+hl(x[0],st)+'</div><div class="ar">'+x[1]+'</div></div></button>';});
+  var st=STORIES[V.si],fs={},h="";
+  vforms({f:st.f.toLowerCase()}).forEach(function(x){fs[x]=1;});
+  st.l.forEach(function(x,i){
+    var en=x[0].replace(/[A-Za-z][A-Za-z'’-]*/g,function(w){return '<span class="tw'+(fs[w.toLowerCase()]?' vm':'')+'" data-a="tw" data-w="'+w+'">'+w+'</span>';});
+    h+='<div class="sl" id="sl'+i+'"><button class="sp" data-a="sline" data-i="'+i+'" aria-label="اسمع الجملة">🔊</button><div class="t"><div class="en">'+en+'</div>'+(V.tr?'<div class="ar">'+x[1]+'</div>':'')+'</div></div>';
+  });
   app.innerHTML=head(true,'📖 '+st.t)+
-  '<div class="vbox"><div class="vb en">'+st.v+'</div><div class="vf en">'+st.f+'</div><div class="va">'+st.ar+'</div><div class="accr"><button class="shb" data-a="vsay" data-v="US">🇺🇸</button><button class="shb" data-a="vsay" data-v="GB">🇬🇧</button></div></div>'+
-  '<div class="row"><button class="btn" data-a="sall">'+(V.playing?'⏹️ إيقاف':'▶️ اسمع القصة كلها')+'</button><button class="btn alt" data-a="slow">'+(V.slow?'🐢 بطيء: شغّال':'🐢 بطيء: مقفول')+'</button></div>'+h+
+  '<div class="vbox"><div class="vb en tw" data-a="tw" data-w="'+st.v+'">'+st.v+'</div><div class="vf en">'+st.f+'</div>'+(V.tr?'<div class="va">'+st.ar+'</div>':'')+'<div class="accr"><button class="shb" data-a="vsay" data-v="US">🇺🇸</button><button class="shb" data-a="vsay" data-v="GB">🇬🇧</button></div></div>'+
+  '<div class="row"><button class="btn" data-a="sall">'+(V.playing?'⏹️ إيقاف':'▶️ اسمع القصة كلها')+'</button><button class="btn alt" data-a="trt">'+(V.tr?'🌐 إخفاء الترجمة':'🌐 ترجم القصة')+'</button></div>'+
+  '<div class="row" style="margin-top:-4px"><button class="btn alt" data-a="slow">'+(V.slow?'🐢 بطيء: شغّال':'🐢 بطيء: مقفول')+'</button></div>'+
+  '<div class="cnt">💡 دوس على أي كلمة في القصة عشان تشوف معناها وتسمعها.</div>'+h+
   '<div class="row">'+(V.si>0?'<button class="btn alt" data-a="story" data-v="'+(V.si-1)+'">→ القصة اللي قبلها</button>':'')+(V.si<STORIES.length-1?'<button class="btn alt" data-a="story" data-v="'+(V.si+1)+'">القصة اللي بعدها ←</button>':'')+'</div>';
 }
+/* ===== القاموس والمترجم ===== */
+function escH(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var DICT=null,IRR={};
+function buildDict(){
+  DICT={};
+  function add(en,ar){var k=String(en).toLowerCase().trim();if(!k||!ar)return;(DICT[k]=DICT[k]||[]);ar.split(" / ").forEach(function(a){a=a.trim();if(a&&DICT[k].indexOf(a)<0)DICT[k].push(a);});}
+  T.forEach(function(t){t.w.forEach(function(w){add(w[0],w[1]);});});
+  STORIES.forEach(function(st){var f=st.f.toLowerCase().split(" · ");add(f[0],st.ar);f.forEach(function(x){if(x!==f[0])IRR[x]=f[0];});});
+}
+function lookup(w){
+  if(!DICT)buildDict();
+  var k=w.toLowerCase().replace(/[’']s$/,"").replace(/[^a-z' -]/g,""),c=[k];
+  if(IRR[k])c.push(IRR[k]);
+  if(/ies$/.test(k))c.push(k.slice(0,-3)+"y");
+  if(/es$/.test(k))c.push(k.slice(0,-2));
+  if(/s$/.test(k))c.push(k.slice(0,-1));
+  if(/ed$/.test(k)){c.push(k.slice(0,-2));c.push(k.slice(0,-1));if(/(.)\1ed$/.test(k))c.push(k.slice(0,-3));}
+  if(/ing$/.test(k)){c.push(k.slice(0,-3));c.push(k.slice(0,-3)+"e");if(/(.)\1ing$/.test(k))c.push(k.slice(0,-4));}
+  if(/ly$/.test(k))c.push(k.slice(0,-2));
+  for(var i=0;i<c.length;i++)if(DICT[c[i]])return {base:c[i],ar:DICT[c[i]]};
+  return null;
+}
+var API=(/solvitaengineering\.com$/.test(location.hostname)||location.hostname==="localhost")?"/api/translate":"https://www.solvitaengineering.com/api/translate";
+var TRC={};
+function tr(q,cb){
+  var k=q.trim();if(TRC[k]){cb(TRC[k]);return;}
+  var done=false,to=setTimeout(function(){if(!done){done=true;cb(null);}},9000);
+  try{fetch(API+"?q="+encodeURIComponent(k)).then(function(r){return r.ok?r.json():null;}).then(function(j){if(done)return;done=true;clearTimeout(to);if(j&&j.text)TRC[k]=j;cb(j&&j.text?j:null);}).catch(function(){if(!done){done=true;clearTimeout(to);cb(null);}});}catch(e){done=true;cb(null);}
+}
+var POS={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"ظرف",preposition:"حرف جر",conjunction:"أداة ربط",pronoun:"ضمير",interjection:"تعجب",abbreviation:"اختصار",phrase:"عبارة",article:"أداة","":"معاني تانية"};
+function altsHtml(j){
+  if(!j||!j.alts||!j.alts.length)return "";
+  return j.alts.map(function(d){return '<div class="lb">'+escH(POS[d.pos]||d.pos)+'</div><div class="alt">'+d.terms.map(function(t){return '<span>'+escH(t)+'</span>';}).join("")+'</div>';}).join("");
+}
+var TW=null;
+function openWord(w){
+  w=w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");if(!w)return;
+  TW={w:w,loc:lookup(w),net:0,j:null};
+  drawWord();say(w,false);
+  tr(w,function(j){if(!TW||TW.w!==w)return;TW.net=j?1:-1;TW.j=j;drawWord();});
+}
+function drawWord(){
+  var x=TW,loc="",net="";
+  if(x.loc)loc='<div class="shm"><div class="lb">المعنى في الأبلكيشن'+(x.loc.base!==x.w.toLowerCase()?' (أصلها: <span class="en">'+escH(x.loc.base)+'</span>)':'')+'</div><div class="m">'+x.loc.ar.map(escH).join(" • ")+'</div></div>';
+  if(x.net===0)net='<div class="shm"><div class="lb">⏳ بيجيب ترجمات تانية...</div></div>';
+  else if(x.net>0)net='<div class="shm"><div class="lb">الترجمة</div><div class="m">'+escH(x.j.text)+'</div>'+altsHtml(x.j)+'<div class="src">المصدر: '+escH(x.j.engine)+'</div></div>';
+  else if(!x.loc)net='<div class="shm"><div class="lb">⚠️ مش قادر يوصل للترجمة دلوقتي (اتأكد من النت).</div></div>';
+  SH.innerHTML='<div class="shbg" data-s="close"></div><div class="shc"><button class="shx" data-s="close">✕</button>'+
+  '<div class="w en">'+escH(x.w)+'</div>'+
+  '<div class="shr" style="margin-top:10px"><button class="shb" data-s="twUS">🇺🇸 أمريكي</button><button class="shb" data-s="twGB">🇬🇧 بريطاني</button><button class="shb alt" data-s="twSlow">🐢 بطيء</button></div>'+loc+net+
+  '<div class="shr" style="margin-top:12px"><button class="shb alt" data-s="twTr">🔎 افتحها في المترجم</button></div></div>';
+  SH.className="on";
+}
+function localHits(q){
+  var k=q.trim().toLowerCase(),ws=[],ss=[];if(k.length<2)return {ws:ws,ss:ss};
+  var isAr=/[؀-ۿ]/.test(k);
+  T.forEach(function(t){t.w.forEach(function(w){if(ws.length<12&&(isAr?w[1].indexOf(k)>-1:w[0].toLowerCase().indexOf(k)>-1))ws.push(w);});
+    t.s.forEach(function(x){if(ss.length<8&&(isAr?x[1].indexOf(k)>-1:x[0].toLowerCase().indexOf(k)>-1))ss.push(x);});});
+  return {ws:ws,ss:ss};
+}
+function trPage(){
+  var q=V.trq||"",R=V.trr,out="";
+  if(q&&R===0)out='<div class="trres"><div class="lb">⏳ بيترجم...</div></div>';
+  else if(q&&R){
+    var toEn=R.tl==="en",enTxt=toEn?R.text:q;
+    out='<div class="trres"><div class="lb">'+(toEn?'بالإنجليزي':'بالعربي')+'</div><div class="main'+(toEn?' en':'')+'" dir="auto">'+escH(R.text)+'</div>'+
+    '<div class="mini"><button data-a="trsay" data-v="US">🇺🇸 اسمع الإنجليزي</button><button data-a="trsay" data-v="GB">🇬🇧 بريطاني</button><button data-a="trsay" data-v="slow">🐢 بطيء</button></div>'+
+    altsHtml(R)+'<div class="src">الترجمة من '+escH(R.engine)+'</div></div>';
+    V.trEn=enTxt;
+  }else if(q&&R===null){
+    out='<div class="trres"><div class="lb">⚠️ مش قادر يوصل لخدمة الترجمة دلوقتي. اتأكد إن النت شغال وجرّب تاني.</div><div class="mini"><a style="color:var(--pri2)" href="https://translate.google.com/?sl=auto&tl='+(/[؀-ۿ]/.test(q)?'en':'ar')+'&text='+encodeURIComponent(q)+'" target="_blank" rel="noopener">افتحها في Google Translate ←</a></div></div>';
+  }
+  var L=localHits(q),lh="";
+  if(L.ws.length){lh+='<div class="sec">من كلمات الأبلكيشن 🔤</div><div class="grid">';L.ws.forEach(function(w,i){lh+='<button class="wc" data-a="lword" data-i="'+i+'"><span class="sp">🔊</span><div class="em">'+pic(w)+'</div><div class="w en">'+w[0]+'</div><div class="a">'+w[1]+'</div></button>';});lh+='</div>';}
+  if(L.ss.length){lh+='<div class="sec">جمل فيها نفس الكلمة 💬</div>';L.ss.forEach(function(x,i){lh+='<button class="sen" data-a="lsen" data-i="'+i+'"><span class="sp">🔊</span><div class="t"><div class="en">'+x[0]+'</div><div class="ar">'+x[1]+'</div></div></button>';});}
+  V.trL=L;
+  app.innerHTML=head(true,'🔎 المترجم<small>أي كلمة أو جملة، من الإنجليزي للعربي أو العكس</small>')+
+  '<div class="trbox"><textarea id="trq" rows="3" dir="auto" placeholder="اكتب هنا... مثلاً: I need a cable أو عايز أشتري لمبة">'+escH(q)+'</textarea><div class="row" style="margin-bottom:0"><button class="btn" data-a="trgo">🌐 ترجم</button>'+(q?'<button class="btn alt" data-a="trclr">✕ امسح</button>':'')+'</div></div>'+out+lh;
+}
+function runTr(q){
+  q=(q||"").trim();V.trq=q;V.trr=q?0:undefined;V.page="tr";render(true);
+  if(!q)return;
+  tr(q,function(j){if(V.trq!==q)return;V.trr=j||null;if(V.page==="tr")render(true);});
+}
 function render(keep){
-  if(V.page==="home")home();else if(V.page==="topic")topic();else if(V.page==="saved")saved();else if(V.page==="stories")storiesPage();else if(V.page==="story")storyPage();else quiz();
+  if(V.page==="home")home();else if(V.page==="topic")topic();else if(V.page==="saved")saved();else if(V.page==="stories")storiesPage();else if(V.page==="story")storyPage();else if(V.page==="tr")trPage();else quiz();
   if(!keep)window.scrollTo(0,0);
 }
 
@@ -950,7 +1068,7 @@ function sentCands(w){
 var SH=document.createElement("div");SH.id="sheet";document.body.appendChild(SH);
 var SHS=null;
 function openSheet(w){
-  SHS={w:w,n:0,c:sentCands(w)};if(!SHS.c.length)SHS.n=-1;
+  TW=null;SHS={w:w,n:0,c:sentCands(w)};if(!SHS.c.length)SHS.n=-1;
   drawSheet();
   say(w[0],V.slow);S.heard++;save();
 }
@@ -963,8 +1081,15 @@ function drawSheet(){
   SH.className="on";
 }
 SH.addEventListener("click",function(e){
-  var b=e.target.closest("[data-s]");if(!b||!SHS)return;
+  var b=e.target.closest("[data-s]");if(!b)return;
   var a=b.getAttribute("data-s");
+  if(TW&&/^tw|^close$/.test(a)){
+    if(a==="close"){SH.className="";try{speechSynthesis.cancel();}catch(x){}TW=null;return;}
+    if(a==="twUS")say(TW.w,false,"US");else if(a==="twGB")say(TW.w,false,"GB");else if(a==="twSlow")say(TW.w,true);
+    else if(a==="twTr"){var q=TW.w;SH.className="";TW=null;runTr(q);}
+    return;
+  }
+  if(!SHS)return;
   if(a==="close"){SH.className="";try{speechSynthesis.cancel();}catch(x){}SHS=null;}
   else if(a==="sayW")say(SHS.w[0],false);
   else if(a==="sayUS")say(SHS.w[0],false,"US");
@@ -998,7 +1123,16 @@ app.addEventListener("click",function(e){
   else if(a==="acc"){S.acc=S.acc==="GB"?"US":"GB";save();render(true);say(S.acc==="GB"?"British accent.":"American accent.",false);}
   else if(a==="stories"){try{speechSynthesis.cancel();}catch(x){}V.playing=false;V.page="stories";render();}
   else if(a==="story"){try{speechSynthesis.cancel();}catch(x){}V.playing=false;V.si=+b.getAttribute("data-v");V.page="story";render();}
-  else if(a==="sline"){var sl=STORIES[V.si].l[+b.getAttribute("data-i")];say(sl[0],V.slow);b.classList.add("pl");setTimeout(function(){b.classList.remove("pl");},900);}
+  else if(a==="sline"){var si=+b.getAttribute("data-i"),sl=STORIES[V.si].l[si];say(sl[0],V.slow);var el=document.getElementById("sl"+si);if(el){el.classList.add("pl");setTimeout(function(){el.classList.remove("pl");},1200);}}
+  else if(a==="tw"){openWord(b.getAttribute("data-w"));}
+  else if(a==="trt"){V.tr=!V.tr;render(true);}
+  else if(a==="trgo0"){V.trq="";V.trr=undefined;V.page="tr";render();}
+  else if(a==="hsearch"){var hq=document.getElementById("hq");runTr(hq?hq.value:"");}
+  else if(a==="trgo"){var tq=document.getElementById("trq");runTr(tq?tq.value:"");}
+  else if(a==="trclr"){V.trq="";V.trr=undefined;render(true);var tq2=document.getElementById("trq");if(tq2)tq2.focus();}
+  else if(a==="trsay"){var v=b.getAttribute("data-v");if(V.trEn)say(V.trEn,v==="slow",v==="slow"?null:v);}
+  else if(a==="lword"){var lw=V.trL.ws[+b.getAttribute("data-i")];if(lw)openSheet(lw);}
+  else if(a==="lsen"){var ls=V.trL.ss[+b.getAttribute("data-i")];if(ls)say(ls[0],V.slow);}
   else if(a==="vsay"){say(STORIES[V.si].v,false,b.getAttribute("data-v"));}
   else if(a==="sall"){if(V.playing){try{speechSynthesis.cancel();}catch(x){}V.playing=false;render(true);}else{sayAll(STORIES[V.si].l.map(function(x){return x[0];}));render(true);}}
   else if(a==="topic"){V.tid=b.getAttribute("data-v");V.page="topic";render();}
@@ -1035,6 +1169,7 @@ app.addEventListener("click",function(e){
     setTimeout(function(){Q.i++;Q.ans=false;if(V.page==="quiz")render();},q.k==="s"?2600:1600);
   }
 });
+app.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey)return;if(e.target.id==="hq"){e.preventDefault();runTr(e.target.value);}else if(e.target.id==="trq"){e.preventDefault();runTr(e.target.value);}});
 render();
 })();
 </script>

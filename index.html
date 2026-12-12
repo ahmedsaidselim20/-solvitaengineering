@@ -3600,7 +3600,7 @@ var WLOAD = [['lights', 'إنارة (دوائر الإضاءة)', 'Lighting circ
 var WLAD = [1.5, 2.5, 4, 6, 10, 16, 25];
 function wcalcRes() {
   var ld = WLOAD.filter(function (x) { return x[0] === WCALC.load; })[0] || WLOAD[1], len = Math.max(1, Math.min(500, parseFloat(WCALC.len) || 1)), i = WLAD.indexOf(ld[3]);
-  i += len > 40 ? 2 : len > 20 ? 1 : 0; i = Math.min(i, WLAD.length - 1);
+  i += ld[0] === 'lights' ? (len > 60 ? 1 : 0) : len > 40 ? 2 : len > 20 ? 1 : 0; i = Math.min(i, WLAD.length - 1);
   var want = WLAD[i], pool = CAT.products.filter(function (p) { if (!isWC(p) || !p.stock || !p.price) return false; var x = wcInfo(p); return !x.cable && x.size < 999; });
   pool.forEach(function (p) { p._w = wcInfo(p); });
   var sizes = pool.map(function (p) { return p._w.size; }).filter(function (v, k, a) { return a.indexOf(v) === k && v >= want; }).sort(function (a, b) { return a - b; });
@@ -4647,7 +4647,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715096', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715097', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

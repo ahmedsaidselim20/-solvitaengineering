@@ -2879,19 +2879,23 @@ html body .pgrid .pc-b > .pc-ft{grid-row:7;grid-column:1 / -1;align-self:end}
 }
 /* product photo: plain square, no curved bottom (Ahmed 2026-12-12) */
 html body .pgrid .pc-im,html body .pgrid.three .pc-im,html body .pc .pc-im.plate{border-radius:0!important}
-/* home section tiles v2 (phone): square white photo, clean name + count, no frames, no empty space */
+/* home section tiles v3 (phone): app-store style. White rounded photo tile with a thin gold ring, name + count under it, no box */
 @media (max-width:760px){
- html body #view .depts .shelf .ctile,html body #view #labor-home .shelf .ctile{border:1px solid rgba(242,193,78,.16)!important;border-radius:14px!important;background:#121317!important;box-shadow:0 10px 22px -18px rgba(0,0,0,.9)!important;justify-content:flex-start!important}
- html body #view .depts .shelf .ctile .im,html body #view #labor-home .shelf .ctile .im{flex:none!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;padding:10px!important;background:#fff!important;border-radius:0!important}
- html body #view .depts .shelf .ctile .tx,html body #view #labor-home .shelf .ctile .tx{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:4px!important;padding:8px 8px 9px!important;min-height:0!important;text-align:start!important;background:none!important;border-top:0!important}
+ html body #view .depts .shelf .ctile,html body #view #labor-home .shelf .ctile{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;justify-content:flex-start!important;align-self:start!important;transform:none}
+ html body #view .depts .shelf .ctile::before,html body #view #labor-home .shelf .ctile::before{display:none!important}
+ html body #view .depts .shelf .ctile::after,html body #view #labor-home .shelf .ctile::after{display:none!important}
+ html body #view .depts .shelf .ctile .im,html body #view #labor-home .shelf .ctile .im{flex:none!important;position:relative!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;padding:14%!important;background:radial-gradient(80% 80% at 50% 40%,#fff 0%,#f4f5f7 70%,#eceef2 100%)!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 0 0 1px rgba(242,193,78,.28),0 14px 24px -16px rgba(0,0,0,.9)!important;transition:box-shadow .25s,transform .25s!important}
+ html body #view .depts .shelf .ctile .im img,html body #view #labor-home .shelf .ctile .im img{width:100%!important;height:100%!important;object-fit:contain!important;mix-blend-mode:multiply!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+ html body #view .depts .shelf .ctile .im::after,html body #view #labor-home .shelf .ctile .im::after{display:none!important}
+ html body #view .depts .shelf .ctile:active .im,html body #view #labor-home .shelf .ctile:active .im{transform:scale(.95)!important;box-shadow:0 0 0 2px #f2c14e,0 10px 20px -14px rgba(242,193,78,.7)!important}
+ html body #view .depts .shelf .ctile .tx,html body #view #labor-home .shelf .ctile .tx{flex:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;padding:9px 2px 0!important;min-height:0!important;text-align:center!important;background:none!important;border:0!important}
  html body #view .depts .shelf .ctile .tx::before,html body #view #labor-home .shelf .ctile .tx::before{display:none!important}
- html body #view .depts .shelf .ctile h4,html body #view #labor-home .shelf .ctile h4{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;width:100%!important;min-height:2.7em!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-align:start!important;font-family:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif!important;font-size:.8rem!important;font-weight:700!important;line-height:1.35!important;letter-spacing:0!important}
- html body #view .depts .shelf .ctile small,html body #view #labor-home .shelf .ctile small{display:inline-flex!important;align-items:center!important;gap:3px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;color:#f2c14e!important;font-size:.68rem!important;font-weight:600!important;white-space:nowrap}
+ html body #view .depts .shelf .ctile h4,html body #view #labor-home .shelf .ctile h4{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;width:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-fill-color:#f5f5f7!important;color:#f5f5f7!important;text-align:center!important;font-family:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif!important;font-size:.78rem!important;font-weight:700!important;line-height:1.4!important;letter-spacing:0!important}
+ html body #view .depts .shelf .ctile small,html body #view #labor-home .shelf .ctile small{display:block!important;padding:0!important;margin:0!important;border:0!important;background:none!important;color:#8e8e96!important;font-size:.66rem!important;font-weight:500!important;white-space:nowrap}
  html body #view .depts .shelf .ctile small::before,html body #view #labor-home .shelf .ctile small::before{display:none!important}
- html body #view .depts .shelf .ctile small::after{content:"‹";font-size:1rem;line-height:1;margin-inline-start:2px}
- html body #view .depts .shelf .ctile:active .tx{background:none!important}
- html body #view .depts .shelf .ctile:active h4{-webkit-text-fill-color:#fff!important}
- html body #view .depts .shelf .ctile:active small{color:#f2c14e!important;background:none!important}
+ html body #view .depts .shelf .ctile small::after,html body #view #labor-home .shelf .ctile small::after{display:none!important;content:none!important}
+ html body #view .depts .shelf .ctile:active h4,html body #view #labor-home .shelf .ctile:active h4{-webkit-text-fill-color:#f2c14e!important;color:#f2c14e!important}
+ html body #view .depts .shelf,html body #view #labor-home .shelf{row-gap:14px!important;align-items:start!important}
 }
 </style>
 </head>
@@ -5024,7 +5028,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715129', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715130', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -2909,6 +2909,8 @@ html body .cs .cs-tx b,html body .cs .cs-tx small{text-align:center!important;wi
  html body #view #dialux .dx-im{width:100%!important;height:auto!important;aspect-ratio:16/9!important;justify-self:stretch!important}
  html body #view #dialux .dx-im img{width:100%!important;height:100%!important;object-fit:cover!important}
 }
+/* service page hero: a real photo fills its side, rounded */
+html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:18px!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -3408,7 +3410,7 @@ var SYS = [
     i: ['نصمم إضاءة كل مساحة بحسابات دقيقة على برنامج DIALux evo، ونختار لها الكشافات المناسبة: تراك ماجنتك وسبوتات، نجف ودلايات، شرائط LED مخفية، وإضاءة واجهات وحدائق، ثم نوردها ونركبها ونسلمها جاهزة للعمل.', 'We design the lighting for every space with accurate DIALux evo calculations and choose the right fixtures: magnetic track and spots, chandeliers and pendants, hidden LED strips, and façade and garden lighting, then supply, install and hand it over ready to use.'],
     f: [['compass', 'تصميم بالـ DIALux evo', 'DIALux evo design', 'حساب شدة الإضاءة وتوزيعها ورندر للمكان قبل التنفيذ.', 'Illuminance, layout and a render of the space before installation.'], ['lamp-wall-down', 'تراك ماجنتك', 'Magnetic track', 'سبوتات ولينير تتحرك وتتوجه بسهولة.', 'Spots and linears you can move and aim.'], ['lamp-ceiling', 'نجف ودلايات', 'Chandeliers and pendants', 'تركيب وتعليق آمن ومضبوط بدقة.', 'Safe, level installation.'], ['lightbulb', 'LED وجبس', 'LED and gypsum', 'شرايط مخفية وسبوتات وبانل.', 'Hidden strips, downlights and panels.'], ['trees', 'إضاءة خارجية', 'Outdoor lighting', 'واجهات وحدائق ومداخل.', 'Façades, gardens and entrances.'], ['sliders-horizontal', 'التحكم والديمر', 'Dimming and control', 'ديمر ومشاهد وتحكم ذكي.', 'Dimmers, scenes and smart control.'], ['sun-medium', 'درجات الإضاءة', 'Colour temperature', 'دافي وأبيض حسب المكان.', 'Warm or cool to suit each room.']],
     tech: ['DIALux evo', '48V Magnetic', 'LED', 'IP65', 'DALI', '3000K · 4000K'] },
-  { id: 'power', icon: 'zap', img: 'svc-panel', cat: 'heavy', cats: ['electrical', 'cables', 'wiring', 'earthing', 'conduits', 'trays', 'fixings'], t: ['الكهرباء والباور', 'Power & Electrical'], s: ['تأسيس وتشطيب، لوحات توزيع، مولدات و UPS.', 'Wiring, distribution boards, generators and UPS.'],
+  { id: 'power', icon: 'zap', img: 'svc-panel', hero: 'svc-power-photo.webp', cat: 'heavy', cats: ['electrical', 'cables', 'wiring', 'earthing', 'conduits', 'trays', 'fixings'], t: ['الكهرباء والباور', 'Power & Electrical'], s: ['تأسيس وتشطيب، لوحات توزيع، مولدات و UPS.', 'Wiring, distribution boards, generators and UPS.'],
     i: ['كل أعمال الكهرباء من التأسيس حتى التشغيل: حساب الأحمال، الكابلات، اللوحات، المولدات بتحويل أوتوماتيك، والباور الاحتياطي.', 'Every electrical job from first fix to energizing: load calculations, cabling, panels, generators with ATS and backup power.'],
     f: [['cable', 'التأسيس والتشطيب', 'Wiring and finishing', 'مواسير وكابلات ومخارج.', 'Conduits, cables and outlets.'], ['layout-panel-top', 'لوحات التوزيع', 'Distribution boards', 'MDB و SMDB و DB.', 'MDB, SMDB and DB.'], ['fuel', 'المولدات و ATS', 'Generators and ATS', 'تحويل تلقائي عند الانقطاع.', 'Automatic changeover.'], ['battery-charging', 'أنظمة UPS', 'UPS systems', 'باور لا ينقطع للأجهزة الحساسة.', 'Uninterrupted power.'], ['cloud-lightning', 'الأرضي والصواعق', 'Earthing', 'حماية الأفراد والأجهزة.', 'Protects people and equipment.'], ['lamp-ceiling', 'الإضاءة', 'Lighting', 'داخلية وخارجية وطوارئ LED.', 'Indoor, outdoor and emergency LED.']],
     tech: ['3Φ 380V', '1Φ 220V', '50Hz', 'ATS', 'UPS'] }
@@ -4064,7 +4066,7 @@ function vSystem(s) {
   return '<div class="wrap"><div class="phead" style="padding-bottom:0"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><a href="#services">' + t('services') + '</a><span class="s">/</span><span>' + A(s.t) + '</span></nav></div>' +
     '<div class="sys-hero"><div><span class="tagline">' + ic(s.icon) + (s.cat === 'low' ? t('low') : t('heavy')) + '</span><h1>' + A(s.t) + '</h1><p>' + A(s.i) + '</p><ul class="tech">' + s.tech.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
     '<div class="btns" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn amber" href="#contact" data-pick="' + s.id + '">' + ic('clipboard-list') + t('reqThis') + '</a><a class="btn glass" href="' + waLink((LANG === 'ar' ? 'أريد الاستفسار عن: ' : 'I would like to ask about: ') + A(s.t)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></div></div>' +
-    '<img src="' + esc(img('lib:' + s.img)) + '" alt=""></div>' +
+    (s.hero ? '<img class="photo" src="' + esc(s.hero) + '" alt="' + esc(A(s.t)) + '">' : '<img src="' + esc(img('lib:' + s.img)) + '" alt="">') + '</div>' +
     '<section class="sec tight"><div class="sh"><h2>' + t('included') + '</h2></div><div class="feats">' + s.f.map(function (f) { return '<div class="feat"><span class="ic">' + ic(f[0]) + '</span><div><h3>' + (LANG === 'ar' ? f[1] : f[2]) + '</h3><p>' + (LANG === 'ar' ? f[3] : f[4]) + '</p></div></div>'; }).join('') + '</div></section>' +
     pkgBar((PKG_SYS.filter(function (x) { return x.page === s.id; })[0] || {}).id) + (s.id === 'smart-home' ? smartTour() : '') +
     (prods.length ? '<section class="sec tight"><div class="sh"><h2>' + t('sysProducts') + '</h2><a class="more" href="#cat-' + s.cats[0] + '">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="pgrid">' + prods.map(card).join('') + '</div></section>' : '') + '</div>';
@@ -5040,7 +5042,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715136', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715137', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

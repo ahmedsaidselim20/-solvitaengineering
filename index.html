@@ -3133,7 +3133,7 @@ function card(p) {
     '<div class="pc-acts"><button type="button" class="' + (isFav(p.id) ? 'on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
     '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
     '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
-    '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + (bnd(p.brand) ? '<b class="pc-brand">' + esc(bnd(p.brand)) + '</b>' : '') + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>' + (LANG === 'ar' && useFor(p) ? '<span class="pc-for">' + esc(useFor(p)) + '</span>' : '') + '<span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
+    '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>' + (LANG === 'ar' && useFor(p) ? '<span class="pc-for">' + esc(useFor(p)) + '</span>' : '') + '<span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
     (p.stock ? '<span class="pc-st">' + ic('check') + t('inS') + '</span>' : '') +
     (p.price && p.stock ? qBox(p.id, 'card') : p.price || !p.stock ? '<button class="pc-add" type="button" disabled>' + ic('circle-alert') + t('out') + '</button>' : '<a class="pc-add" href="' + waLink((LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('askBtn') + '</a>') + '</div></article>';
@@ -4708,7 +4708,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715103', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715104', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

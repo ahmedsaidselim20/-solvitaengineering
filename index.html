@@ -2603,6 +2603,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .pgrid .pc-cat{display:flex;flex-wrap:wrap;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:4px}
 .ai-fb{display:flex;gap:6px;margin-top:6px}.ai-fb button{background:none;border:1px solid rgba(128,128,128,.3);border-radius:999px;padding:2px 9px;font-size:.85rem;cursor:pointer;opacity:.7}.ai-fb button.on{opacity:1;background:rgba(245,185,66,.25);border-color:#f5b942}.ld-fb p{margin:4px 0;font-size:.8rem;opacity:.85}.ld-fb span{opacity:.8}
 .pgrid .wsz-h{grid-column:1/-1;font-weight:800;font-size:1rem;padding:10px 4px 2px;color:var(--amber-ink,#E39A12);border-bottom:1px solid rgba(var(--k-rgb,198,150,40),.25);margin-top:6px}
+.pol-g{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:16px}.pol-nav{display:flex;flex-direction:column;gap:6px}.pol-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.2);color:inherit;text-decoration:none;font-weight:600}.pol-nav a.on{background:rgba(245,185,66,.18);border-color:#f5b942}.pol-b h1{margin:0 0 12px}.pol-b ul{padding-inline-start:20px;line-height:2;margin:0 0 18px}.pol-b li{margin-bottom:4px}@media(max-width:760px){.pol-g{grid-template-columns:1fr}.pol-nav{flex-direction:row;overflow-x:auto}.pol-nav a{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -3146,7 +3147,7 @@ function shell() {
   var app = $('app'); app.dir = LANG === 'ar' ? 'rtl' : 'ltr'; app.lang = LANG;
   document.documentElement.lang = LANG; document.documentElement.dir = app.dir;
   var nav = '<a href="#shop" data-nav="shop">' + ic('store') + t('all') + '</a>' + (CAT.depts || []).map(function (d) { return '<a href="#d-' + esc(d.id) + '" data-nav="d-' + esc(d.id) + '">' + ic(d.icon || 'package') + esc(catName(d)) + '</a>'; }).join('') + loneCats().map(function (c) { return '<a href="#cat-' + esc(c.id) + '" data-nav="cat-' + esc(c.id) + '">' + ic(c.icon || 'package') + esc(catName(c)) + '</a>'; }).join('') +
-    '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('package') + t('bNav') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
+    '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('package') + t('bNav') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#policy-shipping" data-nav="policy">' + ic('car') + 'الشحن والمرتجعات</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
   app.innerHTML = SPRITE + offerBar() +
     '<div class="utility"><div class="wrap"><a href="tel:' + TEL + '">' + ic('phone') + '<span class="ltr">' + PHONE + '</span></a><a class="hide-sm" href="mailto:' + EMAIL + '">' + ic('mail') + '<span class="ltr">' + EMAIL + '</span></a>' +
     '<span class="sp"></span><a class="hide-sm" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><button class="langb" type="button" data-install aria-label="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="hide-sm">' + t('install') + '</span></button>' + skinSw() + langSw() + '</div></div>' +
@@ -3471,6 +3472,22 @@ function vHome() {
 var CR_NO = '315821', TAX_NO = '100-908-233';
 Object.assign(T, { rTax: ['رقم التسجيل الضريبي', 'Tax registration no.'], rTaxOff: ['المأمورية الضريبية', 'Tax office'], rTaxOffV: ['ضرائب مصر الجديدة ثان', 'Heliopolis 2nd tax office'], rTaxSince: ['بدء النشاط الضريبي', 'Tax activity since'] });
 var MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('عمارات العبور صلاح سالم مصر الجديدة القاهرة');
+/* ---------- policy pages: shipping, returns, warranty, payment, privacy, terms, shopping guide, help ---------- */
+var POL = [
+  ['shipping', 'الشحن والتوصيل', 'car', ['نوصّل طلبك لكل محافظات مصر.', 'بعد ما تبعت الطلب بنتواصل معاك على واتساب نأكد المنتجات والعنوان، ونحدد تكلفة التوصيل ومدته حسب المحافظة وحجم الطلب.', 'التوصيل في القاهرة والجيزة غالبًا أسرع من باقي المحافظات.', 'لو الطلب فيه تركيب، المهندس بيحدد معاك ميعاد المعاينة والتركيب.', 'افحص الشحنة وقت الاستلام، ولو في كسر أو نقص بلّغنا في نفس اليوم.']],
+  ['returns', 'المرتجعات والاستبدال', 'rotate-ccw', ['تقدر ترجّع أو تستبدل المنتج خلال 14 يومًا من الاستلام.', 'الشرط إن المنتج يكون سليم وغير مستخدم وفي علبته الأصلية ومعاه الفاتورة.', 'المنتجات اللي اتقطعت بالمتر (زي الكابلات) أو اتصنعت حسب الطلب مش بتترجّع، إلا لو فيها عيب.', 'لو المنتج فيه عيب مصنعي بنستبدله من غير تكلفة عليك.', 'للاسترجاع كلمنا على واتساب وابعت رقم الطلب وصورة المنتج.']],
+  ['warranty', 'سياسة الضمان', 'shield-check', ['منتجاتنا وتركيباتنا عليها ضمان سولفيتا لمدة سنة من تاريخ الفاتورة.', 'الضمان بيغطي عيوب الصناعة وعيوب التركيب اللي بنعملها.', 'الضمان مش بيغطي سوء الاستخدام أو الكسر أو التوصيل الغلط من خارجنا أو ارتفاع الجهد أو الصواعق.', 'بعض المنتجات ليها ضمان من الشركة المصنعة، وبنبلغك به وقت الشراء.', 'احتفظ بالفاتورة، وللتواصل بخصوص الضمان كلمنا على واتساب.']],
+  ['payment', 'طرق الدفع', 'credit-card', ['بنقبل الدفع عن طريق إنستاباي والمحافظ الإلكترونية والدفع عند الاستلام، حسب المتاح وقت طلبك.', 'بعد ما تختار طريقة الدفع في السلة بنأكد معاك التفاصيل على واتساب.', 'مفيش أي بيانات كارت بتتسجل على الموقع.', 'بنبعتلك فاتورة بالطلب بعد التأكيد.']],
+  ['privacy', 'سياسة الخصوصية', 'lock', ['بنجمع بس البيانات اللي بتدخلها: الاسم ورقم التليفون والعنوان والإيميل، عشان نتواصل معاك وننفذ طلبك.', 'مش بنبيع بياناتك ولا بنشاركها مع أي جهة غير اللي لازم عشان التوصيل والتنفيذ.', 'الموقع بيستخدم ملفات تعريف ارتباط (كوكيز) أساسية لتشغيل السلة والحساب.', 'لو عايز تمسح بياناتك أو تعدلها كلمنا على واتساب أو من حسابك.']],
+  ['terms', 'الشروط والأحكام', 'receipt-text', ['الأسعار بالجنيه المصري وممكن تتغير بدون إشعار قبل تأكيد الطلب.', 'الطلب بيتأكد بعد تواصل فريقنا معاك وتأكيد توفر المنتج والسعر.', 'الصور للتوضيح، وممكن يكون في اختلاف بسيط في الشكل حسب دفعة المصنع.', 'بنحتفظ بحق تعديل أو إلغاء الطلب لو في خطأ في السعر أو المنتج غير متوفر، ونبلغك بذلك.', 'استخدامك للموقع يعني موافقتك على هذه الشروط.']],
+  ['guide', 'دليلك للتسوق', 'shopping-cart', ['اختار القسم أو ابحث عن المنتج في خانة البحث.', 'في الأسلاك استخدم حاسبة مقاس السلك لو مش متأكد من المقاس المناسب.', 'ضيف اللي محتاجه للسلة وراجع الكميات والسعر.', 'اضغط إرسال الطلب، هنتواصل معاك على واتساب لتأكيد التفاصيل والتوصيل.', 'لو محتاج مساعدة اسأل المساعد أو كلم المهندس مباشرة.']]
+];
+function vPolicy(key) {
+  var cur = POL.filter(function (x) { return x[0] === key; })[0] || POL[0];
+  return '<div class="wrap sec pol"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + esc(cur[1]) + '</span></nav>' +
+    '<div class="pol-g"><aside class="pol-nav">' + POL.map(function (x) { return '<a href="#policy-' + x[0] + '" class="' + (x[0] === cur[0] ? 'on' : '') + '">' + ic(x[2]) + '<span>' + esc(x[1]) + '</span></a>'; }).join('') + '<a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('headset') + '<span>مركز المساعدة (واتساب)</span></a></aside>' +
+    '<article class="pol-b"><h1>' + esc(cur[1]) + '</h1><ul>' + cur[3].map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul><a class="btn wa" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + 'عندك سؤال؟ كلمنا على واتساب</a></article></div></div>';
+}
 function vAbout() {
   var rows = [
     ['rName', t('rNameV'), 'building-2'], ['rForm', t('rFormV'), 'landmark'],
@@ -4337,6 +4354,7 @@ function route(o) {
   else if (h === 'projects') { html = vProjects(); tab = ''; }
   else if (h === 'packages') { html = vPackages(); tab = ''; }
   else if (h === 'customers') { html = vCustomers(); after = fillCustomers; tab = ''; }
+  else if (h.indexOf('policy-') === 0) { html = vPolicy(h.slice(7)); tab = ''; }
   else if (h === 'invoice') { html = vInvoice(); after = fillInvoice; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
@@ -4722,7 +4740,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715106', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715107', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

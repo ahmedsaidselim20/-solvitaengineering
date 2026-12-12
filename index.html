@@ -2877,6 +2877,22 @@ html body .pgrid .pc-b > .pc-ft{grid-row:7;grid-column:1 / -1;align-self:end}
  html body .pgrid .pc-fav .ico{width:17px;height:17px}
  html body .pgrid .pc-ft .qline{height:34px!important}
 }
+/* product photo: plain square, no curved bottom (Ahmed 2026-12-12) */
+html body .pgrid .pc-im,html body .pgrid.three .pc-im,html body .pc .pc-im.plate{border-radius:0!important}
+/* home section tiles v2 (phone): square white photo, clean name + count, no frames, no empty space */
+@media (max-width:760px){
+ html body #view .depts .shelf .ctile,html body #view #labor-home .shelf .ctile{border:1px solid rgba(242,193,78,.16)!important;border-radius:14px!important;background:#121317!important;box-shadow:0 10px 22px -18px rgba(0,0,0,.9)!important;justify-content:flex-start!important}
+ html body #view .depts .shelf .ctile .im,html body #view #labor-home .shelf .ctile .im{flex:none!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;padding:10px!important;background:#fff!important;border-radius:0!important}
+ html body #view .depts .shelf .ctile .tx,html body #view #labor-home .shelf .ctile .tx{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:4px!important;padding:8px 8px 9px!important;min-height:0!important;text-align:start!important;background:none!important;border-top:0!important}
+ html body #view .depts .shelf .ctile .tx::before,html body #view #labor-home .shelf .ctile .tx::before{display:none!important}
+ html body #view .depts .shelf .ctile h4,html body #view #labor-home .shelf .ctile h4{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;width:100%!important;min-height:2.7em!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-align:start!important;font-family:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif!important;font-size:.8rem!important;font-weight:700!important;line-height:1.35!important;letter-spacing:0!important}
+ html body #view .depts .shelf .ctile small,html body #view #labor-home .shelf .ctile small{display:inline-flex!important;align-items:center!important;gap:3px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;color:#f2c14e!important;font-size:.68rem!important;font-weight:600!important;white-space:nowrap}
+ html body #view .depts .shelf .ctile small::before,html body #view #labor-home .shelf .ctile small::before{display:none!important}
+ html body #view .depts .shelf .ctile small::after{content:"‹";font-size:1rem;line-height:1;margin-inline-start:2px}
+ html body #view .depts .shelf .ctile:active .tx{background:none!important}
+ html body #view .depts .shelf .ctile:active h4{-webkit-text-fill-color:#fff!important}
+ html body #view .depts .shelf .ctile:active small{color:#f2c14e!important;background:none!important}
+}
 </style>
 </head>
 <body>
@@ -5008,7 +5024,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715128', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715129', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

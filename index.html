@@ -3555,6 +3555,16 @@ function groupedRows(list) {
   list.forEach(function (p) { var ty = ptype(p), k = ty.ar; if (!(k in at)) { at[k] = g.length; g.push({ t: ty, items: [] }); } g[at[k]].items.push(p); });
   return g.sort(function (a, b) { return (a.t.o == null ? 500 : a.t.o) - (b.t.o == null ? 500 : b.t.o); });
 }
+/* wires inside a section: by size, smallest first (1, 1.5, 2, 2.5, 3, 4, 6, 10, 16 ...), then by name (type / colour); other products keep their place */
+function wireSize(p) { var n = (p.name && p.name.ar) || ''; if (!/سلك/.test(n) || /سماعات|دش|نت|تليفون|ترمو/.test(n)) return null; var m = n.match(/(\d+(?:\.\d+)?)\s*مم/); return m ? parseFloat(m[1]) : null; }
+function wireOrder(list) {
+  var pos = [], ws = [];
+  list.forEach(function (p, i) { if (wireSize(p) != null) { pos.push(i); ws.push(p); } });
+  if (ws.length < 2) return list;
+  ws.sort(function (a, b) { return wireSize(a) - wireSize(b) || (a.name.ar < b.name.ar ? -1 : a.name.ar > b.name.ar ? 1 : 0); });
+  var out = list.slice(); pos.forEach(function (i, k) { out[i] = ws[k]; });
+  return out;
+}
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
@@ -3562,7 +3572,7 @@ function fillShop(catId, deptId) {
   var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; }
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
   if (ST.brand) list = list.filter(function (p) { return bnd(p.brand) === ST.brand; });
-  list = sorted(list);
+  list = wireOrder(sorted(list));
   var bar = false && brands.length > 1 ? '<div class="chips brands"><button type="button" data-brand="" class="' + (!ST.brand ? 'on' : '') + '">' + t('allBrands') + '</button>' + brands.sort(function (a, b) { return a.localeCompare(b, LANG === 'ar' ? 'ar' : 'en'); }).map(function (b) { return '<button type="button" data-brand="' + esc(b) + '" class="' + (ST.brand === b ? 'on' : '') + '">' + esc(b) + '</button>'; }).join('') + '</div>' : '';
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
@@ -4582,7 +4592,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715086', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715087', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

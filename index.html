@@ -1406,9 +1406,9 @@ img.fb-ph{object-fit:contain!important;background:linear-gradient(160deg,#0e1f3d
 .pc-im:has(img.ph-d),.pd-im:has(img.ph-d){padding:0}
 .pc-im img.ph-d,.pd-im img.ph-d{object-fit:cover}
 .pc-im img.ph-t{filter:drop-shadow(0 14px 16px rgba(10,20,40,.16))}
-.pc-im img.ph-ok{animation:turnIn .9s cubic-bezier(.2,.7,.2,1) backwards}
+.pc-im img.ph-ok{animation:turnIn .35s ease-out backwards}
 .pc-im img:not(.ph-ok),.pd-im img:not(.ph-ok),.ctile .im img:not(.ph-ok),.ci .im img:not(.ph-ok){opacity:0}
-@keyframes turnIn{from{opacity:0;transform:rotateY(-35deg) rotateX(8deg) scale(.86)}to{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}}
+@keyframes turnIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}}
 @media (prefers-reduced-motion:reduce){.pc-im img.ph-ok{animation:none}.pc-im img,.pd-im img{transition:none}}
 
 /* ---------- dark family (data-fam="dk"): navy & gold (default), black & gold ---------- */
@@ -3294,7 +3294,7 @@ function catName(c) { return c ? (LANG === 'ar' ? c.ar : c.en) || c.ar || c.en |
 function deptOf(id) { var d = CAT.depts || []; for (var i = 0; i < d.length; i++) if (d[i].id === id) return d[i]; return null; }
 function catsIn(did) { return CAT.cats.filter(function (c) { return c.dept === did; }); }
 function loneCats() { return CAT.cats.filter(function (c) { return !deptOf(c.dept); }); }
-function nIn(fn) { return CAT.products.filter(fn).length; }
+function nIn(fn) { return CAT.products.filter(function (p) { return !noPh(p) && fn(p); }).length; }
 function inDept(p, did) { var c = catOf(p.cat); return !!c && c.dept === did; }
 function libImg(v) { v = String(v || ''); return v && v.indexOf(':') < 0 && v.indexOf('/') < 0 && !/\.(webp|png|jpe?g)$/i.test(v) ? 'lib:' + v : v; }
 function shopArgs(h) { if (h === 'shop') return [null, null]; if (h.indexOf('cat-') === 0) return [h.slice(4), null]; if (h.indexOf('d-') === 0) return [null, h.slice(2)]; return null; }
@@ -3369,7 +3369,10 @@ var PM_OK = {}, PM_NO = {}; (function () { var m = window.PMAN || {}; String(m.o
 function pcutApi(u) { var h = cyrb(u); if (PM_OK[h]) return '/p/' + h + '.webp'; if (PM_NO[h]) return '/p/no-' + h + '.webp'; return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
 function pcut(u) { u = String(u || ''); if (/^https:\/\/(egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/)/.test(u)) return pcutApi(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://www.solvitaengineering.com/' + u.replace(/^\//, ''); return pcutApi(u); }
 function thumb(u) { return String(u || '').replace(/(download\.se\.com\/files\?(?![^"']*_IOP)[^"']*?)rendition_1500_jpg/, '$1rendition_520_jpg').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
+/* a product whose photo has no clean white-plate version is not shown (no broken photo, no gap, no wasted request) */
+function noPh(p) { if (ADMIN.on || !p || !p.img) return false; try { return String(pcut(thumb(img(p.img)))).indexOf('/p/no-') === 0; } catch (e) { return false; } }
 function card(p) {
+  if (noPh(p)) return '';
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
   return '<article class="pc">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') +
     '<div class="pc-acts"><button type="button" class="' + (isFav(p.id) ? 'on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
@@ -3943,7 +3946,7 @@ document.addEventListener('input', function (e) { var el = e.target; if (!el.has
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wcadd]'); if (!b) return; var a = b.getAttribute('data-wcadd').split('|'); addToCart(a[0], +a[1] || 1); });
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
-  var list = CAT.products.filter(function (p) { return (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
+  var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
   var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; }
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
@@ -4969,7 +4972,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715126', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715127', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -3564,7 +3564,7 @@ function groupedRows(list) {
 }
 /* wires & cables section: tidy and self-ordering. Per maker (Elsewedy, Cairo, others): cables first (by cores, then size), then wires 1, 1.5, 2 ... up;
    the same maker + kind + size + colour is shown once. New products fall into place by their name, nothing to arrange by hand. */
-var WCOL = [['أزرق', 1], ['أصفر', 2], ['أرضي', 3], ['احمر', 4], ['أحمر', 4], ['اسود', 5], ['أسود', 5], ['اخضر', 6], ['أخضر', 6], ['ابيض', 7], ['أبيض', 7]];
+var WCOL = [['أرضي', 6], ['اسود', 1], ['أسود', 1], ['احمر', 2], ['أحمر', 2], ['اصفر', 3], ['أصفر', 3], ['ازرق', 4], ['أزرق', 4], ['اخضر', 5], ['أخضر', 5]];
 function wcInfo(p) {
   var n = (p.name && p.name.ar) || '', br = String(p.brand || '').toLowerCase();
   var bo = /elsewedy|السويدي/.test(br + ' ' + n) ? 1 : /cairo|القاهرة/.test(br + ' ' + n) ? 2 : 3;
@@ -3572,7 +3572,7 @@ function wcInfo(p) {
   if (m) { cores = +m[1]; size = parseFloat(m[2]); } else { var z = n.match(/(\d+(?:\.\d+)?)\s*مم/); if (z) size = parseFloat(z[1]); }
   for (i = 0; i < WCOL.length; i++) if (n.indexOf(WCOL[i][0]) >= 0) { col = WCOL[i][1]; break; }
   var cable = /كابل/.test(n.replace(/للكابلات/g, '')) || cores > 1;
-  return { bo: bo, cable: cable ? 0 : 1, cores: cores, size: size == null ? 999 : size, col: col, flex: /مرن|شعر/.test(n) ? 1 : 0, n: n };
+  return { bo: bo, cable: cable ? 1 : 0, cores: cores, size: size == null ? 999 : size, col: col, flex: /مرن|شعر/.test(n) ? 1 : 0, n: n };
 }
 function isWC(p) { var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
 function wireOrder(list) {
@@ -4613,7 +4613,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715093', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715094', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

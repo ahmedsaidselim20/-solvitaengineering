@@ -2599,6 +2599,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 @media print{body.pinv>*:not(#ivPrint){display:none!important}body.pinv #ivPrint{display:block!important}body.pinv{background:#fff!important;padding:0!important}#ivPrint .iv-paper{box-shadow:none;border-radius:0}#ivPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.iv-noprint{display:none}@page{size:A4;margin:0}}
 .rmapp{display:none;background:none;border:0;color:var(--muted,#8a94a7);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:4px 0}html.is-app .rmapp{display:inline-block}
 .rm-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.rm-bx{background:var(--panel,#0f1a2e);color:var(--text,#e8edf5);border:1px solid rgba(255,255,255,.12);border-radius:16px;max-width:420px;width:100%;padding:20px;text-align:center}.rm-bx .rm-e{font-size:3rem;line-height:1}.rm-bx h3{margin:8px 0 4px}.rm-bx p{margin:0 0 12px;opacity:.8;font-size:.9rem}.rm-op{display:flex;flex-direction:column;gap:8px;text-align:start;margin-bottom:10px}.rm-op label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer}.rm-bx textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;padding:8px;font:inherit;box-sizing:border-box}.rm-bt{display:flex;gap:8px;margin-top:12px}.rm-bt button{flex:1;padding:10px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}.rm-send{background:#25d366;color:#08210f}.rm-stay{background:var(--amber,#f5b942);color:var(--on-amber,#1a1204)}.rm-how{display:block;margin-top:10px;font-size:.78rem;opacity:.7}
+.pc-for{display:block;margin-top:3px;font-size:.74rem;line-height:1.35;color:var(--amber-ink,#E39A12);opacity:.9}
 </style>
 </head>
 <body>
@@ -3131,7 +3132,7 @@ function card(p) {
     '<div class="pc-acts"><button type="button" class="' + (isFav(p.id) ? 'on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
     '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
     '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
-    '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + (bnd(p.brand) ? '<b class="pc-brand">' + esc(bnd(p.brand)) + '</b>' : '') + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a><span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
+    '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + (bnd(p.brand) ? '<b class="pc-brand">' + esc(bnd(p.brand)) + '</b>' : '') + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>' + (LANG === 'ar' && useFor(p) ? '<span class="pc-for">' + esc(useFor(p)) + '</span>' : '') + '<span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + t('egp') + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
     (p.stock ? '<span class="pc-st">' + ic('check') + t('inS') + '</span>' : '') +
     (p.price && p.stock ? qBox(p.id, 'card') : p.price || !p.stock ? '<button class="pc-add" type="button" disabled>' + ic('circle-alert') + t('out') + '</button>' : '<a class="pc-add" href="' + waLink((LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('askBtn') + '</a>') + '</div></article>';
@@ -3572,6 +3573,45 @@ var PTYPES = [
 // display order where it differs from the matching order (simple to advanced)
 var PTORD = { 'قواطع MCB': 30.05, 'سكاكين عزل': 30.6, 'كونتاكتورات': 40.1, 'حماية المواتير والطلمبات': 40.2, 'تايمرات': 40.3, 'أزرار ولمبات بيان': 40.4, 'عدادات كهرباء': 41.1, 'منظمات وحماية الجهد': 41.2, 'محولات ومكثفات': 41.3, 'قواطع 1 فاز': 30.1, 'قواطع 2 فاز': 30.2, 'قواطع 3 فاز': 30.3, 'قواطع MCCB': 30.4, 'قواطع تسريب أرضي': 30.5, 'مفاتيح': 17.1, 'برايز ومخارج': 17.2, 'أجراس': 17.3, 'ديمرات وتحكم': 17.4, 'طوارئ وسهاري': 17.5 };
 var PTIC = { 'لوحات إنذار الحريق': 'layout-grid', 'كواشف وقواعد': 'alarm-smoke', 'أزرار الإنذار اليدوية': 'siren', 'أجراس وصفارات': 'bell-ring', 'موديولات وتغذية وملحقات': 'power', 'تراي مثقب': 'rows-3', 'سلم الكابلات': 'rows-3', 'تراي سلك شبكي': 'grid-2x2', 'مجاري كابلات مصمتة': 'cylinder', 'قطع التراي المثقب': 'plus', 'تيش وبراغي': 'drill', 'أكمونات': 'drill', 'برشام': 'plus', 'صواميل': 'settings', 'ورد': 'minus', 'أسياخ وبولتات': 'cylinder', 'حمالات وأطواق': 'cable', 'شفاطات سقفية': 'fan', 'شفاطات حمام ومطبخ': 'fan', 'فيش وبرايز صناعية': 'plug', 'مشتركات وتطويلات': 'house-plug', 'برايز ومفاتيح خارجية': 'shield-check', 'فيش ومحولات سفر': 'plug', 'بطاريات': 'battery-charging', 'كوشات وسرفيل': 'cable', 'بارات وكلبسات': 'cable', 'عيدان ماجنتك': 'rows-3', 'إطارات سبوت': 'lamp-ceiling', 'أعمدة حدائق': 'trees', 'إضاءة دفن أرضي': 'sun', 'إضاءة حوائط خارجية': 'lamp-wall-down', 'فريمات فردية': 'lamp-ceiling', 'فريمات مزدوجة وثلاثية': 'grid-2x2', 'محولات داخلية': 'zap', 'محولات خارجية': 'zap', 'شرايط 220 فولت وخارجي': 'sparkles', 'شرايط 24 فولت': 'sparkles', 'لمبات فيلامنت': 'lightbulb', 'قواطع MCB': 'zap', 'سكاكين عزل': 'power', 'كونتاكتورات': 'settings', 'حماية المواتير والطلمبات': 'shield-check', 'تايمرات': 'radio', 'أزرار ولمبات بيان': 'circle-check', 'عدادات كهرباء': 'plug', 'منظمات وحماية الجهد': 'shield-check', 'محولات ومكثفات': 'battery-charging', 'KNX': 'network', 'شاشات التحكم': 'tablet-smartphone', 'مفاتيح التاتش الذكية': 'layout-panel-top', 'برايز سمارت': 'plug', 'أقفال': 'lock-keyhole', 'ستائر ومواتير': 'blinds', 'حساسات وجيتواي': 'radar', 'ريموت ومساعد صوتي': 'mic', 'كاميرات داخلية': 'cctv', 'كاميرات خارجية': 'scan-eye', 'كاميرات PTZ وواي فاي': 'radar', 'أجهزة التسجيل': 'hard-drive', 'هاردات': 'hard-drive', 'سويتشات': 'network', 'باور ومحولات وإكسسوارات': 'power', 'ديمرات وتحكم': 'sliders-horizontal', 'أجراس': 'bell-ring', 'طوارئ وسهاري': 'battery-charging', 'مفاتيح': 'power', 'برايز ومخارج': 'plug', 'أطقم': 'group', 'وشوش': 'square-plus', 'شاسيهات': 'grid-2x2', 'سدادات': 'minus', 'الأرضي': 'zap', 'أسلاك': 'cable', 'كابلات': 'cable', 'قواطع 1 فاز': 'zap', 'قواطع 2 فاز': 'zap', 'قواطع 3 فاز': 'zap', 'قواطع MCCB': 'shield-check', 'قواطع تسريب أرضي': 'shield-check', 'مانعات صواعق': 'cloud-lightning', 'UPS': 'battery-charging', 'لوحات وصناديق': 'layout-grid', 'مواسير': 'cylinder', 'خراطيم وفلكسبل': 'cable', 'وصلات وكيعان': 'plus', 'علب': 'package', 'تثبيت': 'drill', 'تريهات': 'rows-3', 'سبوتات': 'lamp-ceiling', 'تراك ولينير': 'rows-3', 'لمبات': 'lightbulb', 'بانل': 'layout-panel-top', 'شرايط LED': 'sparkles', 'كشافات': 'sun', 'نجف': 'lamp-ceiling', 'دلايات': 'lamp-ceiling', 'أباليك': 'lamp-wall-down', 'إنارة حدائق': 'trees', 'سماعات': 'speaker', 'أمبليفايرات وميكروفونات': 'audio-lines', 'إنذار حريق': 'alarm-smoke', 'إنذار سرقة': 'siren', 'أجهزة بصمة ودخول': 'fingerprint', 'إنتركم': 'door-open' };
+/* "suitable for" line under each product name, written for customers who do not know electricity */
+var UFOR = [
+  [/قاطع تسريب|rccb/i, 'يحميك من الصعق الكهربائي لو في تسريب'],
+  [/قاطع.*(3 فاز|ثلاثي)/i, 'للوحات الـ3 فاز والمصانع والمحلات'],
+  [/قاطع/i, 'يحمي الدايرة ويفصل الكهربا لو الحمل زاد'],
+  [/مانع صواعق|spd/i, 'يحمي الأجهزة من الصواعق وارتفاع الجهد'],
+  [/لوحة|صندوق/i, 'لتجميع القواطع في الشقة أو المحل'],
+  [/مفتاح|مفاتيح/i, 'لتشغيل وإطفاء الإضاءة'],
+  [/بريزة|برايز|مخرج/i, 'لتوصيل الأجهزة والشواحن'],
+  [/سبوت|downlight/i, 'إضاءة سقف للغرف والصالات'],
+  [/شريط/i, 'إضاءة مخفية للجبس والدواليب والمطابخ'],
+  [/بانل/i, 'إضاءة مكاتب وسقف معلق'],
+  [/كشاف|فلود/i, 'إضاءة خارجية للأسوار والجراجات'],
+  [/نجف|دلاية|أبليك/i, 'إضاءة ديكور للصالات وغرف المعيشة'],
+  [/لمبة/i, 'إضاءة عامة للغرف'],
+  [/كاميرا/i, 'مراقبة البيت أو المحل على الموبايل'],
+  [/dvr|nvr|جهاز تسجيل/i, 'يسجل الكاميرات ويخزن الفيديو'],
+  [/هارد/i, 'تخزين تسجيلات الكاميرات'],
+  [/ups|مانع انقطاع/i, 'يشغل الأجهزة لما الكهربا تقطع'],
+  [/ماسورة|مواسير|خرطوم|فلكسبل/i, 'لتمرير الأسلاك داخل الحيطة والسقف'],
+  [/علبة/i, 'لتركيب المفاتيح أو تجميع الأسلاك'],
+  [/كوس|سرفيل/i, 'لتوصيل الكابل في القاطع أو اللوحة'],
+  [/ديمر/i, 'للتحكم في شدة الإضاءة'],
+  [/شفاط/i, 'لتهوية الحمامات والمطابخ'],
+  [/جرس/i, 'جرس الباب أو الإنذار'],
+  [/كاشف|دخان/i, 'للتنبيه المبكر من الحريق'],
+  [/تيش|أكمون|فيشر|مسمار/i, 'لتثبيت الحاجات في الحيطة والسقف']
+];
+function useFor(p) {
+  var n = (p.name && p.name.ar) || '', m, z;
+  if (/ترمو/.test(n)) return 'كابل مرن للسخان والغسالة والأجهزة التقيلة';
+  if (/سلك/.test(n)) {
+    if (/أرضي أخضر/.test(n)) return 'سلك الأرضي: يحمي من الصعق، بيتركب مع أي دائرة';
+    m = n.match(/(\d+(?:\.\d+)?)\s*مم/); z = m ? parseFloat(m[1]) : 0;
+    return !z ? '' : z <= 1.5 ? 'لدوائر الإضاءة' : z <= 2.5 ? 'لدوائر البرايز العادية' : z <= 4 ? 'للتكييف والسخان والغسالة' : z <= 6 ? 'للفرن والتكييفات الكبيرة' : 'لتغذية اللوحات والأحمال الكبيرة';
+  }
+  for (var i = 0; i < UFOR.length; i++) if (UFOR[i][0].test(n)) return UFOR[i][1];
+  return '';
+}
 function ptype(p) {
   /* wires & cables: one sub-section per maker (Elsewedy, Cairo Cables, ...), Elsewedy first */
   var wc = catOf(p.cat);
@@ -4667,7 +4707,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715100', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715101', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

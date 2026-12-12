@@ -2777,6 +2777,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
  html body #view .rvi p{font-size:.86rem!important;margin:8px 0 0!important}
 }
 .co-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.co-list>*{height:100%}.coband{align-items:stretch}
+.co-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.co-list .rvi{display:flex;flex-direction:column;justify-content:flex-start;padding:18px 20px}.co-list .rvi p{font-size:.98rem;line-height:1.8}.co-list .rv-add{align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:inherit;border:1px dashed rgba(245,185,66,.55);background:rgba(245,185,66,.06);transition:transform .2s,border-color .2s}.co-list .rv-add:hover{transform:translateY(-3px);border-color:#f5b942}.co-list .rv-add .ico{width:30px;height:30px;color:#f5b942}.co-list .rv-add b{font-size:1.05rem}.co-list .rv-add small{color:var(--muted);font-size:.84rem}@media(max-width:1000px){.co-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 </style>
 </head>
 <body>
@@ -4829,7 +4830,7 @@ function revCoSection() { return revUI(coList(), REV.target || 'company', { sele
 function coBand() {
   var l = coList(), sum = 0; l.forEach(function (r) { sum += r.stars; }); var n = l.length, avg = n ? sum / n : 0;
   var last = l.slice().sort(function (a, b) { return revMs(b) - revMs(a); }).filter(function (r) { return r.text; }).slice(0, 3);
-  return '<div class="wrap"><div class="sh"><div><h2>' + t('coRevTitle') + '</h2><p>' + t('coBandP') + '</p></div><a class="more" href="#reviews">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="coband"><div class="rv-sum"><b class="rv-avg">' + (n ? avg.toFixed(1) : '0.0') + '</b>' + starsHtml(avg, 'big') + '<small>' + (n ? n + ' ' + t(n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</small><a class="btn amber sm" href="#rate">' + ic('star') + t('rateUs') + '</a></div><div class="co-list">' + (last.length ? last.map(function (r) { return revItem(r, true); }).join('') : '<p class="rv-empty">' + ic('star') + t('coFirst') + '</p>') + '</div></div></div>';
+  return '<div class="wrap"><div class="sh"><div><h2>' + t('coRevTitle') + '</h2><p>' + t('coBandP') + '</p></div><a class="more" href="#reviews">' + t('viewAll') + ic('arrow-right', 'fwd') + '</a></div><div class="coband"><div class="rv-sum"><b class="rv-avg">' + (n ? avg.toFixed(1) : '0.0') + '</b>' + starsHtml(avg, 'big') + '<small>' + (n ? n + ' ' + t(n === 1 ? 'rev1' : 'revN') : t('noRev')) + '</small><a class="btn amber sm" href="#rate">' + ic('star') + t('rateUs') + '</a></div><div class="co-list">' + (last.length ? last.map(function (r) { return revItem(r, true); }).join('') + (last.length < 3 ? '<a class="rvi rv-add" href="#rate">' + ic('star') + '<b>' + (LANG === 'ar' ? 'شاركنا رأيك' : 'Share your review') + '</b><small>' + (LANG === 'ar' ? 'رأيك يفرق معانا ويساعد غيرك يختار' : 'Your opinion helps others choose') + '</small></a>' : '') : '<p class="rv-empty">' + ic('star') + t('coFirst') + '</p>') + '</div></div></div>';
 }
 function vReviews() {
   var link = 'https://www.solvitaengineering.com/#rate';
@@ -4904,7 +4905,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715121', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715122', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

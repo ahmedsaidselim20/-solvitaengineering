@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="إنجليزي بسهولة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<script>window.IMG_BASE="/";window.APP_V="1797113739";</script>
+<script>window.IMG_BASE="/";window.APP_V="1797113957";</script>
 
 <meta name="claude:search" content="Interactive English-learning app for Arabic speakers in a warm dark theme, levels A1 to B2 plus electrical engineering and business English sections. Tap any picture card to hear the English word or sentence spoken aloud, learn hundreds of words, verbs and everyday conversation sentences (introductions, shopping, phone calls, business, travel), and play short listening and picture quizzes to earn stars. Colorful mobile-first cards, like a simple Duolingo-style vocabulary and phrase trainer.">
 <style>
@@ -62,6 +62,48 @@ html body .opts{max-width:720px;margin-inline:auto}
 }
 
 @media (hover:hover){.tc:hover,.wc:hover,.qa button:hover,.stc:hover,.sen:hover,.sl:hover{border-color:var(--pri)}}
+
+/* v5: live search + tidier home */
+html body .hsr{position:relative;margin-bottom:14px}
+html body .hsb{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:4px 8px 4px 12px;transition:border-color .15s,box-shadow .15s}
+html body .hsb:focus-within{border-color:var(--pri);box-shadow:0 0 0 4px var(--mark)}
+html body .hsi{font-size:20px;flex:none}
+html body .hsb input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;padding:10px 2px;outline:none}
+html body .hsb input::-webkit-search-cancel-button{display:none}
+html body .hsx{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--mut);font-size:15px;visibility:hidden}
+html body #hres{display:none}
+html body #hres.on{display:block;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);max-height:min(70vh,640px);overflow-y:auto}
+html body .hgl{font-size:13px;font-weight:800;color:var(--mut);padding:10px 10px 4px;display:flex;gap:6px;align-items:center}
+html body .hgl i{font-style:normal;background:var(--soft);border-radius:999px;padding:0 8px;font-size:12px}
+html body .hr,html body .hrq button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:8px 10px;border-radius:14px}
+html body .hr:hover,html body .hr:active,html body .hr.pl{background:var(--soft)}
+html body .hrq button{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onpri);margin-bottom:2px}
+html body .hrq small{color:var(--onpri)!important;opacity:.85}
+html body .rp{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--soft);overflow:hidden;font-size:24px}
+html body .rp .pimg{width:42px;height:42px;padding:2px;border-radius:10px}
+html body .rp .tile{width:44px;height:44px;font-size:20px;border-radius:12px}
+html body .rp .emo.m2{font-size:15px;letter-spacing:0}
+html body .ri{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--soft);font-size:22px}
+html body .hrq .ri{background:rgba(255,255,255,.25)}
+html body .rt{flex:1;min-width:0}
+html body .rt .en,html body .rt b{text-align:right}
+html body .rt b{display:block;font-size:16px;line-height:1.35;overflow:hidden;text-overflow:ellipsis}
+html body .rt small{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+html body .rs{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--soft);font-size:16px}
+html body .rg{flex:none;color:var(--mut);font-size:18px}
+html body .hno{padding:12px;color:var(--mut);font-size:14px;text-align:center}
+html body .qi{display:grid!important;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:16px;font-size:26px!important}
+html body .qi.q1{background:linear-gradient(135deg,#ffb547,#f08a1c)}
+html body .qi.q2{background:linear-gradient(135deg,#5fa8ff,#3b6fe0)}
+html body .qi.q3{background:linear-gradient(135deg,#ffd75e,#e9a400)}
+html body .shd{display:flex;align-items:baseline;gap:8px;margin:18px 2px 10px}
+html body .shd b{font-size:20px}
+html body .shd small{color:var(--mut);font-size:13px;margin-inline-start:auto}
+html body .shi{font-size:20px}
+html body .tc .ic{display:grid;place-items:center}
+html body .tc .ic span{display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:var(--soft);font-size:38px}
+html body .tc b{font-size:16px}
+@media (min-width:900px){html body .hsb input{font-size:19px;padding:13px 2px}html body #hres.on{position:absolute;inset-inline:0;top:100%;z-index:40}html body .qi{width:64px;height:64px;font-size:32px!important}}
 </style>
 <div class="wrap" id="app"></div>
 
@@ -742,18 +784,18 @@ function home(){
   T.forEach(function(t){
     if(t.lv!==V.lv)return;nT++;
     var meta=(t.w.length?t.w.length+' كلمة':'')+(t.w.length&&t.s.length?' • ':'')+(t.s.length?t.s.length+' جملة':'');
-    cards+='<button class="tc" data-a="topic" data-v="'+t.id+'"><div class="ic">'+t.ic+'</div><b>'+t.ar+'</b><div class="e en">'+t.en+'</div><div class="n">'+meta+'</div><div class="stars">'+starsOf(t.id)+'</div></button>';
+    cards+='<button class="tc" data-a="topic" data-v="'+t.id+'"><div class="ic"><span>'+t.ic+'</span></div><b>'+t.ar+'</b><div class="e en">'+t.en+'</div><div class="n">'+meta+'</div><div class="stars">'+starsOf(t.id)+'</div></button>';
   });
   var c=counts(),wd=wordOfDay();V.wod=wd;
   var note=TTS?'':'<div class="note">⚠️ المتصفح ده مش بيشغّل الصوت. افتح الصفحة من Safari أو Chrome عشان تسمع النطق.</div>';
   var ban=ONLINE?'':'<a class="banner" href="https://www.solvitaengineering.com/english/" target="_blank" rel="noopener">📱 المترجم والقاموس شغالين في نسخة الموبايل بس: <b>solvitaengineering.com/english</b> ←</a>';
   app.innerHTML=head(false,'إنجليزي بسهولة<small>اتعلم بالصور والصوت 🎧</small>')+ban+
   '<div class="hero2"><b>أهلاً يا أحمد 👋</b><p>كل يوم شوية، وهتلاقي نفسك بتتكلم.</p><div class="st"><div><i>'+c[0]+'</i>كلمة</div><div><i>'+c[1]+'</i>جملة</div><div><i>'+STORIES.length+'</i>قصة</div><div><i>'+totalStars()+'</i>نجمة</div></div></div>'+
-  '<div class="srch"><input id="hq" type="search" placeholder="ترجم أي كلمة أو جملة…" dir="auto" enterkeyhint="search" autocomplete="off"><button data-a="hsearch" aria-label="ترجم">🔎</button></div>'+
+  '<div class="hsr"><div class="hsb"><span class="hsi">🔎</span><input id="hq" type="search" placeholder="دوّر أو ترجم: كلمة أو جملة…" dir="auto" enterkeyhint="search" autocomplete="off" value="'+escH(V.hq||"")+'"><button class="hsx" data-a="hclr" aria-label="امسح">✕</button></div><div id="hres"></div></div>'+
   '<div id="setp" class="'+(V.setp?'on':'')+'">'+settingsBox()+'</div>'+
-  '<div class="qa"><button data-a="stories"><span>📖</span>القصص<small>'+STORIES.length+' قصة</small></button><button data-a="trgo0"><span>🌐</span>المترجم<small>+ القاموس</small></button><button data-a="saved"><span>⭐</span>محفوظاتي<small>'+favCount()+' محفوظ</small></button></div>'+
+  '<div class="qa"><button data-a="stories"><span class="qi q1">📖</span>القصص<small>'+STORIES.length+' قصة</small></button><button data-a="trgo0"><span class="qi q2">🌐</span>المترجم<small>+ القاموس</small></button><button data-a="saved"><span class="qi q3">⭐</span>محفوظاتي<small>'+favCount()+' محفوظ</small></button></div>'+
   (wd?'<button class="wod" data-a="wod"><span class="em">'+pic(wd)+'</span><span><span class="k">✨ كلمة النهارده</span><div class="w en">'+wd[0]+'</div><div class="a">'+wd[1]+'</div></span><span class="go">🔊</span></button>':'')+
-  note+tabs+'<div class="cnt">'+nT+' موضوع في المستوى '+V.lv+'</div><div class="grid">'+cards+'</div>';
+  note+'<div class="shd"><span class="shi">🗂️</span><b>المواضيع</b><small>'+nT+' موضوع في '+V.lv+'</small></div>'+tabs+'<div class="grid">'+cards+'</div>';
 }
 function topic(){
   var t=byId(V.tid),h="",sn="";
@@ -1187,8 +1229,35 @@ function runTr(q){
   if(!q)return;
   tr(q,function(j){if(V.trq!==q)return;V.trr=j||null;if(V.page==="tr")render(true);});
 }
+function hsearch(q){
+  q=(q||"").trim();V.hq=q;var box=document.getElementById("hres"),hx=document.querySelector(".hsx");if(hx)hx.style.visibility=q?"visible":"hidden";if(!box)return;
+  if(q.length<1){box.innerHTML="";box.className="";return;}
+  var k=q.toLowerCase(),isAr=/[\u0600-\u06FF]/.test(k),re=null;
+  if(!isAr){try{re=new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");}catch(e){}}
+  function m(en,ar){return isAr?(ar||"").indexOf(q)>-1:(re?re.test(en):en.toLowerCase().indexOf(k)>-1);}
+  var ws=[],seen={},ss=[],st=[],tp=[];
+  T.forEach(function(t){
+    if(m(t.en,t.ar))tp.push(t);
+    t.w.forEach(function(w){if(!seen[w[0]]&&m(w[0],w[1])){seen[w[0]]=1;ws.push(w);}});
+    t.s.forEach(function(x){if(m(x[0],x[1]))ss.push(x);});
+  });
+  function rank(w){var e=w[0].toLowerCase();return isAr?(w[1]===q?0:w[1].indexOf(q)===0?1:2):(e===k?0:e.indexOf(k)===0?1:2);}
+  ws.sort(function(a,b){return rank(a)-rank(b)||a[0].length-b[0].length;});
+  ss.sort(function(a,b){return a[0].length-b[0].length;});
+  STORIES.forEach(function(x,i){if(m(x.v+" "+x.f,x.ar+" "+x.t)||x.l.some(function(l){return m(l[0],l[1]);}))st.push(i);});
+  V.hs={ws:ws.slice(0,8),ss:ss.slice(0,5),st:st.slice(0,4),tp:tp.slice(0,4)};
+  var h='<div class="hrq" id="hrq"><button data-a="hsearch"><span class="ri">🌐</span><span class="rt"><b>ترجم «'+escH(q.length>40?q.slice(0,40)+"…":q)+'»</b><small id="hqt">'+(TRC[q]?escH(TRC[q].text):'بالمترجم والقاموس')+'</small></span><span class="rg">←</span></button></div>';
+  if(V.hs.ws.length){h+='<div class="hgl">🔤 كلمات <i>'+ws.length+'</i></div>';V.hs.ws.forEach(function(w,i){h+='<button class="hr" data-a="hsw" data-i="'+i+'"><span class="rp">'+pic(w)+'</span><span class="rt"><b class="en">'+w[0]+'</b><small>'+w[1]+'</small></span><span class="rs" data-a="hsay" data-v="'+escH(w[0])+'">🔊</span></button>';});}
+  if(V.hs.ss.length){h+='<div class="hgl">💬 جمل <i>'+ss.length+'</i></div>';V.hs.ss.forEach(function(x,i){h+='<button class="hr" data-a="hss" data-i="'+i+'"><span class="ri">💬</span><span class="rt"><b class="en">'+x[0]+'</b><small>'+x[1]+'</small></span><span class="rs">🔊</span></button>';});}
+  if(V.hs.st.length){h+='<div class="hgl">📖 قصص</div>';V.hs.st.forEach(function(i){var x=STORIES[i];h+='<button class="hr" data-a="story" data-v="'+i+'"><span class="ri">📖</span><span class="rt"><b class="en">'+x.v+'</b><small>'+x.t+' · '+x.ar+'</small></span><span class="rg">←</span></button>';});}
+  if(V.hs.tp.length){h+='<div class="hgl">🗂️ مواضيع</div>';V.hs.tp.forEach(function(t){h+='<button class="hr" data-a="topic" data-v="'+t.id+'"><span class="ri">'+t.ic+'</span><span class="rt"><b>'+t.ar+'</b><small class="en">'+t.en+' · '+t.lv+'</small></span><span class="rg">←</span></button>';});}
+  if(!V.hs.ws.length&&!V.hs.ss.length&&!V.hs.st.length&&!V.hs.tp.length)h+='<div class="hno">مفيش الكلمة دي في دروس الأبلكيشن، بس تقدر تترجمها من فوق 👆</div>';
+  box.innerHTML=h;box.className="on";
+  clearTimeout(V.hqT);V.hqT=setTimeout(function(){if(V.hq!==q)return;tr(q,function(j){var el=document.getElementById("hqt");if(el&&V.hq===q&&j)el.textContent=j.text;});},500);
+}
 function render(keep){
   if(V.page==="home")home();else if(V.page==="topic")topic();else if(V.page==="saved")saved();else if(V.page==="stories")storiesPage();else if(V.page==="story")storyPage();else if(V.page==="tr")trPage();else quiz();
+  if(V.page==="home"&&V.hq)hsearch(V.hq);
   if(!keep)window.scrollTo(0,0);
 }
 
@@ -1296,6 +1365,10 @@ app.addEventListener("click",function(e){
   else if(a==="sline"){var si=+b.getAttribute("data-i"),sl=STORIES[V.si].l[si];say(sl[0],V.slow);var el=document.getElementById("sl"+si);if(el){el.classList.add("pl");setTimeout(function(){el.classList.remove("pl");},1200);}}
   else if(a==="tw"){openWord(b.getAttribute("data-w"));}
   else if(a==="trt"){V.tr=!V.tr;render(true);}
+  else if(a==="hclr"){V.hq="";var hq0=document.getElementById("hq");if(hq0){hq0.value="";hq0.focus();}hsearch("");}
+  else if(a==="hsay"){e.stopPropagation();say(b.getAttribute("data-v"),false);}
+  else if(a==="hsw"){var hw=V.hs.ws[+b.getAttribute("data-i")];if(hw)openSheet(hw);}
+  else if(a==="hss"){var hs2=V.hs.ss[+b.getAttribute("data-i")];if(hs2){say(hs2[0],V.slow);b.classList.add("pl");setTimeout(function(){b.classList.remove("pl");},900);}}
   else if(a==="setp"){V.setp=!V.setp;var sp=document.getElementById("setp");if(sp)sp.classList.toggle("on",V.setp);}
   else if(a==="wod"){if(V.wod)openSheet(V.wod);}
   else if(a==="trgo0"){V.trq="";V.trr=undefined;V.page="tr";render();}
@@ -1342,6 +1415,7 @@ app.addEventListener("click",function(e){
     setTimeout(function(){Q.i++;Q.ans=false;if(V.page==="quiz")render();},q.k==="s"?2600:1600);
   }
 });
+app.addEventListener("input",function(e){if(e.target.id==="hq")hsearch(e.target.value);});
 app.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey)return;if(e.target.id==="hq"){e.preventDefault();runTr(e.target.value);}else if(e.target.id==="trq"){e.preventDefault();runTr(e.target.value);}});
 render();
 })();

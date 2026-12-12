@@ -1,5 +1,5 @@
 // Offline support for the English app: the page and its pictures work without a connection.
-const V = 'solvita-english-1797113739';
+const V = 'solvita-english-1797113957';
 const CORE = ['/english/', '/english/manifest.webmanifest', '/english/icon-192.png', '/english/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

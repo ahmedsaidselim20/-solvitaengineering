@@ -3666,17 +3666,7 @@ function wcInfo(p) {
 }
 function isWC(p) { var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
 /* wires: every size starts its own row with a small title, all its colours after it */
-function wireRows(arr) {
-  var last = '', out = '';
-  arr.forEach(function (p) {
-    if (isWC(p)) {
-      var x = wcInfo(p), k = [x.bo, x.cable, x.cores, x.size].join('|');
-      if (x.size < 999 && k !== last) { last = k; out += '<div class="wsz-h">' + (x.cable ? (LANG === 'ar' ? 'كابل ' : 'Cable ') + (x.cores > 1 ? x.cores + '×' : '') + x.size + (LANG === 'ar' ? ' مم' : ' mm') : (LANG === 'ar' ? 'سلك ' : 'Wire ') + x.size + (LANG === 'ar' ? ' مم' : ' mm')) + '</div>'; }
-    } else last = '';
-    out += card(p);
-  });
-  return out;
-}
+function wireRows(arr) { return arr.map(function (p) { return card(p); }).join(''); }
 function wireOrder(list) {
   var pos = [], ws = [], seen = {};
   list.forEach(function (p, i) { if (isWC(p)) { pos.push(i); ws.push(p); } });
@@ -4742,7 +4732,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715112', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715113', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

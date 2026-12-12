@@ -79,7 +79,7 @@ module.exports = async (req, res) => {
     }
     pending.forEach(x => {
       const l = logged[x.id]; if (!l) return;
-      if (l.code && l.confidence >= 0.5) fill(l.code, x.id, x.cat === 'inbox' && l.confidence >= 0.9);
+      if (l.code && l.confidence >= 0.5) fill(l.code, x.id, x.cat === 'inbox' && l.confidence >= 0.8);
       const ck = x.cat === 'inbox' ? (l.section || l.cat || '') : x.cat;
       if (l.code && l.confidence >= 0.5) {} else if (!l.code && l.confidence >= 0.5 && l.name_ar && catName[ck]) {
         const sec = catName[ck], k = sec + '|' + prodKey(l.name_ar + ' ' + (l.name_en || ''));

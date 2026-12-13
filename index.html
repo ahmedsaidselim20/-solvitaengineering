@@ -3399,11 +3399,19 @@ Object.assign(T, {
 var VISN = null;
 try { VISN = +sessionStorage.getItem('solvita-visn') || null; } catch (e) {}
 function visFmt(n) { return LANG === 'ar' ? Number(n).toLocaleString('ar-EG') : Number(n).toLocaleString('en-US'); }
-function visSw() { var l = (LANG === 'ar' ? 'عدد الزيارات' : 'Visits') + (VISN ? ': ' + visFmt(VISN) : ''); return '<span class="vis-h" id="visH" title="' + esc(l) + '" aria-label="' + esc(l) + '"' + (VISN ? '' : ' hidden') + '>' + ic('eye') + '<b id="visN">' + (VISN ? visFmt(VISN) : '') + '</b></span>'; }
-function visSet(n) { if (!(n > 0)) return; VISN = n; try { sessionStorage.setItem('solvita-visn', n); } catch (e) {} var h = document.getElementById('visH'), b = document.getElementById('visN'); if (h && b) { b.textContent = visFmt(n); h.hidden = false; h.title = (LANG === 'ar' ? 'عدد الزيارات: ' : 'Visits: ') + visFmt(n); } }
+var VIS_MIN = 100, VIS_SHEET = 'https://docs.google.com/spreadsheets/d/1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk/edit#gid=801261622';
+function visOwner() {
+  var o = false; try { if (/[?&]owner=1/.test(location.search)) localStorage.setItem('solvita-owner', '1'); o = localStorage.getItem('solvita-owner') === '1'; } catch (e) {}
+  var a = false; try { a = !!(ADMIN && ADMIN.on) || (typeof isAdmin === 'function' && isAdmin()); } catch (e) {}
+  if (a && !o) { try { localStorage.setItem('solvita-owner', '1'); } catch (e) {} o = true; }
+  return o || a;
+}
+function visShow() { return VISN && (VISN >= VIS_MIN || visOwner()); }
+function visSw() { var own = visOwner(), l = (LANG === 'ar' ? 'عدد الزيارات' : 'Visits') + (VISN ? ': ' + visFmt(VISN) : '') + (own ? (LANG === 'ar' ? ' · اضغط لتشوف مين دخل' : ' · tap to see who visited') : ''); return (own ? '<a href="' + VIS_SHEET + '" target="_blank" rel="noopener"' : '<span') + ' class="vis-h" id="visH" title="' + esc(l) + '" aria-label="' + esc(l) + '"' + (visShow() ? '' : ' hidden') + '>' + ic('eye') + '<b id="visN">' + (VISN ? visFmt(VISN) : '') + '</b>' + (own ? '</a>' : '</span>'); }
+function visSet(n) { if (!(n > 0)) return; VISN = n; try { sessionStorage.setItem('solvita-visn', n); } catch (e) {} var h = document.getElementById('visH'), b = document.getElementById('visN'); if (h && b) { b.textContent = visFmt(n); h.hidden = !visShow(); h.title = (LANG === 'ar' ? 'عدد الزيارات: ' : 'Visits: ') + visFmt(n); } }
 function visVid() { var v, n = 0; try { v = localStorage.getItem('solvita-vid'); if (!v) { v = Math.random().toString(36).slice(2, 10); localStorage.setItem('solvita-vid', v); n = 1; } } catch (e) { v = 'anon'; } return { v: v, n: n }; }
 function visSend(ev) {
-  if (/[?&]admin|localhost|127\.0\.0\.1/.test(location.href)) return Promise.resolve(null);
+  if (/[?&]admin|localhost|127\.0\.0\.1/.test(location.href) || visOwner()) return ev === 'visit' ? fetch('/api/visit').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
   var id = visVid(), b = JSON.stringify({ ev: ev, vid: id.v, n: ev === 'visit' ? id.n : 0, page: location.hash || '#home', ref: ev === 'visit' ? document.referrer : '' });
   return fetch('/api/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: b, keepalive: true }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 }
@@ -3411,7 +3419,7 @@ setTimeout(function () {
   var done = false; try { done = sessionStorage.getItem('solvita-vis') === '1'; sessionStorage.setItem('solvita-vis', '1'); } catch (e) {}
   (done ? fetch('/api/visit').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : visSend('visit')).then(function (j) { if (j && j.count) visSet(j.count); });
 }, 1200);
-document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]'); if (a && !(typeof isAdmin === 'function' && isAdmin())) visSend('wa'); }, true);
+document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]'); if (a) visSend('wa'); }, true);
 function t(k) { var v = T[k]; return v ? v[LANG === 'ar' ? 0 : 1] : k; }
 function L(o) { return o ? (o[LANG] || o.ar || o.en || '') : ''; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -5105,7 +5113,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715159', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715160', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

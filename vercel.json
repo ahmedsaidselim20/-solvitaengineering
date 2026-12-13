@@ -105,6 +105,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/visit",
+      "destination": "/api/ai?visit=1"
+    },
+    {
       "source": "/img/cat/:code.jpg",
       "destination": "/api/osa?img=:code"
     }

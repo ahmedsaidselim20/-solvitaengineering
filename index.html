@@ -587,6 +587,11 @@ a.c-line:hover{background:rgba(255,255,255,.11)}
 .chips.sub a{font-size:.82rem;padding:6px 12px}
 .chips.sub a.on{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--primary-ink)}
 /* language switch: one globe button */
+.vis-h{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px;border-radius:999px;border:1px solid rgba(242,193,78,.45);color:#f2c14e;font-size:.8rem;font-weight:700;white-space:nowrap}
+.vis-h[hidden]{display:none}
+.vis-h .ico{width:16px;height:16px}
+html[data-skin="intl"] .vis-h{color:#0a2348;border-color:rgba(10,35,72,.3);background:#fff}
+html[data-skin="sand"] .vis-h{color:#a8641f;border-color:rgba(168,100,31,.45)}
 .glob{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(242,193,78,.45);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(255,255,255,.04));color:#f2c14e;cursor:pointer;flex:none;font:700 .85rem inherit;transition:transform .3s,box-shadow .25s}
 .glob .ico{width:19px;height:19px;color:inherit;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .glob b{color:inherit;letter-spacing:.02em}
@@ -1999,6 +2004,7 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
   .logo b{font-size:.98rem;letter-spacing:.16em}
   .logo small{font-size:.66rem;margin-top:3px}
   .m-tools{display:inline-flex;gap:5px;align-items:center}
+  .m-tools .vis-h{height:32px!important;padding:0 8px!important;border-radius:10px!important;font-size:.72rem!important}
   .m-tools .skbtn,.m-tools .glob{min-height:32px!important;height:32px!important;padding:0 9px!important;border-radius:10px!important;border-width:1px!important;box-shadow:none!important;font-size:.72rem!important}
   .m-tools .skbtn{width:32px!important;padding:0!important;justify-content:center}
   .m-tools .ico,.m-tools svg{width:15px!important;height:15px!important}
@@ -3389,6 +3395,23 @@ Object.assign(T, {
   services: ['الأنظمة', 'Systems'], svcH: ['الأنظمة اللي بننفذها', 'Systems we deliver'],
   ctaH: ['عندك مشروع كامل؟', 'Have a full project?'], ctaP: ['ابعتلنا الرسومات أو اطلب معاينة، ونرجعلك بمقايسة وعرض سعر بند ببند.', 'Send your drawings or request a survey and we will reply with an itemized quote.'], allIn: ['الكل', 'All']
 });
+/* ---------- visitors: real visit count in the header, every visit / WhatsApp click logged in the sheet's «زوار» tab ---------- */
+var VISN = null;
+try { VISN = +sessionStorage.getItem('solvita-visn') || null; } catch (e) {}
+function visFmt(n) { return LANG === 'ar' ? Number(n).toLocaleString('ar-EG') : Number(n).toLocaleString('en-US'); }
+function visSw() { var l = (LANG === 'ar' ? 'عدد الزيارات' : 'Visits') + (VISN ? ': ' + visFmt(VISN) : ''); return '<span class="vis-h" id="visH" title="' + esc(l) + '" aria-label="' + esc(l) + '"' + (VISN ? '' : ' hidden') + '>' + ic('eye') + '<b id="visN">' + (VISN ? visFmt(VISN) : '') + '</b></span>'; }
+function visSet(n) { if (!(n > 0)) return; VISN = n; try { sessionStorage.setItem('solvita-visn', n); } catch (e) {} var h = document.getElementById('visH'), b = document.getElementById('visN'); if (h && b) { b.textContent = visFmt(n); h.hidden = false; h.title = (LANG === 'ar' ? 'عدد الزيارات: ' : 'Visits: ') + visFmt(n); } }
+function visVid() { var v, n = 0; try { v = localStorage.getItem('solvita-vid'); if (!v) { v = Math.random().toString(36).slice(2, 10); localStorage.setItem('solvita-vid', v); n = 1; } } catch (e) { v = 'anon'; } return { v: v, n: n }; }
+function visSend(ev) {
+  if (/[?&]admin|localhost|127\.0\.0\.1/.test(location.href)) return Promise.resolve(null);
+  var id = visVid(), b = JSON.stringify({ ev: ev, vid: id.v, n: ev === 'visit' ? id.n : 0, page: location.hash || '#home', ref: ev === 'visit' ? document.referrer : '' });
+  return fetch('/api/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: b, keepalive: true }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+}
+setTimeout(function () {
+  var done = false; try { done = sessionStorage.getItem('solvita-vis') === '1'; sessionStorage.setItem('solvita-vis', '1'); } catch (e) {}
+  (done ? fetch('/api/visit').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : visSend('visit')).then(function (j) { if (j && j.count) visSet(j.count); });
+}, 1200);
+document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]'); if (a && !(typeof isAdmin === 'function' && isAdmin())) visSend('wa'); }, true);
 function t(k) { var v = T[k]; return v ? v[LANG === 'ar' ? 0 : 1] : k; }
 function L(o) { return o ? (o[LANG] || o.ar || o.en || '') : ''; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -3515,7 +3538,7 @@ function shell() {
     '<span class="sp"></span><a class="hide-sm" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><button class="langb" type="button" data-install aria-label="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="hide-sm">' + t('install') + '</span></button>' + skinSw() + langSw() + '</div></div>' +
     '<header class="hdr"><div class="wrap hdr-row"><a class="logo" href="#home" aria-label="' + esc(t('cardH')) + '">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a>' +
     '<label class="search"><span class="sr">' + t('search') + '</span>' + ic('search') + '<input id="q" type="search" autocomplete="off" placeholder="' + esc(t('search')) + '" value="' + esc(ST.q) + '"></label>' +
-    '<div class="hdr-actions"><span class="m-tools">' + skinSw() + langSw() + '</span><a class="btn line hdr-survey" href="#contact">' + ic('clipboard-list') + t('survey') + '</a>' + (ADMIN.on ? '<a class="icon-btn" href="#admin" aria-label="' + esc(t('admin')) + '" title="' + esc(t('admin')) + '">' + ic('settings') + '</a>' : '') +
+    '<div class="hdr-actions"><span class="m-tools">' + skinSw() + langSw() + visSw() + '</span><a class="btn line hdr-survey" href="#contact">' + ic('clipboard-list') + t('survey') + '</a>' + (ADMIN.on ? '<a class="icon-btn" href="#admin" aria-label="' + esc(t('admin')) + '" title="' + esc(t('admin')) + '">' + ic('settings') + '</a>' : '') +
     '<button class="inst-h" type="button" data-install aria-label="' + esc(t('install')) + '" title="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="lb">' + t('install') + '</span><span class="lbs">' + t('instGo') + '</span><span class="idot"></span></button>' +
     '<a class="hdr-ic fav-h" href="#fav" aria-label="' + esc(t('favs')) + '" title="' + esc(t('favs')) + '">' + ic('heart') + '<span class="cnt" id="favN" hidden>0</span></a>' +
     acctBtn() + '<button class="cart-btn" type="button" data-cart aria-label="' + esc(t('cart')) + '">' + ic('shopping-cart') + '<span class="lbl">' + t('cart') + '<small id="cartT"></small></span><span class="count" id="cartN">0</span></button></div></div></header>' +
@@ -5082,7 +5105,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715158', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715159', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

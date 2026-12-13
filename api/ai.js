@@ -108,6 +108,7 @@ async function notify(text) {
 }
 
 module.exports = async (req, res) => {
+  if (/[?&]visit=1/.test(req.url || '')) return require('./_visit.js')(req, res); // visitors log (kept in this function: no extra serverless function)
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.statusCode = 405; res.setHeader('Content-Type', 'application/json'); return res.end('{"error":"method"}'); }
   const key = process.env.GEMINI_API_KEY;

@@ -31,6 +31,11 @@ async function make(u, BT, BF) {
       if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch' };
       src = Buffer.from(await r.arrayBuffer());
     }
+    // Theben's photos are cut out right to the product's edge (transparent): give them a white margin first
+    if (/^https:\/\/www\.theben\.de\//.test(u)) {
+      const md = await sharp(src).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.25);
+      src = await sharp(src).flatten({ background: '#ffffff' }).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer();
+    }
     const { data, info } = await sharp(src).rotate().flatten({ background: '#ffffff' }).resize(900, 900, { fit: 'inside', withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
     const W = info.width, H = info.height, C = info.channels, N = W * H;
     // background colour: median of the border pixels

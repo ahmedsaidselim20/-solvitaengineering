@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715179"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715180"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1346,16 +1346,18 @@ html{-webkit-tap-highlight-color:transparent}
 .wk-h{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px;padding-inline:16px;color:var(--muted);font-size:.86rem;font-weight:500}
 .wk-h::before,.wk-h::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--amber))}
 .wk-h::after{transform:scaleX(-1)}
-.wk-v{position:relative;height:calc(var(--h) + 12px);margin:0;padding:0;list-style:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.wk-c{position:absolute;top:6px;left:50%;will-change:transform;height:var(--h);box-sizing:border-box;padding:0 14px 0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);display:flex;align-items:center;gap:10px;white-space:nowrap;transition:border-color .5s,background .5s}
-[dir=rtl] .wk-c{padding:0 12px 0 16px}
+.wk-v{overflow:hidden;padding-block:4px;direction:ltr;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.wk-t{display:flex;width:max-content;margin:0;padding:0;list-style:none;will-change:transform;backface-visibility:hidden}
+.wk-c{position:relative;flex:none;margin-right:var(--g);height:var(--h);box-sizing:border-box;padding:0 14px 0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.wk-c::after{content:"";position:absolute;inset:-1px;border:1.5px solid var(--amber);border-radius:inherit;opacity:0;transition:opacity .9s ease}
+[dir=rtl] .wk-c{direction:rtl;padding:0 12px 0 16px}
 .wk-c .wi{flex:none;display:grid;place-items:center;color:var(--amber-ink)}
 .wk-c .wi .ico{width:22px;height:22px}
 .wk-c b{display:block;font-family:var(--f-display);font-size:.9rem;font-weight:700;line-height:1.45;color:var(--ink)}
 .wk-c small{display:block;color:var(--muted);font-size:.72rem;line-height:1.4}
-.wk-c.on{border-color:var(--amber);background:var(--surface-2)}
+.wk-c.on::after{opacity:1}
 @media (max-width:640px){.wk{--h:48px;--g:9px;padding-block:14px 16px}.wk-h{font-size:.8rem;margin-bottom:8px}.wk-c,[dir=rtl] .wk-c{padding:0 10px 0 13px;gap:8px;border-radius:12px}.wk-c .wi .ico{width:19px;height:19px}.wk-c b{font-size:.82rem}.wk-c small{font-size:.68rem}}
-@media (prefers-reduced-motion:reduce){.wk-c{transition:none}}
+@media (prefers-reduced-motion:reduce){.wk-v{overflow-x:auto}.wk-c::after{transition:none}}
 
 .areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:center;padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
 .ar-tx h2{display:flex;align-items:center;gap:8px;margin:0 0 6px}
@@ -4809,46 +4811,34 @@ function worksStrip() {
   var w = String(SET.works || WORKS0).split(/\n+/).map(function (x) { return x.split('|').map(function (y) { return y.trim(); }); }).filter(function (x) { return x[0]; });
   if (w.length < 2) return '';
   var icon = function (n) { return /بنك/.test(n) ? 'landmark' : /مدرس|جامع|معهد/.test(n) ? 'school' : /سمارت|ذكي/.test(n) ? 'smartphone' : /فيلا|شقة|منزل/.test(n) ? 'house' : /اتصالات|تليفون|شبك/.test(n) ? 'network' : 'building-2'; };
-  var one = w; while (one.length < 20) one = one.concat(w); // enough cards to fill a very wide screen
-  return '<section class="wk" aria-label="' + A2('أعمالنا', 'Our works') + '"><h2 class="wk-h">' + A2('جهات ومواقع اشتغلنا فيها', 'Places we have worked') + '</h2><ul class="wk-v" data-wk>' + one.map(function (x, n) { var nm = LANG === 'ar' ? x[0] : x[2] || x[0], pl = LANG === 'ar' ? x[1] : x[3] || x[1]; return '<li class="wk-c"' + (n >= w.length ? ' aria-hidden="true"' : '') + '><span class="wi">' + ic(icon(x[0])) + '</span><span><b>' + esc(nm) + '</b>' + (pl ? '<small>' + esc(pl) + '</small>' : '') + '</span></li>'; }).join('') + '</ul></section>';
+  // one copy must be wider than the screen; the track holds two copies and glides by exactly one, so the loop has no visible jump
+  var one = w, reps = Math.ceil(Math.max(innerWidth, screen.width || 0) / (w.length * 110)); for (var i = 1; i < reps; i++) one = one.concat(w);
+  var all = one.concat(one);
+  return '<section class="wk" aria-label="' + A2('أعمالنا', 'Our works') + '"><h2 class="wk-h">' + A2('جهات ومواقع اشتغلنا فيها', 'Places we have worked') + '</h2><div class="wk-v" data-wk data-half="' + one.length + '"><ul class="wk-t">' + all.map(function (x, n) { var nm = LANG === 'ar' ? x[0] : x[2] || x[0], pl = LANG === 'ar' ? x[1] : x[3] || x[1]; return '<li class="wk-c"' + (n >= w.length ? ' aria-hidden="true"' : '') + '><span class="wi">' + ic(icon(x[0])) + '</span><span><b>' + esc(nm) + '</b>' + (pl ? '<small>' + esc(pl) + '</small>' : '') + '</span></li>'; }).join('') + '</ul></div></section>';
 }
-var WK = { p: 0, v: null, seen: false, drag: null, last: 0 };
-function wkDraw() {
-  var c = WK.c, T = WK.total; if (!T) return;
-  WK.p = ((WK.p % T) + T) % T;
-  for (var i = 0; i < c.length; i++) {
-    var el = c[i], w = WK.w[i], o = WK.x[i] - WK.p; if (o > T / 2) o -= T; else if (o < -T / 2) o += T; // o: distance of the card's centre from the middle
-    if (Math.abs(o) - w / 2 > WK.half) { if (el._v !== 0) { el._v = 0; el.style.visibility = 'hidden'; } continue; }
-    if (el._v !== 1) { el._v = 1; el.style.visibility = ''; }
-    el.style.transform = 'translate3d(' + (o * WK.dir - w / 2).toFixed(2) + 'px,0,0)';
-    var on = Math.abs(o) < (w + WK.gap) / 2; if (el._on !== on) { el._on = on; el.classList.toggle('on', on); }
-  }
-}
+/* the whole track is one layer moved by a single linear browser animation (off the main thread), so it stays smooth while the page is busy.
+   WK.start is kept between redraws of the page, so the ribbon carries on from where it was */
+var WK = { start: null, speed: 42, half: 0 }; // speed: pixels per second
 function wkSize() {
   var v = WK.v; if (!v || !v.isConnected) return;
-  var old = WK.total || 0; WK.gap = parseFloat(getComputedStyle(v).getPropertyValue('--g')) || 12; WK.half = v.clientWidth / 2; WK.dir = document.documentElement.dir === 'rtl' ? -1 : 1;
-  var x = 0; WK.w = WK.c.map(function (e) { return e.offsetWidth; }); WK.x = WK.w.map(function (w) { var m = x + w / 2; x += w + WK.gap; return m; }); WK.total = x;
-  if (old) WK.p = WK.p / old * x;
-  wkDraw();
+  var tr = v.firstChild, c = tr.children, half = c[+v.getAttribute('data-half')].getBoundingClientRect().left - c[0].getBoundingClientRect().left;
+  if (!half || (WK.an && Math.abs(half - WK.half) < .5)) return;
+  var now = document.timeline ? document.timeline.currentTime || 0 : 0, dur = half / WK.speed * 1000, was = WK.start == null ? 0 : ((now - WK.start) % (WK.dur || dur)) / (WK.dur || dur);
+  if (WK.an) WK.an.cancel();
+  WK.half = half; WK.dur = dur; WK.start = now - was * dur;
+  if (!tr.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var k = [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + -half + 'px,0,0)' }]; if (document.documentElement.dir === 'rtl') k.reverse();
+  WK.an = tr.animate(k, { duration: dur, iterations: Infinity, easing: 'linear' }); WK.an.startTime = WK.start;
 }
-function wkTick(t) {
-  if (!WK.v || !WK.v.isConnected || !WK.seen) { WK.run = false; return; }
-  var dt = Math.min(60, t - WK.last); WK.last = t;
-  if (WK.drag == null) { WK.p += dt / 1000 * WK.speed * WK.pace; WK.pace += ((WK.hold ? .15 : 1) - WK.pace) * Math.min(1, dt / 300); }
-  wkDraw(); requestAnimationFrame(wkTick);
-}
-function wkStart() { if (WK.run || !WK.speed) return; WK.run = true; WK.last = performance.now(); requestAnimationFrame(wkTick); }
-var WK_IO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target !== WK.v) return; WK.seen = e.isIntersecting; if (WK.seen) wkStart(); }); }) : null;
 function wkInit(v) {
-  v.setAttribute('data-on', '1'); WK.v = v; WK.c = [].slice.call(v.children); WK.drag = null; WK.hold = false; WK.pace = 1;
-  WK.speed = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 48; // pixels per second
-  wkSize(); if (WK_IO) { WK_IO.disconnect(); WK.seen = false; WK_IO.observe(v); } else { WK.seen = true; wkStart(); }
-  var end = function () { WK.drag = null; };
-  v.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') WK.hold = true; });
-  v.addEventListener('pointerleave', function () { WK.hold = false; end(); });
-  v.addEventListener('pointerdown', function (e) { WK.drag = e.clientX; });
-  v.addEventListener('pointermove', function (e) { if (WK.drag == null) return; WK.p -= (e.clientX - WK.drag) * WK.dir; WK.drag = e.clientX; if (!WK.run) wkDraw(); });
-  v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
+  v.setAttribute('data-on', '1'); WK.v = v; WK.an = null; wkSize();
+  if (WK.io) WK.io.disconnect();
+  // a zero-width line in the middle of the strip: the card touching it gets the gold edge
+  if ('IntersectionObserver' in window) { WK.io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); }); }, { root: v, rootMargin: '0px -50% 0px -50%' }); [].forEach.call(v.firstChild.children, function (c) { WK.io.observe(c); }); }
+  var x = null, end = function () { if (x == null) return; x = null; if (!WK.an) return; WK.an.play(); WK.start = document.timeline.currentTime - WK.an.currentTime; WK.an.startTime = WK.start; };
+  v.addEventListener('pointerdown', function (e) { if (!WK.an) return; x = e.clientX; WK.an.pause(); });
+  v.addEventListener('pointermove', function (e) { if (x == null) return; var d = (e.clientX - x) / WK.speed * 1000 * (document.documentElement.dir === 'rtl' ? 1 : -1); x = e.clientX; WK.an.currentTime = ((WK.an.currentTime + d) % WK.dur + WK.dur) % WK.dur; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { v.addEventListener(n, end); });
 }
 try { new MutationObserver(function () { var v = document.querySelector('[data-wk]:not([data-on])'); if (v) wkInit(v); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 window.addEventListener('resize', wkSize); try { document.fonts.ready.then(wkSize); document.fonts.addEventListener('loadingdone', wkSize); } catch (e) {} // card widths change when the web font arrives
@@ -5276,7 +5266,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715179', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715180', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

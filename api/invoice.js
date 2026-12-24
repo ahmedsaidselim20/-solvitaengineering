@@ -35,6 +35,18 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
+  if (req.method === 'GET' && (req.query || {}).diag) { // temporary: why mails do not arrive; addresses are masked
+    const hide = t => String(t).replace(/([\w.+-])[\w.+-]*@([\w.-]+)/g, '$1***@$2'), out = { brevo: !!process.env.BREVO_API_KEY, resend: !!process.env.RESEND_API_KEY, fromSet: !!process.env.INVOICE_FROM, from: hide(process.env.INVOICE_FROM || 'default'), owner: hide(process.env.OWNER_EMAIL || 'default') };
+    const g = async p => { try { const r = await fetch('https://api.brevo.com/v3/' + p, { headers: { 'api-key': process.env.BREVO_API_KEY, accept: 'application/json' } }); return { s: r.status, j: await r.json().catch(() => ({})) }; } catch (e) { return { s: 0, j: { message: e.message } }; } };
+    if (out.brevo) {
+      const [ac, se, ev] = await Promise.all([g('account'), g('senders'), g('smtp/statistics/events?limit=30&days=3')]);
+      out.account = ac.s === 200 ? (ac.j.plan || []).map(p => p.type + ':' + p.credits) : [ac.s, hide(ac.j.message)]; out.relay = ((ac.j.relay || {}).enabled);
+      out.senders = se.s === 200 ? (se.j.senders || []).map(x => hide(x.email) + ' active=' + x.active) : [se.s, hide(se.j.message)];
+      out.events = ev.s === 200 ? (ev.j.events || []).map(x => [x.date, x.event, hide(x.email), hide(x.reason || '')].join(' | ')) : [ev.s, hide(ev.j.message)];
+    }
+    res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(out));
+  }
+  if (req.method === 'GET' && (req.query || {}).fix) { try { return res.end(JSON.stringify(await orders.fix())); } catch (e) { return fail(502, clip(e.message, 200)); } }
   if (req.method === 'GET' && (req.query || {}).o) { // /o/<id>: a small page with a WhatsApp preview card that jumps to the order
     let o = null, bad = false; try { o = await orders.open(String(req.query.o)); } catch (e) { bad = true; console.error('open', e.message); }
     const title = o ? 'طلب رقم ' + o.no : 'سولفيتا الهندسية', desc = o ? o.n + ' صنف، الإجمالي ' + o.total.toLocaleString('en-US') + ' ج.م. دوس هنا تشوف الفاتورة وتتابع الطلب.' : bad ? 'ماقدرناش نفتح الطلب دلوقتي. جرّب تاني بعد دقيقة.' : 'لينك الطلب مش صحيح. افتحه من رسالة الواتساب مرة تانية.';
@@ -53,10 +65,10 @@ module.exports = async (req, res) => {
   if (!book && (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER')) return fail(400, 'bad');
   const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 200), pay = clip(b.pay, 120);
   const total = Number(b.total) || 0, email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
-  const items = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i => ({ name: clip(i.name, 120), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ name: clip(i.name, 160), sec: clip(i.sec, 60), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
   const owner = process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com';
   const note = clip(b.note, 300), n2 = n => (Number(n) || 0).toLocaleString('en-US'), link = /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]{5,3000}$/.test(String(b.link || '')) ? b.link : '';
-  const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = phone.replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
+  const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = orders.phone(phone).replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
   if (book) {
     if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length) return fail(400, 'bad');
     try { return res.end(JSON.stringify({ ok: await orders.add({ no, name, phone, addr, pay, note, email, total, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }) })); }

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715192"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715193"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5319,7 +5319,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715192', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715193', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -6178,12 +6178,21 @@ function ordDone() {
     '<div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div><div class="od-b"><span>' + t('total') + '</span><span><span class="price">' + fmt(T) + '</span> ' + t('egp') + '</span></div>' +
     '<a class="btn wa" id="odWa" aria-disabled="true" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + '<span>' + A2('بنجهّز الفاتورة...', 'Preparing the invoice...') + '</span></a>' +
     '<button class="btn line" id="odPdf" type="button" aria-disabled="true">' + ic('download') + A2('تحميل الفاتورة PDF', 'Download invoice PDF') + '</button><button class="btn line" id="odShare" type="button" hidden>' + ic('receipt-text') + A2('ابعت الفاتورة ملف PDF', 'Send the invoice as a PDF file') + '</button><p class="od-s" id="odS" aria-live="polite"></p>' +
-    '<button class="btn line sm" id="odNew" type="button">' + A2('بعتّ الطلب، فضّي السلة', 'Order sent, empty my cart') + '</button><a class="od-l" href="#orders" data-x>' + A2('تابع طلبك من هنا', 'Track your order here') + '</a></div></div></aside></div>';
+    '</div></div></aside></div>';
   document.body.style.overflow = 'hidden';
   var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
   var tm = setTimeout(on, 22000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
-  $('odNew').onclick = function () { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; saveCart(); updateCount(); syncQ(); closeLayer(); };
-  var bk = (o.bk || Promise.resolve(false)).then(function (ok) { var b = $('odWa'); if (ok && b && ORD === o) b.href = waLink(ordText(true)); });
+  // sending on WhatsApp empties the cart at once (phones pause the page as soon as WhatsApp opens), then this panel turns into «your order is on its way to us»
+  $('odWa').addEventListener('click', function () {
+    if (this.getAttribute('aria-disabled')) return; var href = this.href; if (ORD === o) { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; CF.note = ''; saveCart(); updateCount(); syncQ(); }
+    setTimeout(function () {
+      var d = document.querySelector('#ordPanel .od'); if (!d) return; var note = $('odS') ? $('odS').textContent : '';
+      document.querySelector('#ordPanel .dr-h h2').textContent = A2('شكرًا ليك', 'Thank you');
+      d.innerHTML = '<span class="od-i">' + ic('circle-check') + '</span><h3>' + (o.ok ? A2('طلبك اتسجل', 'Your order is in') : A2('دوس إرسال في واتساب عشان نستلم طلبك', 'Press send in WhatsApp so we receive your order')) + '</h3><p>' + A2('هنأكد معاك على واتساب. السلة فضيت، وتقدر تتابع طلبك في أي وقت أو تطلب منتجات تانية.', 'We will confirm on WhatsApp. Your cart is empty again: track this order any time, or order more.') + '</p><div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div>' +
+        '<a class="btn amber" id="odTrk" href="#' + esc(link.split('#')[1]) + '" data-x>' + ic('package') + t('trackH') + '</a><a class="btn line" href="#shop" data-x>' + ic('store') + A2('كمّل تسوق', 'Continue shopping') + '</a><p class="od-s" id="odS" aria-live="polite">' + esc(note) + '</p><a class="od-l" href="' + esc(href) + '" target="_blank" rel="noopener">' + A2('الواتساب مافتحش؟ ابعت الرسالة تاني', 'WhatsApp did not open? Send the message again') + '</a>';
+    }, 600);
+  });
+  var bk = (o.bk || Promise.resolve(false)).then(function (ok) { o.ok = ok; var b = $('odWa'); if (ok && b && ORD === o) b.href = waLink(ordText(true)); });
   (o.blob ? Promise.resolve(o.blob) : ivBlob(st)).then(function (blob) {
     ivShareBtn($('odShare'), blob, o.no); o.blob = blob; var b = $('odPdf'); if (b) { b.removeAttribute('aria-disabled'); b.onclick = function () { ivSave(blob, 'Solvita-' + o.no + '.pdf'); }; }
     return Promise.resolve(MAILP).then(function () {

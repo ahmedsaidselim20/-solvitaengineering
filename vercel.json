@@ -95,6 +95,10 @@
     },
     "api/sync.js": {
       "maxDuration": 60
+    },
+    "api/folder.js": {
+      "maxDuration": 30,
+      "includeFiles": "{index.html,p/manifest.js}"
     }
   },
   "crons": [
@@ -111,6 +115,22 @@
     {
       "source": "/img/cat/:code.jpg",
       "destination": "/api/osa?img=:code"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/folder?seo=sitemap"
+    },
+    {
+      "source": "/catalog",
+      "destination": "/api/folder?seo=catalog"
+    },
+    {
+      "source": "/category/:id",
+      "destination": "/api/folder?seo=category&id=:id"
+    },
+    {
+      "source": "/product/:id",
+      "destination": "/api/folder?seo=product&id=:id"
     }
   ],
   "redirects": [

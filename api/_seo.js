@@ -1,0 +1,116 @@
+// Pages Google can find: /catalog, /category/<id>, /product/<code> and /sitemap.xml (rewrites in vercel.json -> /api/folder?seo=...).
+// The shop itself is one page with # addresses, which search engines do not index. These pages show the same live sheet
+// products, prices and photos, and their buttons lead into the shop.
+// The rules (what is shown, prices, photos, groups) are not copied here: the functions are read out of index.html itself,
+// so the two can never disagree. If one of the names below is renamed in index.html, rename it here (tools/seo-test.js checks).
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const SITE = 'https://www.solvitaengineering.com', SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk', GID = '717566397';
+const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
+let CODE = null;
+function code() {
+  if (CODE) return CODE;
+  const root = process.cwd(), html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), lines = html.split('\n');
+  const start = {}; lines.forEach((l, i) => { const m = l.match(/^(?:function|var) ([A-Za-z_$][\w$]*)/); if (m && start[m[1]] == null) start[m[1]] = i; });
+  const parts = [];
+  NAMES.forEach(n => {
+    if (start[n] == null) { if (/^(sorted|SKX|PTORD|useFor)$/.test(n)) return; throw new Error('seo: ' + n + ' not found in index.html'); }
+    let j = start[n] + 1; while (j < lines.length && /^(\s|[}\])]|$)/.test(lines[j])) j++;
+    parts.push(lines.slice(start[n], j).join('\n'));
+  });
+  const cat = html.match(/<script type="application\/json" id="catalog">([\s\S]*?)<\/script>/)[1];
+  const man = fs.readFileSync(path.join(root, 'p/manifest.js'), 'utf8');
+  CODE = 'var window = {};\n' + man + '\nvar CAT = ' + cat.replace(/<\\\//g, '</') + ';\n' + parts.join('\n') +
+    '\nthis.build = function (pcsv, ccsv) { var cs = sheetCats(parseCSV(ccsv)); if (cs.length) CAT.cats = cs; var ps = sheetProducts(parseCSV(pcsv), CAT.cats); if (ps.extra && ps.extra.length) CAT.cats = CAT.cats.concat(ps.extra);' +
+    ' CAT.products = ps.filter(function (p) { return !noPh(p); });' +
+    ' return JSON.stringify({ depts: CAT.depts, cats: CAT.cats.map(function (c) { var l = CAT.products.filter(function (p) { return p.cat === c.id; }); return { id: c.id, dept: c.dept, ar: String(c.ar).trim(), n: l.length, groups: groupedRows(wireOrder(l)).map(function (g) { return { t: g.t.ar, ids: g.items.map(function (p) { return p.id; }) }; }) }; }),' +
+    ' products: CAT.products.map(function (p) { return { id: p.id, cat: p.cat, name: p.name.ar, en: p.name.en, price: p.price, usd: p.usd, old: p.old, unit: p.unit.ar, stock: p.stock, brand: bnd(p.brand), desc: p.desc.ar, specs: p.specs, im: pcut(thumb(img(p.img))), big: pcut(img(p.img)) }; }) }); };';
+  return CODE;
+}
+function build(pcsv, ccsv) {
+  const box = vm.createContext({}); vm.runInContext(code(), box, { timeout: 8000 });
+  const d = JSON.parse(box.build(pcsv, ccsv)); d.by = {}; d.products.forEach(p => { d.by[p.id] = p; }); d.cat = {}; d.cats = d.cats.filter(c => c.n); d.cats.forEach(c => { d.cat[c.id] = c; }); return d;
+}
+let DATA = null, AT = 0, BUSY = null;
+async function csv(u) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } }); const t = r.ok ? await r.text() : ''; if (t.length < 50 || /<(html|!doctype)/i.test(t.slice(0, 300))) throw new Error('sheet ' + r.status); return t; }
+function load() {
+  if (DATA && Date.now() - AT < 600000) return Promise.resolve(DATA);
+  const base = 'https://docs.google.com/spreadsheets/d/' + SHEET;
+  BUSY = BUSY || Promise.all([csv(base + '/export?format=csv&gid=' + GID), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=categories')]).then(r => { const d = build(r[0], r[1]); if (d.products.length < 50) throw new Error('few products'); DATA = d; AT = Date.now(); BUSY = null; return d; }).catch(e => { BUSY = null; if (DATA) return DATA; throw e; });
+  return BUSY;
+}
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const abs = u => !u ? SITE + '/og-image.jpg' : /^https?:/.test(u) ? u : SITE + '/' + String(u).replace(/^\//, '');
+const n = x => Number(x).toLocaleString('en-US'), money = p => p.usd ? n(p.price) + ' $' : n(p.price) + ' ج.م';
+const purl = p => '/product/' + encodeURIComponent(p.id), curl = c => '/category/' + encodeURIComponent(c.id);
+const clip = (s, k) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= k ? s : s.slice(0, k).replace(/\s\S*$/, '') + '…'; };
+const wa = m => 'https://wa.me/201032330331?text=' + encodeURIComponent(m);
+const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
+const CSS = '*{box-sizing:border-box}body{margin:0;background:#060d1a;color:#e9eef7;font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.8}a{color:inherit;text-decoration:none}img{max-width:100%}.w{max-width:1160px;margin:0 auto;padding:0 18px}' +
+  'header{border-bottom:1px solid #1d2b45;background:#081222}header .w{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}.lg{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.08rem}.lg img{width:42px;height:42px;border-radius:10px}' +
+  '.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;background:#f2c14e;color:#1a1204}.bt.g{background:#22b35b;color:#fff}.bt.l{background:none;border:1px solid #3a4c6e;color:#e9eef7}header .bt{min-height:42px;padding:0 16px;font-size:.92rem}.bt:hover{filter:brightness(1.08)}a:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}' +
+  '.cr{padding:18px 0 4px;font-size:.88rem;color:#9fb0cc}.cr a:hover{color:#f2c14e}h1{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.5;margin:6px 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:38px 0 14px}.in{color:#b4c1d8;margin:0 0 8px;max-width:70ch}' +
+  '.pd{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start;padding:14px 0 6px}.ph{background:#fff;border-radius:18px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}.pr{font-size:1.9rem;font-weight:700;color:#f7cf5f}.pr small{font-size:.92rem;color:#9fb0cc;font-weight:500}.pr s{font-size:1rem;color:#8b9bb8;margin-inline-start:10px}' +
+  '.mt{margin:4px 0 14px;color:#b4c1d8}.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.sp{list-style:none;margin:0;padding:0;border-top:1px solid #1d2b45}.sp li{padding:8px 0;border-bottom:1px solid #1d2b45}' +
+  '.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;list-style:none;margin:0;padding:0}.gr a{display:block;height:100%;background:#0d1a30;border:1px solid #1d2b45;border-radius:14px;overflow:hidden}.gr a:hover{border-color:#f2c14e}.gr .ph{border-radius:0}.gr .t{padding:11px 13px 14px}.gr b{display:block;font-size:.93rem;font-weight:600;line-height:1.65}.gr span{color:#f7cf5f;font-weight:700}' +
+  '.ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;list-style:none;margin:0;padding:0}.ct a{display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid #1d2b45;border-radius:12px;background:#0d1a30}.ct a:hover{border-color:#f2c14e}.ct small{color:#9fb0cc}' +
+  'footer{margin-top:52px;border-top:1px solid #1d2b45;background:#081222;color:#9fb0cc;font-size:.9rem}footer .w{padding-block:26px}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}footer nav a:hover{color:#f2c14e}@media(max-width:760px){.pd{grid-template-columns:1fr}.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cta .bt{flex:1 1 100%}}';
+function page(d, o) {
+  const url = SITE + o.path;
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(o.title) + '</title><meta name="description" content="' + esc(o.desc) + '">' + (o.noindex ? '<meta name="robots" content="noindex">' : '<link rel="canonical" href="' + url + '">') +
+    '<meta property="og:type" content="' + (o.type || 'website') + '"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.desc) + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + esc(abs(o.image)) + '"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#060d1a">' +
+    '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&display=swap"><style>' + CSS + '</style>' + (o.ld || []).map(ld).join('') + '</head><body>' +
+    '<header><div class="w"><a class="lg" href="/"><img src="/icon-192.png" alt="" width="42" height="42">سولفيتا الهندسية</a><a class="bt" href="/#shop">افتح المتجر</a></div></header><main class="w">' + o.body + '</main>' +
+    '<footer><div class="w"><nav aria-label="أقسام المتجر"><a href="/catalog">كل الأقسام</a>' + (d ? d.cats.map(c => '<a href="' + curl(c) + '">' + esc(c.ar) + '</a>').join('') : '') + '</nav>سولفيتا الهندسية للمقاولات العامة · عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br><a href="tel:+201032330331" dir="ltr">0103 233 0331</a> · <a href="mailto:solvitaengineering@gmail.com">solvitaengineering@gmail.com</a></div></footer></body></html>';
+}
+const crumbs = l => '<nav class="cr" aria-label="مسار الصفحة">' + l.map((x, i) => x[1] && i < l.length - 1 ? '<a href="' + x[1] + '">' + esc(x[0]) + '</a> / ' : '<span>' + esc(x[0]) + '</span>').join('') + '</nav>';
+const crumbLd = l => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: l.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) });
+const grid = l => '<ul class="gr">' + l.map(p => '<li><a href="' + purl(p) + '"><div class="ph"><img src="' + esc(abs(p.im)) + '" alt="' + esc(p.name) + '" loading="lazy" width="360" height="360"></div><div class="t"><b>' + esc(p.name) + '</b><span>' + (p.price ? money(p) : 'السعر عند الطلب') + '</span></div></a></li>').join('') + '</ul>';
+
+function product(d, id) {
+  const p = d.by[id]; if (!p) return null;
+  const c = d.cat[p.cat] || { id: p.cat, ar: 'المتجر', groups: [] }, path_ = purl(p), tr = [['الرئيسية', '/'], [c.ar, curl(c)], [p.name, path_]];
+  const g = c.groups.filter(x => x.ids.indexOf(p.id) >= 0)[0], pool = (g ? g.ids : []).concat([].concat.apply([], c.groups.map(x => x.ids))), seen = {}; seen[p.id] = 1;
+  const rel = pool.filter(x => { if (seen[x]) return false; seen[x] = 1; return true; }).slice(0, 8).map(x => d.by[x]);
+  const price = p.price ? money(p) : '', brand = p.brand ? ' من ' + p.brand : '';
+  const title = p.name + (price ? ' - السعر ' + price : '') + ' | سولفيتا';
+  const desc = clip((price ? 'سعر ' + p.name + ' ' + price + ' / ' + p.unit + '. ' : p.name + '. ') + p.desc, 125) + ' اطلب من سولفيتا الهندسية، توريد وتركيب.';
+  const L = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.id, image: [abs(p.big)], description: clip(p.desc || p.name, 480), category: c.ar, url: SITE + path_ };
+  if (p.en && p.en !== p.name) L.alternateName = p.en; if (p.brand) L.brand = { '@type': 'Brand', name: p.brand };
+  if (p.price) L.offers = { '@type': 'Offer', price: p.price, priceCurrency: p.usd ? 'USD' : 'EGP', availability: 'https://schema.org/' + (p.stock ? 'InStock' : 'OutOfStock'), itemCondition: 'https://schema.org/NewCondition', url: SITE + path_, seller: { '@type': 'Organization', name: 'سولفيتا الهندسية' } };
+  return page(d, { path: path_, title, desc, image: p.big, type: 'product', ld: (p.price ? [L] : []).concat([crumbLd(tr)]), body: crumbs(tr) +
+    '<div class="pd"><div class="ph"><img src="' + esc(abs(p.big)) + '" alt="' + esc(p.name) + '" width="800" height="800" fetchpriority="high"></div><div><h1>' + esc(p.name) + '</h1><p class="mt">' + (p.brand ? 'الماركة: ' + esc(p.brand) + ' · ' : '') + (p.stock ? 'متوفر' : 'غير متوفر حاليًا') + ' · كود <bdi>' + esc(p.id) + '</bdi></p>' +
+    '<div class="pr">' + (price ? price + ' <small>/ ' + esc(p.unit) + '</small>' + (p.old > p.price ? '<s>' + n(p.old) + '</s>' : '') : 'السعر عند الطلب') + '</div>' +
+    '<div class="cta"><a class="bt" href="/#p-' + esc(p.id) + '">' + (p.price && p.stock && !p.usd ? 'اطلبه من المتجر' : 'افتحه في المتجر') + '</a><a class="bt g" href="' + esc(wa('السلام عليكم، عايز أسأل عن: ' + p.name + ' (كود ' + p.id + ')')) + '" rel="nofollow">اسأل على واتساب</a></div>' +
+    (p.desc ? '<p class="in">' + esc(p.desc) + '</p>' : '') + (p.specs.length ? '<h2>المواصفات</h2><ul class="sp">' + p.specs.map(s => '<li><bdi>' + esc(s) + '</bdi></li>').join('') + '</ul>' : '') + '</div></div>' +
+    (rel.length ? '<h2>منتجات من ' + esc(c.ar) + '</h2>' + grid(rel) + '<p style="margin-top:18px"><a class="bt l" href="' + curl(c) + '">كل ' + esc(c.ar) + ' (' + c.n + ')</a></p>' : '') });
+}
+function category(d, id) {
+  const c = d.cat[id]; if (!c) return null;
+  const all = [].concat.apply([], c.groups.map(g => g.ids)).map(x => d.by[x]), pr = all.filter(p => p.price && !p.usd).map(p => p.price), min = pr.length ? Math.min.apply(null, pr) : 0;
+  const brands = Object.keys(all.reduce((o, p) => { if (p.brand) o[p.brand] = (o[p.brand] || 0) + 1; return o; }, {})).slice(0, 6), dep = d.depts.filter(x => x.id === c.dept)[0], tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog'], [c.ar, curl(c)]];
+  const intro = 'أسعار ' + c.ar + ' في مصر: ' + all.length + ' منتج' + (min ? '، والأسعار من ' + n(min) + ' ج.م' : '') + (brands.length ? '. الماركات: ' + brands.join('، ') : '') + '. توريد وتركيب من سولفيتا الهندسية.';
+  return page(d, { path: curl(c), title: 'أسعار ' + c.ar + ' في مصر | سولفيتا الهندسية', desc: clip(intro, 158), image: all[0] && all[0].big, ld: [crumbLd(tr), { '@context': 'https://schema.org', '@type': 'ItemList', name: c.ar, numberOfItems: all.length, itemListElement: all.slice(0, 60).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + purl(p) })) }],
+    body: crumbs(tr) + '<h1>' + esc(c.ar) + '</h1><p class="in">' + esc(intro) + '</p><div class="cta"><a class="bt" href="/#cat-' + esc(c.id) + '">افتح القسم في المتجر</a></div>' + (c.groups.length > 1 ? c.groups.map(g => '<h2>' + esc(g.t) + ' (' + g.ids.length + ')</h2>' + grid(g.ids.map(x => d.by[x]))).join('') : grid(all)) });
+}
+function catalog(d) {
+  const tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog']], ds = d.depts.concat([{ id: '', ar: 'أقسام أخرى' }]);
+  return page(d, { path: '/catalog', title: 'كل أقسام المتجر: كهرباء وإضاءة وتيار خفيف | سولفيتا الهندسية', desc: 'أسعار ' + d.products.length + ' منتج كهرباء وإضاءة وتأسيس وكاميرات ومنزل ذكي في مصر، مع التوريد والتركيب من سولفيتا الهندسية.', ld: [crumbLd(tr)],
+    body: crumbs(tr) + '<h1>كل أقسام المتجر</h1><p class="in">' + d.products.length + ' منتج بأسعار محدّثة، مع التوريد والتركيب.</p>' + ds.map(x => { const l = d.cats.filter(c => (d.depts.some(y => y.id === c.dept) ? c.dept : '') === x.id); return l.length ? '<h2>' + esc(x.ar) + '</h2><ul class="ct">' + l.map(c => '<li><a href="' + curl(c) + '"><b>' + esc(c.ar) + '</b><small>' + c.n + ' منتج</small></a></li>').join('') + '</ul>' : ''; }).join('') });
+}
+function sitemap(d) {
+  const u = (p, im) => '<url><loc>' + esc(SITE + p) + '</loc>' + (im ? '<image:image><image:loc>' + esc(abs(im)) + '</image:loc></image:image>' : '') + '</url>';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/catalog')].concat(d.cats.map(c => u(curl(c))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
+}
+async function handler(req, res) {
+  const q = req.query || {}, kind = String(q.seo), id = String(q.id || '');
+  try {
+    const d = await load(), xml = kind === 'sitemap';
+    const out = xml ? sitemap(d) : kind === 'product' ? product(d, id) : kind === 'category' ? category(d, id) : catalog(d);
+    res.setHeader('Content-Type', (xml ? 'application/xml' : 'text/html') + '; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=604800');
+    if (!out) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300'); return res.end(page(d, { path: '/catalog', noindex: true, title: 'الصفحة مش موجودة | سولفيتا الهندسية', desc: 'المنتج ده مش متاح حاليًا.', body: '<h1 style="margin-top:44px">المنتج ده مش متاح حاليًا</h1><p class="in">ممكن يكون اتشال أو اسمه اتغيّر. شوف الأقسام أو اسألنا على واتساب.</p><div class="cta"><a class="bt" href="/catalog">كل الأقسام</a><a class="bt g" href="' + esc(wa('السلام عليكم، بدوّر على منتج')) + '">اسأل على واتساب</a></div>' })); }
+    res.end(out);
+  } catch (e) { console.error('seo', e && e.message); res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('الموقع مشغول، جرّب بعد دقايق. ' + SITE); }
+}
+module.exports = { handler, build, product, category, catalog, sitemap };

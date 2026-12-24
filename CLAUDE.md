@@ -58,6 +58,10 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - `ivPages(state, host)` draws the invoice as A4 pages (`.ip`), used by the PDF (`ivBlob`), print, the order page and the owner's `#invoice` editor. Orders say «فاتورة مبدئية», the owner's invoices say «فاتورة».
 - Emails: `api/invoice.js` (Brevo/Resend key and OWNER_EMAIL are Vercel variables; GET answers `{on:true}` when a key is set). Mail HTML = tables + inline styles only.
 
+## Pages for Google (added 2026-12-24)
+- `/product/<code>`, `/category/<id>`, `/catalog`, `/sitemap.xml` are made by `api/_seo.js` (through `api/folder.js?seo=`, because the plan allows 12 functions), from the live sheet, cached one hour.
+- It reads the shop's own functions out of `index.html` by name (`NAMES`). After renaming or adding a helper used by `sheetProducts`, `ptype`, `pcut`, `noPh` or `wireOrder`, run `node tools/seo-test.js products.csv categories.csv`.
+
 ## Avatto & KNX (added 2026-12-24)
 - Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand
   («KNX Theben», «KNX شنايدر», …), first in the section. The category row `smart-knx` is hidden; `#cat-smart-knx` redirects to `#cat-smart`.

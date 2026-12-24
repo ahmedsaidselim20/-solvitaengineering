@@ -1,11 +1,11 @@
 // Offline support: keeps the shop shell and product images available without a connection.
-const V = 'solvita-i715181';
+const V = 'solvita-i715182';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k.indexOf('solvita-pricing') !== 0 && k.indexOf('solvita-english') !== 0).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/pricing') || u.pathname.startsWith('/english') || u.pathname.endsWith('/version.json') || u.pathname.startsWith('/api/visit') || u.pathname.endsWith('.mp4') || u.pathname === '/p/manifest.js') return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/pricing') || u.pathname.startsWith('/english') || u.pathname.endsWith('/version.json') || u.pathname.startsWith('/api/visit') || u.pathname.endsWith('.mp4') || u.pathname === '/p/manifest.js' || /^\/(product|category|catalog|sitemap)/.test(u.pathname)) return;
   if (e.request.mode === 'navigate') {
     e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put('index.html', cp)); return r; }).catch(() => caches.match('index.html')));
     return;

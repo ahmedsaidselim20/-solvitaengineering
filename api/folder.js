@@ -3,6 +3,7 @@
 // Photos and videos dropped into a project's folder show on the site without editing the sheet.
 const { list } = require('./photos.js');
 module.exports = async (req, res) => {
+  if ((req.query || {}).seo) return require('./_seo.js').handler(req, res); // /product, /category, /catalog and /sitemap.xml live here (the plan allows 12 functions)
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   const id = String((req.query || {}).id || '');
   if (!/^[\w-]{20,}$/.test(id)) { res.statusCode = 400; return res.end('{"error":"bad"}'); }

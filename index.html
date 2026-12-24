@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715168"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715169"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3517,7 +3517,7 @@ function cyrb(s) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0, ch; i <
 /* photos made ahead of time by tools/bake.js: p/<hash>.webp is the white-plate photo, p/no-<hash>.webp (never exists) is a photo that cannot be shown cleanly */
 var PM_OK = {}, PM_NO = {}; (function () { var m = window.PMAN || {}; String(m.ok || '').split(',').forEach(function (h) { if (h) PM_OK[h] = 1; }); String(m.no || '').split(',').forEach(function (h) { if (h) PM_NO[h] = 1; }); })();
 function pcutApi(u) { var h = cyrb(u); if (PM_OK[h]) return '/p/' + h + '.webp'; if (PM_NO[h]) return '/p/no-' + h + '.webp'; return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
-function pcut(u) { u = String(u || ''); if (/^https:\/\/(www\.theben\.de\/ocsmedia\/|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/)/.test(u)) return pcutApi(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://www.solvitaengineering.com/' + u.replace(/^\//, ''); return pcutApi(u); }
+function pcut(u) { u = String(u || ''); if (/^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\/285094\/files\/|www\.berrybase\.de\/media\/|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/)/.test(u)) return pcutApi(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://www.solvitaengineering.com/' + u.replace(/^\//, ''); return pcutApi(u); }
 function thumb(u) { return String(u || '').replace(/(download\.se\.com\/files\?(?![^"']*_IOP)[^"']*?)rendition_1500_jpg/, '$1rendition_520_jpg').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 /* a product whose photo has no clean white-plate version is not shown (no broken photo, no gap, no wasted request) */
 function noPh(p) { if (ADMIN.on || !p || !p.img) return false; try { return String(pcut(thumb(img(p.img)))).indexOf('/p/no-') === 0; } catch (e) { return false; } }
@@ -5127,7 +5127,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715168', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715169', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

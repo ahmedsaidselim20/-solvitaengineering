@@ -3,7 +3,7 @@
 // any other code is a final answer: no clean photo for this link.
 const sharp = require('sharp');
 const fs = require('fs'), path = require('path');
-const OK = /^https:\/\/(www\.theben\.de\/ocsmedia\/|download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/|solvitaengineering\.vercel\.app\/)/i;
+const OK = /^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\/285094\/files\/|www\.berrybase\.de\/media\/|download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/|solvitaengineering\.vercel\.app\/)/i;
 const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 async function make(u, BT, BF) {
@@ -31,8 +31,8 @@ async function make(u, BT, BF) {
       if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch' };
       src = Buffer.from(await r.arrayBuffer());
     }
-    // Theben's photos are cut out right to the product's edge (transparent): give them a white margin first
-    if (/^https:\/\/www\.theben\.de\//.test(u)) {
+    // These shops' photos (Theben, Avatto) are cut out right to the product's edge (transparent): give them a white margin first
+    if (/^https:\/\/(www\.theben\.de|cdn\.webshopapp\.com|www\.berrybase\.de)\//.test(u)) {
       const md = await sharp(src).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.25);
       src = await sharp(src).flatten({ background: '#ffffff' }).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer();
     }

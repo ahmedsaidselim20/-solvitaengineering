@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)), disc: await orders.disc(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)), disc: await orders.disc(String(req.query.track)), mail: await orders.mailed(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).mail) { // is the Resend key accepted, and is the shop's domain verified there; sends nothing
     let out = { key: false }; const gm = await orders.mailer(); if (gm) { let ok = false; try { ok = /solvita-mail/.test(await (await fetch(gm.url)).text()); } catch (e) {} res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify({ gmail: ok })); } try {
@@ -79,7 +79,7 @@ module.exports = async (req, res) => {
     try { return res.end(JSON.stringify({ list: await orders.mine(b.token) })); } catch (e) { console.error('mine', e.message); return fail(502, 'mine'); }
   }
   const book = !!(b && b.kind === 'order');
-  if (tooMany(ip + (book ? '#o' : ''))) return fail(429, 'busy');
+  if (tooMany(ip + (book ? '#o' : ''), 15)) return fail(429, 'busy');
   if (!book && !on) return fail(503, 'not_configured');
   if (!book && (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER')) return fail(400, 'bad');
   const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 200), pay = clip(b.pay, 120);
@@ -90,7 +90,7 @@ module.exports = async (req, res) => {
   const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = orders.phone(phone).replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
   if (book) {
     if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length) return fail(400, 'bad');
-    try { const sum = items.reduce((t, i) => t + i.qty * i.price, 0); return res.end(JSON.stringify({ ok: await orders.add({ no, name, phone, addr, pay, note, email, code: clip(b.code, 30), total: sum, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }) })); }
+    try { const sum = items.reduce((t, i) => t + i.qty * i.price, 0); const ok = await orders.add({ no, name, phone, addr, pay, note, email, code: clip(b.code, 30), total: sum, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }); if (ok === 'added' && b.prev) await orders.replace({ no: String(b.prev.no), key: String(b.prev.key) }, no).catch(e => console.error('replace', e.message)); return res.end(JSON.stringify({ ok })); }
     catch (e) { console.error('order', e.message); return fail(502, 'book'); }
   }
   // mail clients only understand tables and inline styles

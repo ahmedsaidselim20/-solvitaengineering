@@ -20,8 +20,8 @@ async function api(path, opt) {
 }
 async function rows(fresh) {
   if (!fresh && ROWS && Date.now() - ROWS_T < 15000) return ROWS;
-  const [v, w] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:C5000', 'Q2:Q5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []); ROWS = {}; ROWS_T = Date.now();
-  v.forEach((r, i) => { if (NO.test(r[0] || '')) ROWS[r[0]] = { st: String(r[2] || '').trim(), disc: Number((w[i] || [])[0]) || 0 }; }); return ROWS;
+  const [v, w] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:C5000', 'Q2:R5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []); ROWS = {}; ROWS_T = Date.now();
+  v.forEach((r, i) => { if (NO.test(r[0] || '')) ROWS[r[0]] = { st: String(r[2] || '').trim(), disc: Number((w[i] || [])[0]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String((w[i] || [])[1] || '')) }; }); return ROWS;
 }
 // «الطلبات» = one thin line per order; «الأصناف» (DET) = one block per order, its products grouped by shop section. Newest first in both.
 // Everything a customer types goes in as plain text, so nothing can run as a formula; the only formula is the jump link, built from the checked order number.
@@ -154,4 +154,12 @@ async function mark(no, text) {
   await api('/values/' + encodeURIComponent(TAB + '!R' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[text]] }) });
 }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
-module.exports = { find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+async function mailed(no) { return !!((await rows())[no] || {}).mail; }
+// the customer went back and changed an order he had not sent yet: the earlier row is closed. Its secret key must match, and only a row still «جديد» is touched
+async function replace(prev, no) {
+  if (!prev || !NO.test(prev.no) || !/^[a-z0-9]{6,8}$/.test(prev.key) || prev.no === no) return;
+  const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:C5000', 'O1:O5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === prev.no);
+  if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
+  await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
+}
+module.exports = { mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

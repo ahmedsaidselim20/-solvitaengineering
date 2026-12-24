@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715195"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715196"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -249,6 +249,7 @@ section[id]{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
 @media (max-width:860px){.pc-b{padding:10px 11px 12px}.pc-name{font-size:.88rem}.pc-pr .price{font-size:1.05rem}.pc-add{font-size:.84rem;padding:9px 8px}}
 
 /* discount code in the cart */
+.dr-bk{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line-2);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}.dr-bk svg{width:18px;height:18px}html[dir=ltr] .dr-bk svg{transform:scaleX(-1)}#ordPanel .dr-h h2{flex:1;font-size:1.1rem}
 .cp{display:flex;gap:8px;margin:10px 0 4px}.cp[hidden]{display:none}.cp input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:transparent;color:inherit;font:inherit;text-transform:uppercase}
 .cp.on{justify-content:space-between;align-items:center;padding:9px 12px;border:1px dashed #2fae66;border-radius:12px;color:#2fae66}.cp.on span{display:flex;align-items:center;gap:7px}.cp.on svg{width:18px;height:18px}.cp.on button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:6px}
 .cp-m{margin:0 0 6px;font-size:.86rem;color:var(--muted)}.cp-m:empty{display:none}.cp-m.bad{color:#e0605a}.cp-l{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:4px}.cp-l.g{color:#2fae66;font-weight:700}
@@ -5319,7 +5320,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715195', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715196', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5462,13 +5463,32 @@ function openCart(changed) {
   updateOrder();
   document.body.style.overflow = 'hidden';
 }
+/* BACK = ONE STEP, everywhere (Ahmed's rule). Any panel over the page (cart, last order step, sign-in, viewer, sections, assistant) adds one step to the browser history,
+   so the phone's back button or swipe closes that panel only and the customer stays where he was; from the last order step it goes back to the cart. */
+var LAY = { on: false, url: '' };
+function layOpen() { return !!($('layer') && $('layer').innerHTML) || !!document.querySelector('#catSheet:not(.out)') || document.body.classList.contains('ai-on'); }
+function layWatch() {
+  var up = layOpen(); if (up === LAY.on) return; LAY.on = up;
+  if (up) { LAY.url = location.href; if (!(history.state && history.state.lay)) history.pushState({ lay: 1 }, ''); return; }
+  // closed by its own button: drop the extra step. Closed by a link: leave it, the popstate below jumps over it on the way back
+  setTimeout(function () { if (!LAY.on && location.href === LAY.url && history.state && history.state.lay) history.back(); }, 120);
+}
+window.addEventListener('popstate', function (e) {
+  if (LAY.on && !(e.state && e.state.lay)) {
+    if (document.body.classList.contains('ai-on')) aiClose(); else if (document.querySelector('#catSheet:not(.out)')) closeCats(); else if (document.querySelector('#ordPanel [data-ordbk]')) openCart(); else closeLayer();
+    LAY.on = layOpen(); if (LAY.on) history.pushState({ lay: 1 }, ''); return;
+  }
+  if (!LAY.on && e.state && e.state.lay) setTimeout(function () { if (!layOpen() && history.state && history.state.lay) history.back(); }, 60);
+});
+new MutationObserver(layWatch).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ordbk]')) openCart(); });
 function closeLayer() { shStop(); $('layer').innerHTML = ''; document.body.style.overflow = ''; }
 /* one number per order: date + time + two random digits (every customer's phone used to start again from 001) */
 var ORD = null;
 function rndKey() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', b = new Uint8Array(8); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach(function (x, i) { b[i] = Math.random() * 256; }); return Array.prototype.map.call(b, function (x) { return a[x % a.length]; }).join(''); }
 function ordCur() {
-  var its = cartItems(), sig = CF.pay + '|' + (cartDisc() ? CPN.code : '') + '|' + its.map(function (x) { return x.p.id + ':' + x.q; }).join(',');
-  if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }; ORD = { sig: sig, no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: rndKey() }; }
+  var its = cartItems(), sig = [CF.name, CF.phone, CF.addr, CF.note, CF.email].map(function (x) { return String(x || '').trim(); }).join('|') + '|' + CF.pay + '|' + (cartDisc() ? CPN.code : '') + '|' + its.map(function (x) { return x.p.id + ':' + x.q; }).join(',');
+  if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }, was = ORD; ORD = { sig: sig, prev: was ? (was.saved ? { no: was.no, key: was.key } : was.prev) : null, no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: rndKey() }; }
   return ORD;
 }
 // the invoice page rebuilds the invoice from this link; it carries product codes only: no name, phone or address
@@ -6174,7 +6194,7 @@ function ordMail(blob, st, its, T, link) {
 /* after "place order": the invoice is built and mailed while this page is still in front (phones pause a page once WhatsApp opens), then the WhatsApp button lights up */
 function ordDone() {
   var o = ordCur(), its = cartItems(), T = cartNet(), D = cartDisc(), dc = D ? CPN.code : '', wa = waLink(ordText()), link = ordLink(), who = { name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note }, mail = CF.email.trim();
-  $('layer').innerHTML = '<div class="layer" id="ordPanel"><div class="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="' + A2('إتمام الطلب', 'Place order') + '"><div class="dr-h"><h2>' + A2('خطوة أخيرة', 'One last step') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="dr-b"><div class="od"><span class="od-i">' + ic('clipboard-check') + '</span><h3>' + A2('ابعت الطلب على واتساب', 'Send the order on WhatsApp') + '</h3><p>' + A2('الرسالة جاهزة ومعاها لينك الفاتورة. دوس على الزرار وبعدين إرسال، وهنأكد معاك التوفر.', 'The message is ready with the invoice link. Press the button, then send; we will confirm availability.') + '</p>' +
+  $('layer').innerHTML = '<div class="layer" id="ordPanel"><div class="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="' + A2('إتمام الطلب', 'Place order') + '"><div class="dr-h"><button class="dr-bk" type="button" data-ordbk>' + ic('arrow-right') + A2('رجوع', 'Back') + '</button><h2>' + A2('خطوة أخيرة', 'One last step') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="dr-b"><div class="od"><span class="od-i">' + ic('clipboard-check') + '</span><h3>' + A2('ابعت الطلب على واتساب', 'Send the order on WhatsApp') + '</h3><p>' + A2('الرسالة جاهزة ومعاها لينك الفاتورة. دوس على الزرار وبعدين إرسال، وهنأكد معاك التوفر.', 'The message is ready with the invoice link. Press the button, then send; we will confirm availability.') + '</p>' +
     '<div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div><div class="od-b"><span>' + t('total') + '</span><span><span class="price">' + fmt(T) + '</span> ' + t('egp') + '</span></div>' +
     '<a class="btn wa" id="odWa" aria-disabled="true" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + '<span>' + A2('بنجهّز الفاتورة...', 'Preparing the invoice...') + '</span></a>' +
     '<button class="btn line" id="odPdf" type="button" aria-disabled="true">' + ic('download') + A2('تحميل الفاتورة PDF', 'Download invoice PDF') + '</button><button class="btn line" id="odShare" type="button" hidden>' + ic('receipt-text') + A2('ابعت الفاتورة ملف PDF', 'Send the invoice as a PDF file') + '</button><p class="od-s" id="odS" aria-live="polite"></p>' +
@@ -6189,6 +6209,7 @@ function ordDone() {
     var href = o.ok ? waLink(A2('السلام عليكم، بأكد طلبي رقم ', 'Hello, confirming my order ') + o.no + '\n' + ordShort() + '\n' + A2('شكرًا', 'Thank you')) : this.href; if (ORD === o) { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; CF.note = ''; saveCart(); updateCount(); syncQ(); }
     setTimeout(function () {
       var d = document.querySelector('#ordPanel .od'); if (!d) return; var note = $('odS') ? $('odS').textContent : '';
+      var bk0 = document.querySelector('#ordPanel [data-ordbk]'); if (bk0) bk0.remove();
       document.querySelector('#ordPanel .dr-h h2').textContent = A2('شكرًا ليك', 'Thank you');
       d.innerHTML = '<span class="od-i">' + ic('circle-check') + '</span><h3>' + (o.ok ? A2('طلبك اتسجل', 'Your order is in') : A2('دوس إرسال في واتساب عشان نستلم طلبك', 'Press send in WhatsApp so we receive your order')) + '</h3><p>' + A2('هنأكد معاك على واتساب. السلة فضيت، وتقدر تتابع طلبك في أي وقت أو تطلب منتجات تانية.', 'We will confirm on WhatsApp. Your cart is empty again: track this order any time, or order more.') + '</p><div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div>' +
         '<a class="btn amber" id="odTrk" href="#' + esc(link.split('#')[1]) + '" data-x>' + ic('package') + t('trackH') + '</a><a class="btn line" href="#shop" data-x>' + ic('store') + A2('كمّل تسوق', 'Continue shopping') + '</a><p class="od-s" id="odS" aria-live="polite">' + esc(note) + '</p><a class="od-l" id="odAgain" href="' + esc(href) + '" target="_blank" rel="noopener">' + A2('الواتساب مافتحش؟ جرّب تاني', 'WhatsApp did not open? Try again') + '</a>';
@@ -6204,7 +6225,10 @@ function ordDone() {
     return ordMail(blob, st, its, T, link).then(function (j) {
       if (j && j.owner) o.mailed = mail + '|' + who.phone;
       if (mail) say(j && j.customer ? A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail + A2('. لو مالقيتهاش بص في Spam.', '. If you cannot see it, check Spam.') : A2('الإيميل ماتبعتش. نزّل الفاتورة من الزرار اللي فوق.', 'The email was not sent. Please download the invoice above.')); else say('');
-    }, function () { say(mail ? A2('الإيميل ماتبعتش. نزّل الفاتورة من الزرار اللي فوق.', 'The email was not sent. Please download the invoice above.') : ''); });
+    }, function () {
+      if (!mail) return say(''); var n = 0;
+      return new Promise(function (ok) { (function ask() { setTimeout(function () { ordInfo(o.no).then(function (j) { if (j.mail) { o.mailed = mail + '|' + who.phone; say(A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail + A2('. لو مالقيتهاش بص في Spam.', '. If you cannot see it, check Spam.')); ok(); } else if (++n < 4) ask(); else { say(A2('ماقدرناش نتأكد إن الإيميل وصل. تقدر تنزّل الفاتورة من الزرار اللي فوق.', 'We could not confirm the email. You can download the invoice above.')); ok(); } }); }, 3000); })(); });
+    });
     });
   }, function () { say(A2('ماقدرناش نجهّز الـ PDF على الجهاز ده. ابعت الطلب عادي، ولينك الفاتورة في الرسالة.', 'The PDF could not be built on this device. Send the order; the invoice link is in the message.')); }).then(function () { return bk; }).then(function () { clearTimeout(tm); on(); });
 }
@@ -6317,9 +6341,9 @@ function fillAccount() {
 var MYO = []; try { MYO = JSON.parse(localStorage.getItem('solvita-orders') || '[]') || []; } catch (e) { MYO = []; }
 function ordBook() {
   var o = ordCur(), its = cartItems(), link = ordLink();
-  MYO = [{ no: o.no, t: Date.now(), total: cartNet(), link: link.split('#')[1], n: its.map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q }; }) }].concat(MYO.filter(function (x) { return x.no !== o.no; })).slice(0, 20);
+  MYO = [{ no: o.no, t: Date.now(), total: cartNet(), link: link.split('#')[1], n: its.map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q }; }) }].concat(MYO.filter(function (x) { return x.no !== o.no && !(o.prev && x.no === o.prev.no); })).slice(0, 20);
   try { localStorage.setItem('solvita-orders', JSON.stringify(MYO)); } catch (e) {}
-  var body = JSON.stringify({ kind: 'order', no: o.no, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: (payOpts().filter(function (x) { return x[0] === CF.pay; })[0] || payOpts()[0])[1], code: cartDisc() ? CPN.code : '', total: cartNet(), link: link, items: its.map(function (x) { return { name: x.p.name.ar || L(x.p.name), sec: x.p.svc ? 'التركيب والخدمات' : (catOf(x.p.cat) || {}).ar || '', qty: x.q, price: x.p.price }; }) });
+  var body = JSON.stringify({ kind: 'order', no: o.no, prev: o.prev || undefined, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: (payOpts().filter(function (x) { return x[0] === CF.pay; })[0] || payOpts()[0])[1], code: cartDisc() ? CPN.code : '', total: cartNet(), link: link, items: its.map(function (x) { return { name: x.p.name.ar || L(x.p.name), sec: x.p.svc ? 'التركيب والخدمات' : (catOf(x.p.cat) || {}).ar || '', qty: x.q, price: x.p.price }; }) });
   o.bk = new Promise(function (done) {
     var again = function (n) { if (n) setTimeout(function () { go(n - 1); }, 1500); else done(false); };
     var go = function (n) { fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: body.length < 60000 }).then(function (r) { if (r.ok) done(true); else again(r.status >= 500 ? n : 0); }, function () { again(n); }); };

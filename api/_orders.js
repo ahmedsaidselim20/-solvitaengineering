@@ -132,10 +132,26 @@ async function find(no, ph) {
   const i = v[0].findIndex(r => r[0] === n); if (i < 0 || tail((v[1][i] || [])[0]) !== p) return null;
   const link = String((v[2][i] || [])[0] || ''); return /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) ? link.slice(link.indexOf('#')) : null;
 }
+// signed-in customers: the page sends its Firebase sign-in token; Google's signature, the project, the expiry and a VERIFIED email are checked here
+let CERT = null, CERT_T = 0;
+async function whoIs(tok) {
+  const p = String(tok || '').split('.'); if (p.length !== 3 || tok.length > 4000) return null; const J = x => JSON.parse(Buffer.from(x, 'base64url').toString('utf8'));
+  let h, c; try { h = J(p[0]); c = J(p[1]); } catch (e) { return null; } if (h.alg !== 'RS256') return null;
+  if (!CERT || Date.now() - CERT_T > 36e5) { CERT = await (await fetch('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com')).json(); CERT_T = Date.now(); }
+  const crt = Object.prototype.hasOwnProperty.call(CERT, h.kid) ? CERT[h.kid] : null, now = Date.now() / 1000, P = 'solvita-277ec';
+  if (!crt || !crypto.createVerify('RSA-SHA256').update(p[0] + '.' + p[1]).verify(crt, p[2], 'base64url')) return null;
+  return c.aud === P && c.iss === 'https://securetoken.google.com/' + P && c.sub && c.exp > now && c.iat < now + 300 && c.email_verified === true && c.email ? String(c.email).toLowerCase() : null;
+}
+async function mine(tok) {
+  const em = await whoIs(tok); if (!em) return [];
+  const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['N2:N5000', 'O2:O5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), out = [];
+  v[0].forEach((r, i) => { const l = String((v[1][i] || [])[0] || ''); if (out.length < 20 && String(r[0] || '').trim().toLowerCase() === em && /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l)) out.push(l.slice(l.indexOf('#'))); });
+  return out;
+}
 // column R «آخر إيميل»: what happened to the invoice mail of this order
 async function mark(no, text) {
   if (!NO.test(no)) return; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:A5000'))).values || [], i = v.findIndex(r => r[0] === no); if (i < 1) return;
   await api('/values/' + encodeURIComponent(TAB + '!R' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[text]] }) });
 }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
-module.exports = { find, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

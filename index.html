@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715193"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715194"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2724,7 +2724,7 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .od-b{width:100%;display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.od-b b{direction:ltr}
 .od .btn{width:100%;justify-content:center}.od .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 .tk-b{display:flex;align-items:center;gap:10px;margin:14px 0 12px;padding:11px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;font-size:.92rem}.tk-b>svg:first-child{width:20px;height:20px;color:var(--amber);flex:none}.tk-b span{color:var(--muted);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tk-b .chev{width:16px;height:16px;margin-inline-start:auto;flex:none;color:var(--muted)}html[dir=rtl] .tk-b .chev{transform:scaleX(-1)}.tk-b .tk-s{padding:3px 12px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);font-weight:700}.tk-b b{white-space:nowrap}
-.tk .btn{margin-top:4px}.tk .btn[disabled]{opacity:.6}.tk .hint a{color:var(--primary-ink,var(--amber));text-decoration:underline}.tk-h{font-size:1.05rem;margin:22px 0 10px}
+.tk .btn{margin-top:4px}.tk .btn[disabled]{opacity:.6}.tk .hint a{color:var(--primary-ink,var(--amber));text-decoration:underline}.tk-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px 16px;border:1px solid var(--line-2);border-radius:14px}.tk-in svg{width:20px;height:20px;color:var(--amber);flex:none}.tk-in span{flex:1 1 180px;font-size:.92rem}.tk-d{margin:14px 0}.tk-d>summary{cursor:pointer;padding:10px 4px;color:var(--primary-ink,var(--amber));font-weight:600}.tk-d[open]>summary{margin-bottom:6px}
 .od-l{color:var(--primary-ink,var(--amber));font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:6px}
 .ot{list-style:none;display:flex;margin:4px 0 18px;padding:18px 8px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .ot li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--muted);font-size:.84rem}.ot b{font-weight:600;line-height:1.5}
@@ -4933,7 +4933,7 @@ function route(o) {
   else if (h === 'customers') { html = vCustomers(); after = fillCustomers; tab = ''; }
   else if (h.indexOf('policy-') === 0) { html = vPolicy(h.slice(7)); tab = ''; }
   else if (h.indexOf('order/') === 0) { html = vOrder(h); after = function () { fillOrder(); ordTrack(); }; tab = ''; }
-  else if (h === 'orders' || h === 'track') { html = vOrders(); after = function () { ordList($('myOrd'), myOrders()); }; tab = ''; }
+  else if (h === 'orders' || h === 'track') { html = vOrders(); after = function () { ordList($('myOrd'), myOrders()); ordSync(); }; tab = ''; }
   else if (h === 'invoice') { html = vInvoice(); after = fillInvoice; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
@@ -5319,7 +5319,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715193', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715194', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5719,7 +5719,7 @@ function initAccounts() {
     firebase.initializeApp(FB.cfg); FB.auth = firebase.auth(); FB.db = firebase.firestore(); loadReviews();
     try { FB.auth.languageCode = LANG; } catch (e) {}
     FB.auth.onAuthStateChanged(function (u) {
-      FB.user = u; FB.ready = true; FB.orders = null;
+      FB.user = u; FB.ready = true; FB.orders = null; ordSync(); if (/^#(track|orders)$/.test(location.hash)) route();
       if (u) loadProfile(); else FB.prof = null;
       aiSwitch();
       refreshAcct();
@@ -6352,10 +6352,32 @@ function ordList(box, list) {
 function myOrders() { return MYO.map(function (x) { return { no: x.no, d: new Date(x.t), total: x.total, link: x.link, items: x.n || [] }; }); }
 /* track an order from any device: the order number and the phone written in the order, both must match (api/invoice.js, kind 'find') */
 function vOrders() {
-  return '<div class="wrap ord-w"><h1>' + t('trackH') + '</h1><p>' + A2('اكتب رقم الطلب ورقم التليفون اللي طلبت بيه، وشوف طلبك وصل لفين.', 'Enter the order number and the phone number you ordered with.') + '</p>' +
-    '<form class="form tk" id="tkF"><label class="fld">' + A2('رقم الطلب', 'Order number') + '<input id="tkN" dir="ltr" autocomplete="off" placeholder="SOL-261224-123456"></label><label class="fld">' + A2('رقم التليفون', 'Phone number') + '<input id="tkP" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(CF.phone) + '"></label><p class="err" id="tkE" role="alert" hidden></p><button class="btn amber block" type="submit">' + ic('search') + t('trackH') + '</button><p class="hint">' + A2('رقم الطلب موجود في رسالة الواتساب وفي الفاتورة. مش لاقيه؟ ', 'The order number is in the WhatsApp message and on the invoice. Cannot find it? ') + '<a href="' + waLink(A2('السلام عليكم، عايز أتابع طلبي', 'Hello, I would like to track my order')) + '" target="_blank" rel="noopener">' + A2('كلمنا على واتساب', 'Message us') + '</a></p></form>' +
-    (MYO.length || FB.user ? '<h2 class="tk-h">' + A2('طلباتك من الجهاز ده', 'Orders from this device') + '</h2>' : '') + '<div class="form"' + (MYO.length || FB.user ? '' : ' hidden') + '><div id="myOrd"></div></div></div>';
+  var me = !!FB.user, has = me || MYO.length;
+  return '<div class="wrap ord-w"><h1>' + t('trackH') + '</h1><p>' + (has ? A2('دي طلباتك وكل طلب وصل لفين.', 'Your orders and where each one is.') : A2('اكتب رقم الطلب ورقم التليفون اللي طلبت بيه، وشوف طلبك وصل لفين.', 'Enter the order number and the phone number you ordered with.')) + '</p>' +
+    '<div class="form"' + (has ? '' : ' hidden') + '><div id="myOrd"></div></div>' +
+    (!me && FB.cfg ? '<div class="tk-in">' + ic('user-round') + '<span>' + A2('سجّل دخول وطلباتك تظهر قدامك لوحدها على أي جهاز.', 'Sign in and your orders show by themselves on any device.') + '</span><button class="btn line sm rv-in" type="button" data-acct>' + t('signIn') + '</button></div>' : '') +
+    '<details class="tk-d"' + (has ? '' : ' open') + '><summary>' + A2('عندك طلب مش ظاهر؟ دوّر عليه برقم الطلب', 'Order not listed? Find it by its number') + '</summary>' +
+    '<form class="form tk" id="tkF"><label class="fld">' + A2('رقم الطلب', 'Order number') + '<input id="tkN" dir="ltr" autocomplete="off" placeholder="SOL-261224-123456"></label><label class="fld">' + A2('رقم التليفون', 'Phone number') + '<input id="tkP" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(CF.phone) + '"></label><p class="err" id="tkE" role="alert" hidden></p><button class="btn amber block" type="submit">' + ic('search') + t('trackH') + '</button><p class="hint">' + A2('رقم الطلب موجود في رسالة الواتساب وفي الفاتورة. مش لاقيه؟ ', 'The order number is in the WhatsApp message and on the invoice. Cannot find it? ') + '<a href="' + waLink(A2('السلام عليكم، عايز أتابع طلبي', 'Hello, I would like to track my order')) + '" target="_blank" rel="noopener">' + A2('كلمنا على واتساب', 'Message us') + '</a></p></form></details></div>';
 }
+/* signed-in customer: every order of the account shows by itself, on any device. Two sources: the account's own list (Firestore) and the orders book rows with the same email,
+   which the server gives only for a sign-in whose email Google has verified. They join this device's list and leave it on sign-out. */
+var OSY = { t: 0, u: '' };
+function ordSync() {
+  var u = FB.user; if (!u) { if (OSY.u) { MYO = MYO.filter(function (x) { return !x.a; }); ordSave(); OSY.u = ''; ordShow(); } return; }
+  if (OSY.u === u.uid && Date.now() - OSY.t < 20000) return; OSY = { t: Date.now(), u: u.uid };
+  var n0 = MYO.map(function (x) { return x.no; }).join(), same = function () { return FB.user && FB.user.uid === u.uid; };
+  Promise.all([
+    userDoc().collection('orders').orderBy('createdAt', 'desc').limit(20).get().then(function (q) { var l = []; q.forEach(function (d) { l.push(d.data()); }); return l.filter(function (x) { return x.no && x.link; }).map(function (x) { return '#' + x.link; }); }).catch(function () { return []; }),
+    u.getIdToken().then(function (k) { return fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'mine', token: k }) }); }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return j.list || []; }).catch(function () { return []; })
+  ]).then(function (r) { var n = 0; return new Promise(function (ok) { (function w() { if (SHEET_DONE || n++ > 20) ok(r); else setTimeout(w, 300); })(); }); }).then(function (r) { if (!same()) return; r[1].concat(r[0]).forEach(function (h) { ordKeep({ hash: h }, 1); }); if (MYO.map(function (x) { return x.no; }).join() !== n0) ordShow(); });
+}
+function ordShow() {
+  if ($('myOrd')) ordList($('myOrd'), myOrders());
+  if ($('ordList')) fillAccount();
+  var e = $('tkB'); if (!e) return; e.parentNode.remove();
+  var h = document.querySelector('#view .hero'); if (h) h.insertAdjacentHTML(tkMine() ? 'beforebegin' : 'afterend', trackBand());
+}
+function ordSave() { try { localStorage.setItem('solvita-orders', JSON.stringify(MYO)); } catch (e) {} }
 document.addEventListener('submit', function (e) {
   if (e.target.id !== 'tkF') return; e.preventDefault();
   var no = $('tkN').value.trim(), ph = $('tkP').value.trim(), er = $('tkE'), b = e.target.querySelector('button'), bad = function (x) { er.textContent = x; er.hidden = false; b.disabled = false; };
@@ -6366,12 +6388,12 @@ document.addEventListener('submit', function (e) {
     ordKeep(j); location.hash = j.hash;
   }).catch(function () { bad(A2('ماقدرناش نوصل للطلب. جرّب تاني.', 'Could not reach the order. Try again.')); });
 });
-// an order found on another device joins this device's list
-function ordKeep(j) {
+// an order found on another device joins this device's list, newest first (acc = it came with the signed-in account)
+function ordKeep(j, acc) {
   var a = j.hash.replace('#', '').split('/'); if (MYO.some(function (x) { return x.no === a[1]; })) return;
-  var m = a[1].match(/^SOL-(\d\d)(\d\d)(\d\d)/);
-  MYO = [{ no: a[1], t: m ? +new Date(2000 + +m[1], m[2] - 1, +m[3], 12) : Date.now(), total: +a[3] || 0, link: j.hash.replace('#', ''), n: (a[4] || '').split(',').map(function (x) { var i = x.lastIndexOf(':'), id = decodeURIComponent(x.slice(0, i)), p = prod(id); return p ? { id: id, name: L(p.name), qty: +x.slice(i + 1) || 1 } : null; }).filter(Boolean) }].concat(MYO).slice(0, 20);
-  try { localStorage.setItem('solvita-orders', JSON.stringify(MYO)); } catch (e) {}
+  var m = String(a[1]).match(/^SOL-(\d\d)(\d\d)(\d\d)-(\d\d)(\d\d)/); if (!m) return;
+  MYO = MYO.concat([{ no: a[1], a: acc ? 1 : 0, t: +new Date(2000 + +m[1], m[2] - 1, +m[3], +m[4], +m[5]), total: +a[3] || 0, link: j.hash.replace('#', ''), n: (a[4] || '').split(',').map(function (x) { var i = x.lastIndexOf(':'), id = decodeURIComponent(x.slice(0, i)), p = prod(id); return p ? { id: id, name: L(p.name), qty: +x.slice(i + 1) || 1 } : null; }).filter(Boolean) }]).sort(function (x, y) { return y.t - x.t; }).slice(0, 20);
+  ordSave();
 }
 /* thin line on the home page: this device's latest open order with its live status, otherwise a way to the tracking page */
 function tkMine() { return MYO.filter(function (o) { return Date.now() - o.t < 45 * 864e5; })[0]; }

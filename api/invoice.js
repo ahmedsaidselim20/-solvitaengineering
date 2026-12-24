@@ -74,6 +74,10 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#f', 10)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ hash: await orders.find(clip(b.no, 60), clip(b.phone, 30)) })); } catch (e) { console.error('find', e.message); return fail(502, 'find'); }
   }
+  if (b && b.kind === 'mine') {
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');
+    try { return res.end(JSON.stringify({ list: await orders.mine(b.token) })); } catch (e) { console.error('mine', e.message); return fail(502, 'mine'); }
+  }
   const book = !!(b && b.kind === 'order');
   if (tooMany(ip + (book ? '#o' : ''))) return fail(429, 'busy');
   if (!book && !on) return fail(503, 'not_configured');

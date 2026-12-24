@@ -70,7 +70,7 @@ function detail(o) {
     put([S(k), S(nItems(l.length)), S(''), N(l.reduce((t, i) => t + i.qty * i.price, 0))], 'f7e7c1', '14213a', true, 11, 30);
     l.forEach(i => put([S(i.name), N(i.qty), N(i.price), N(i.qty * i.price)], 'ffffff', '14213a', false, 10, 28));
   });
-  if (o.disc) put([S('خصم بكود ' + o.code), S(''), S(''), N(-o.disc)], 'e3f3e6', '1b6b3a', true, 11, 30);
+  if (o.disc) put([S('خصم' + (o.pct ? ' ' + o.pct + '%' : '') + ' بكود ' + o.code), S(''), S(''), N(-o.disc)], 'e3f3e6', '1b6b3a', true, 11, 30);
   put([S('الإجمالي'), S(''), S(''), N(o.total)], 'e8edf5', '0b1b33', true, 12, 34); put([], 'ffffff', '14213a', false, 10, 22);
   const n = rows.length, line = { style: 'SOLID', colorStyle: { rgbColor: rgb('e3e8f0') } }, R = (i, c0, c1) => ({ sheetId: DET, startRowIndex: 1 + i, endRowIndex: 2 + i, startColumnIndex: c0, endColumnIndex: c1 });
   const q = [{ insertDimension: { range: { sheetId: DET, dimension: 'ROWS', startIndex: 1, endIndex: 1 + n }, inheritFromBefore: false } }, { updateCells: { start: { sheetId: DET, rowIndex: 1, columnIndex: 0 }, rows, fields: 'userEnteredValue' } }];
@@ -99,7 +99,7 @@ async function add(o) {
   let cp = null, note = ''; o.disc = 0;
   if (o.code) {
     try { cp = await coupon(o.code, true); } catch (e) { console.error('code', e.message); }
-    if (cp && !cp.why) { o.code = cp.code; o.disc = discOf(cp, o.total); }
+    if (cp && !cp.why) { o.code = cp.code; o.disc = discOf(cp, o.total); o.pct = cp.pct ? +cp.val.toFixed(2) : 0; }
     if (!o.disc) { note = 'العميل كتب كود «' + normCode(o.code) + '» وماتطبقش وقت تسجيل الطلب'; o.code = ''; cp = null; }
     o.total -= o.disc;
   }

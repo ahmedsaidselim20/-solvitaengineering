@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715197"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715198"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -251,7 +251,7 @@ section[id]{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
 /* discount code in the cart */
 .dr-bk{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line-2);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}.dr-bk svg{width:18px;height:18px}html[dir=ltr] .dr-bk svg{transform:scaleX(-1)}#ordPanel .dr-h h2{flex:1;font-size:1.1rem}
 .cp{display:flex;gap:8px;margin:10px 0 4px}.cp[hidden]{display:none}.cp input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:transparent;color:inherit;font:inherit;text-transform:uppercase}
-.cp.on{justify-content:space-between;align-items:center;padding:9px 12px;border:1px dashed #2fae66;border-radius:12px;color:#2fae66}.cp.on span{display:flex;align-items:center;gap:7px}.cp.on svg{width:18px;height:18px}.cp.on button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:6px}
+.cp.on{justify-content:space-between;align-items:center;padding:9px 12px;border:1px dashed #2fae66;border-radius:12px;color:#2fae66}.cp.on span{display:flex;align-items:center;gap:7px}.cp.on em{font-style:normal;font-weight:700;font-size:.82rem;padding:2px 9px;border-radius:999px;background:rgba(47,174,102,.16)}.cp.on svg{width:18px;height:18px}.cp.on button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:6px}
 .cp-m{margin:0 0 6px;font-size:.86rem;color:var(--muted)}.cp-m:empty{display:none}.cp-m.bad{color:#e0605a}.cp-l{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:4px}.cp-l.g{color:#2fae66;font-weight:700}
 /* promos */
 .promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -5320,7 +5320,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715197', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715198', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5389,10 +5389,14 @@ function cartCount() { return cartItems().reduce(function (s, x) { return s + x.
 /* discount code: the rule comes from the server (Ahmed's private sheet) and the server works the discount out again when the order is saved */
 var CPN = null, CPT = '', CPM = '', CPON = false;
 function cartDisc() { if (!CPN) return 0; var s = cartTotal(), d = CPN.pct ? s * CPN.val / 100 : CPN.val; if (s < CPN.min) return 0; return Math.min(s, Math.round(CPN.cap ? Math.min(CPN.cap, d) : d)); }
+// «10%» next to the discount; with a cap that cut it, the cap is said too. discPct works it out for an order that is already placed
+function cpPct() { return CPN && CPN.pct ? ' ' + (+CPN.val.toFixed(2)) + '%' : ''; }
+function cpCap() { return CPN && CPN.pct && CPN.cap && cartTotal() * CPN.val / 100 > CPN.cap ? A2(' (بحد أقصى ', ' (up to ') + fmt(CPN.cap) + ' ' + t('egp') + ')' : ''; }
+function discPct(d, sum) { var r = d / sum * 100, k = Math.round(r); return d && k && Math.abs(d - Math.round(sum * k / 100)) <= 1 ? ' ' + k + '%' : ''; }
 function cartNet() { return cartTotal() - cartDisc(); }
 function cpHtml() {
   var d = cartDisc();
-  if (CPN) return '<div class="cp on"><span>' + ic('badge-check') + '<b>' + esc(CPN.code) + '</b></span><button type="button" data-cprm>' + A2('شيل الكود', 'Remove') + '</button></div>' + (d ? '' : '<p class="cp-m bad">' + A2('الكود ده للطلبات من ', 'This code is for orders from ') + fmt(CPN.min) + ' ' + t('egp') + '</p>');
+  if (CPN) return '<div class="cp on"><span>' + ic('badge-check') + '<b>' + esc(CPN.code) + '</b>' + (cpPct() ? '<em>' + A2('خصم', 'Off') + cpPct() + '</em>' : '') + '</span><button type="button" data-cprm>' + A2('شيل الكود', 'Remove') + '</button></div>' + (d ? '' : '<p class="cp-m bad">' + A2('الكود ده للطلبات من ', 'This code is for orders from ') + fmt(CPN.min) + ' ' + t('egp') + '</p>');
   return '<div class="cp"' + (CPON ? '' : ' hidden') + '><input id="o-code" aria-label="' + A2('كود الخصم', 'Discount code') + '" placeholder="' + A2('كود الخصم', 'Discount code') + '" autocomplete="off" autocapitalize="characters" value="' + esc(CPT) + '"><button class="btn line sm" type="button" data-cpgo>' + A2('تطبيق', 'Apply') + '</button></div><p class="cp-m bad" aria-live="polite">' + esc(CPM) + '</p>';
 }
 // then(ok): used when the customer typed a code and went straight to «place order» without pressing «apply»
@@ -5451,7 +5455,7 @@ function openCart(changed) {
       '<div class="r"><span class="qty"><button type="button" data-cq="' + esc(x.p.id) + '" data-d="-1" aria-label="-">' + ic('minus') + '</button><span>' + x.q + '</span><button type="button" data-cq="' + esc(x.p.id) + '" data-d="1" aria-label="+">' + ic('plus') + '</button></span>' +
       '<button class="rm" type="button" data-rm="' + esc(x.p.id) + '" aria-label="' + esc(t('remove')) + '">' + ic('trash-2') + '</button></div></div>';
   }).join('') + cartInstHtml() : '<div class="empty" style="border:0;background:none;margin-top:30px">' + ic('shopping-cart') + '<h3>' + t('cartEmpty') + '</h3><p>' + t('cartEmptyP') + '</p><a class="btn primary sm" href="#shop" data-x>' + t('shopNow') + '</a></div>';
-  var foot = items.length ? '<div class="dr-f">' + (cartDisc() ? '<div class="cp-l"><span>' + A2('المجموع', 'Subtotal') + '</span><span>' + fmt(cartTotal()) + ' ' + t('egp') + '</span></div><div class="cp-l g"><span>' + A2('الخصم', 'Discount') + '</span><span>- ' + fmt(cartDisc()) + ' ' + t('egp') + '</span></div>' : '') + '<div class="tot"><span>' + t('total') + ' (' + cartCount() + ' ' + t('items') + ')</span><span><span class="price">' + fmt(cartNet()) + '</span> ' + t('egp') + '</span></div>' + cpHtml() +
+  var foot = items.length ? '<div class="dr-f">' + (cartDisc() ? '<div class="cp-l"><span>' + A2('المجموع', 'Subtotal') + '</span><span>' + fmt(cartTotal()) + ' ' + t('egp') + '</span></div><div class="cp-l g"><span>' + A2('خصم', 'Discount') + cpPct() + cpCap() + '</span><span>- ' + fmt(cartDisc()) + ' ' + t('egp') + '</span></div>' : '') + '<div class="tot"><span>' + t('total') + ' (' + cartCount() + ' ' + t('items') + ')</span><span><span class="price">' + fmt(cartNet()) + '</span> ' + t('egp') + '</span></div>' + cpHtml() +
     '<div class="row2"><label class="fld">' + t('fName') + '<input id="o-name" autocomplete="name" value="' + esc(CF.name) + '"></label><label class="fld">' + t('fPhone') + '<input id="o-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(CF.phone) + '"></label></div>' +
     '<label class="fld">' + A2('الإيميل (هنبعتلك عليه الفاتورة PDF)', 'Email (we send the PDF invoice to it)') + '<input id="o-email" type="email" dir="ltr" autocomplete="email" value="' + esc(CF.email) + '"></label><label class="fld">' + t('fAddr') + '<input id="o-addr" autocomplete="street-address" value="' + esc(CF.addr) + '"></label><label class="fld">' + t('fNote') + '<input id="o-note" value="' + esc(CF.note) + '"></label>' +
     payBlock() + '<p class="err" id="o-err" hidden></p><a class="btn wa block" id="o-send" href="#" target="_blank" rel="noopener">' + ic('check') + t('sendOrder') + '</a><p class="hint">' + t('orderHint') + '</p></div>' : '';
@@ -5515,7 +5519,7 @@ function ordText(booked) {
   var inst = cartSvcs().filter(function (x) { return CINST[x.id]; });
   if (inst.length) l.push(rl + t('cInstLine') + ' ' + inst.map(function (x) { return L(x.name); }).join(ar ? '، ' : ', '), '');
   l.pop(); l.push(bar);
-  if (cartDisc()) l.push(rl + A2('خصم ', 'Discount ') + CPN.code + ': - ' + fmt(cartDisc()) + ' ' + e);
+  if (cartDisc()) l.push(rl + A2('خصم', 'Discount') + cpPct() + ' (' + CPN.code + '): - ' + fmt(cartDisc()) + ' ' + e);
   l.push('*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', rl + payLine());
   if (booked) l.push('', '*' + rl + A2('الفاتورة ومتابعة الطلب:', 'Invoice and tracking:') + '*', ordShort(), rl + A2('شكرًا لاختياركم سولفيتا', 'Thank you for choosing Solvita'));
   return l.join('\n');
@@ -6148,7 +6152,7 @@ function ivPages(I, host) {
   });
   var l = function (k, v) { return '<div><span>' + k + '</span><span>' + v + '</span></div>'; };
   m = put(m, '<div class="ip-end"><div class="ip-wd">' + (np ? '' : '<b>المبلغ بالحروف</b><p>' + (c.T > 0 ? ivWords(c.T) : '—') + '</p>') + (I.notes ? '<b>ملاحظات</b><p>' + esc(I.notes) + '</p>' : '') + '</div>' +
-    (np ? '' : '<div class="ip-sm">' + (c.d || c.v ? l('المجموع', ivNum(c.s) + ' ج.م') : '') + (c.d ? l('الخصم', ivNum(c.d) + ' ج.م') : '') + (c.v ? l('ضريبة القيمة المضافة 14%', ivNum(c.v) + ' ج.م') : '') + '<div class="tt"><span>الإجمالي</span><span>' + ivNum(c.T) + ' ج.م</span></div></div>') + '</div>', false);
+    (np ? '' : '<div class="ip-sm">' + (c.d || c.v ? l('المجموع', ivNum(c.s) + ' ج.م') : '') + (c.d ? l('الخصم' + (I.order ? discPct(c.d, c.s) : ''), ivNum(c.d) + ' ج.م') : '') + (c.v ? l('ضريبة القيمة المضافة 14%', ivNum(c.v) + ' ج.م') : '') + '<div class="tt"><span>الإجمالي</span><span>' + ivNum(c.T) + ' ج.م</span></div></div>') + '</div>', false);
   if (!I.order) m = put(m, '<div class="ip-sg"><div>توقيع العميل</div><div>ختم وتوقيع الشركة</div></div>', false);
   pages.forEach(function (p, i) { p.querySelector('.pn').textContent = 'صفحة ' + (i + 1) + ' من ' + pages.length; });
   return pages;

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715173"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715174"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1341,16 +1341,29 @@ html{-webkit-tap-highlight-color:transparent}
 @keyframes shvac{0%{transform:translate(726px,446px)}12%{transform:translate(640px,488px) scale(1.08)}30%{transform:translate(440px,510px) scale(1.14)}48%{transform:translate(262px,498px) scale(1.12)}62%{transform:translate(300px,458px)}78%{transform:translate(560px,466px) scale(1.04)}100%{transform:translate(726px,446px)}}
 @media (prefers-reduced-motion:reduce){.shs .air path,.shs .tvpic,.shs .tvbar,.shs .rings circle,.shs .nref rect,.shs .blink,.shs.cleaning .vac,.sht-ic::before,.sht-ic::after{animation:none!important}}
 
-.clients{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
-.cl-k{flex:none;font-weight:700;color:var(--muted)}
-.cl-m{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.cl-t{display:flex;gap:12px;width:max-content}
-.cl-m.run .cl-t{animation:clrun 28s linear infinite}
-[dir=rtl] .cl-m.run .cl-t{animation-name:clrunr}
-@keyframes clrun{to{transform:translateX(-50%)}}
-@keyframes clrunr{to{transform:translateX(50%)}}
-.cl-i{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:700;white-space:nowrap}
-.cl-i .ico{width:16px;height:16px;color:var(--amber)}
+/* works ribbon: two rows drifting in opposite directions; an identical gold copy on top is masked to the centre, so each name lights up as it passes */
+.wk{overflow:hidden;padding-block:30px 34px}
+.wk-h{text-align:center;margin-bottom:22px;padding-inline:16px}
+.wk-h h2{font-family:var(--f-display);font-size:clamp(1.35rem,2.8vw,2rem);font-weight:700;line-height:1.4;margin:0}
+.wk-h p{margin:4px 0 0;color:var(--muted)}
+.wk-v{position:relative;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.wk-l{display:grid;gap:14px;padding-block:6px}
+.wk-t{display:flex;width:max-content;margin:0;padding:0;list-style:none;will-change:transform;animation:wkrun var(--wd,46s) linear infinite}
+.wk-l .wk-t:nth-child(2){animation-direction:reverse;--wd:54s}
+@keyframes wkrun{to{transform:translate3d(-33.3333%,0,0)}}
+.wk-c{display:flex;align-items:center;gap:14px;margin-inline-end:14px;padding:14px 20px 14px 24px;border-radius:18px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);white-space:nowrap}
+[dir=rtl] .wk-c{direction:rtl;margin:0 0 0 14px;padding:14px 20px 14px 24px}
+.wk-c .wi{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink)}
+.wk-c .wi .ico{width:23px;height:23px}
+.wk-c b{display:block;font-family:var(--f-display);font-size:1.04rem;font-weight:700;line-height:1.5}
+.wk-c small{display:block;color:var(--muted);font-size:.84rem;font-weight:500;line-height:1.5}
+.wk-g{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 230px 200% at 50% 50%,#000 84%,transparent 100%);mask-image:radial-gradient(ellipse 230px 200% at 50% 50%,#000 84%,transparent 100%)}
+.wk-g .wk-c{background:linear-gradient(135deg,#ffe9a8,#f5c84c 48%,#dba024);border-color:#ffe9a8;color:#1a1204}
+.wk-g .wk-c small{color:#4a3608}
+.wk-g .wk-c .wi{background:rgba(26,18,4,.9);color:#ffd45e}
+@media (hover:hover){.wk-v:hover .wk-t{animation-play-state:paused}}
+@media (max-width:640px){.wk{padding-block:22px 26px}.wk-l{gap:10px}.wk-c,[dir=rtl] .wk-c{padding:11px 14px 11px 18px;gap:11px;border-radius:15px}.wk-c .wi{width:38px;height:38px;border-radius:11px}.wk-c .wi .ico{width:19px;height:19px}.wk-c b{font-size:.93rem}.wk-c small{font-size:.78rem}.wk-t{--wd:36s}.wk-l .wk-t:nth-child(2){--wd:42s}.wk-g{-webkit-mask-image:radial-gradient(ellipse 120px 200% at 50% 50%,#000 82%,transparent 100%);mask-image:radial-gradient(ellipse 120px 200% at 50% 50%,#000 82%,transparent 100%)}}
+@media (prefers-reduced-motion:reduce){.wk-g,.wk-t li[aria-hidden=true]{display:none}.wk-v{-webkit-mask-image:none;mask-image:none}.wk-t{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:10px 0}}
 
 .areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:center;padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
 .ar-tx h2{display:flex;align-items:center;gap:8px;margin:0 0 6px}
@@ -1389,7 +1402,7 @@ html{-webkit-tap-highlight-color:transparent}
 .ba-l.b{left:12px}.ba-l.a{right:12px}
 .ba-r{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .pj-ba{position:absolute;bottom:10px;inset-inline-start:10px;z-index:2;padding:4px 10px;border-radius:999px;background:#f6c453;color:#1b1405;font-size:.75rem;font-weight:700}
-@media (prefers-reduced-motion:reduce){.cl-m.run .cl-t,.offer,.pb-ic{animation:none}}
+@media (prefers-reduced-motion:reduce){.offer,.pb-ic{animation:none}}
 
 /* polish: a light sweep across the main gold buttons, a soft gold edge on cards in the dark looks */
 .btn.primary,.btn.amber,.cart-btn{position:relative;overflow:hidden;isolation:isolate}
@@ -3089,7 +3102,7 @@ function sheetProducts(rows, cats) {
   out.extra = extra;
   return out;
 }
-var SMAP = { 'رقم الطوارئ': 'emergency', 'رقم المهندس للطوارئ': 'emergency', 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo', 'عرض الأسبوع': 'offer', 'العرض': 'offer', 'رابط العرض': 'offerLink', 'ينتهي العرض': 'offerEnd', 'نهاية العرض': 'offerEnd', 'سنين الخبرة': 'years', 'سنوات الخبرة': 'years', 'عدد العملاء': 'clients', 'المناطق': 'areas', 'مناطق الخدمة': 'areas', 'صورة خلفية الواجهة': 'heroBg', 'صورة المدير': 'ceoPhoto', 'صورة مربع الإضاءة': 'hLight', 'صورة مربع الكهرباء': 'hPower', 'صورة مربع التأسيس': 'hRough', 'صورة مربع التيار الخفيف': 'hLow' };
+var SMAP = { 'رقم الطوارئ': 'emergency', 'رقم المهندس للطوارئ': 'emergency', 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo', 'عرض الأسبوع': 'offer', 'العرض': 'offer', 'رابط العرض': 'offerLink', 'ينتهي العرض': 'offerEnd', 'نهاية العرض': 'offerEnd', 'سنين الخبرة': 'years', 'سنوات الخبرة': 'years', 'عدد العملاء': 'clients', 'أعمالنا': 'works', 'المناطق': 'areas', 'مناطق الخدمة': 'areas', 'صورة خلفية الواجهة': 'heroBg', 'صورة المدير': 'ceoPhoto', 'صورة مربع الإضاءة': 'hLight', 'صورة مربع الكهرباء': 'hPower', 'صورة مربع التأسيس': 'hRough', 'صورة مربع التيار الخفيف': 'hLow' };
 function sheetSettings(rows) { var o = {}; rows.slice(1).forEach(function (r) { var k = SMAP[String(r[0] || '').trim()]; if (k) o[k] = String(r[1] || '').trim(); }); return o; }
 var PRODUCTS_GID = '717566397';
 function sheetExport(gid) { return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.sheetId) + '/export?format=csv&gid=' + gid; }
@@ -3933,7 +3946,7 @@ function vHome() {
   if (feat.length < 4) feat = CAT.products.slice(0, 8);
   return '<section class="hero"><div class="wrap"><div class="hero-card solo"' + (img(SET.heroBg) ? (SKIN === 'blue' ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.82)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : ' style="--hero-img:url(&quot;' + esc(img(SET.heroBg)) + '&quot;);--hero-img-m:url(&quot;' + esc(img(SET.heroBg)) + '&quot;)"') : '') + '>' + heroVid() + heroLogo() +
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
-    '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + statsBand() + needBand() +
+    '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + trustStrip() + worksStrip() + statsBand() + needBand() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div><div class="depts">' +
     (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs) + '</div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
@@ -3948,7 +3961,7 @@ function vHome() {
     SYS.map(function (s) { return '<a class="svc" href="#' + s.id + '"><span class="im"><img src="' + esc(sysPhoto(s)) + '" data-fb="' + esc(img('lib:' + s.img)) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></span><span class="tx"><h3>' + ic(s.icon) + A(s.t) + '</h3><p>' + A(s.s) + '</p><span class="go">' + t('details') + ic('arrow-right', 'fwd') + '</span></span></a>'; }).join('') +
     '</div></div></section>' +
     pjBlock('projects-home') +
-    clientsStrip() + problemBand() + '<section class="sec tight" id="co-reviews">' + coBand() + '</section>' + areasBand() +
+    problemBand() + '<section class="sec tight" id="co-reviews">' + coBand() + '</section>' + areasBand() +
     '<section class="band"><div class="wrap sec"><div class="sh"><h2>' + t('howH') + '</h2></div><ol class="steps">' +
     STEPS.map(function (s, i) { return '<li class="step"><span class="dot">' + ic(s[0]) + '</span><span class="n">0' + (i + 1) + '</span><h3>' + (LANG === 'ar' ? s[1] : s[2]) + '</h3><p>' + (LANG === 'ar' ? s[3] : s[4]) + '</p></li>'; }).join('') +
     '</ol><div class="sh" style="margin-top:40px"><h2>' + t('secH') + '</h2></div><div class="sectors">' +
@@ -4797,11 +4810,18 @@ document.addEventListener('click', function (e) {
 document.addEventListener('input', function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute('data-shdim')) shDim(+el.value); });
 
 /* ---------- 5) clients strip, service areas, "send a photo of the problem" ---------- */
-function clientsStrip() {
-  var cl = []; projList().forEach(function (p) { String(p.client || '').split(/[،,\/–-]+/).forEach(function (x) { x = x.trim(); if (x && cl.indexOf(x) < 0) cl.push(x); }); });
-  if (!cl.length) return '';
-  var row = cl.map(function (x) { return '<span class="cl-i">' + ic('badge-check') + esc(x) + '</span>'; }).join('');
-  return '<section class="sec tight"><div class="wrap"><div class="clients"><span class="cl-k">' + A2('اشتغلنا مع', 'We worked with') + '</span><div class="cl-m' + (cl.length > 2 ? ' run' : '') + '"><div class="cl-t">' + row + (cl.length > 2 ? row : '') + '</div></div></div></div></section>';
+/* our works: one per line in the settings tab («أعمالنا»): name | place | English name | English place */
+var WORKS0 = 'المصرية للاتصالات WE | مكرم عبيد، مدينة نصر | Telecom Egypt WE | Makram Ebeid, Nasr City\nسوديك بيفرلي هيلز | الشيخ زايد | SODIC Beverly Hills | Sheikh Zayed\nشركة الكارما كاي | الشيخ زايد | Karma Kay | Sheikh Zayed\nبنك CIB | الشيخ زايد | CIB Bank | Sheikh Zayed\nبنك أبو ظبي | الزمالك | Abu Dhabi Bank | Zamalek\nالبنك الأهلي المصري | المهندسين | National Bank of Egypt | Mohandessin\nالبنك العربي الأفريقي | سيتي ستارز، مدينة نصر | Arab African Bank | City Stars, Nasr City\nمدرسة الفؤاد الدولية | العاصمة الإدارية الجديدة | Al Fouad International School | New Administrative Capital\nمدرسة طيبة الدولية | صلاح سالم، مدينة نصر | Taiba International School | Salah Salem, Nasr City\nفيلا سمارت هوم | | Smart home villa |';
+SPRITE = SPRITE.replace('<defs>', '<defs><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>');
+function worksStrip() {
+  var w = String(SET.works || WORKS0).split(/\n+/).map(function (x) { return x.split('|').map(function (y) { return y.trim(); }); }).filter(function (x) { return x[0]; });
+  if (w.length < 2) return '';
+  var icon = function (n) { return /بنك/.test(n) ? 'landmark' : /مدرس|جامع|معهد/.test(n) ? 'school' : /سمارت|ذكي/.test(n) ? 'smartphone' : /فيلا|شقة|منزل/.test(n) ? 'house' : /اتصالات|تليفون|شبك/.test(n) ? 'network' : 'building-2'; };
+  var li = function (x, hid) { var nm = LANG === 'ar' ? x[0] : x[2] || x[0], pl = LANG === 'ar' ? x[1] : x[3] || x[1]; return '<li class="wk-c"' + (hid ? ' aria-hidden="true"' : '') + '><span class="wi">' + ic(icon(x[0])) + '</span><span><b>' + esc(nm) + '</b>' + (pl ? '<small>' + esc(pl) + '</small>' : '') + '</span></li>'; };
+  var rows = w.length > 5 ? [w.filter(function (x, i) { return i % 2 === 0; }), w.filter(function (x, i) { return i % 2; })] : [w];
+  // each row is repeated three times and shifts by one third, so the loop has no visible jump
+  var lay = rows.map(function (r) { while (r.length < 5) r = r.concat(r); return '<ul class="wk-t">' + [0, 1, 2].map(function (k) { return r.map(function (x) { return li(x, k); }).join(''); }).join('') + '</ul>'; }).join('');
+  return '<section class="wk" aria-label="' + A2('أعمالنا', 'Our works') + '"><div class="wk-h"><h2>' + A2('جهات ومواقع اشتغلنا فيها', 'Places we have worked') + '</h2><p>' + A2('بنوك ومدارس وشركات وفيلات نفّذنا فيها أعمالنا.', 'Banks, schools, companies and villas where our team delivered.') + '</p></div><div class="wk-v"><div class="wk-l">' + lay + '</div><div class="wk-l wk-g" aria-hidden="true">' + lay + '</div></div></section>';
 }
 function areasBand() {
   var ar = String(SET.areas || '').split(/[،,\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -5227,7 +5247,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715173', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715174', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

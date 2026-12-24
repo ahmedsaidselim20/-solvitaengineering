@@ -46,7 +46,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - First visible project shows big (`pjFeat`), the rest as cards; `openProject(i, k)` is the swipe viewer. All media of a project: `pjMedia(p)`.
 - Finished montages are hosted in `img/proj/`: `<name>.mp4` (720x1280, silent, ends with solvitaengineering.com), `<name>-p.mp4` (short 480p preview, required),
   `<name>.webp` (poster, required). Put the full https link in «فيديو». If the same video is also in the Drive folder, add its id to `PJ_SKIP`.
-- Client names go in «العميل» only when Ahmed says so: they also show in the «اشتغلنا مع» strip on the home page.
+- Client names go in «العميل» only when Ahmed says so.
+
+## Works ribbon (شريط أعمالنا, added 2026-12-24)
+- Home page, under the trust strip: `worksStrip()`. The list is Ahmed's own, in the settings tab, row «أعمالنا», one per line: `name | place | English name | English place`
+  (`WORKS0` in `index.html` is the fallback copy). Names only, no client logos. It replaced the old «اشتغلنا مع» strip.
 
 ## Avatto & KNX (added 2026-12-24)
 - Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand

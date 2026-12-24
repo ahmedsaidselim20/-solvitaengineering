@@ -46,6 +46,13 @@ async function codes(fresh) {
 const discOf = (c, sum) => sum < c.min ? 0 : Math.min(sum, Math.round(c.cap ? Math.min(c.cap, c.pct ? sum * c.val / 100 : c.val) : c.pct ? sum * c.val / 100 : c.val));
 async function coupon(code, fresh) { const k = normCode(code); return (k && (await codes(fresh)).find(c => c.code === k)) || null; }
 async function anyCode() { try { return (await codes()).some(c => !c.why); } catch (e) { return false; } }
+// ---- mail through Ahmed's own Gmail: a small Apps Script inside this private sheet (tools/mail-script.gs). Its address and password are in the tab «إعدادات خاصة», B2 and B3
+let MB = null, MB_T = 0;
+async function mailer() {
+  if (MB_T && Date.now() - MB_T < 60000) return MB;
+  try { const v = (await api('/values/' + encodeURIComponent('إعدادات خاصة!B2:B3'))).values || [], url = String((v[0] || [])[0] || '').trim(), key = String((v[1] || [])[0] || '').trim(); MB = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(url) && key.length > 20 ? { url, key } : null; } catch (e) { console.error('mailer', e.message); MB = null; }
+  MB_T = Date.now(); return MB;
+}
 const DET = 77, DTAB = 'الأصناف';
 const rgb = h => ({ red: parseInt(h.slice(0, 2), 16) / 255, green: parseInt(h.slice(2, 4), 16) / 255, blue: parseInt(h.slice(4, 6), 16) / 255 });
 const S = v => ({ userEnteredValue: { stringValue: String(v == null ? '' : v) } }), N = v => ({ userEnteredValue: { numberValue: Number(v) || 0 } });
@@ -119,4 +126,4 @@ async function open(id) {
   return { no: 'SOL-' + m[1], total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
-module.exports = { add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { mailer, add, disc, coupon, anyCode, track, open, phone, NO };

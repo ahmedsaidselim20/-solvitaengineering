@@ -84,11 +84,12 @@ function detail(o) {
 // the cells of one order line from column `c` on; rowIndex counts from 0
 function place(row, o, last) {
   const at = (c, values, fields) => ({ updateCells: { start: { sheetId: GID, rowIndex: row, columnIndex: c }, rows: [{ values }], fields } });
-  const lk = (label, uri) => uri ? { userEnteredValue: { stringValue: label }, userEnteredFormat: { textFormat: { link: { uri }, bold: true, fontSize: 10, foregroundColorStyle: { rgbColor: rgb('1155cc') } }, horizontalAlignment: 'CENTER' } } : S('');
+  const lk = (label, uri) => uri ? { userEnteredValue: { stringValue: label }, userEnteredFormat: { textFormat: { link: { uri }, underline: true, foregroundColorStyle: { rgbColor: rgb('1155cc') } } } } : S('');
   const short = /\/([a-z0-9]{6})$/.exec(o.link || ''), url = short ? 'https://www.solvitaengineering.com/o/' + o.no.slice(4) + '-' + short[1] : o.link;
   return [at(7, [last ? jump(DET, DTAB, 'E', o.no, nItems(o.items.length), last) : S(o.items.map(i => i.qty + ' × ' + i.name).join('\n'))], 'userEnteredValue'),
-    at(10, [lk('كلّم العميل', o.wa), lk('افتح الفاتورة', url)], 'userEnteredValue,userEnteredFormat.textFormat,userEnteredFormat.horizontalAlignment'), at(14, [S(o.link)], 'userEnteredValue')];
+    at(10, [lk('كلّم العميل', o.wa), lk('افتح الفاتورة', url)], 'userEnteredValue,userEnteredFormat.textFormat.link,userEnteredFormat.textFormat.underline,userEnteredFormat.textFormat.foregroundColorStyle'), at(14, [S(o.link)], 'userEnteredValue')];
 }
+// Ahmed formats «الطلبات» himself (font, size, borders): a new line takes the look of the line under it, so set no sizes or heights here
 async function add(o) {
   if (!NO.test(o.no)) throw new Error('bad_no');
   if ((await rows(true))[o.no] != null) return 'exists';
@@ -105,7 +106,6 @@ async function add(o) {
   const line = last => [
     { insertDimension: { range: { sheetId: GID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, inheritFromBefore: false } },
     { updateCells: { start: { sheetId: GID, rowIndex: 1, columnIndex: 0 }, rows: [{ values: cells }], fields: 'userEnteredValue' } },
-    { updateDimensionProperties: { range: { sheetId: GID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, properties: { pixelSize: 44 }, fields: 'pixelSize' } },
     { setDataValidation: { range: { sheetId: GID, startRowIndex: 1, endRowIndex: 2, startColumnIndex: 2, endColumnIndex: 3 }, rule: { condition: { type: 'ONE_OF_LIST', values: STATES.map(x => ({ userEnteredValue: x })) }, strict: true, showCustomUi: true } } }
   ].concat(place(1, o, last), [{ updateCells: { start: { sheetId: GID, rowIndex: 1, columnIndex: 15 }, rows: [{ values: [S(o.disc ? o.code : ''), o.disc ? N(o.disc) : S('')] }], fields: 'userEnteredValue' } }],
     cp ? [{ updateCells: { start: { sheetId: CGID, rowIndex: cp.row, columnIndex: 7 }, rows: [{ values: [N(cp.used + 1)] }], fields: 'userEnteredValue' } }] : []);

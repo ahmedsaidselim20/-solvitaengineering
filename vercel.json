@@ -90,6 +90,9 @@
     "api/label.js": {
       "maxDuration": 30
     },
+    "api/invoice.js": {
+      "maxDuration": 30
+    },
     "api/photos.js": {
       "maxDuration": 30
     },

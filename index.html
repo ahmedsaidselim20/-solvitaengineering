@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715174"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715175"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4811,7 +4811,7 @@ document.addEventListener('input', function (e) { var el = e.target; if (el && e
 
 /* ---------- 5) clients strip, service areas, "send a photo of the problem" ---------- */
 /* our works: one per line in the settings tab («أعمالنا»): name | place | English name | English place */
-var WORKS0 = 'المصرية للاتصالات WE | مكرم عبيد، مدينة نصر | Telecom Egypt WE | Makram Ebeid, Nasr City\nسوديك بيفرلي هيلز | الشيخ زايد | SODIC Beverly Hills | Sheikh Zayed\nشركة الكارما كاي | الشيخ زايد | Karma Kay | Sheikh Zayed\nبنك CIB | الشيخ زايد | CIB Bank | Sheikh Zayed\nبنك أبو ظبي | الزمالك | Abu Dhabi Bank | Zamalek\nالبنك الأهلي المصري | المهندسين | National Bank of Egypt | Mohandessin\nالبنك العربي الأفريقي | سيتي ستارز، مدينة نصر | Arab African Bank | City Stars, Nasr City\nمدرسة الفؤاد الدولية | العاصمة الإدارية الجديدة | Al Fouad International School | New Administrative Capital\nمدرسة طيبة الدولية | صلاح سالم، مدينة نصر | Taiba International School | Salah Salem, Nasr City\nفيلا سمارت هوم | | Smart home villa |';
+var WORKS0 = 'المصرية للاتصالات WE | مكرم عبيد، مدينة نصر | Telecom Egypt WE | Makram Ebeid, Nasr City\nسوديك بيفرلي هيلز | الشيخ زايد | SODIC Beverly Hills | Sheikh Zayed\nشركة الكارما كاي | الشيخ زايد | Karma Kay | Sheikh Zayed\nبنك CIB | الشيخ زايد | CIB Bank | Sheikh Zayed\nبنك أبوظبي التجاري | الزمالك | Abu Dhabi Commercial Bank | Zamalek\nالبنك الأهلي المصري | المهندسين | National Bank of Egypt | Mohandessin\nالبنك العربي الأفريقي | سيتي ستارز، مدينة نصر | Arab African Bank | City Stars, Nasr City\nمدرسة الفؤاد الدولية | العاصمة الإدارية الجديدة | Al Fouad International School | New Administrative Capital\nمدرسة طيبة الدولية | صلاح سالم، مدينة نصر | Taiba International School | Salah Salem, Nasr City\nفيلا سمارت هوم | مدينتي | Smart home villa | Madinaty';
 SPRITE = SPRITE.replace('<defs>', '<defs><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>');
 function worksStrip() {
   var w = String(SET.works || WORKS0).split(/\n+/).map(function (x) { return x.split('|').map(function (y) { return y.trim(); }); }).filter(function (x) { return x[0]; });
@@ -5247,7 +5247,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715174', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715175', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

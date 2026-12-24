@@ -125,10 +125,17 @@ async function open(id) {
   const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + key) || !NO.test(no)) return null;
   return { no, total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
+// the tracking page: order number + the phone in the order. Both must match, and only the order's page address comes back (no name, phone or address)
+async function find(no, ph) {
+  const d = west(no).replace(/\D/g, ''), n = d.length === 12 ? 'SOL-' + d.slice(0, 6) + '-' + d.slice(6) : '', tail = p => phone(west(p)).replace(/\D/g, '').slice(-10), p = tail(ph); if (!n || p.length < 7) return null;
+  const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:A5000', 'E2:E5000', 'O2:O5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []);
+  const i = v[0].findIndex(r => r[0] === n); if (i < 0 || tail((v[1][i] || [])[0]) !== p) return null;
+  const link = String((v[2][i] || [])[0] || ''); return /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) ? link.slice(link.indexOf('#')) : null;
+}
 // column R «آخر إيميل»: what happened to the invoice mail of this order
 async function mark(no, text) {
   if (!NO.test(no)) return; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:A5000'))).values || [], i = v.findIndex(r => r[0] === no); if (i < 1) return;
   await api('/values/' + encodeURIComponent(TAB + '!R' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[text]] }) });
 }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
-module.exports = { mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { find, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

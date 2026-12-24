@@ -70,6 +70,10 @@ module.exports = async (req, res) => {
   if (!origin || (!OK_ORIGIN.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin))) return fail(403, 'origin');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
+  if (b && b.kind === 'find') {
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#f', 10)) return fail(429, 'busy');
+    try { return res.end(JSON.stringify({ hash: await orders.find(clip(b.no, 60), clip(b.phone, 30)) })); } catch (e) { console.error('find', e.message); return fail(502, 'find'); }
+  }
   const book = !!(b && b.kind === 'order');
   if (tooMany(ip + (book ? '#o' : ''))) return fail(429, 'busy');
   if (!book && !on) return fail(503, 'not_configured');

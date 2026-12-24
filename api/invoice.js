@@ -40,10 +40,11 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
-  if (req.method === 'GET' && (req.query || {}).diag === 'k8x2') { // temporary: is the domain verified, and does a mail to the owner go out
-    const out = {}, H = { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' };
-    const d = await fetch('https://api.resend.com/domains', { headers: H }); out.domains = [d.status, clip(await d.text(), 600)];
-    try { await send(process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com', 'تجربة إيميل موقع سولفيتا', '<p dir="rtl">دي رسالة تجربة من الموقع.</p>', 'test.txt', 'dGVzdA==', true); out.sent = true; } catch (e) { out.sent = clip(e.message, 500); }
+  if (req.method === 'GET' && (req.query || {}).mail) { // is the Resend key accepted, and is the shop's domain verified there; sends nothing
+    let out = { key: false }; try {
+      const r = await fetch('https://api.resend.com/domains', { headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY } }), j = await r.json();
+      out = r.ok ? { key: true, domain: ((j.data || []).filter(x => /(^|\.)solvitaengineering\.com$/.test(x.name))[0] || {}).status || 'none' } : { key: j.name === 'restricted_api_key', domain: 'unknown' };
+    } catch (e) { out.err = true; }
     res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(out));
   }
   if (req.method === 'GET' && (req.query || {}).o) { // /o/<id>: a small page with a WhatsApp preview card that jumps to the order

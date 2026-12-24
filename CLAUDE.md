@@ -61,6 +61,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Emails: `api/invoice.js` (Brevo/Resend key and OWNER_EMAIL are Vercel variables; GET answers `{on:true}` when a key is set). Mail HTML = tables + inline styles only.
 
 - Orders book: `ordBook()` posts every order (`kind:'order'`) to `api/invoice.js`, which writes it with `api/_orders.js` into Ahmed's PRIVATE sheet «طلبات سولفيتا (خاص)» (`1NYqJ6bPDof_Fdfd0GU8FCJMIFMEEoHCvOBYs_pCKOpM`, shared with the account the site really uses, `firebase-adminsdk-fbsvc@solvita-277ec`; `solvita-sheet-bot` is not needed there). Never share it by link and never copy customer data into the shop sheet, which is public.
+- Layout Ahmed asked for: «الطلبات» = ONE thin line per order, products only as a small link («29 صنف») to the tab «الأصناف» (sheetId 77), where each order is a block grouped by shop section (`detail()`; hidden column E = order number, used by the link's MATCH). Hidden column O of «الطلبات» = the full order link, read by `open()`: never delete or move it. If the products tab breaks, the order is still saved, with products in the cell.
+- Mail: the site uses Resend (`RESEND_API_KEY`). `GET /api/invoice?mail=1` says if the key is accepted and the domain verified. On 2026-12-24 the key in Vercel was invalid, so no mail had ever arrived. Sender = `invoice@solvitaengineering.com` (needs the domain verified in Resend; DNS is at host-in.net); until then only the owner's copy can go out, from `onboarding@resend.dev`.
 - Ahmed changes «الحالة» there (جديد، اتأكد، بيتجهز، خرج للتوصيل، اتسلّم، اتلغى); `GET /api/invoice?track=<no>` returns only `{step}`; `ordTrack()` draws it on the order page. `#orders` lists this device's orders with «اطلب تاني» (`reorder`).
 
 ## Pages for Google (added 2026-12-24)

@@ -89,3 +89,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Codes: `av-zb-`/`av-wf-` Avatto Zigbee/Wi-Fi, `tb-<code>` Theben, `in-` Intesis, `dx-` Drapex, `sl-` Synclock, `oh-` 1Home. Grouping rules: `SKX` in `index.html`.
 - Products without a good photo are in the sheet with «يظهر» = لا. Theben photos: `og:image` of `https://www.theben.de/product/<code>`.
 - Photo sources: `cdn.webshopapp.com/shops/285094/files/<image_id>/image.jpg` (knxwarehouse.com, list with ids: `/en/brands/theben/page1.ajax?limit=100`), Avatto Zigbee modules/sensors from berrybase.de. These cut-out photos get a white margin in `_pcutcore.js`.
+
+## WhatsApp Business catalogue (added 2026-12-25)
+- Ahmed's own number 01032330331 is on the WhatsApp Business app. Products reach its catalogue through Meta Commerce Manager, which reads `/whatsapp-catalog.csv` on a schedule
+  (`waFeed` in `api/_seo.js`, from the live sheet). Then in the app: Tools > Catalog > More > Catalog settings > Connect catalog (needs his Facebook page linked).
+- At most 500 items (`WAMAX`), a share per section in `WAQ`; pound prices and available products only. `/wa-photo/<code>.jpg` = the shop photo as JPG on white (Meta refuses webp).
+- Cover pictures for the profile are 2000x803; the profile picture covers the bottom middle (35-65% across, from 40% down).

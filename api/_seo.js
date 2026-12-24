@@ -102,10 +102,39 @@ function sitemap(d) {
   const u = (p, im) => '<url><loc>' + esc(SITE + p) + '</loc>' + (im ? '<image:image><image:loc>' + esc(abs(im)) + '</image:loc></image:image>' : '') + '</url>';
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/catalog')].concat(d.cats.map(c => u(curl(c))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
 }
+// Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
+// The app's catalogue holds 500 items, so each section has a share (WAQ), spread over its product types. Pound prices and available products only
+// (dollar prices are agreed on WhatsApp first). Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
+const WAMAX = 500, WAQ = { cables: 60, breakers: 45, wiring: 45, x1: 35, smart: 90, cameras: 24, access: 21, track: 30, chandeliers: 40, outdoor: 35, led: 30, x5: 12, x6: 8, x7: 15, panels: 10 };
+function waPick(d) {
+  const out = [], seen = {};
+  Object.keys(WAQ).forEach(id => {
+    const c = d.cat[id]; if (!c) return;
+    const gs = c.groups.map(g => g.ids.map(x => d.by[x]).filter(p => p && p.price && !p.usd && p.stock && p.big && !seen[p.name])).filter(l => l.length);
+    let k = 0, i = 0, more = true;
+    while (k < WAQ[id] && more) { more = false; for (const l of gs) { if (i < l.length) { more = true; const p = l[i]; if (k < WAQ[id] && !seen[p.name]) { seen[p.name] = 1; out.push(p); k++; } } } i++; }
+  });
+  return out.slice(0, WAMAX);
+}
+function waFeed(d) {
+  const q = v => '"' + String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"';
+  const rows = waPick(d).map(p => { const c = d.cat[p.cat];
+    return [p.id, clip(p.name, 145), clip('السعر لكل ' + p.unit + '. ' + (p.desc || p.name) + (p.specs.length ? ' ' + p.specs.join('، ') : ''), 900), 'in stock', 'new', Number(p.price).toFixed(2) + ' EGP', SITE + purl(p), SITE + '/wa-photo/' + encodeURIComponent(p.id) + '.jpg?v=' + ver(p.big), p.brand || 'سولفيتا الهندسية', c.ar, c.ar].map(q).join(','); });
+  return ['id,title,description,availability,condition,price,link,image_link,brand,product_type,custom_label_0'].concat(rows).join('\r\n') + '\r\n';
+}
+const ver = s => { let h = 5381; for (const c of String(s)) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); }; // a changed photo gets a new address, so Meta fetches it again
+async function waPhoto(d, id) {
+  const p = d.by[id]; if (!p || !p.big) return null;
+  const r = await fetch(abs(p.big), { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('photo ' + r.status);
+  return toJpg(Buffer.from(await r.arrayBuffer()));
+}
+const toJpg = b => require('sharp')(b).flatten({ background: '#ffffff' }).resize(1024, 1024, { fit: 'contain', background: '#ffffff' }).jpeg({ quality: 88 }).toBuffer();
 async function handler(req, res) {
   const q = req.query || {}, kind = String(q.seo), id = String(q.id || '');
   try {
     const d = await load(), xml = kind === 'sitemap';
+    if (kind === 'wafeed') { res.setHeader('Content-Type', 'text/csv; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=1800'); return res.end(waFeed(d)); }
+    if (kind === 'waphoto') { const b = await waPhoto(d, id); if (!b) { res.statusCode = 404; return res.end(); } res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000'); return res.end(b); }
     const out = xml ? sitemap(d) : kind === 'product' ? product(d, id) : kind === 'category' ? category(d, id) : catalog(d);
     res.setHeader('Content-Type', (xml ? 'application/xml' : 'text/html') + '; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=604800');
@@ -113,4 +142,4 @@ async function handler(req, res) {
     res.end(out);
   } catch (e) { console.error('seo', e && e.message); res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('الموقع مشغول، جرّب بعد دقايق. ' + SITE); }
 }
-module.exports = { handler, build, product, category, catalog, sitemap };
+module.exports = { handler, waPick, waFeed, toJpg, build, product, category, catalog, sitemap };

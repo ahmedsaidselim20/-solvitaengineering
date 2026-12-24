@@ -128,6 +128,14 @@
       "destination": "/api/invoice?o=:id"
     },
     {
+      "source": "/whatsapp-catalog.csv",
+      "destination": "/api/folder?seo=wafeed"
+    },
+    {
+      "source": "/wa-photo/:id.jpg",
+      "destination": "/api/folder?seo=waphoto&id=:id"
+    },
+    {
       "source": "/catalog",
       "destination": "/api/folder?seo=catalog"
     },

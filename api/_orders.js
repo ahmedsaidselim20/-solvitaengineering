@@ -48,11 +48,11 @@ const discOf = (c, sum) => sum < c.min ? 0 : Math.min(sum, Math.round(c.cap ? Ma
 const bareCode = c => normCode(c).replace(/[^\p{L}\p{N}]/gu, '');
 async function coupon(code, fresh) { const k = bareCode(code), l = k ? (await codes(fresh)).filter(c => bareCode(c.code) === k) : []; return l.find(c => c.code === normCode(code)) || l[0] || null; }
 async function anyCode() { try { return (await codes()).some(c => !c.why); } catch (e) { return false; } }
-// ---- mail through Ahmed's own Gmail: a small Apps Script inside this private sheet (tools/mail-script.gs). Its address and password are in the tab «إعدادات خاصة», B2 and B3
+// ---- mail through Ahmed's own Gmail: a small Apps Script inside this private sheet (tools/mail-script.gs). Its address and password are in the tab «إعدادات خاصة», B2 and B3; B4 = Resend key (sends from the shop's own domain, used first when it is there)
 let MB = null, MB_T = 0;
 async function mailer() {
   if (MB_T && Date.now() - MB_T < 60000) return MB;
-  try { const v = (await api('/values/' + encodeURIComponent('إعدادات خاصة!B2:B3'))).values || [], url = String((v[0] || [])[0] || '').trim(), key = String((v[1] || [])[0] || '').trim(); MB = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(url) && key.length > 20 ? { url, key } : null; } catch (e) { console.error('mailer', e.message); MB = null; }
+  try { const v = (await api('/values/' + encodeURIComponent('إعدادات خاصة!B2:B4'))).values || [], url = String((v[0] || [])[0] || '').trim(), key = String((v[1] || [])[0] || '').trim(); const rs = String((v[2] || [])[0] || '').trim(); MB = { url: /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(url) && key.length > 20 ? url : '', key, rs: /^re_\w{15,}$/.test(rs) ? rs : '' }; if (!MB.url && !MB.rs) MB = null; } catch (e) { console.error('mailer', e.message); MB = null; }
   MB_T = Date.now(); return MB;
 }
 const DET = 77, DTAB = 'الأصناف';

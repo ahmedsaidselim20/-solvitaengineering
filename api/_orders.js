@@ -76,16 +76,6 @@ async function add(o) {
   try { await send(d.q.concat(line(d.last))); } catch (e) { console.error('detail', e.message); await send(line(0)); }
   ROWS = null; return 'added';
 }
-// one-time: move the orders saved before the products tab existed to the new layout (removed after it has run)
-async function fix() {
-  const F = require('./_fix.json'), v = (await api('/values/' + encodeURIComponent(TAB + '!A1:O200') + '?valueRenderOption=UNFORMATTED_VALUE')).values, out = [];
-  for (let r = v.length - 1; r > 0; r--) {
-    const x = v[r], no = x[0]; if (!F[no] || x[14]) continue;
-    const p = phone(x[4]), o = { no, name: x[3], total: Number(x[6]) || 0, items: F[no], link: x[11], wa: /^01/.test(p) ? 'https://wa.me/2' + p : '' }, d = detail(o);
-    await api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: d.q.concat(place(r, o, d.last), [{ updateCells: { start: { sheetId: GID, rowIndex: r, columnIndex: 4 }, rows: [{ values: [S(p)] }], fields: 'userEnteredValue' } }]) }) }); out.push(no);
-  }
-  return out;
-}
 // 0..4 = step, -1 = cancelled, null = not in the book
 async function track(no) { if (!NO.test(no)) return null; const v = (await rows())[no]; if (v == null) return null; const i = STATES.indexOf(v); return i === 5 ? -1 : Math.max(0, i); }
 // the short link /o/<date>-<time>-<key>: total and invoice link of one order, only when the key matches (no name, phone or address leaves the sheet)
@@ -97,4 +87,4 @@ async function open(id) {
   const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + m[2])) return null;
   return { no: 'SOL-' + m[1], total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
-module.exports = { add, track, open, fix, phone, NO };
+module.exports = { add, track, open, phone, NO };

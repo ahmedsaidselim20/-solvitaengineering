@@ -14,16 +14,21 @@ const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OK_ORIGIN = /^https:\/\/((www\.)?solvitaengineering\.com|solvitaengineering\.vercel\.app|[a-z0-9-]+-ahmedsaidselim20s-projects\.vercel\.app|[a-z0-9-]+-ahmed-1b23\.vercel\.app)$/i;
 
-async function send(to, subject, html, name, pdf) {
+async function send(to, subject, html, name, pdf, own) {
   const from = process.env.INVOICE_FROM || 'solvitaengineering@gmail.com';
   if (process.env.BREVO_API_KEY) {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ sender: { name: 'سولفيتا الهندسية', email: from }, to: [{ email: to }], subject, htmlContent: html, attachment: [{ name, content: pdf }] }) });
     if (!r.ok) throw new Error('brevo ' + r.status + ' ' + clip(await r.text(), 200));
   } else if (process.env.RESEND_API_KEY) {
-    const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: 'سولفيتا الهندسية <' + from + '>', to: [to], subject, html, attachments: [{ filename: name, content: pdf }] }) });
-    if (!r.ok) throw new Error('resend ' + r.status + ' ' + clip(await r.text(), 200));
+    // Resend sends only from a domain verified there, never from a gmail address; its own test sender reaches only the address the Resend account was opened with
+    const mine = /@gmail\.com$/i.test(from) ? 'invoice@solvitaengineering.com' : from, errs = [];
+    for (const f of own ? [mine, 'onboarding@resend.dev'] : [mine]) {
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: 'سولفيتا الهندسية <' + f + '>', to: [to], reply_to: 'solvitaengineering@gmail.com', subject, html, attachments: [{ filename: name, content: pdf }] }) });
+      if (r.ok) return; errs.push('resend ' + r.status + ' ' + clip(await r.text(), 200));
+    }
+    console.error('mail', errs.join(' / ')); throw new Error(errs.join(' / '));
   } else throw new Error('not_configured');
 }
 
@@ -35,18 +40,12 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
-  if (req.method === 'GET' && (req.query || {}).diag) { // temporary: why mails do not arrive; addresses are masked
-    const hide = t => String(t).replace(/([\w.+-])[\w.+-]*@([\w.-]+)/g, '$1***@$2'), out = { brevo: !!process.env.BREVO_API_KEY, resend: !!process.env.RESEND_API_KEY, fromSet: !!process.env.INVOICE_FROM, from: hide(process.env.INVOICE_FROM || 'default'), owner: hide(process.env.OWNER_EMAIL || 'default') };
-    const g = async p => { try { const r = await fetch('https://api.brevo.com/v3/' + p, { headers: { 'api-key': process.env.BREVO_API_KEY, accept: 'application/json' } }); return { s: r.status, j: await r.json().catch(() => ({})) }; } catch (e) { return { s: 0, j: { message: e.message } }; } };
-    if (out.brevo) {
-      const [ac, se, ev] = await Promise.all([g('account'), g('senders'), g('smtp/statistics/events?limit=30&days=3')]);
-      out.account = ac.s === 200 ? (ac.j.plan || []).map(p => p.type + ':' + p.credits) : [ac.s, hide(ac.j.message)]; out.relay = ((ac.j.relay || {}).enabled);
-      out.senders = se.s === 200 ? (se.j.senders || []).map(x => hide(x.email) + ' active=' + x.active) : [se.s, hide(se.j.message)];
-      out.events = ev.s === 200 ? (ev.j.events || []).map(x => [x.date, x.event, hide(x.email), hide(x.reason || '')].join(' | ')) : [ev.s, hide(ev.j.message)];
-    }
+  if (req.method === 'GET' && (req.query || {}).diag === 'k8x2') { // temporary: is the domain verified, and does a mail to the owner go out
+    const out = {}, H = { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' };
+    const d = await fetch('https://api.resend.com/domains', { headers: H }); out.domains = [d.status, clip(await d.text(), 600)];
+    try { await send(process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com', 'تجربة إيميل موقع سولفيتا', '<p dir="rtl">دي رسالة تجربة من الموقع.</p>', 'test.txt', 'dGVzdA==', true); out.sent = true; } catch (e) { out.sent = clip(e.message, 500); }
     res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(out));
   }
-  if (req.method === 'GET' && (req.query || {}).fix) { try { return res.end(JSON.stringify(await orders.fix())); } catch (e) { return fail(502, clip(e.message, 200)); } }
   if (req.method === 'GET' && (req.query || {}).o) { // /o/<id>: a small page with a WhatsApp preview card that jumps to the order
     let o = null, bad = false; try { o = await orders.open(String(req.query.o)); } catch (e) { bad = true; console.error('open', e.message); }
     const title = o ? 'طلب رقم ' + o.no : 'سولفيتا الهندسية', desc = o ? o.n + ' صنف، الإجمالي ' + o.total.toLocaleString('en-US') + ' ج.م. دوس هنا تشوف الفاتورة وتتابع الطلب.' : bad ? 'ماقدرناش نفتح الطلب دلوقتي. جرّب تاني بعد دقيقة.' : 'لينك الطلب مش صحيح. افتحه من رسالة الواتساب مرة تانية.';
@@ -90,7 +89,7 @@ module.exports = async (req, res) => {
   const mailCust = wrap('شكرًا لطلبك يا ' + esc(name), 'استلمنا طلبك، وهنتواصل معاك على واتساب نأكد توفر الأصناف والأسعار قبل الدفع. الفاتورة المبدئية PDF مرفقة مع الرسالة.', card(line('رقم الطلب', '<span dir="ltr">' + esc(no) + '</span>') + line('العنوان', esc(addr)) + line('الدفع', esc(pay))) + table +
     (link ? btn(link, 'تابع طلبك والفاتورة', '#e5ae33', '#1a1204') : '') + btn(waTo('201032330331', 'السلام عليكم، بخصوص طلبي رقم ' + no), 'اسألنا على واتساب', '#1f9d57', '#ffffff'));
   const out = { owner: false, customer: false };
-  try { await send(owner, 'طلب جديد: ' + name + ' - ' + total.toLocaleString('en-US') + ' ج.م - ' + no, mailOwner, file, b.pdf); out.owner = true; } catch (e) { out.err = clip(e.message, 160); }
+  try { await send(owner, 'طلب جديد: ' + name + ' - ' + total.toLocaleString('en-US') + ' ج.م - ' + no, mailOwner, file, b.pdf, true); out.owner = true; } catch (e) { out.err = clip(e.message, 160); }
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.toLowerCase() !== owner.toLowerCase()) { try { await send(email, 'فاتورة طلبك من سولفيتا الهندسية ' + no, mailCust, file, b.pdf); out.customer = true; } catch (e) { out.err = clip(e.message, 160); } }
   res.statusCode = out.owner || out.customer ? 200 : 502; res.end(JSON.stringify(out));
 };

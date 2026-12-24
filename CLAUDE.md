@@ -50,7 +50,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Works ribbon (شريط أعمالنا, added 2026-12-24)
 - Home page, under the trust strip: `worksStrip()`. The list is Ahmed's own, in the settings tab, row «أعمالنا», one per line: `name | place | English name | English place`
-  (`WORKS0` in `index.html` is the fallback copy). Names only, no client logos. Ahmed's chosen look (option 2 of three he was shown): one row of slim upright cards in depth, the middle one gold-edged, next card every 2.6 s, swipe or tap to move (`wkDraw`, `--w/--h/--s`). He does not want wide cards, two rows or a gold-filled strip. It replaced the old «اشتغلنا مع» strip.
+  (`WORKS0` in `index.html` is the fallback copy). Names only, no client logos. Look Ahmed asked for: ONE row of slim upright cards that glides non-stop (a moving ribbon, not a step-by-step carousel), the card crossing the middle grows and gets a gold edge; drag to move (`wkDraw`, `WK.speed` = cards per second). No wide cards, no second row, no gold-filled strip. It replaced the old «اشتغلنا مع» strip.
 
 ## Avatto & KNX (added 2026-12-24)
 - Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand

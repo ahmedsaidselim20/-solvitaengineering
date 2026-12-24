@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715177"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715178"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1341,20 +1341,20 @@ html{-webkit-tap-highlight-color:transparent}
 @keyframes shvac{0%{transform:translate(726px,446px)}12%{transform:translate(640px,488px) scale(1.08)}30%{transform:translate(440px,510px) scale(1.14)}48%{transform:translate(262px,498px) scale(1.12)}62%{transform:translate(300px,458px)}78%{transform:translate(560px,466px) scale(1.04)}100%{transform:translate(726px,446px)}}
 @media (prefers-reduced-motion:reduce){.shs .air path,.shs .tvpic,.shs .tvbar,.shs .rings circle,.shs .nref rect,.shs .blink,.shs.cleaning .vac,.sht-ic::before,.sht-ic::after{animation:none!important}}
 
-/* works: slim upright cards in depth; every few seconds the next one comes to the middle */
-.wk{overflow:hidden;padding-block:30px 34px;--w:154px;--h:216px;--s:176px}
+/* works ribbon: slim upright cards gliding without a stop; each one grows and lights up as it crosses the middle */
+.wk{overflow:hidden;padding-block:30px 34px;--w:154px;--h:204px;--s:172px}
 .wk-h{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 22px;padding-inline:16px;color:var(--ink);font-family:var(--f-display);font-size:1.15rem;font-weight:600}
 .wk-h::before,.wk-h::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--amber))}
 .wk-h::after{transform:scaleX(-1)}
-.wk-v{position:relative;height:calc(var(--h) + 34px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);margin:0;padding:0;list-style:none;perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.wk-c{position:absolute;top:14px;left:50%;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);padding:18px 14px;box-sizing:border-box;border-radius:18px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--surface-2),var(--surface));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:transform .9s cubic-bezier(.22,.8,.24,1),opacity .6s,filter .6s,border-color .6s,box-shadow .6s}
+.wk-v{position:relative;height:calc(var(--h) + 44px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);margin:0;padding:0;list-style:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wk-c{position:absolute;top:22px;left:50%;will-change:transform;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);padding:18px 14px;box-sizing:border-box;border-radius:18px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--surface-2),var(--surface));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:border-color .5s,box-shadow .5s}
 .wk-c .wi{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--line-2);color:var(--amber-ink);transition:background .6s,color .6s}
 .wk-c .wi .ico{width:25px;height:25px}
 .wk-c b{font-family:var(--f-display);font-size:1rem;font-weight:700;line-height:1.6;color:var(--ink);text-wrap:balance}
 .wk-c small{margin-top:6px;color:var(--muted);font-size:.82rem;line-height:1.6;text-wrap:balance}
-.wk-c.on{border-color:var(--amber);box-shadow:0 22px 44px -22px rgba(0,0,0,.7);cursor:default}
+.wk-c.on{border-color:var(--amber);box-shadow:0 22px 44px -22px rgba(0,0,0,.7)}
 .wk-c.on .wi{background:var(--amber);color:var(--on-amber,#1a1204)}
-@media (max-width:640px){.wk{--w:124px;--h:188px;--s:138px;padding-block:24px 26px}.wk-h{font-size:1.02rem;gap:12px;margin-bottom:14px}.wk-h::before,.wk-h::after{width:34px}.wk-v{perspective:760px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.wk-c{padding:14px 10px;border-radius:16px}.wk-c .wi{width:46px;height:46px;margin-bottom:12px}.wk-c b{font-size:.92rem}.wk-c small{font-size:.77rem}}
+@media (max-width:640px){.wk{--w:126px;--h:184px;--s:140px;padding-block:24px 26px}.wk-h{font-size:1.02rem;gap:12px;margin-bottom:14px}.wk-h::before,.wk-h::after{width:34px}.wk-v{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.wk-c{padding:14px 10px;border-radius:16px}.wk-c .wi{width:46px;height:46px;margin-bottom:12px}.wk-c b{font-size:.92rem}.wk-c small{font-size:.77rem}}
 @media (prefers-reduced-motion:reduce){.wk-c{transition:none}}
 
 .areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:center;padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
@@ -4809,32 +4809,46 @@ function worksStrip() {
   var w = String(SET.works || WORKS0).split(/\n+/).map(function (x) { return x.split('|').map(function (y) { return y.trim(); }); }).filter(function (x) { return x[0]; });
   if (w.length < 2) return '';
   var icon = function (n) { return /بنك/.test(n) ? 'landmark' : /مدرس|جامع|معهد/.test(n) ? 'school' : /سمارت|ذكي/.test(n) ? 'smartphone' : /فيلا|شقة|منزل/.test(n) ? 'house' : /اتصالات|تليفون|شبك/.test(n) ? 'network' : 'building-2'; };
-  return '<section class="wk" aria-label="' + A2('أعمالنا', 'Our works') + '"><h2 class="wk-h">' + A2('جهات ومواقع اشتغلنا فيها', 'Places we have worked') + '</h2><ul class="wk-v" data-wk>' + w.map(function (x, n) { var nm = LANG === 'ar' ? x[0] : x[2] || x[0], pl = LANG === 'ar' ? x[1] : x[3] || x[1]; return '<li class="wk-c" data-n="' + n + '"><span class="wi">' + ic(icon(x[0])) + '</span><b>' + esc(nm) + '</b>' + (pl ? '<small>' + esc(pl) + '</small>' : '') + '</li>'; }).join('') + '</ul></section>';
+  var one = w; while (one.length < 20) one = one.concat(w); // enough cards to fill a very wide screen
+  return '<section class="wk" aria-label="' + A2('أعمالنا', 'Our works') + '"><h2 class="wk-h">' + A2('جهات ومواقع اشتغلنا فيها', 'Places we have worked') + '</h2><ul class="wk-v" data-wk>' + one.map(function (x, n) { var nm = LANG === 'ar' ? x[0] : x[2] || x[0], pl = LANG === 'ar' ? x[1] : x[3] || x[1]; return '<li class="wk-c"' + (n >= w.length ? ' aria-hidden="true"' : '') + '><span class="wi">' + ic(icon(x[0])) + '</span><b>' + esc(nm) + '</b>' + (pl ? '<small>' + esc(pl) + '</small>' : '') + '</li>'; }).join('') + '</ul></section>';
 }
-var WK = { k: 0, hold: false, seen: false };
+var WK = { p: 0, v: null, seen: false, drag: null, last: 0 };
 function wkDraw() {
-  var v = document.querySelector('[data-wk]'); if (!v) return;
-  var c = v.children, n = c.length, show = Math.min(5, Math.floor((n - 2) / 2)), dir = document.documentElement.dir === 'rtl' ? -1 : 1; // the far cards are hidden, so the one that wraps round is never seen crossing
-  WK.k = ((WK.k % n) + n) % n;
+  var c = WK.c, n = c.length, st = WK.step, dir = WK.dir, half = WK.half;
+  WK.p = ((WK.p % n) + n) % n;
   for (var i = 0; i < n; i++) {
-    var o = (i - WK.k + n) % n; if (o > n / 2) o -= n;
-    var a = Math.abs(o), sg = o < 0 ? -1 : o ? 1 : 0, st = c[i].style;
-    st.transform = 'translateX(calc(var(--s) * ' + (o * dir) + ' + ' + (sg * dir * 14) + 'px)) translateZ(' + (a ? -30 - a * 28 : 45) + 'px) rotateY(' + (-sg * dir * 20) + 'deg)';
-    st.opacity = a > show ? 0 : 1; st.filter = a ? 'brightness(' + Math.max(.5, 1 - a * .15) + ')' : ''; st.zIndex = 50 - a; st.pointerEvents = a > show ? 'none' : '';
-    c[i].classList.toggle('on', !a);
+    var o = i - WK.p; if (o > n / 2) o -= n; else if (o < -n / 2) o += n;
+    var a = Math.abs(o), vis = a * st < half, el = c[i];
+    if (!vis) { if (el._v !== 0) { el._v = 0; el.style.visibility = 'hidden'; } continue; }
+    if (el._v !== 1) { el._v = 1; el.style.visibility = ''; }
+    var g = a < 1 ? (1 + Math.cos(Math.PI * a)) / 2 : 0, push = Math.max(-1, Math.min(1, o)) * 9; // g: 1 in the middle, 0 one card away
+    el.style.transform = 'translate3d(' + ((o * st + push) * dir).toFixed(2) + 'px,0,0) scale(' + (1 + g * .12).toFixed(4) + ')';
+    el.style.zIndex = g > .5 ? 2 : 1;
+    if (el._on !== a < .5) { el._on = a < .5; el.classList.toggle('on', el._on); }
   }
 }
-function wkGo(d) { WK.k += d; WK.t = Date.now(); wkDraw(); }
-var WK_IO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { WK.seen = e.isIntersecting; }); }, { threshold: .3 }) : null;
+function wkSize() { var v = WK.v; if (!v) return; WK.step = parseFloat(getComputedStyle(v).getPropertyValue('--s')) || 172; WK.half = v.clientWidth / 2 + WK.step; WK.dir = document.documentElement.dir === 'rtl' ? -1 : 1; wkDraw(); }
+function wkTick(t) {
+  if (!WK.v || !WK.v.isConnected || !WK.seen) { WK.run = false; return; }
+  var dt = Math.min(60, t - WK.last); WK.last = t;
+  if (WK.drag == null) { WK.p += dt / 1000 * WK.speed * WK.pace; WK.pace += ((WK.hold ? .15 : 1) - WK.pace) * Math.min(1, dt / 300); }
+  wkDraw(); requestAnimationFrame(wkTick);
+}
+function wkStart() { if (WK.run || !WK.speed) return; WK.run = true; WK.last = performance.now(); requestAnimationFrame(wkTick); }
+var WK_IO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target !== WK.v) return; WK.seen = e.isIntersecting; if (WK.seen) wkStart(); }); }) : null;
 function wkInit(v) {
-  v.setAttribute('data-on', '1'); wkDraw(); if (WK_IO) { WK_IO.disconnect(); WK_IO.observe(v); }
-  var x0 = null;
-  v.addEventListener('mouseenter', function () { WK.hold = true; }); v.addEventListener('mouseleave', function () { WK.hold = false; x0 = null; });
-  v.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
-  v.addEventListener('pointerup', function (e) { if (x0 == null) return; var d = e.clientX - x0; x0 = null; if (e.pointerType !== 'mouse') WK.hold = false; if (Math.abs(d) > 30) { wkGo((d < 0 ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1)); return; } var c = e.target.closest && e.target.closest('.wk-c'); if (c) { WK.k = +c.getAttribute('data-n'); wkGo(0); } });
+  v.setAttribute('data-on', '1'); WK.v = v; WK.c = [].slice.call(v.children); WK.drag = null; WK.hold = false; WK.pace = 1;
+  WK.speed = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : .34; // cards per second
+  wkSize(); if (WK_IO) { WK_IO.disconnect(); WK.seen = false; WK_IO.observe(v); } else { WK.seen = true; wkStart(); }
+  var end = function () { WK.drag = null; };
+  v.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') WK.hold = true; });
+  v.addEventListener('pointerleave', function () { WK.hold = false; end(); });
+  v.addEventListener('pointerdown', function (e) { WK.drag = e.clientX; });
+  v.addEventListener('pointermove', function (e) { if (WK.drag == null) return; WK.p -= (e.clientX - WK.drag) / WK.step * WK.dir; WK.drag = e.clientX; if (!WK.run) wkDraw(); });
+  v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
 }
 try { new MutationObserver(function () { var v = document.querySelector('[data-wk]:not([data-on])'); if (v) wkInit(v); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) setInterval(function () { if (WK.seen && !WK.hold && !document.hidden && Date.now() - (WK.t || 0) > 2300) wkGo(1); }, 2600);
+window.addEventListener('resize', wkSize);
 function areasBand() {
   var ar = String(SET.areas || '').split(/[،,\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
   if (!ar.length) projList().forEach(function (p) { var x = String(p.place || '').trim(); if (x && ar.indexOf(x) < 0) ar.push(x); });
@@ -5259,7 +5273,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715177', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715178', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

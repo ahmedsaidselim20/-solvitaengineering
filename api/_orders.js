@@ -44,7 +44,9 @@ async function codes(fresh) {
   }).filter(c => c.code); CODES_T = Date.now(); return CODES;
 }
 const discOf = (c, sum) => sum < c.min ? 0 : Math.min(sum, Math.round(c.cap ? Math.min(c.cap, c.pct ? sum * c.val / 100 : c.val) : c.pct ? sum * c.val / 100 : c.val));
-async function coupon(code, fresh) { const k = normCode(code); return (k && (await codes(fresh)).find(c => c.code === k)) || null; }
+// dashes, dots and spaces do not matter: «solvita pro», «SOLVITA–PRO» and «SOLVITA-PRO» are one code
+const bareCode = c => normCode(c).replace(/[^\p{L}\p{N}]/gu, '');
+async function coupon(code, fresh) { const k = bareCode(code), l = k ? (await codes(fresh)).filter(c => bareCode(c.code) === k) : []; return l.find(c => c.code === normCode(code)) || l[0] || null; }
 async function anyCode() { try { return (await codes()).some(c => !c.why); } catch (e) { return false; } }
 // ---- mail through Ahmed's own Gmail: a small Apps Script inside this private sheet (tools/mail-script.gs). Its address and password are in the tab «إعدادات خاصة», B2 and B3
 let MB = null, MB_T = 0;

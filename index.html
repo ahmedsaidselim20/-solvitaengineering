@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715196"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715197"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5320,7 +5320,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715196', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715197', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5395,11 +5395,12 @@ function cpHtml() {
   if (CPN) return '<div class="cp on"><span>' + ic('badge-check') + '<b>' + esc(CPN.code) + '</b></span><button type="button" data-cprm>' + A2('شيل الكود', 'Remove') + '</button></div>' + (d ? '' : '<p class="cp-m bad">' + A2('الكود ده للطلبات من ', 'This code is for orders from ') + fmt(CPN.min) + ' ' + t('egp') + '</p>');
   return '<div class="cp"' + (CPON ? '' : ' hidden') + '><input id="o-code" aria-label="' + A2('كود الخصم', 'Discount code') + '" placeholder="' + A2('كود الخصم', 'Discount code') + '" autocomplete="off" autocapitalize="characters" value="' + esc(CPT) + '"><button class="btn line sm" type="button" data-cpgo>' + A2('تطبيق', 'Apply') + '</button></div><p class="cp-m bad" aria-live="polite">' + esc(CPM) + '</p>';
 }
-function cpGo() {
+// then(ok): used when the customer typed a code and went straight to «place order» without pressing «apply»
+function cpGo(then) {
   var i = $('o-code'); if (!i) return; CPT = i.value.trim(); if (!CPT) { i.focus(); return; } var b = document.querySelector('[data-cpgo]'); if (b) b.disabled = true;
   fetch('/api/invoice?code=' + encodeURIComponent(CPT), { cache: 'no-store' }).then(function (r) { if (r.status === 429) return { no: 'busy' }; if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     CPN = j.code ? j : null; CPM = j.code ? '' : j.no === 'end' ? A2('الكود ده مدته انتهت', 'This code has expired') : j.no === 'full' ? A2('الكود ده خلص عدد مرات استخدامه', 'This code has been fully used') : j.no === 'busy' ? A2('جربت أكواد كتير. استنى شوية وجرّب تاني', 'Too many tries. Please wait a little') : A2('الكود مش صحيح', 'This code is not valid');
-  }, function () { CPM = A2('ماقدرناش نراجع الكود. جرّب تاني', 'The code could not be checked. Try again'); }).then(function () { if ($('cartPanel')) openCart(); });
+  }, function () { CPM = A2('ماقدرناش نراجع الكود. جرّب تاني', 'The code could not be checked. Try again'); }).then(function () { if (!$('cartPanel')) return; openCart(); if (then && CPN && cartDisc()) return then(); var m = document.querySelector('.cp-m'); if (m && !CPN) { m.scrollIntoView({ block: 'center' }); if (then) { var oe = $('o-err'); oe.textContent = CPM + A2('. صحّح كود الخصم أو امسحه وكمّل.', '. Correct the discount code, or clear it and go on.'); oe.hidden = false; } } });
 }
 document.addEventListener('click', function (e) { var c = e.target.closest ? e.target : null; if (!c) return; if (c.closest('[data-cpgo]')) cpGo(); else if (c.closest('[data-cprm]')) { CPN = null; CPT = CPM = ''; openCart(); } });
 document.addEventListener('input', function (e) { if (e.target.id === 'o-code') CPT = e.target.value; });
@@ -5651,7 +5652,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-lib')) { var lb = $('ed-lib'); lb.hidden = !lb.hidden; return; }
   if (el.hasAttribute('data-libk')) { readEditor(); ED.img = 'lib:' + el.getAttribute('data-libk'); drawEditor(); $('ed-lib').hidden = false; return; }
   if (el.id === 's-send') { if (!$('s-name').value.trim() || !$('s-phone').value.trim()) { ev.preventDefault(); var se = $('s-err'); se.textContent = t('need'); se.hidden = false; } else { $('s-err').hidden = true; updateSurvey(); } return; }
-  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else if (CF.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CF.email.trim())) { ev.preventDefault(); var om = $('o-err'); om.textContent = A2('راجع الإيميل، فيه حاجة ناقصة. أو سيبه فاضي.', 'Please check the email address, or leave it empty.'); om.hidden = false; } else { ev.preventDefault(); if (el.getAttribute('aria-busy')) return; el.setAttribute('aria-busy', 'true'); el.style.opacity = .7; freshen(function () { updateOrder(); var on = ordCur(); if (!on.saved) { on.saved = 1; saveOrder(); ordBook(); } ordDone(); }); } return; }
+  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else if (CF.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CF.email.trim())) { ev.preventDefault(); var om = $('o-err'); om.textContent = A2('راجع الإيميل، فيه حاجة ناقصة. أو سيبه فاضي.', 'Please check the email address, or leave it empty.'); om.hidden = false; } else { ev.preventDefault(); if (el.getAttribute('aria-busy')) return; if (!CPN && $('o-code') && $('o-code').value.trim() && !document.querySelector('.cp[hidden]')) { cpGo(function () { $('o-send').click(); }); return; } el.setAttribute('aria-busy', 'true'); el.style.opacity = .7; freshen(function () { updateOrder(); var on = ordCur(); if (!on.saved) { on.saved = 1; saveOrder(); ordBook(); } ordDone(); }); } return; }
   if (el.hasAttribute('data-x')) { if (el.tagName !== 'A') ev.preventDefault(); ED = null; closeLayer(); if (el.tagName === 'A') return; return; }
   if (el.hasAttribute('data-pick')) PICK = el.getAttribute('data-pick');
   if (el.matches('a[href^="#"]')) { var href = el.getAttribute('href'); if (href === (location.hash || '#home') || (href === '#home' && !location.hash)) { ev.preventDefault(); route(); } }

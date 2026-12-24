@@ -20,11 +20,32 @@ async function api(path, opt) {
 }
 async function rows(fresh) {
   if (!fresh && ROWS && Date.now() - ROWS_T < 15000) return ROWS;
-  const v = (await api('/values/' + encodeURIComponent(TAB + '!A2:C5000'))).values || []; ROWS = {}; ROWS_T = Date.now();
-  v.forEach(r => { if (NO.test(r[0] || '')) ROWS[r[0]] = String(r[2] || '').trim(); }); return ROWS;
+  const [v, w] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:C5000', 'Q2:Q5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []); ROWS = {}; ROWS_T = Date.now();
+  v.forEach((r, i) => { if (NO.test(r[0] || '')) ROWS[r[0]] = { st: String(r[2] || '').trim(), disc: Number((w[i] || [])[0]) || 0 }; }); return ROWS;
 }
 // «الطلبات» = one thin line per order; «الأصناف» (DET) = one block per order, its products grouped by shop section. Newest first in both.
 // Everything a customer types goes in as plain text, so nothing can run as a formula; the only formula is the jump link, built from the checked order number.
+// ---- discount codes: Ahmed's private tab «أكواد الخصم». الكود | الخصم (10% or 200) | أقل طلب | أقصى خصم | ينتهي يوم | أقصى عدد مرات | شغال | اتستخدم كام مرة
+const CGID = 78, CTAB = 'أكواد الخصم';
+let CODES = null, CODES_T = 0;
+const west = v => String(v == null ? '' : v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٪/g, '%').replace(/[٬,]/g, '').replace(/٫/g, '.').trim();
+const normCode = c => west(c).replace(/\s+/g, '').toUpperCase().slice(0, 30);
+const blank = v => v == null || String(v).trim() === '';
+async function codes(fresh) {
+  if (!fresh && CODES && Date.now() - CODES_T < 20000) return CODES;
+  const v = (await api('/values/' + encodeURIComponent(CTAB + '!A2:H300') + '?valueRenderOption=UNFORMATTED_VALUE')).values || [], today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  CODES = v.map((r, i) => {
+    const raw = west(r[1]), n = parseFloat(raw), pct = /%/.test(raw) || (typeof r[1] === 'number' && r[1] < 1), val = typeof r[1] === 'number' && r[1] < 1 ? r[1] * 100 : n, num = x => blank(x) ? 0 : parseFloat(west(x));
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(west(r[4])), end = blank(r[4]) ? '' : typeof r[4] === 'number' ? new Date(Date.UTC(1899, 11, 30) + r[4] * 864e5).toISOString().slice(0, 10) : m ? m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') : '0';
+    const c = { row: i + 1, code: normCode(r[0]), pct, val, min: num(r[2]), cap: num(r[3]), max: num(r[5]), used: Number(r[7]) || 0 };
+    // anything unreadable in the row switches the code off instead of giving a wrong discount
+    c.why = !/^(نعم|yes|true)$/i.test(String(r[6]).trim()) || !(val > 0) || (pct && val > 100) || [c.min, c.cap, c.max].some(isNaN) || end === '0' ? 'off' : end && end < today ? 'end' : !blank(r[5]) && c.used >= c.max ? 'full' : '';
+    return c;
+  }).filter(c => c.code); CODES_T = Date.now(); return CODES;
+}
+const discOf = (c, sum) => sum < c.min ? 0 : Math.min(sum, Math.round(c.cap ? Math.min(c.cap, c.pct ? sum * c.val / 100 : c.val) : c.pct ? sum * c.val / 100 : c.val));
+async function coupon(code, fresh) { const k = normCode(code); return (k && (await codes(fresh)).find(c => c.code === k)) || null; }
+async function anyCode() { try { return (await codes()).some(c => !c.why); } catch (e) { return false; } }
 const DET = 77, DTAB = 'الأصناف';
 const rgb = h => ({ red: parseInt(h.slice(0, 2), 16) / 255, green: parseInt(h.slice(2, 4), 16) / 255, blue: parseInt(h.slice(4, 6), 16) / 255 });
 const S = v => ({ userEnteredValue: { stringValue: String(v == null ? '' : v) } }), N = v => ({ userEnteredValue: { numberValue: Number(v) || 0 } });
@@ -40,6 +61,7 @@ function detail(o) {
     put([S(k), S(nItems(l.length)), S(''), N(l.reduce((t, i) => t + i.qty * i.price, 0))], 'f7e7c1', '14213a', true, 11, 30);
     l.forEach(i => put([S(i.name), N(i.qty), N(i.price), N(i.qty * i.price)], 'ffffff', '14213a', false, 10, 28));
   });
+  if (o.disc) put([S('خصم بكود ' + o.code), S(''), S(''), N(-o.disc)], 'e3f3e6', '1b6b3a', true, 11, 30);
   put([S('الإجمالي'), S(''), S(''), N(o.total)], 'e8edf5', '0b1b33', true, 12, 34); put([], 'ffffff', '14213a', false, 10, 22);
   const n = rows.length, line = { style: 'SOLID', colorStyle: { rgbColor: rgb('e3e8f0') } }, R = (i, c0, c1) => ({ sheetId: DET, startRowIndex: 1 + i, endRowIndex: 2 + i, startColumnIndex: c0, endColumnIndex: c1 });
   const q = [{ insertDimension: { range: { sheetId: DET, dimension: 'ROWS', startIndex: 1, endIndex: 1 + n }, inheritFromBefore: false } }, { updateCells: { start: { sheetId: DET, rowIndex: 1, columnIndex: 0 }, rows, fields: 'userEnteredValue' } }];
@@ -63,21 +85,30 @@ function place(row, o, last) {
 async function add(o) {
   if (!NO.test(o.no)) throw new Error('bad_no');
   if ((await rows(true))[o.no] != null) return 'exists';
+  // the discount is worked out here from the private tab, never taken from the page
+  let cp = null, note = ''; o.disc = 0;
+  if (o.code) {
+    try { cp = await coupon(o.code, true); } catch (e) { console.error('code', e.message); }
+    if (cp && !cp.why) { o.code = cp.code; o.disc = discOf(cp, o.total); }
+    if (!o.disc) { note = 'العميل كتب كود «' + normCode(o.code) + '» وماتطبقش وقت تسجيل الطلب'; o.code = ''; cp = null; }
+    o.total -= o.disc;
+  }
   const when = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
-  const cells = [S(o.no), S(when), S(STATES[0]), S(o.name), S(phone(o.phone)), S(o.addr), N(o.total), S(''), S(o.pay), S(o.note), S(''), S(''), S(''), S(o.email)];
+  const cells = [S(o.no), S(when), S(STATES[0]), S(o.name), S(phone(o.phone)), S(o.addr), N(o.total), S(''), S(o.pay), S(o.note), S(''), S(''), S(note), S(o.email)];
   const line = last => [
     { insertDimension: { range: { sheetId: GID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, inheritFromBefore: false } },
     { updateCells: { start: { sheetId: GID, rowIndex: 1, columnIndex: 0 }, rows: [{ values: cells }], fields: 'userEnteredValue' } },
     { updateDimensionProperties: { range: { sheetId: GID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, properties: { pixelSize: 44 }, fields: 'pixelSize' } },
     { setDataValidation: { range: { sheetId: GID, startRowIndex: 1, endRowIndex: 2, startColumnIndex: 2, endColumnIndex: 3 }, rule: { condition: { type: 'ONE_OF_LIST', values: STATES.map(x => ({ userEnteredValue: x })) }, strict: true, showCustomUi: true } } }
-  ].concat(place(1, o, last));
+  ].concat(place(1, o, last), [{ updateCells: { start: { sheetId: GID, rowIndex: 1, columnIndex: 15 }, rows: [{ values: [S(o.disc ? o.code : ''), o.disc ? N(o.disc) : S('')] }], fields: 'userEnteredValue' } }],
+    cp ? [{ updateCells: { start: { sheetId: CGID, rowIndex: cp.row, columnIndex: 7 }, rows: [{ values: [N(cp.used + 1)] }], fields: 'userEnteredValue' } }] : []);
   const send = requests => api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests }) }), d = detail(o);
   // if the products tab was deleted or changed, the order is still saved, with its products written in the cell
   try { await send(d.q.concat(line(d.last))); } catch (e) { console.error('detail', e.message); await send(line(0)); }
-  ROWS = null; return 'added';
+  ROWS = null; CODES = null; return 'added';
 }
 // 0..4 = step, -1 = cancelled, null = not in the book
-async function track(no) { if (!NO.test(no)) return null; const v = (await rows())[no]; if (v == null) return null; const i = STATES.indexOf(v); return i === 5 ? -1 : Math.max(0, i); }
+async function track(no) { if (!NO.test(no)) return null; const v = ((await rows())[no] || {}).st; if (v == null) return null; const i = STATES.indexOf(v); return i === 5 ? -1 : Math.max(0, i); }
 // the short link /o/<date>-<time>-<key>: total and invoice link of one order, only when the key matches (no name, phone or address leaves the sheet)
 async function open(id) {
   const m = /^(\d{6}-\d{6})-([a-z0-9]{6})$/.exec(id); if (!m) return null;
@@ -87,4 +118,5 @@ async function open(id) {
   const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + m[2])) return null;
   return { no: 'SOL-' + m[1], total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
-module.exports = { add, track, open, phone, NO };
+async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
+module.exports = { add, disc, coupon, anyCode, track, open, phone, NO };

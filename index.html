@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715187"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715188"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -248,6 +248,10 @@ section[id]{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
 .pc-edit:hover{border-color:var(--primary);color:var(--primary-ink)}
 @media (max-width:860px){.pc-b{padding:10px 11px 12px}.pc-name{font-size:.88rem}.pc-pr .price{font-size:1.05rem}.pc-add{font-size:.84rem;padding:9px 8px}}
 
+/* discount code in the cart */
+.cp{display:flex;gap:8px;margin:10px 0 4px}.cp[hidden]{display:none}.cp input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:transparent;color:inherit;font:inherit;text-transform:uppercase}
+.cp.on{justify-content:space-between;align-items:center;padding:9px 12px;border:1px dashed #2fae66;border-radius:12px;color:#2fae66}.cp.on span{display:flex;align-items:center;gap:7px}.cp.on svg{width:18px;height:18px}.cp.on button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:6px}
+.cp-m{margin:0 0 6px;font-size:.86rem;color:var(--muted)}.cp-m:empty{display:none}.cp-m.bad{color:#e0605a}.cp-l{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:4px}.cp-l.g{color:#2fae66;font-weight:700}
 /* promos */
 .promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .promo{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:10px;padding:26px 28px;border-radius:var(--r-lg);min-height:210px}
@@ -5313,7 +5317,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715187', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715188', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5363,6 +5367,24 @@ function revealAll() {
 function saveCart() { try { localStorage.setItem('solvita-cart', JSON.stringify(CART)); } catch (e) {} }
 function cartItems() { return Object.keys(CART).map(function (id) { return { p: prod(id), q: CART[id] }; }).filter(function (x) { return x.p && x.q > 0; }); }
 function cartCount() { return cartItems().reduce(function (s, x) { return s + x.q; }, 0); }
+/* discount code: the rule comes from the server (Ahmed's private sheet) and the server works the discount out again when the order is saved */
+var CPN = null, CPT = '', CPM = '', CPON = false;
+function cartDisc() { if (!CPN) return 0; var s = cartTotal(), d = CPN.pct ? s * CPN.val / 100 : CPN.val; if (s < CPN.min) return 0; return Math.min(s, Math.round(CPN.cap ? Math.min(CPN.cap, d) : d)); }
+function cartNet() { return cartTotal() - cartDisc(); }
+function cpHtml() {
+  var d = cartDisc();
+  if (CPN) return '<div class="cp on"><span>' + ic('badge-check') + '<b>' + esc(CPN.code) + '</b></span><button type="button" data-cprm>' + A2('شيل الكود', 'Remove') + '</button></div>' + (d ? '' : '<p class="cp-m bad">' + A2('الكود ده للطلبات من ', 'This code is for orders from ') + fmt(CPN.min) + ' ' + t('egp') + '</p>');
+  return '<div class="cp"' + (CPON ? '' : ' hidden') + '><input id="o-code" aria-label="' + A2('كود الخصم', 'Discount code') + '" placeholder="' + A2('كود الخصم', 'Discount code') + '" autocomplete="off" autocapitalize="characters" value="' + esc(CPT) + '"><button class="btn line sm" type="button" data-cpgo>' + A2('تطبيق', 'Apply') + '</button></div><p class="cp-m bad" aria-live="polite">' + esc(CPM) + '</p>';
+}
+function cpGo() {
+  var i = $('o-code'); if (!i) return; CPT = i.value.trim(); if (!CPT) { i.focus(); return; } var b = document.querySelector('[data-cpgo]'); if (b) b.disabled = true;
+  fetch('/api/invoice?code=' + encodeURIComponent(CPT), { cache: 'no-store' }).then(function (r) { if (r.status === 429) return { no: 'busy' }; if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    CPN = j.code ? j : null; CPM = j.code ? '' : j.no === 'end' ? A2('الكود ده مدته انتهت', 'This code has expired') : j.no === 'full' ? A2('الكود ده خلص عدد مرات استخدامه', 'This code has been fully used') : j.no === 'busy' ? A2('جربت أكواد كتير. استنى شوية وجرّب تاني', 'Too many tries. Please wait a little') : A2('الكود مش صحيح', 'This code is not valid');
+  }, function () { CPM = A2('ماقدرناش نراجع الكود. جرّب تاني', 'The code could not be checked. Try again'); }).then(function () { if ($('cartPanel')) openCart(); });
+}
+document.addEventListener('click', function (e) { var c = e.target.closest ? e.target : null; if (!c) return; if (c.closest('[data-cpgo]')) cpGo(); else if (c.closest('[data-cprm]')) { CPN = null; CPT = CPM = ''; openCart(); } });
+document.addEventListener('input', function (e) { if (e.target.id === 'o-code') CPT = e.target.value; });
+document.addEventListener('keydown', function (e) { if (e.target.id === 'o-code' && e.key === 'Enter') { e.preventDefault(); cpGo(); } });
 function cartTotal() { return cartItems().reduce(function (s, x) { return s + x.q * x.p.price; }, 0); }
 function updateCount() { var n = cartCount(), tt = $('cartT'); if (tt) tt.textContent = n ? fmt(cartTotal()) + ' ' + t('egp') : ''; ['cartN', 'cartN2'].forEach(function (id) { var e = $(id); if (e) { var was = e.textContent; e.textContent = n; e.hidden = !n; if (n && was !== String(n) && was !== '') { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } } }); }
 function addToCart(id, q) { var p = prod(id); if (!buyable(p)) return; CART[id] = (CART[id] || 0) + (q || 1); cartChanged(id); toast(t('added'), true); }
@@ -5401,7 +5423,7 @@ var CF = { name: '', phone: '', addr: '', note: '', email: '' };
 var INVMAIL = null;
 function openCart(changed) {
   if (!CF.email && FB.user && FB.user.email) CF.email = FB.user.email;
-  if (INVMAIL === null) { INVMAIL = false; fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () {}); }
+  if (INVMAIL === null) { INVMAIL = false; fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () {}); }
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
   var items = cartItems();
   var body = items.length ? items.map(function (x) {
@@ -5409,7 +5431,7 @@ function openCart(changed) {
       '<div class="r"><span class="qty"><button type="button" data-cq="' + esc(x.p.id) + '" data-d="-1" aria-label="-">' + ic('minus') + '</button><span>' + x.q + '</span><button type="button" data-cq="' + esc(x.p.id) + '" data-d="1" aria-label="+">' + ic('plus') + '</button></span>' +
       '<button class="rm" type="button" data-rm="' + esc(x.p.id) + '" aria-label="' + esc(t('remove')) + '">' + ic('trash-2') + '</button></div></div>';
   }).join('') + cartInstHtml() : '<div class="empty" style="border:0;background:none;margin-top:30px">' + ic('shopping-cart') + '<h3>' + t('cartEmpty') + '</h3><p>' + t('cartEmptyP') + '</p><a class="btn primary sm" href="#shop" data-x>' + t('shopNow') + '</a></div>';
-  var foot = items.length ? '<div class="dr-f"><div class="tot"><span>' + t('total') + ' (' + cartCount() + ' ' + t('items') + ')</span><span><span class="price">' + fmt(cartTotal()) + '</span> ' + t('egp') + '</span></div>' +
+  var foot = items.length ? '<div class="dr-f">' + (cartDisc() ? '<div class="cp-l"><span>' + A2('المجموع', 'Subtotal') + '</span><span>' + fmt(cartTotal()) + ' ' + t('egp') + '</span></div><div class="cp-l g"><span>' + A2('الخصم', 'Discount') + '</span><span>- ' + fmt(cartDisc()) + ' ' + t('egp') + '</span></div>' : '') + '<div class="tot"><span>' + t('total') + ' (' + cartCount() + ' ' + t('items') + ')</span><span><span class="price">' + fmt(cartNet()) + '</span> ' + t('egp') + '</span></div>' + cpHtml() +
     '<div class="row2"><label class="fld">' + t('fName') + '<input id="o-name" autocomplete="name" value="' + esc(CF.name) + '"></label><label class="fld">' + t('fPhone') + '<input id="o-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(CF.phone) + '"></label></div>' +
     '<label class="fld">' + A2('الإيميل (هنبعتلك عليه الفاتورة PDF)', 'Email (we send the PDF invoice to it)') + '<input id="o-email" type="email" dir="ltr" autocomplete="email" value="' + esc(CF.email) + '"></label><label class="fld">' + t('fAddr') + '<input id="o-addr" autocomplete="street-address" value="' + esc(CF.addr) + '"></label><label class="fld">' + t('fNote') + '<input id="o-note" value="' + esc(CF.note) + '"></label>' +
     payBlock() + '<p class="err" id="o-err" hidden></p><a class="btn wa block" id="o-send" href="#" target="_blank" rel="noopener">' + ic('check') + t('sendOrder') + '</a><p class="hint">' + t('orderHint') + '</p></div>' : '';
@@ -5426,12 +5448,12 @@ function closeLayer() { shStop(); $('layer').innerHTML = ''; document.body.style
 /* one number per order: date + time + two random digits (every customer's phone used to start again from 001) */
 var ORD = null;
 function ordCur() {
-  var its = cartItems(), sig = CF.pay + '|' + its.map(function (x) { return x.p.id + ':' + x.q; }).join(',');
+  var its = cartItems(), sig = CF.pay + '|' + (cartDisc() ? CPN.code : '') + '|' + its.map(function (x) { return x.p.id + ':' + x.q; }).join(',');
   if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }; ORD = { sig: sig, no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: (Math.random().toString(36) + 'xxxxxx').slice(2, 8) }; }
   return ORD;
 }
 // the invoice page rebuilds the invoice from this link; it carries product codes only: no name, phone or address
-function ordLink() { return 'https://www.solvitaengineering.com/#order/' + ordCur().no + '/' + CF.pay + '/' + Math.round(cartTotal()) + '/' + cartItems().map(function (x) { return encodeURIComponent(x.p.id) + ':' + x.q; }).join(',') + '/' + ordCur().key; }
+function ordLink() { return 'https://www.solvitaengineering.com/#order/' + ordCur().no + '/' + CF.pay + '/' + Math.round(cartNet()) + '/' + cartItems().map(function (x) { return encodeURIComponent(x.p.id) + ':' + x.q; }).join(',') + '/' + ordCur().key; }
 // the short link in the WhatsApp message: /o/<no>-<key> opens the same page. It works only once the order is in the orders book (api/_orders.js)
 function ordShort() { var o = ordCur(); return 'https://www.solvitaengineering.com/o/' + o.no.slice(4) + '-' + o.key; }
 // booked = the order is saved in the orders book: a short message with a short link. Otherwise the message carries every item, so no order is ever lost.
@@ -5447,7 +5469,8 @@ function ordText(booked) {
   else its.forEach(function (x, i) { l.push((i + 1) + '. ' + L(x.p.name) + '\n' + x.q + ' × ' + fmt(x.p.price) + ' = ' + fmt(x.q * x.p.price) + ' ' + e); });
   var inst = cartSvcs().filter(function (x) { return CINST[x.id]; });
   if (inst.length) l.push(t('cInstLine') + ' ' + inst.map(function (x) { return L(x.name); }).join(ar ? '، ' : ', '));
-  l.push('*' + t('total') + ': ' + fmt(cartTotal()) + ' ' + e + '*', payLine(), '', '*' + A2('افتح الطلب والفاتورة من هنا', 'Open the order and invoice') + ':*', booked ? ordShort() : ordLink());
+  if (cartDisc()) l.push(A2('كود الخصم: ', 'Discount code: ') + CPN.code + ' (- ' + fmt(cartDisc()) + ' ' + e + ')');
+  l.push('*' + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', payLine(), '', '*' + A2('افتح الطلب والفاتورة من هنا', 'Open the order and invoice') + ':*', booked ? ordShort() : ordLink());
   return l.join('\n');
 }
 function updateOrder() {
@@ -6119,12 +6142,12 @@ function ivShareBtn(b, blob, no) {
 }
 function ordMail(blob, st, its, T, link) {
   return new Promise(function (ok, no) { var fr = new FileReader(); fr.onload = function () { ok(String(fr.result).split(',')[1]); }; fr.onerror = no; fr.readAsDataURL(blob); }).then(function (b64) {
-    return fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pdf: b64, no: st.no, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: st.pay, total: T, link: link, items: its.map(function (x) { return { name: L(x.p.name), qty: x.q, price: x.p.price }; }) }) });
+    return fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pdf: b64, no: st.no, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: st.pay, total: T, disc: st.disc, code: st.code, link: link, items: its.map(function (x) { return { name: L(x.p.name), qty: x.q, price: x.p.price }; }) }) });
   }).then(function (r) { return r.json(); });
 }
 /* after "place order": the invoice is built and mailed while this page is still in front (phones pause a page once WhatsApp opens), then the WhatsApp button lights up */
 function ordDone() {
-  var o = ordCur(), its = cartItems(), T = cartTotal(), wa = waLink(ordText()), link = ordLink(), who = { name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note }, mail = CF.email.trim();
+  var o = ordCur(), its = cartItems(), T = cartNet(), D = cartDisc(), dc = D ? CPN.code : '', wa = waLink(ordText()), link = ordLink(), who = { name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note }, mail = CF.email.trim();
   $('layer').innerHTML = '<div class="layer" id="ordPanel"><div class="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="' + A2('إتمام الطلب', 'Place order') + '"><div class="dr-h"><h2>' + A2('خطوة أخيرة', 'One last step') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="dr-b"><div class="od"><span class="od-i">' + ic('clipboard-check') + '</span><h3>' + A2('ابعت الطلب على واتساب', 'Send the order on WhatsApp') + '</h3><p>' + A2('الرسالة جاهزة ومعاها لينك الفاتورة. دوس على الزرار وبعدين إرسال، وهنأكد معاك التوفر.', 'The message is ready with the invoice link. Press the button, then send; we will confirm availability.') + '</p>' +
     '<div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div><div class="od-b"><span>' + t('total') + '</span><span><span class="price">' + fmt(T) + '</span> ' + t('egp') + '</span></div>' +
     '<a class="btn wa" id="odWa" aria-disabled="true" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + '<span>' + A2('بنجهّز الفاتورة...', 'Preparing the invoice...') + '</span></a>' +
@@ -6132,8 +6155,8 @@ function ordDone() {
     '<button class="btn line sm" id="odNew" type="button">' + A2('بعتّ الطلب، فضّي السلة', 'Order sent, empty my cart') + '</button><a class="od-l" href="#orders" data-x>' + A2('تابع طلباتك من هنا', 'Follow your orders here') + '</a></div></div></aside></div>';
   document.body.style.overflow = 'hidden';
   var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
-  var tm = setTimeout(on, 12000), st = ordState(o.no, its, CF.pay, who);
-  $('odNew').onclick = function () { CART = {}; ORD = null; saveCart(); updateCount(); syncQ(); closeLayer(); };
+  var tm = setTimeout(on, 12000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
+  $('odNew').onclick = function () { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; saveCart(); updateCount(); syncQ(); closeLayer(); };
   var bk = (o.bk || Promise.resolve(false)).then(function (ok) { var b = $('odWa'); if (ok && b && ORD === o) b.href = waLink(ordText(true)); });
   (o.blob ? Promise.resolve(o.blob) : ivBlob(st)).then(function (blob) {
     ivShareBtn($('odShare'), blob, o.no); o.blob = blob; var b = $('odPdf'); if (b) { b.removeAttribute('aria-disabled'); b.onclick = function () { ivSave(blob, 'Solvita-' + o.no + '.pdf'); }; }
@@ -6152,11 +6175,19 @@ function vOrder(h) {
   var a = h.split('/'), no = a[1] || '', miss = 0, list = (a[4] || '').split(',').slice(0, 200).map(function (x) { var i = x.lastIndexOf(':'), p = prod(x.slice(0, i)), q = Math.min(9999, parseInt(x.slice(i + 1), 10) || 0); if (!p || !q) { miss++; return null; } return { p: p, q: q }; }).filter(Boolean);
   ODP = null;
   if (!/^SOL-\d{6}-\d{6}$/.test(no) || !list.length) return '<div class="wrap ord-w"><div class="empty">' + ic('receipt-text') + '<h3>' + A2('لينك الفاتورة مش كامل. افتحه من رسالة الواتساب مرة تانية.', 'This invoice link is incomplete. Please open it again from the WhatsApp message.') + '</h3></div></div>';
-  ODP = ordState(no, list, a[2]); var T = list.reduce(function (s, x) { return s + x.q * x.p.price; }, 0), diff = miss || Math.round(T) !== +a[3];
-  return '<div class="wrap ord-w"><h1>' + A2('فاتورة الطلب', 'Order invoice') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p>' + (diff ? A2('الأسعار أو الأصناف اتحدّثت بعد الطلب. الإجمالي وقت الطلب كان ', 'Prices or items changed after the order. The total at that time was ') + fmt(+a[3] || 0) + ' ' + t('egp') + '.' : A2('فاتورة مبدئية بالأصناف والأسعار.', 'Proforma invoice with items and prices.')) + '</p>' +
+  ODP = ordState(no, list, a[2]); ODP.sum = list.reduce(function (s, x) { return s + x.q * x.p.price; }, 0); ODP.was = +a[3] || 0; ODP.miss = miss;
+  return '<div class="wrap ord-w"><h1>' + A2('فاتورة الطلب', 'Order invoice') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p id="odMsg">' + A2('فاتورة مبدئية بالأصناف والأسعار.', 'Proforma invoice with items and prices.') + '</p>' +
     '<div id="odTr" data-no="' + esc(no) + '"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-reodp>' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button><button class="btn line sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
 }
+// a total below today's prices is either a discount code (the server knows the amount) or prices that changed since
 function fillOrder() {
+  var o = ODP; if (!o || !$('odPg')) return; if (!o.miss && Math.round(o.sum) === o.was) return drawOrder();
+  ordInfo(o.no).then(function (j) {
+    if (ODP !== o || !$('odPg')) return; o.disc = Math.min(o.sum, +j.disc || 0); drawOrder();
+    if (o.miss || Math.abs(Math.round(o.sum - o.disc) - o.was) > 1) $('odMsg').textContent = A2('الأسعار أو الأصناف اتحدّثت بعد الطلب. الإجمالي وقت الطلب كان ', 'Prices or items changed after the order. The total at that time was ') + fmt(o.was) + ' ' + t('egp') + '.';
+  });
+}
+function drawOrder() {
   var box = $('odPg'); if (!box || !ODP) return;
   var host = document.createElement('div'); host.className = 'iv-off'; document.body.appendChild(host);
   var pages = ivPages(ODP, host); box.innerHTML = '';
@@ -6246,9 +6277,9 @@ function fillAccount() {
 var MYO = []; try { MYO = JSON.parse(localStorage.getItem('solvita-orders') || '[]') || []; } catch (e) { MYO = []; }
 function ordBook() {
   var o = ordCur(), its = cartItems(), link = ordLink();
-  MYO = [{ no: o.no, t: Date.now(), total: cartTotal(), link: link.split('#')[1], n: its.map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q }; }) }].concat(MYO.filter(function (x) { return x.no !== o.no; })).slice(0, 20);
+  MYO = [{ no: o.no, t: Date.now(), total: cartNet(), link: link.split('#')[1], n: its.map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q }; }) }].concat(MYO.filter(function (x) { return x.no !== o.no; })).slice(0, 20);
   try { localStorage.setItem('solvita-orders', JSON.stringify(MYO)); } catch (e) {}
-  var body = JSON.stringify({ kind: 'order', no: o.no, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: (payOpts().filter(function (x) { return x[0] === CF.pay; })[0] || payOpts()[0])[1], total: cartTotal(), link: link, items: its.map(function (x) { return { name: x.p.name.ar || L(x.p.name), sec: x.p.svc ? 'التركيب والخدمات' : (catOf(x.p.cat) || {}).ar || '', qty: x.q, price: x.p.price }; }) });
+  var body = JSON.stringify({ kind: 'order', no: o.no, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: (payOpts().filter(function (x) { return x[0] === CF.pay; })[0] || payOpts()[0])[1], code: cartDisc() ? CPN.code : '', total: cartNet(), link: link, items: its.map(function (x) { return { name: x.p.name.ar || L(x.p.name), sec: x.p.svc ? 'التركيب والخدمات' : (catOf(x.p.cat) || {}).ar || '', qty: x.q, price: x.p.price }; }) });
   o.bk = new Promise(function (done) {
     var again = function (n) { if (n) setTimeout(function () { go(n - 1); }, 1500); else done(false); };
     var go = function (n) { fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: body.length < 60000 }).then(function (r) { if (r.ok) done(true); else again(r.status >= 500 ? n : 0); }, function () { again(n); }); };
@@ -6256,7 +6287,8 @@ function ordBook() {
   });
 }
 var STEPS_O = [['استلمنا طلبك', 'Received', 'clipboard-list'], ['اتأكد', 'Confirmed', 'badge-check'], ['بيتجهز', 'Preparing', 'package'], ['خرج للتوصيل', 'On the way', 'car'], ['اتسلّم', 'Delivered', 'house']];
-function ordStep(no) { return fetch('/api/invoice?track=' + encodeURIComponent(no), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return typeof j.step === 'number' ? j.step : null; }, function () { return null; }); }
+function ordInfo(no) { return fetch('/api/invoice?track=' + encodeURIComponent(no), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+function ordStep(no) { return ordInfo(no).then(function (j) { return typeof j.step === 'number' ? j.step : null; }); }
 function ordStepName(k) { return k < 0 ? A2('اتلغى', 'Cancelled') : A2(STEPS_O[k][0], STEPS_O[k][1]); }
 function ordTrack() {
   var b = $('odTr'); if (!b) return;
@@ -6291,7 +6323,7 @@ function saveOrder() {
   if (!FB.user || !FB.db) return;
   var items = cartItems().map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q, price: x.p.price }; });
   if (!items.length) return;
-  var rec = { no: ordCur().no, link: ordLink().split('#')[1], items: items, total: cartTotal(), pay: CF.pay || '', name: CF.name, phone: CF.phone, address: CF.addr, note: CF.note, status: 'sent', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+  var rec = { no: ordCur().no, link: ordLink().split('#')[1], items: items, total: cartNet(), pay: CF.pay || '', name: CF.name, phone: CF.phone, address: CF.addr, note: CF.note, status: 'sent', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
   userDoc().collection('orders').add(rec).then(function () { FB.orders = null; }).catch(function () {});
   var p = FB.prof || {}, upd = {};
   if (!p.phone && CF.phone) upd.phone = CF.phone; if (!p.address && CF.addr) upd.address = CF.addr; if (!p.name && CF.name) upd.name = CF.name;

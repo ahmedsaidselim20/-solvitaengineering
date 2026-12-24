@@ -6,9 +6,9 @@
 // GET answers {on:true|false} so the page knows whether to bother building the PDF.
 const orders = require('./_orders.js');
 const HITS = new Map();
-function tooMany(ip) {
+function tooMany(ip, max) {
   const now = Date.now(), h = (HITS.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
-  h.push(now); HITS.set(ip, h); return h.length > 6;
+  h.push(now); HITS.set(ip, h); return h.length > (max || 6);
 }
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
   const on = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY);
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)), disc: await orders.disc(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).mail) { // is the Resend key accepted, and is the shop's domain verified there; sends nothing
     let out = { key: false }; try {
@@ -53,7 +53,12 @@ module.exports = async (req, res) => {
     res.statusCode = o ? 200 : bad ? 502 : 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
     return res.end('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta property="og:type" content="website"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:image" content="https://www.solvitaengineering.com/icon-512.png"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#0b1b33;color:#fff;font:600 17px/1.8 Tahoma,Arial,sans-serif}a{background:#e5ae33;color:#1a1204;padding:12px 26px;border-radius:12px;text-decoration:none}</style></head><body><img src="/icon-192.png" width="72" height="72" alt=""><div>' + esc(o ? 'بنفتح طلبك...' : desc) + '</div><a href="/' + esc(o ? o.hash : '') + '">' + (o ? 'افتح الطلب' : 'افتح الموقع') + '</a>' + (o ? '<script>location.replace(' + JSON.stringify('/' + o.hash) + ')</script>' : '') + '</body></html>');
   }
-  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=300'); return res.end(JSON.stringify({ on })); }
+  if (req.method === 'GET' && (req.query || {}).code) { // is this discount code good, and what does it give
+    res.setHeader('Cache-Control', 'no-store');
+    if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#c', 15)) return fail(429, 'busy');
+    try { const c = await orders.coupon(String(req.query.code)); return res.end(JSON.stringify(!c || c.why === 'off' ? { no: 'none' } : c.why ? { no: c.why } : { code: c.code, pct: c.pct, val: c.val, min: c.min, cap: c.cap })); } catch (e) { console.error('code', e.message); return fail(502, 'code'); }
+  }
+  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); return res.end(JSON.stringify({ on, codes: await orders.anyCode() })); }
   if (req.method !== 'POST') return fail(405, 'method');
   const origin = String(req.headers.origin || '');
   if (!origin || (!OK_ORIGIN.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin))) return fail(403, 'origin');
@@ -71,13 +76,14 @@ module.exports = async (req, res) => {
   const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = orders.phone(phone).replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
   if (book) {
     if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length) return fail(400, 'bad');
-    try { return res.end(JSON.stringify({ ok: await orders.add({ no, name, phone, addr, pay, note, email, total, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }) })); }
+    try { const sum = items.reduce((t, i) => t + i.qty * i.price, 0); return res.end(JSON.stringify({ ok: await orders.add({ no, name, phone, addr, pay, note, email, code: clip(b.code, 30), total: sum, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }) })); }
     catch (e) { console.error('order', e.message); return fail(502, 'book'); }
   }
   // mail clients only understand tables and inline styles
   const F = 'font-family:Tahoma,Arial,sans-serif;', cell = 'padding:12px 8px;border-bottom:1px solid #e6eaf2;font-size:14px;line-height:1.7;color:#14213a;' + F;
   const rows = items.map((i, k) => '<tr><td style="' + cell + '"><b>' + (k + 1) + '. ' + esc(i.name) + '</b><br><span style="color:#66718a;font-size:13px">' + n2(i.qty) + ' × ' + n2(i.price) + ' ج.م</span></td><td align="left" style="' + cell + 'white-space:nowrap;font-weight:bold">' + n2(i.qty * i.price) + ' ج.م</td></tr>').join('');
-  const table = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' + rows + '</table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr><td bgcolor="#0b1b33" style="padding:15px 18px;color:#ffffff;font-size:15px;font-weight:bold;' + F + '">الإجمالي</td><td bgcolor="#0b1b33" align="left" style="padding:15px 18px;color:#f5cd5b;font-size:20px;font-weight:bold;white-space:nowrap;' + F + '">' + n2(total) + ' ج.م</td></tr></table>';
+  const disc = Math.max(0, Number(b.disc) || 0), discRow = disc ? '<tr><td style="' + cell + 'color:#1b6b3a"><b>خصم بكود ' + esc(clip(b.code, 30)) + '</b></td><td align="left" style="' + cell + 'white-space:nowrap;font-weight:bold;color:#1b6b3a">- ' + n2(disc) + ' ج.م</td></tr>' : '';
+  const table = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' + rows + discRow + '</table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr><td bgcolor="#0b1b33" style="padding:15px 18px;color:#ffffff;font-size:15px;font-weight:bold;' + F + '">الإجمالي</td><td bgcolor="#0b1b33" align="left" style="padding:15px 18px;color:#f5cd5b;font-size:20px;font-weight:bold;white-space:nowrap;' + F + '">' + n2(total) + ' ج.م</td></tr></table>';
   const line = (k, v) => v ? '<tr><td style="padding:4px 0;color:#66718a;font-size:13px;width:92px;vertical-align:top;' + F + '">' + k + '</td><td style="padding:4px 0;color:#14213a;font-size:14px;font-weight:bold;' + F + '">' + v + '</td></tr>' : '';
   const card = x => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td bgcolor="#f4f6fa" style="padding:14px 18px;border-radius:12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + x + '</table></td></tr></table>';
   const btn = (href, label, bg, fg) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px"><tr><td align="center" bgcolor="' + bg + '" style="border-radius:12px"><a href="' + esc(href) + '" style="display:block;padding:14px;color:' + fg + ';text-decoration:none;font-weight:bold;font-size:15px;' + F + '">' + label + '</a></td></tr></table>';

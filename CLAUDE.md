@@ -42,6 +42,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 ## Projects gallery (مشروعاتنا, rebuilt 2026-12-24)
 - Rows are in the `projects` tab, one per Drive project folder (under «مشروعات» folder `1883xn_sswYRhNM3CEnoJlRkBmDoUAD-X`). A project is hidden until it has a photo
   or video in the sheet or in its Drive folder; Ahmed only drops files in the folder and it appears by itself. Never add photos of another project as filler.
+- «فولدر الصور» takes one or more folder links (space separated). The row «لقطات من شغلنا» reads Ahmed's two drop folders: videos `19SCOcFEy0CERzcPVRl1HfCHJiRy9wfmP`, photos `1pPZpHwqqKYsbMSEZCkyQyhOxWF2IlbwC`; whatever he drops there goes live by itself.
 - First visible project shows big (`pjFeat`), the rest as cards; `openProject(i, k)` is the swipe viewer. All media of a project: `pjMedia(p)`.
 - Finished montages are hosted in `img/proj/`: `<name>.mp4` (720x1280, silent, ends with solvitaengineering.com), `<name>-p.mp4` (short 480p preview, required),
   `<name>.webp` (poster, required). Put the full https link in «فيديو». If the same video is also in the Drive folder, add its id to `PJ_SKIP`.

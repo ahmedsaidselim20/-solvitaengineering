@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715172"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715173"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3135,8 +3135,8 @@ function sheetProjects(rows) {
     var pics = [], vids = [];
     links(g('img')).concat(links(g('more'))).forEach(function (x) { (vidKind(x) && vidKind(x) !== 'drive' ? vids : pics).push(x); });
     links(g('video')).forEach(function (x) { vids.push(x); });
-    var fm = String(g('folder') || '').match(/folders\/([\w-]{20,})|[?&]id=([\w-]{20,})|^([\w-]{25,})$/);
-    return { name: { ar: nar || nen, en: nen || nar }, place: g('place'), img: pics[0] || '', more: pics.slice(1), videos: vids, desc: { ar: g('dar'), en: g('den') || g('dar') }, folder: fm ? (fm[1] || fm[2] || fm[3]) : '', type: g('type'), year: g('year'), client: g('client'), before: g('before'), after: g('after') };
+    var fids = String(g('folder') || '').split(/[\s,،]+/).map(function (x) { var m = x.match(/folders\/([\w-]{20,})|[?&]id=([\w-]{20,})|^([\w-]{25,})$/); return m ? m[1] || m[2] || m[3] : ''; }).filter(Boolean); // one or more Drive folders
+    return { name: { ar: nar || nen, en: nen || nar }, place: g('place'), img: pics[0] || '', more: pics.slice(1), videos: vids, desc: { ar: g('dar'), en: g('den') || g('dar') }, folder: fids.join(' '), type: g('type'), year: g('year'), client: g('client'), before: g('before'), after: g('after') };
   }).filter(Boolean);
 }
 function sheetTexts(rows) {
@@ -3802,7 +3802,7 @@ var PJF = {}, PJF_DONE = false; try { PJF = JSON.parse(localStorage.getItem('sol
 var PJ_SKIP = { '1-n6g7J0CTbpNi4nUEz4F55u6KkSSc6XB': 1 }; // Drive videos replaced by a better cut hosted on the site
 function pjScan() {
   if (PJF_DONE || !window.fetch) return;
-  var ids = (CAT.projects || []).map(function (p) { return p.folder; }).filter(Boolean); if (!ids.length) return;
+  var ids = [].concat.apply([], (CAT.projects || []).map(function (p) { return String(p.folder || '').split(' '); })).filter(Boolean); if (!ids.length) return;
   PJF_DONE = true;
   var old = JSON.stringify(PJF);
   Promise.all(ids.map(function (id) { return fetch('/api/folder?id=' + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (f) { if (f && f.images && !f.error) PJF[id] = { images: f.images, videos: f.videos || [], ba: f.ba || {} }; }); })).then(function () {
@@ -3811,13 +3811,14 @@ function pjScan() {
     if (!appBusy() && /^#?(home|projects|labor)?$/.test(location.hash)) { shell(); CUR = ''; route({ keep: true, quiet: true }); }
   });
 }
+function pjFold(p) { var o = { images: [], videos: [], ba: {} }; String(p.folder || '').split(' ').forEach(function (id) { var f = PJF[id]; if (!f) return; o.images = o.images.concat(f.images || []); o.videos = o.videos.concat(f.videos || []); Object.assign(o.ba, f.ba || {}); }); return o; }
 function gImg(id, w) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; }
 function pjSmall(u, w) { return String(u).replace(/^(https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w' + w); }
 function ownFile(u) { return String(u).replace(/^https:\/\/(?:www\.)?solvitaengineering\.com\//i, ''); }
 function vidPoster(u) { var o = ownFile(u); return /^img\/proj\/.+\.mp4$/.test(o) ? o.replace(/\.mp4$/, '.webp') : vidThumb(u); }
 /* everything a project has, videos first: [{ v: link, th: thumbnail } | { i: photo, th: thumbnail }] */
 function pjMedia(p) {
-  var f = PJF[p.folder] || { images: [], videos: [] }, seen = {}, out = [];
+  var f = pjFold(p), seen = {}, out = [];
   var add = function (k, u, th) { if (!u || seen[u]) return; seen[u] = 1; var o = { th: th }; o[k] = u; out.push(o); };
   (p.videos || []).forEach(function (u) { add('v', u, vidPoster(u)); });
   f.videos.forEach(function (id) { if (!PJ_SKIP[id]) add('v', 'https://drive.google.com/file/d/' + id + '/view', gImg(id, 1000)); });
@@ -3864,7 +3865,7 @@ function vProjects() {
 var PV = null;
 function openProject(i, k) {
   var p = projList()[i]; if (!p) return;
-  var m = pjMedia(p), f = PJF[p.folder] || {}, ba = f.ba || {}, bb = p.before ? img(p.before) : ba.before ? gImg(ba.before, 1600) : '', aa = p.after ? img(p.after) : ba.after ? gImg(ba.after, 1600) : '';
+  var m = pjMedia(p), ba = pjFold(p).ba, bb = p.before ? img(p.before) : ba.before ? gImg(ba.before, 1600) : '', aa = p.after ? img(p.after) : ba.after ? gImg(ba.after, 1600) : '';
   PV = { m: m, k: -1 };
   $('layer').innerHTML = '<div class="layer"><div class="scrim" data-x></div><div class="pv" role="dialog" aria-modal="true" aria-label="' + esc(L(p.name)) + '"><button class="pv-x" type="button" data-x aria-label="' + t('close') + '">' + ic('x') + '</button>' +
     '<div class="pv-l"><div class="pv-tr" id="pvTr">' + m.map(function (x, n) { return '<div class="pv-s" data-n="' + n + '">' + (x.i ? '<img src="' + esc(x.i) + '" alt="' + esc(L(p.name)) + ' ' + (n + 1) + '"' + (n ? ' loading="lazy"' : '') + '>' : '') + '</div>'; }).join('') + '</div>' +
@@ -5226,7 +5227,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715172', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715173', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

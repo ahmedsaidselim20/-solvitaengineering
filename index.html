@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715194"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715195"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5319,7 +5319,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715194', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715195', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5478,7 +5478,7 @@ function ordShort() { return 'solvitaengineering.com/o/' + ordCur().key; }
 /* THE WhatsApp order message. One fixed layout that Ahmed approved: customer, products by section, total, one tiny link. Keep it as it is.
    No emoji (they reach WhatsApp as broken signs). booked = the order is in the orders book, so the short link works; if not, the link is left out, never the long one. */
 function ordText(booked) {
-  var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [], bar = '──────────────', rl = ar ? '\u200f' : '', secs = [], by = {}, max = booked ? 40 : 999;
+  var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [], bar = '──────────────', rl = ar ? '\u200f' : '', secs = [], by = {}, num = 0, max = booked ? 40 : 999;
   l.push('*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, bar);
   l.push(rl + A2('الاسم: ', 'Name: ') + CF.name, rl + A2('التليفون: ', 'Phone: ') + CF.phone);
   if (CF.addr) l.push(rl + A2('العنوان: ', 'Address: ') + CF.addr);
@@ -5487,7 +5487,7 @@ function ordText(booked) {
   its.slice(0, max).forEach(function (x) { var k = x.p.svc ? A2('التركيب والخدمات', 'Installation and services') : catName(catOf(x.p.cat)) || A2('أصناف تانية', 'Other items'); if (!by[k]) { by[k] = []; secs.push(k); } by[k].push(x); });
   secs.forEach(function (k) {
     l.push('*' + rl + k + '*');
-    by[k].forEach(function (x) { l.push(rl + '• ' + L(x.p.name), rl + '   ' + (x.q > 1 ? x.q + ' × ' + fmt(x.p.price) + ' = ' : '') + '*' + fmt(x.q * x.p.price) + ' ' + e + '*'); });
+    by[k].forEach(function (x) { l.push(rl + (++num) + '. ' + L(x.p.name), rl + '   ' + (x.q > 1 ? x.q + ' × ' + fmt(x.p.price) + ' = ' : '') + '*' + fmt(x.q * x.p.price) + ' ' + e + '*'); });
     l.push('');
   });
   if (its.length > max) l.push(rl + A2('و' + (its.length - max) + ' صنف تاني في الفاتورة', 'and ' + (its.length - max) + ' more items in the invoice'), '');
@@ -5496,7 +5496,7 @@ function ordText(booked) {
   l.pop(); l.push(bar);
   if (cartDisc()) l.push(rl + A2('خصم ', 'Discount ') + CPN.code + ': - ' + fmt(cartDisc()) + ' ' + e);
   l.push('*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', rl + payLine());
-  if (booked) l.push('', '*' + rl + A2('الفاتورة ومتابعة الطلب:', 'Invoice and tracking:') + '*', ordShort());
+  if (booked) l.push('', '*' + rl + A2('الفاتورة ومتابعة الطلب:', 'Invoice and tracking:') + '*', ordShort(), rl + A2('شكرًا لاختياركم سولفيتا', 'Thank you for choosing Solvita'));
   return l.join('\n');
 }
 function updateOrder() {
@@ -6183,13 +6183,16 @@ function ordDone() {
   var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
   var tm = setTimeout(on, 22000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
   // sending on WhatsApp empties the cart at once (phones pause the page as soon as WhatsApp opens), then this panel turns into «your order is on its way to us»
-  $('odWa').addEventListener('click', function () {
-    if (this.getAttribute('aria-disabled')) return; var href = this.href; if (ORD === o) { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; CF.note = ''; saveCart(); updateCount(); syncQ(); }
+  // WhatsApp ADDS the text to an unsent draft, so a second tap (or a second try) writes the message twice in one bubble: only the first tap opens it
+  $('odWa').addEventListener('click', function (ev) {
+    if (this.getAttribute('aria-disabled') || this.getAttribute('data-used')) { ev.preventDefault(); return; } this.setAttribute('data-used', '1');
+    var href = o.ok ? waLink(A2('السلام عليكم، بأكد طلبي رقم ', 'Hello, confirming my order ') + o.no + '\n' + ordShort() + '\n' + A2('شكرًا', 'Thank you')) : this.href; if (ORD === o) { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; CF.note = ''; saveCart(); updateCount(); syncQ(); }
     setTimeout(function () {
       var d = document.querySelector('#ordPanel .od'); if (!d) return; var note = $('odS') ? $('odS').textContent : '';
       document.querySelector('#ordPanel .dr-h h2').textContent = A2('شكرًا ليك', 'Thank you');
       d.innerHTML = '<span class="od-i">' + ic('circle-check') + '</span><h3>' + (o.ok ? A2('طلبك اتسجل', 'Your order is in') : A2('دوس إرسال في واتساب عشان نستلم طلبك', 'Press send in WhatsApp so we receive your order')) + '</h3><p>' + A2('هنأكد معاك على واتساب. السلة فضيت، وتقدر تتابع طلبك في أي وقت أو تطلب منتجات تانية.', 'We will confirm on WhatsApp. Your cart is empty again: track this order any time, or order more.') + '</p><div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div>' +
-        '<a class="btn amber" id="odTrk" href="#' + esc(link.split('#')[1]) + '" data-x>' + ic('package') + t('trackH') + '</a><a class="btn line" href="#shop" data-x>' + ic('store') + A2('كمّل تسوق', 'Continue shopping') + '</a><p class="od-s" id="odS" aria-live="polite">' + esc(note) + '</p><a class="od-l" href="' + esc(href) + '" target="_blank" rel="noopener">' + A2('الواتساب مافتحش؟ ابعت الرسالة تاني', 'WhatsApp did not open? Send the message again') + '</a>';
+        '<a class="btn amber" id="odTrk" href="#' + esc(link.split('#')[1]) + '" data-x>' + ic('package') + t('trackH') + '</a><a class="btn line" href="#shop" data-x>' + ic('store') + A2('كمّل تسوق', 'Continue shopping') + '</a><p class="od-s" id="odS" aria-live="polite">' + esc(note) + '</p><a class="od-l" id="odAgain" href="' + esc(href) + '" target="_blank" rel="noopener">' + A2('الواتساب مافتحش؟ جرّب تاني', 'WhatsApp did not open? Try again') + '</a>';
+      $('odAgain').addEventListener('click', function (ev) { if (this.getAttribute('data-used')) { ev.preventDefault(); return; } var a = this; a.setAttribute('data-used', '1'); setTimeout(function () { a.removeAttribute('data-used'); }, 5000); });
     }, 600);
   });
   var bk = (o.bk || Promise.resolve(false)).then(function (ok) { o.ok = ok; var b = $('odWa'); if (ok && b && ORD === o) b.href = waLink(ordText(true)); });

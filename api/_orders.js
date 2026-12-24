@@ -39,4 +39,13 @@ async function add(o) {
 }
 // 0..4 = step, -1 = cancelled, null = not in the book
 async function track(no) { if (!NO.test(no)) return null; const v = (await rows())[no]; if (v == null) return null; const i = STATES.indexOf(v); return i === 5 ? -1 : Math.max(0, i); }
-module.exports = { add, track, NO };
+// the short link /o/<date>-<time>-<key>: total and invoice link of one order, only when the key matches (no name, phone or address leaves the sheet)
+async function open(id) {
+  const m = /^(\d{6}-\d{6})-([a-z0-9]{6})$/.exec(id); if (!m) return null;
+  const q = ['A2:A5000', 'G2:G5000', 'L2:L5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&');
+  const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + q)).valueRanges.map(x => x.values || []);
+  const i = v[0].findIndex(r => r[0] === 'SOL-' + m[1]); if (i < 0) return null;
+  const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + m[2])) return null;
+  return { no: 'SOL-' + m[1], total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
+}
+module.exports = { add, track, open, NO };

@@ -35,6 +35,12 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
+  if (req.method === 'GET' && (req.query || {}).o) { // /o/<id>: a small page with a WhatsApp preview card that jumps to the order
+    let o = null, bad = false; try { o = await orders.open(String(req.query.o)); } catch (e) { bad = true; console.error('open', e.message); }
+    const title = o ? 'طلب رقم ' + o.no : 'سولفيتا الهندسية', desc = o ? o.n + ' صنف، الإجمالي ' + o.total.toLocaleString('en-US') + ' ج.م. دوس هنا تشوف الفاتورة وتتابع الطلب.' : bad ? 'ماقدرناش نفتح الطلب دلوقتي. جرّب تاني بعد دقيقة.' : 'لينك الطلب مش صحيح. افتحه من رسالة الواتساب مرة تانية.';
+    res.statusCode = o ? 200 : bad ? 502 : 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
+    return res.end('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta property="og:type" content="website"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:image" content="https://www.solvitaengineering.com/icon-512.png"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#0b1b33;color:#fff;font:600 17px/1.8 Tahoma,Arial,sans-serif}a{background:#e5ae33;color:#1a1204;padding:12px 26px;border-radius:12px;text-decoration:none}</style></head><body><img src="/icon-192.png" width="72" height="72" alt=""><div>' + esc(o ? 'بنفتح طلبك...' : desc) + '</div><a href="/' + esc(o ? o.hash : '') + '">' + (o ? 'افتح الطلب' : 'افتح الموقع') + '</a>' + (o ? '<script>location.replace(' + JSON.stringify('/' + o.hash) + ')</script>' : '') + '</body></html>');
+  }
   if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=300'); return res.end(JSON.stringify({ on })); }
   if (req.method !== 'POST') return fail(405, 'method');
   const origin = String(req.headers.origin || '');

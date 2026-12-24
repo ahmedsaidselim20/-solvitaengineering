@@ -121,6 +121,10 @@
       "destination": "/api/folder?seo=sitemap"
     },
     {
+      "source": "/o/:id",
+      "destination": "/api/invoice?o=:id"
+    },
+    {
       "source": "/catalog",
       "destination": "/api/folder?seo=catalog"
     },

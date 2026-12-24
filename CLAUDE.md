@@ -54,7 +54,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Orders and invoices (rebuilt 2026-12-24)
 - «إتمام الطلب» in the cart opens `ordDone()`: it builds the PDF and mails it (owner + the customer's email) BEFORE WhatsApp opens (phones pause the page once WhatsApp is in front), then lights the WhatsApp button.
-- `ordText()` = the WhatsApp message; it ends with `ordLink()` = `#order/<no>/<pay>/<total>/<id:qty,…>`, which `vOrder` turns into the invoice page. The link holds no customer data, and prices are read from the live catalogue, never from the link.
+- `ordText(true)` = the WhatsApp message: SHORT, no item list, no emoji (they arrive broken), ends with the short link `/o/<date>-<time>-<key>` (`ordShort()`). Ahmed asked for this; do not bring the long link or the item list back. `ordText()` with items and the long link is only the fallback when the order could not be saved in the orders book.
+- `/o/…` = `api/invoice.js?o=` + `_orders.js` `open()`: preview card for WhatsApp, then jumps to `ordLink()` = `#order/<no>/<pay>/<total>/<id:qty,…>/<key>`, which `vOrder` turns into the invoice page. No customer data in either link; prices come from the live catalogue, never from the link.
+- A WhatsApp link can't carry a file. `ivShareBtn` («ابعت الفاتورة ملف PDF», phones only) opens the share sheet with the PDF itself.
 - `ivPages(state, host)` draws the invoice as A4 pages (`.ip`), used by the PDF (`ivBlob`), print, the order page and the owner's `#invoice` editor. Orders say «فاتورة مبدئية», the owner's invoices say «فاتورة».
 - Emails: `api/invoice.js` (Brevo/Resend key and OWNER_EMAIL are Vercel variables; GET answers `{on:true}` when a key is set). Mail HTML = tables + inline styles only.
 

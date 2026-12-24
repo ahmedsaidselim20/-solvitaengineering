@@ -18,7 +18,7 @@ async function send(to, subject, html, name, pdf, own) {
   const gm = await orders.mailer();
   if (gm) {
     const r = await fetch(gm.url, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ key: gm.key, to, subject, html, name, pdf }) }), x = await r.text(); let j = {}; try { j = JSON.parse(x); } catch (e) {}
-    if (!j.ok) { console.error('gmail', r.status, clip(j.error || x, 200)); throw new Error('gmail ' + r.status); }
+    if (!j.ok) { console.error('gmail', r.status, clip(j.error || x, 200)); throw new Error('gmail ' + r.status + ' ' + clip(j.error || '', 80)); }
     return;
   }
   const from = process.env.INVOICE_FROM || 'solvitaengineering@gmail.com';
@@ -105,5 +105,7 @@ module.exports = async (req, res) => {
   const jobs = [send(owner, 'طلب جديد: ' + name + ' - ' + total.toLocaleString('en-US') + ' ج.م - ' + no, mailOwner, file, b.pdf, true).then(() => { out.owner = true; })];
   if (/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) && email.toLowerCase() !== owner.toLowerCase()) jobs.push(send(email, 'فاتورة طلبك من سولفيتا الهندسية ' + no, mailCust, file, b.pdf).then(() => { out.customer = true; }));
   await Promise.all(jobs.map(p => p.catch(e => { out.err = clip(e.message, 160); })));
+  const at = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
+  await orders.mark(no, (out.owner && out.customer ? 'الفاتورة اتبعتت للاتنين' : out.owner ? (jobs.length > 1 ? 'الفاتورة وصلت لك بس' : 'الفاتورة اتبعتت لك') : out.customer ? 'الفاتورة اتبعتت للعميل بس' : 'الإيميل فشل') + ' ' + at + (out.err ? ' (' + clip(out.err, 60) + ')' : '')).catch(e => console.error('mark', e.message));
   res.statusCode = out.owner || out.customer ? 200 : 502; res.end(JSON.stringify(out));
 };

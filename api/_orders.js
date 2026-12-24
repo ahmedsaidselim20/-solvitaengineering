@@ -125,5 +125,10 @@ async function open(id) {
   const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + key) || !NO.test(no)) return null;
   return { no, total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
+// column R «آخر إيميل»: what happened to the invoice mail of this order
+async function mark(no, text) {
+  if (!NO.test(no)) return; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:A5000'))).values || [], i = v.findIndex(r => r[0] === no); if (i < 1) return;
+  await api('/values/' + encodeURIComponent(TAB + '!R' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[text]] }) });
+}
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
-module.exports = { mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715190"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715191"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5317,7 +5317,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715190', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715191', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5436,10 +5436,10 @@ function cartChanged(id) { saveCart(); updateCount(); syncQ(id); if ($('cartPane
 document.addEventListener('change', function (e) { var el = e.target; if (!el || !el.hasAttribute || !el.hasAttribute('data-inst')) return; CINST[el.getAttribute('data-inst')] = el.checked; updateOrder(); });
 window.addEventListener('storage', function (e) { if (e.key !== 'solvita-cart') return; try { CART = JSON.parse(e.newValue || '{}') || {}; } catch (x) { CART = {}; } updateCount(); syncQ(); if ($('cartPanel')) openCart(); });
 var CF = { name: '', phone: '', addr: '', note: '', email: '' };
-var INVMAIL = null;
+var INVMAIL = null, MAILP = null;
 function openCart(changed) {
   if (!CF.email && FB.user && FB.user.email) CF.email = FB.user.email;
-  if (INVMAIL === null) { INVMAIL = false; fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () {}); }
+  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
   var items = cartItems();
   var body = items.length ? items.map(function (x) {
@@ -6179,17 +6179,19 @@ function ordDone() {
     '<button class="btn line sm" id="odNew" type="button">' + A2('بعتّ الطلب، فضّي السلة', 'Order sent, empty my cart') + '</button><a class="od-l" href="#orders" data-x>' + A2('تابع طلباتك من هنا', 'Follow your orders here') + '</a></div></div></aside></div>';
   document.body.style.overflow = 'hidden';
   var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
-  var tm = setTimeout(on, 12000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
+  var tm = setTimeout(on, 22000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
   $('odNew').onclick = function () { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; saveCart(); updateCount(); syncQ(); closeLayer(); };
   var bk = (o.bk || Promise.resolve(false)).then(function (ok) { var b = $('odWa'); if (ok && b && ORD === o) b.href = waLink(ordText(true)); });
   (o.blob ? Promise.resolve(o.blob) : ivBlob(st)).then(function (blob) {
     ivShareBtn($('odShare'), blob, o.no); o.blob = blob; var b = $('odPdf'); if (b) { b.removeAttribute('aria-disabled'); b.onclick = function () { ivSave(blob, 'Solvita-' + o.no + '.pdf'); }; }
+    return Promise.resolve(MAILP).then(function () {
     if (INVMAIL !== true || (o.mailed === mail + '|' + who.phone)) return null;
     say(A2('بنبعت الفاتورة على الإيميل...', 'Emailing the invoice...'));
     return ordMail(blob, st, its, T, link).then(function (j) {
       if (j && j.owner) o.mailed = mail + '|' + who.phone;
-      if (mail) say(j && j.customer ? A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail : A2('الإيميل ماتبعتش. نزّل الفاتورة من الزرار اللي فوق.', 'The email was not sent. Please download the invoice above.')); else say('');
+      if (mail) say(j && j.customer ? A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail + A2('. لو مالقيتهاش بص في Spam.', '. If you cannot see it, check Spam.') : A2('الإيميل ماتبعتش. نزّل الفاتورة من الزرار اللي فوق.', 'The email was not sent. Please download the invoice above.')); else say('');
     }, function () { say(mail ? A2('الإيميل ماتبعتش. نزّل الفاتورة من الزرار اللي فوق.', 'The email was not sent. Please download the invoice above.') : ''); });
+    });
   }, function () { say(A2('ماقدرناش نجهّز الـ PDF على الجهاز ده. ابعت الطلب عادي، ولينك الفاتورة في الرسالة.', 'The PDF could not be built on this device. Send the order; the invoice link is in the message.')); }).then(function () { return bk; }).then(function () { clearTimeout(tm); on(); });
 }
 /* #order/<no>/<pay>/<total>/<id:qty,...> : the invoice page behind the link in the WhatsApp message.

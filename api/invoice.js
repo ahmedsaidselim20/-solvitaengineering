@@ -2,7 +2,9 @@
 // to the customer too. Tiny and cheap: no PDF work here, only a call to the mail provider.
 // Environment (Vercel): BREVO_API_KEY (or RESEND_API_KEY), INVOICE_FROM (a sender the provider has verified, default
 // solvitaengineering@gmail.com), OWNER_EMAIL (where the owner's copy goes, default solvitaengineering@gmail.com).
+// GET ?track=<order no> answers {step} from the private orders book (api/_orders.js); POST {kind:'order'} writes an order there.
 // GET answers {on:true|false} so the page knows whether to bother building the PDF.
+const orders = require('./_orders.js');
 const HITS = new Map();
 function tooMany(ip) {
   const now = Date.now(), h = (HITS.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
@@ -29,21 +31,31 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   const fail = (code, err) => { res.statusCode = code; res.end(JSON.stringify({ error: err })); };
   const on = !!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY);
+  if (req.method === 'GET' && (req.query || {}).track) {
+    res.setHeader('Cache-Control', 'no-store');
+    try { return res.end(JSON.stringify({ step: await orders.track(String(req.query.track)) })); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+  }
   if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=300'); return res.end(JSON.stringify({ on })); }
   if (req.method !== 'POST') return fail(405, 'method');
-  if (!on) return fail(503, 'not_configured');
   const origin = String(req.headers.origin || '');
   if (!origin || (!OK_ORIGIN.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin))) return fail(403, 'origin');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
-  if (tooMany(ip)) return fail(429, 'busy');
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
-  if (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER') return fail(400, 'bad');
+  const book = !!(b && b.kind === 'order');
+  if (tooMany(ip + (book ? '#o' : ''))) return fail(429, 'busy');
+  if (!book && !on) return fail(503, 'not_configured');
+  if (!book && (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER')) return fail(400, 'bad');
   const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 200), pay = clip(b.pay, 120);
   const total = Number(b.total) || 0, email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
   const items = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(i => ({ name: clip(i.name, 120), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
   const owner = process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com';
   const note = clip(b.note, 300), n2 = n => (Number(n) || 0).toLocaleString('en-US'), link = /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]{5,3000}$/.test(String(b.link || '')) ? b.link : '';
   const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = phone.replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
+  if (book) {
+    if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length) return fail(400, 'bad');
+    try { return res.end(JSON.stringify({ ok: await orders.add({ no, name, phone, addr, pay, note, email, total, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }) })); }
+    catch (e) { console.error('order', e.message); return fail(502, 'book'); }
+  }
   // mail clients only understand tables and inline styles
   const F = 'font-family:Tahoma,Arial,sans-serif;', cell = 'padding:12px 8px;border-bottom:1px solid #e6eaf2;font-size:14px;line-height:1.7;color:#14213a;' + F;
   const rows = items.map((i, k) => '<tr><td style="' + cell + '"><b>' + (k + 1) + '. ' + esc(i.name) + '</b><br><span style="color:#66718a;font-size:13px">' + n2(i.qty) + ' × ' + n2(i.price) + ' ج.م</span></td><td align="left" style="' + cell + 'white-space:nowrap;font-weight:bold">' + n2(i.qty * i.price) + ' ج.م</td></tr>').join('');
@@ -58,7 +70,7 @@ module.exports = async (req, res) => {
   const mailOwner = wrap('طلب جديد من ' + esc(name), 'الفاتورة PDF مرفقة مع الرسالة.', card(line('رقم الطلب', '<span dir="ltr">' + esc(no) + '</span>') + line('الاسم', esc(name)) + line('التليفون', '<a href="tel:' + esc(d) + '" style="color:#14213a" dir="ltr">' + esc(phone) + '</a>') + line('العنوان', esc(addr)) + line('الإيميل', esc(email)) + line('الدفع', esc(pay)) + line('ملاحظات', esc(note))) + table +
     (custWa ? btn(waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.'), 'كلّم العميل على واتساب', '#1f9d57', '#ffffff') : '') + (link ? btn(link, 'افتح الفاتورة على الموقع', '#e5ae33', '#1a1204') : ''));
   const mailCust = wrap('شكرًا لطلبك يا ' + esc(name), 'استلمنا طلبك، وهنتواصل معاك على واتساب نأكد توفر الأصناف والأسعار قبل الدفع. الفاتورة المبدئية PDF مرفقة مع الرسالة.', card(line('رقم الطلب', '<span dir="ltr">' + esc(no) + '</span>') + line('العنوان', esc(addr)) + line('الدفع', esc(pay))) + table +
-    (link ? btn(link, 'افتح الفاتورة', '#e5ae33', '#1a1204') : '') + btn(waTo('201032330331', 'السلام عليكم، بخصوص طلبي رقم ' + no), 'اسألنا على واتساب', '#1f9d57', '#ffffff'));
+    (link ? btn(link, 'تابع طلبك والفاتورة', '#e5ae33', '#1a1204') : '') + btn(waTo('201032330331', 'السلام عليكم، بخصوص طلبي رقم ' + no), 'اسألنا على واتساب', '#1f9d57', '#ffffff'));
   const out = { owner: false, customer: false };
   try { await send(owner, 'طلب جديد: ' + name + ' - ' + total.toLocaleString('en-US') + ' ج.م - ' + no, mailOwner, file, b.pdf); out.owner = true; } catch (e) { out.err = clip(e.message, 160); }
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.toLowerCase() !== owner.toLowerCase()) { try { await send(email, 'فاتورة طلبك من سولفيتا الهندسية ' + no, mailCust, file, b.pdf); out.customer = true; } catch (e) { out.err = clip(e.message, 160); } }

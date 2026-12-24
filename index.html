@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715182"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715183"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2719,6 +2719,17 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .od h3{margin:6px 0 0;font-size:1.25rem}.od>p{margin:0;color:var(--muted);max-width:34ch}
 .od-b{width:100%;display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.od-b b{direction:ltr}
 .od .btn{width:100%;justify-content:center}.od .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
+.od-l{color:var(--primary-ink,var(--amber));font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.ot{list-style:none;display:flex;margin:4px 0 18px;padding:18px 8px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.ot li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--muted);font-size:.84rem}.ot b{font-weight:600;line-height:1.5}
+.ot li:not(:first-child)::before{content:"";position:absolute;top:20px;inset-inline-end:calc(50% + 24px);width:calc(100% - 48px);height:3px;border-radius:3px;background:var(--line-2)}
+.ot li.dn:not(:first-child)::before{background:var(--amber)}
+.ot span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2)}.ot span .ico{width:20px;height:20px}
+.ot li.dn{color:var(--ink)}.ot li.dn span{background:var(--amber);border-color:var(--amber);color:var(--on-amber,#1a1204)}.ot li.nw span{box-shadow:0 0 0 5px var(--amber-soft)}.ot li.nw b{font-weight:700;color:var(--amber-ink)}
+@media (max-width:520px){.ot{padding-inline:2px}.ot li{font-size:.72rem}.ot span{width:36px;height:36px}.ot li:not(:first-child)::before{top:17px;inset-inline-end:calc(50% + 21px);width:calc(100% - 42px)}}
+.ot-x{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid #b4483f;margin:0 0 16px}
+.ord-st:not(:empty){display:inline-block;margin:6px 0 0;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--amber-soft);color:var(--amber-ink)}.ord-st.s4{background:var(--ok-soft);color:var(--ok)}.ord-st.sx{background:var(--surface-2);color:var(--muted)}
+.ord-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .od-s{min-height:1.6em;font-size:.88rem;color:var(--muted)}
 @media (max-width:640px){.iv-hd{flex-wrap:wrap;padding:14px}.iv-tag{margin:0;width:100%;display:flex;justify-content:space-between;align-items:center}.iv-bd{padding:14px 10px}.iv-meta{grid-template-columns:1fr}.iv-sum{flex-direction:column}.iv-tot{width:100%}.iv-tb{font-size:.76rem}.iv-tb th,.iv-tb td{padding:5px 2px}}
 @media print{body.pinv>*:not(#ivPrint){display:none!important}body.pinv #ivPrint{display:block!important}body.pinv{background:#fff!important;padding:0!important}#ivPrint .ip{break-after:page}#ivPrint .ip:last-child{break-after:auto}#ivPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.iv-noprint{display:none}@page{size:A4;margin:0}}
@@ -3646,7 +3657,7 @@ function shell() {
 }
 function footer() {
   return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><p>' + t('footP') + '</p></div>' +
-    '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
+    '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#orders">' + t('ordersH') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
     '<div><h4>' + t('services') + '</h4><ul>' + SYS.map(function (s) { return '<li><a href="#' + s.id + '">' + A(s.t) + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li>' + (EMERG && EMERG !== TEL.replace('+2', '') ? '<li class="emerg">' + t('emerg') + ': <a href="tel:+2' + EMERG + '" class="ltr">' + EMERG.slice(0, 4) + ' ' + EMERG.slice(4, 7) + ' ' + EMERG.slice(7) + '</a></li>' : '') + '<li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="#reviews">' + t('coRevTitle') + '</a></li><li><a href="#rate">' + t('rateUs') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
     '<div class="wrap cr"><span>' + t('rights') + '</span><span>' + t('legal') + '</span><button type="button" class="rmapp" data-rmapp>' + A2('إزالة التطبيق', 'Remove the app') + '</button></div></footer>';
@@ -4915,7 +4926,8 @@ function route(o) {
   else if (h === 'packages') { html = vPackages(); tab = ''; }
   else if (h === 'customers') { html = vCustomers(); after = fillCustomers; tab = ''; }
   else if (h.indexOf('policy-') === 0) { html = vPolicy(h.slice(7)); tab = ''; }
-  else if (h.indexOf('order/') === 0) { html = vOrder(h); after = fillOrder; tab = ''; }
+  else if (h.indexOf('order/') === 0) { html = vOrder(h); after = function () { fillOrder(); ordTrack(); }; tab = ''; }
+  else if (h === 'orders') { html = vOrders(); after = function () { ordList($('myOrd'), myOrders()); }; tab = ''; }
   else if (h === 'invoice') { html = vInvoice(); after = fillInvoice; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
@@ -4978,7 +4990,7 @@ function openCats() {
   var ds = csDepts(); if (!ds.length) return;
   if (CS.d < 0 || CS.d >= ds.length) { var h = location.hash.slice(1), cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : null, dd = h.indexOf('d-') === 0 ? h.slice(2) : cc && cc.dept; CS.d = Math.max(0, ds.findIndex(function (o) { return o.x.id === dd; })); }
   var lone = loneCats(), more = [['#shop', 'store', t('all')]].concat(lone.map(function (y) { return ['#cat-' + y.id, y.icon || 'package', catName(y)]; }))
-    .concat([['#packages', 'package', t('bNav')], ['#labor', 'hard-hat', t('labor')], projList().length ? ['#projects', 'images', t('projects')] : null, ['#services', 'wrench', t('services')], ['#calc', 'zap', A2('حاسبة التأسيس', 'Wiring calculator')], ['#policy-shipping', 'car', A2('الشحن والمرتجعات', 'Shipping & returns')], ['#about', 'building-2', t('aboutNav')], ['#contact', 'clipboard-list', t('survey')]]).filter(Boolean);
+    .concat([['#orders', 'clipboard-list', t('ordersH')], ['#packages', 'package', t('bNav')], ['#labor', 'hard-hat', t('labor')], projList().length ? ['#projects', 'images', t('projects')] : null, ['#services', 'wrench', t('services')], ['#calc', 'zap', A2('حاسبة التأسيس', 'Wiring calculator')], ['#policy-shipping', 'car', A2('الشحن والمرتجعات', 'Shipping & returns')], ['#about', 'building-2', t('aboutNav')], ['#contact', 'clipboard-list', t('survey')]]).filter(Boolean);
   var el = document.createElement('div'); el.id = 'catSheet'; el.className = 'cs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', LANG === 'ar' ? 'الأقسام' : 'Categories');
   el.innerHTML = '<div class="cs-top"><div><b>' + (LANG === 'ar' ? 'تسوّق بالقسم' : 'Shop by category') + '</b><small>' + CAT.products.length + ' ' + t('products') + ' · ' + (LANG === 'ar' ? 'توريد وتركيب' : 'supply & install') + '</small></div><button type="button" class="cs-x" data-cats aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
     '<div class="cs-tabs" role="tablist">' + ds.map(function (o, i) { return '<button type="button" role="tab" data-csd="' + i + '" class="' + (i === CS.d ? 'on' : '') + '" style="--dc:' + o.c + '">' + ic(o.x.icon || 'package') + '<span>' + esc(catName(o.x)) + '</span></button>'; }).join('') + '</div>' +
@@ -5301,7 +5313,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715182', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715183', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5431,7 +5443,7 @@ function ordText() {
   its.forEach(function (x, i) { l.push('*' + (i + 1) + '.* ' + L(x.p.name), '     ' + x.q + ' × ' + fmt(x.p.price) + ' = *' + fmt(x.q * x.p.price) + ' ' + e + '*', ''); });
   var inst = cartSvcs().filter(function (x) { return CINST[x.id]; });
   if (inst.length) l.push('🔧 ' + t('cInstLine') + ' ' + inst.map(function (x) { return L(x.name); }).join(ar ? '، ' : ', '), '');
-  l.push(bar, '💰 *' + t('total') + ': ' + fmt(cartTotal()) + ' ' + e + '*', '💳 ' + payLine(), '', '📄 *' + A2('الفاتورة PDF', 'Invoice PDF') + ':*', ordLink());
+  l.push(bar, '💰 *' + t('total') + ': ' + fmt(cartTotal()) + ' ' + e + '*', '💳 ' + payLine(), '', '📄 *' + A2('الفاتورة ومتابعة الطلب', 'Invoice and order tracking') + ':*', ordLink());
   return l.join('\n');
 }
 function updateOrder() {
@@ -5566,7 +5578,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-lib')) { var lb = $('ed-lib'); lb.hidden = !lb.hidden; return; }
   if (el.hasAttribute('data-libk')) { readEditor(); ED.img = 'lib:' + el.getAttribute('data-libk'); drawEditor(); $('ed-lib').hidden = false; return; }
   if (el.id === 's-send') { if (!$('s-name').value.trim() || !$('s-phone').value.trim()) { ev.preventDefault(); var se = $('s-err'); se.textContent = t('need'); se.hidden = false; } else { $('s-err').hidden = true; updateSurvey(); } return; }
-  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else if (CF.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CF.email.trim())) { ev.preventDefault(); var om = $('o-err'); om.textContent = A2('راجع الإيميل، فيه حاجة ناقصة. أو سيبه فاضي.', 'Please check the email address, or leave it empty.'); om.hidden = false; } else { ev.preventDefault(); updateOrder(); var on = ordCur(); if (!on.saved) { on.saved = 1; saveOrder(); } ordDone(); } return; }
+  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else if (CF.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CF.email.trim())) { ev.preventDefault(); var om = $('o-err'); om.textContent = A2('راجع الإيميل، فيه حاجة ناقصة. أو سيبه فاضي.', 'Please check the email address, or leave it empty.'); om.hidden = false; } else { ev.preventDefault(); updateOrder(); var on = ordCur(); if (!on.saved) { on.saved = 1; saveOrder(); ordBook(); } ordDone(); } return; }
   if (el.hasAttribute('data-x')) { if (el.tagName !== 'A') ev.preventDefault(); ED = null; closeLayer(); if (el.tagName === 'A') return; return; }
   if (el.hasAttribute('data-pick')) PICK = el.getAttribute('data-pick');
   if (el.matches('a[href^="#"]')) { var href = el.getAttribute('href'); if (href === (location.hash || '#home') || (href === '#home' && !location.hash)) { ev.preventDefault(); route(); } }
@@ -6093,7 +6105,7 @@ function ivPdf(mode) {
 function ordState(no, list, pay, who) {
   who = who || {}; var d = new Date(), md = no.match(/^SOL-(\d\d)(\d\d)(\d\d)-/), P = payOpts().filter(function (o) { return o[0] === pay; })[0];
   return { order: true, no: no, date: md ? '20' + md[1] + '/' + md[2] + '/' + md[3] : d.toLocaleDateString('en-GB'), pay: P ? P[1] : '', cn: who.name || '', cp: who.phone || '', ca: who.addr || '', disc: 0, vat: false,
-    items: list.map(function (x) { var im = img(x.p.img); return { b: L(x.p.name), u: '', q: x.q, p: x.p.price, img: im ? pcut(thumb(im)) : '' }; }),
+    items: list.map(function (x) { var im = img(x.p.img); return { id: x.p.id, b: L(x.p.name), u: '', q: x.q, p: x.p.price, img: im ? pcut(thumb(im)) : '' }; }),
     notes: '• فاتورة مبدئية: بنأكد معاك توفر الأصناف والأسعار على واتساب قبل الدفع.' + (P && P[2] ? '\n• الدفع بعد التأكيد عن طريق ' + P[1] + ': ' + P[2] : '') + (who.note ? '\n• ملاحظاتك: ' + who.note : '') };
 }
 function ordMail(blob, st, its, T, link) {
@@ -6108,7 +6120,7 @@ function ordDone() {
     '<div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div><div class="od-b"><span>' + t('total') + '</span><span><span class="price">' + fmt(T) + '</span> ' + t('egp') + '</span></div>' +
     '<a class="btn wa" id="odWa" aria-disabled="true" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + '<span>' + A2('بنجهّز الفاتورة...', 'Preparing the invoice...') + '</span></a>' +
     '<button class="btn line" id="odPdf" type="button" aria-disabled="true">' + ic('download') + A2('تحميل الفاتورة PDF', 'Download invoice PDF') + '</button><p class="od-s" id="odS" aria-live="polite"></p>' +
-    '<button class="btn line sm" id="odNew" type="button">' + A2('بعتّ الطلب، فضّي السلة', 'Order sent, empty my cart') + '</button></div></div></aside></div>';
+    '<button class="btn line sm" id="odNew" type="button">' + A2('بعتّ الطلب، فضّي السلة', 'Order sent, empty my cart') + '</button><a class="od-l" href="#orders" data-x>' + A2('تابع طلباتك من هنا', 'Follow your orders here') + '</a></div></div></aside></div>';
   document.body.style.overflow = 'hidden';
   var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
   var tm = setTimeout(on, 12000), st = ordState(o.no, its, CF.pay, who);
@@ -6132,7 +6144,7 @@ function vOrder(h) {
   if (!/^SOL-\d{6}-\d{6}$/.test(no) || !list.length) return '<div class="wrap ord-w"><div class="empty">' + ic('receipt-text') + '<h3>' + A2('لينك الفاتورة مش كامل. افتحه من رسالة الواتساب مرة تانية.', 'This invoice link is incomplete. Please open it again from the WhatsApp message.') + '</h3></div></div>';
   ODP = ordState(no, list, a[2]); var T = list.reduce(function (s, x) { return s + x.q * x.p.price; }, 0), diff = miss || Math.round(T) !== +a[3];
   return '<div class="wrap ord-w"><h1>' + A2('فاتورة الطلب', 'Order invoice') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p>' + (diff ? A2('الأسعار أو الأصناف اتحدّثت بعد الطلب. الإجمالي وقت الطلب كان ', 'Prices or items changed after the order. The total at that time was ') + fmt(+a[3] || 0) + ' ' + t('egp') + '.' : A2('فاتورة مبدئية بالأصناف والأسعار.', 'Proforma invoice with items and prices.')) + '</p>' +
-    '<div class="iv-bar"><button class="btn amber sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
+    '<div id="odTr" data-no="' + esc(no) + '"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-reodp>' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button><button class="btn line sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
 }
 function fillOrder() {
   var box = $('odPg'); if (!box || !ODP) return;
@@ -6214,19 +6226,59 @@ function fillAccount() {
   var box = $('ordList'); if (!box || !FB.user || !FB.db) return;
   var draw = function () {
     var o = FB.orders || [];
-    box.innerHTML = o.length ? o.map(function (x) {
-      var d = x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : null;
-      return '<div class="ord"><div class="ord-h"><b>' + t('orderNo') + (d ? ' · ' + esc(d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB')) : '') + '</b><span><span class="price">' + fmt(x.total) + '</span> ' + t('egp') + '</span></div><p>' + (x.items || []).map(function (i) { return esc(i.name) + ' × ' + esc(i.qty); }).join('، ') + '</p></div>';
-    }).join('') : '<p class="hint">' + t('noOrders') + '</p>';
+    var have = {}, list = o.map(function (x) { if (x.no) have[x.no] = 1; return { no: x.no, link: x.link, total: x.total, items: x.items || [], d: x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : null }; });
+    ordList(box, list.concat(myOrders().filter(function (x) { return !have[x.no]; })).sort(function (a, b) { return (b.d || 0) - (a.d || 0); }));
   };
   if (FB.orders) return draw();
   userDoc().collection('orders').orderBy('createdAt', 'desc').limit(20).get().then(function (qs) { FB.orders = []; qs.forEach(function (d) { FB.orders.push(d.data()); }); draw(); }, function () { FB.orders = []; draw(); });
 }
+/* orders of this device, for customers without an account: number, date, total and product codes only */
+var MYO = []; try { MYO = JSON.parse(localStorage.getItem('solvita-orders') || '[]') || []; } catch (e) { MYO = []; }
+function ordBook() {
+  var o = ordCur(), its = cartItems(), link = ordLink();
+  MYO = [{ no: o.no, t: Date.now(), total: cartTotal(), link: link.split('#')[1], n: its.map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q }; }) }].concat(MYO.filter(function (x) { return x.no !== o.no; })).slice(0, 20);
+  try { localStorage.setItem('solvita-orders', JSON.stringify(MYO)); } catch (e) {}
+  var body = JSON.stringify({ kind: 'order', no: o.no, name: CF.name, phone: CF.phone, addr: CF.addr, note: CF.note, email: CF.email.trim(), pay: (payOpts().filter(function (x) { return x[0] === CF.pay; })[0] || payOpts()[0])[1], total: cartTotal(), link: link, items: its.map(function (x) { return { name: L(x.p.name), qty: x.q, price: x.p.price }; }) });
+  var go = function (n) { fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: body.length < 60000 }).then(function (r) { if (!r.ok && r.status >= 500 && n) setTimeout(function () { go(n - 1); }, 1500); }, function () { if (n) setTimeout(function () { go(n - 1); }, 1500); }); };
+  go(2);
+}
+var STEPS_O = [['استلمنا طلبك', 'Received', 'clipboard-list'], ['اتأكد', 'Confirmed', 'badge-check'], ['بيتجهز', 'Preparing', 'package'], ['خرج للتوصيل', 'On the way', 'car'], ['اتسلّم', 'Delivered', 'house']];
+function ordStep(no) { return fetch('/api/invoice?track=' + encodeURIComponent(no), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return typeof j.step === 'number' ? j.step : null; }, function () { return null; }); }
+function ordStepName(k) { return k < 0 ? A2('اتلغى', 'Cancelled') : A2(STEPS_O[k][0], STEPS_O[k][1]); }
+function ordTrack() {
+  var b = $('odTr'); if (!b) return;
+  ordStep(b.getAttribute('data-no')).then(function (k) {
+    if (k == null || !b.isConnected) return;
+    b.innerHTML = k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>';
+  });
+}
+/* order again: every item still on sale goes back to the cart with the same quantity */
+function reorder(list) {
+  var miss = 0, n = 0; list.forEach(function (i) { var p = i.id && prod(i.id); if (p && buyable(p)) { CART[p.id] = Math.max(CART[p.id] || 0, +i.qty || 1); n++; } else miss++; });
+  if (!n) { toast(A2('الأصناف دي مش متاحة حاليًا', 'These items are not available now')); return; }
+  saveCart(); updateCount(); syncQ(); openCart(); if (miss) toast(A2('فيه ' + miss + ' صنف مش متاح حاليًا وماتضافش', miss + ' item(s) are not available now and were left out'));
+}
+function ordCard(x, k) {
+  var names = (x.items || []).map(function (i) { return esc(i.name) + ' × ' + esc(i.qty); });
+  return '<div class="ord"><div class="ord-h"><b>' + (x.no ? '<bdi dir="ltr">' + esc(x.no) + '</bdi>' : t('orderNo')) + (x.d ? ' · ' + esc(x.d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB')) : '') + '</b><span><span class="price">' + fmt(x.total) + '</span> ' + t('egp') + '</span></div>' + (x.no ? '<span class="ord-st" data-ost="' + esc(x.no) + '"></span>' : '') + '<p>' + names.slice(0, 4).join('، ') + (names.length > 4 ? A2(' و' + (names.length - 4) + ' أصناف تانية', ' and ' + (names.length - 4) + ' more') : '') + '</p><div class="ord-a"><button class="btn amber sm" type="button" data-reord="' + k + '">' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button>' + (x.link ? '<a class="btn line sm" href="#' + esc(x.link) + '">' + ic('receipt-text') + A2('المتابعة والفاتورة', 'Track and invoice') + '</a>' : '') + '</div></div>';
+}
+var ORDL = [];
+function ordList(box, list) {
+  ORDL = list; box.innerHTML = list.length ? list.map(ordCard).join('') : '<p class="hint">' + A2('لسه مفيش طلبات. أول ما تطلب هتلاقي طلبك هنا وتتابعه.', 'No orders yet. Once you order, you can follow it here.') + '</p>';
+  box.querySelectorAll('[data-ost]').forEach(function (e, i) { if (i < 8) ordStep(e.getAttribute('data-ost')).then(function (k) { if (k == null) return; e.textContent = ordStepName(k); e.classList.add('s' + (k < 0 ? 'x' : k)); }); });
+}
+function myOrders() { return MYO.map(function (x) { return { no: x.no, d: new Date(x.t), total: x.total, link: x.link, items: x.n || [] }; }); }
+function vOrders() { return '<div class="wrap ord-w"><h1>' + t('ordersH') + '</h1><p>' + A2('طلباتك من الجهاز ده.', 'Orders placed from this device.') + (FB.user ? '' : ' ' + A2('سجّل دخول عشان تلاقيها على أي جهاز.', 'Sign in to see them on any device.')) + '</p><div class="form"><div id="myOrd"></div></div></div>'; }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-reord],[data-reodp]'); if (!b) return;
+  if (b.hasAttribute('data-reodp')) { if (ODP) reorder(ODP.items.map(function (r) { return { id: r.id, qty: r.q }; })); return; }
+  var x = ORDL[+b.getAttribute('data-reord')]; if (x) reorder(x.items);
+});
 function saveOrder() {
   if (!FB.user || !FB.db) return;
   var items = cartItems().map(function (x) { return { id: x.p.id, name: L(x.p.name), qty: x.q, price: x.p.price }; });
   if (!items.length) return;
-  var rec = { items: items, total: cartTotal(), pay: CF.pay || '', name: CF.name, phone: CF.phone, address: CF.addr, note: CF.note, status: 'sent', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+  var rec = { no: ordCur().no, link: ordLink().split('#')[1], items: items, total: cartTotal(), pay: CF.pay || '', name: CF.name, phone: CF.phone, address: CF.addr, note: CF.note, status: 'sent', createdAt: firebase.firestore.FieldValue.serverTimestamp() };
   userDoc().collection('orders').add(rec).then(function () { FB.orders = null; }).catch(function () {});
   var p = FB.prof || {}, upd = {};
   if (!p.phone && CF.phone) upd.phone = CF.phone; if (!p.address && CF.addr) upd.address = CF.addr; if (!p.name && CF.name) upd.name = CF.name;

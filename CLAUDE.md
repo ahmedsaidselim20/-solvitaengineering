@@ -4,7 +4,7 @@ Single-page shop in `index.html`, data from Ahmed's Google Sheet (tabs: products
 photos from his Drive folder «صور منتجات سولفيتا الهندسية» and from makers' own sites. Talk to Ahmed in Arabic (Egyptian), Arabic script only.
 
 ## Deploy
-- Every deploy: bump `BUILD` in `index.html`, `version.json` and `solvita-<BUILD>` in `sw.js`.
+- Every deploy: bump `BUILD` in `index.html` (two places: `var BUILD` and `&b=` on the `/p/manifest.js` line, so new photos show at once), `version.json` and `solvita-<BUILD>` in `sw.js`.
 - `git pull --rebase` before every push (another chat also edits this repo; on conflict take upstream and re-apply).
 - The workspace shell cannot reach vercel.app / google.com; check the live site through the built-in browser.
 

@@ -52,6 +52,12 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Home page, under the trust strip: `worksStrip()`. The list is Ahmed's own, in the settings tab, row «أعمالنا», one per line: `name | place | English name | English place`
   (`WORKS0` in `index.html` is the fallback copy). Names only, no client logos. Look Ahmed asked for: ONE THIN strip (cards about 54px high, icon + name + place) that glides non-stop; the card crossing the middle gets a gold edge; drag to move (`wkInit`/`wkSize`: one browser animation on the whole track, never per-card JS, because he wants it perfectly smooth; `WK.speed` = pixels per second). He turned down: two rows, gold-filled boxes, plain text line, tall cards, step-by-step carousel. It replaced the old «اشتغلنا مع» strip.
 
+## Orders and invoices (rebuilt 2026-12-24)
+- «إتمام الطلب» in the cart opens `ordDone()`: it builds the PDF and mails it (owner + the customer's email) BEFORE WhatsApp opens (phones pause the page once WhatsApp is in front), then lights the WhatsApp button.
+- `ordText()` = the WhatsApp message; it ends with `ordLink()` = `#order/<no>/<pay>/<total>/<id:qty,…>`, which `vOrder` turns into the invoice page. The link holds no customer data, and prices are read from the live catalogue, never from the link.
+- `ivPages(state, host)` draws the invoice as A4 pages (`.ip`), used by the PDF (`ivBlob`), print, the order page and the owner's `#invoice` editor. Orders say «فاتورة مبدئية», the owner's invoices say «فاتورة».
+- Emails: `api/invoice.js` (Brevo/Resend key and OWNER_EMAIL are Vercel variables; GET answers `{on:true}` when a key is set). Mail HTML = tables + inline styles only.
+
 ## Avatto & KNX (added 2026-12-24)
 - Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand
   («KNX Theben», «KNX شنايدر», …), first in the section. The category row `smart-knx` is hidden; `#cat-smart-knx` redirects to `#cat-smart`.

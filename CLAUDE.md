@@ -39,6 +39,14 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Work videos for montage: `C:\Users\PC\Videos\Solvita Montage` on Ahmed's PC. Montage goes into the matching project's
   Drive folder (shows in مشروعاتنا), ≤10 MB upload (720p), never the homepage hero video.
 
+## Projects gallery (مشروعاتنا, rebuilt 2026-12-24)
+- Rows are in the `projects` tab, one per Drive project folder (under «مشروعات» folder `1883xn_sswYRhNM3CEnoJlRkBmDoUAD-X`). A project is hidden until it has a photo
+  or video in the sheet or in its Drive folder; Ahmed only drops files in the folder and it appears by itself. Never add photos of another project as filler.
+- First visible project shows big (`pjFeat`), the rest as cards; `openProject(i, k)` is the swipe viewer. All media of a project: `pjMedia(p)`.
+- Finished montages are hosted in `img/proj/`: `<name>.mp4` (720x1280, silent, ends with solvitaengineering.com), `<name>-p.mp4` (short 480p preview, required),
+  `<name>.webp` (poster, required). Put the full https link in «فيديو». If the same video is also in the Drive folder, add its id to `PJ_SKIP`.
+- Client names go in «العميل» only when Ahmed says so: they also show in the «اشتغلنا مع» strip on the home page.
+
 ## Avatto & KNX (added 2026-12-24)
 - Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand
   («KNX Theben», «KNX شنايدر», …), first in the section. The category row `smart-knx` is hidden; `#cat-smart-knx` redirects to `#cat-smart`.

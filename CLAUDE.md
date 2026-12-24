@@ -18,7 +18,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - `api/pcut.js` responses are cached for a year: whenever its output changes, bump `PCUT_V` in `index.html`.
 - sharp gotcha: in one pipeline sharp resizes BEFORE extend — frame (extract+extend) to a buffer first, resize separately.
   Doing it in one chain cropped every product (fixed 2026-12-06).
-- `img/cat/sv-<size>-<colour>.webp`: the current Elsewedy stranded wire set, 1-300 mm² in six colours, one look and one palette. 1-6 = Elsewedy's own spool photo recoloured; 10-300 = 3D illustration (coil + cut copper end, thickness follows the size), marked «الصورة توضيحية». `sw-*`/`fx-*` = older set (fx = flexible).
+- Elsewedy stranded wire photos: 1-6 mm² = `img/cat/sv-<size>-<colour>.webp` (Elsewedy's own spool photo recoloured); 10-300 mm² = `img/cat/rl-<size>-<colour>.webp` (one real photo of a wooden reel, cable recoloured, size caption on top, description says «الصورة توضيحية»). Ahmed asked for real reel photos, not 3D drawings. `sw-*`/`fx-*` = older set (fx = flexible).
 - Wires section: a colour shows once per size (stranded wins; flexible and no-colour rolls stay in the sheet but are not listed). Sizes 25+ are priced per metre (unit «متر»); the wire calculator multiplies those by metres.
 - Ahmed does not want tilted, upside-down or side-on spool photos: wires are shown upright, label facing the camera.
 - Never send makers' studio photos through `/api/cut` (the phone-photo background remover): it eats white products.

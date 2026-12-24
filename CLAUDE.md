@@ -58,7 +58,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - `ivPages(state, host)` draws the invoice as A4 pages (`.ip`), used by the PDF (`ivBlob`), print, the order page and the owner's `#invoice` editor. Orders say «فاتورة مبدئية», the owner's invoices say «فاتورة».
 - Emails: `api/invoice.js` (Brevo/Resend key and OWNER_EMAIL are Vercel variables; GET answers `{on:true}` when a key is set). Mail HTML = tables + inline styles only.
 
-- Orders book: `ordBook()` posts every order (`kind:'order'`) to `api/invoice.js`, which writes it with `api/_orders.js` into Ahmed's PRIVATE sheet «طلبات سولفيتا (خاص)» (`1NYqJ6bPDof_Fdfd0GU8FCJMIFMEEoHCvOBYs_pCKOpM`, shared only with solvita-sheet-bot). Never share it by link and never copy customer data into the shop sheet, which is public.
+- Orders book: `ordBook()` posts every order (`kind:'order'`) to `api/invoice.js`, which writes it with `api/_orders.js` into Ahmed's PRIVATE sheet «طلبات سولفيتا (خاص)» (`1NYqJ6bPDof_Fdfd0GU8FCJMIFMEEoHCvOBYs_pCKOpM`, shared with the account the site really uses, `firebase-adminsdk-fbsvc@solvita-277ec`; `solvita-sheet-bot` is not needed there). Never share it by link and never copy customer data into the shop sheet, which is public.
 - Ahmed changes «الحالة» there (جديد، اتأكد، بيتجهز، خرج للتوصيل، اتسلّم، اتلغى); `GET /api/invoice?track=<no>` returns only `{step}`; `ordTrack()` draws it on the order page. `#orders` lists this device's orders with «اطلب تاني» (`reorder`).
 
 ## Pages for Google (added 2026-12-24)

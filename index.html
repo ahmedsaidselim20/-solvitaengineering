@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715170"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715171"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4007,7 +4007,7 @@ var UFOR = [
 function useFor(p) {
   var n = (p.name && p.name.ar) || '', m, z;
   if (/^(tb|in|oh)-/.test(p.id)) return ''; // KNX devices: the description says what they do
-  if (p.cat === 'smart-knx' && /ستارة|ستارتين|ستائر/.test(n)) return 'للتحكم في الستاير والشيش';
+  if (/^(av|dx)-/.test(p.id) && /ستارة|ستارتين|ستائر/.test(n)) return 'للتحكم في الستاير والشيش';
   if (/ترمو/.test(n)) return 'كابل مرن للسخان والغسالة والأجهزة التقيلة';
   if (/سلك/.test(n)) {
     if (/أرضي أخضر/.test(n)) return 'سلك الأرضي: يحمي من الصعق، بيتركب مع أي دائرة';
@@ -4017,15 +4017,10 @@ function useFor(p) {
   for (var i = 0; i < UFOR.length; i++) if (UFOR[i][0].test(n)) return UFOR[i][1];
   return '';
 }
-/* smart home & KNX section: groups by product code */
+/* smart home section: Avatto on its own, KNX on its own per brand (by product code) */
 var SKX = [
-  [/^av-zb-(flat|conc)/, 'مفاتيح لمس زيجبي', 'Zigbee touch switches', 'zap'], [/^av-wf-(flat|conc)/, 'مفاتيح لمس واي فاي', 'Wi-Fi touch switches', 'smartphone'],
-  [/^av-\w\w-mini/, 'موديولات ورا المفتاح', 'In-wall modules', 'package'], [/^av-\w\w-(presence|motion|door|leak|gas|smoke)/, 'حساسات', 'Sensors', 'alarm-smoke'],
-  [/curtain$|^av-track|^dx-/, 'ستائر ومواتير', 'Curtains & motors', 'rows-3'], [/^av-\w\w-(ir|plug|valve|hub)/, 'هاب وتحكم', 'Hubs & controls', 'house-plug'],
-  [/^av-scr/, 'شاشات التحكم', 'Control screens', 'layout-grid'], [/^sl-/, 'أقفال ذكية', 'Smart locks', 'shield-check'],
-  [/^tb-(49692[3-6]|496930|knx-coupler|screen)/, 'مفاتيح وشاشات KNX', 'KNX switches & panels', 'layout-grid'],
-  [/^tb-(20|1039|sr|1030)/, 'حساسات KNX', 'KNX sensors', 'eye'], [/^in-|^tb-4940320/, 'تكييف KNX', 'KNX climate gateways', 'power'],
-  [/^tb-(49|907044)/, 'مشغلات وديمرات KNX', 'KNX actuators & dimmers', 'package'], [/^(tb|oh)-/, 'تغذية وشبكة KNX', 'KNX system devices', 'power']
+  [/^av-/, 'Avatto', 'Avatto', 'zap'], [/^tb-/, 'KNX Theben', 'KNX Theben', 'layout-grid'], [/^se-knx-/, 'KNX شنايدر', 'KNX Schneider', 'layout-grid'],
+  [/^in-/, 'KNX Intesis', 'KNX Intesis', 'power'], [/^oh-/, 'KNX 1Home', 'KNX 1Home', 'house-plug'], [/^dx-/, 'Drapex', 'Drapex', 'rows-3'], [/^sl-/, 'Synclock', 'Synclock', 'shield-check']
 ];
 function ptype(p) {
   /* wires & cables: one sub-section per maker (Elsewedy, Cairo Cables, ...), Elsewedy first */
@@ -4035,7 +4030,7 @@ function ptype(p) {
     PTIC[ba] = PTIC[ba] || 'cable';
     return { ar: ba, en: bk.replace(/\s*(electric|cables?)$/i, ''), o: ord };
   }
-  if (p.cat === 'smart-knx') for (var q = 0; q < SKX.length; q++) if (SKX[q][0].test(p.id)) { PTIC[SKX[q][1]] = SKX[q][3]; return { ar: SKX[q][1], en: SKX[q][2], o: q + 1 }; }
+  if (/^smart/.test(p.cat)) for (var q = 0; q < SKX.length; q++) if (SKX[q][0].test(p.id)) { PTIC[SKX[q][1]] = SKX[q][3]; return { ar: SKX[q][1], en: SKX[q][2], o: q / 10 }; }
   if (p.type) return { ar: p.type, en: p.type };
   var n = (p.name && (p.name.ar + ' ' + p.name.en)) || '';
   for (var i = 0; i < PTYPES.length; i++) if (PTYPES[i][0].test(n)) return { ar: PTYPES[i][1], en: PTYPES[i][2], o: PTORD[PTYPES[i][1]] != null ? PTORD[PTYPES[i][1]] : i };
@@ -4730,6 +4725,7 @@ setInterval(tickOffer, 1000);
 function baSlider(before, after) { return '<div class="ba" style="--p:50%"><img src="' + esc(after) + '" alt=""><div class="ba-b"><img src="' + esc(before) + '" alt=""></div><i class="ba-h"></i><span class="ba-l b">' + A2('قبل', 'Before') + '</span><span class="ba-l a">' + A2('بعد', 'After') + '</span><input class="ba-r" type="range" min="0" max="100" value="50" aria-label="' + A2('قبل وبعد', 'Before and after') + '"></div>'; }
 
 function route(o) {
+  if (location.hash === '#cat-smart-knx') { location.replace('#cat-smart'); return; } // the section moved into Smart Home
   o = o || {};
   var h = decodeURIComponent(location.hash.slice(1)), v = $('view'), html = '', after = null, tab = 'home';
   var homeSecs = ['categories', 'featured', 'services', 'about', 'contact'];
@@ -5128,7 +5124,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715170', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715171', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

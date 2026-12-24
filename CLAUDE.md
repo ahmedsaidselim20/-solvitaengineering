@@ -39,8 +39,10 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Work videos for montage: `C:\Users\PC\Videos\Solvita Montage` on Ahmed's PC. Montage goes into the matching project's
   Drive folder (shows in مشروعاتنا), ≤10 MB upload (720p), never the homepage hero video.
 
-## Smart section «سمارت هوم وKNX» (id `smart-knx`, added 2026-12-24)
-- New section beside the old «المنزل الذكي» (`smart`): leave the old one alone until Ahmed says to delete it.
+## Avatto & KNX (added 2026-12-24)
+- Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand
+  («KNX Theben», «KNX شنايدر», …), first in the section. The category row `smart-knx` is hidden; `#cat-smart-knx` redirects to `#cat-smart`.
+- The older smart products (MOES, Tuya, Philips, …) stay until Ahmed says to delete them.
 - 159 products from Domotec's integrator price list (16 Dec 2026). Shop price = list price + 14% VAT + 100 EGP per piece (Ahmed's rule).
   The list prices are his cost: never put them in the sheet, the repo or on the site.
 - KNX items stay in dollars: write the price in the sheet as `133 $`. Dollar products are ordered on WhatsApp, not through the EGP cart.

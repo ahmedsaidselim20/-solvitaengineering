@@ -18,6 +18,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - `api/pcut.js` responses are cached for a year: whenever its output changes, bump `PCUT_V` in `index.html`.
 - sharp gotcha: in one pipeline sharp resizes BEFORE extend — frame (extract+extend) to a buffer first, resize separately.
   Doing it in one chain cropped every product (fixed 2026-12-06).
+- `img/cat/sw-<size>-<colour>.webp`: Elsewedy stranded wire photos, one per size and colour, recoloured from Elsewedy's own spool photos (added 2026-12-24).
 - Never send makers' studio photos through `/api/cut` (the phone-photo background remover): it eats white products.
 
 ## Importing a maker's catalogue (Ahmed drops PDFs in «📥 ارمي هنا - صور وكتالوجات المنتجات»)

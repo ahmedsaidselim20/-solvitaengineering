@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715189"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715190"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5317,17 +5317,33 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715189', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715190', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
 }
+/* A phone can keep the site open for hours, and then it sends orders with an old version (Ahmed saw the old message come back that way).
+   So an order never leaves from an old version: the page updates first, then the cart opens again as it was. */
+function freshen(go) {
+  var done = false, end = function () { if (!done) { done = true; go(); } }; setTimeout(end, 3000);
+  if (!window.fetch || BUILD.indexOf('__') === 0 || navigator.onLine === false) return end();
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (done) return; if (!j || !j.v || j.v === BUILD) return end();
+    try { var k = 'solvita-fr-' + j.v, n = +sessionStorage.getItem(k) || 0; if (n > 1) return end(); sessionStorage.setItem(k, n + 1); sessionStorage.setItem('solvita-cart', JSON.stringify({ cf: CF, code: CPN ? CPN.code : '' })); } catch (e) { return end(); }
+    done = true; saveCart(); location.reload();
+  }).catch(end);
+}
+(function () {
+  var r = null; try { r = JSON.parse(sessionStorage.getItem('solvita-cart')); sessionStorage.removeItem('solvita-cart'); } catch (e) {} if (!r) return;
+  var n = 0, go = function () { if (!SHEET_DONE && n++ < 20) return setTimeout(go, 300); Object.assign(CF, r.cf || {}); openCart(); toast(A2('حدّثنا الموقع لآخر نسخة. راجع طلبك ودوس إتمام الطلب', 'The site was updated. Check your order and place it')); if (r.code) { CPT = r.code; CPON = true; openCart(); cpGo(); } };
+  setTimeout(go, 600);
+})();
 function checkUpdate() {
   if (!window.fetch || BUILD.indexOf('__') === 0 || (navigator.onLine === false)) return;
   UPD.last = Date.now();
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.v || j.v === BUILD) return;
-    try { if (sessionStorage.getItem('solvita-upd-to') === j.v) return; sessionStorage.setItem('solvita-upd-to', j.v); } catch (e) { return; } // one automatic reload per new version, never a loop
+    try { var uk = 'solvita-upd-' + j.v, un = +sessionStorage.getItem(uk) || 0; if (un > 2) return; sessionStorage.setItem(uk, un + 1); } catch (e) { return; } // three automatic reloads per new version at most, never a loop
     var go = function () { if (appBusy()) { clearTimeout(UPD.wait); UPD.wait = setTimeout(go, 15000); return; } try { sessionStorage.setItem('solvita-upd', '1'); } catch (e) {} location.reload(); };
     try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(function (g) { if (g) g.update(); }); } catch (e) {}
     go();
@@ -5447,30 +5463,38 @@ function openCart(changed) {
 function closeLayer() { shStop(); $('layer').innerHTML = ''; document.body.style.overflow = ''; }
 /* one number per order: date + time + two random digits (every customer's phone used to start again from 001) */
 var ORD = null;
+function rndKey() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', b = new Uint8Array(8); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach(function (x, i) { b[i] = Math.random() * 256; }); return Array.prototype.map.call(b, function (x) { return a[x % a.length]; }).join(''); }
 function ordCur() {
   var its = cartItems(), sig = CF.pay + '|' + (cartDisc() ? CPN.code : '') + '|' + its.map(function (x) { return x.p.id + ':' + x.q; }).join(',');
-  if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }; ORD = { sig: sig, no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: (Math.random().toString(36) + 'xxxxxx').slice(2, 8) }; }
+  if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }; ORD = { sig: sig, no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: rndKey() }; }
   return ORD;
 }
 // the invoice page rebuilds the invoice from this link; it carries product codes only: no name, phone or address
 function ordLink() { return 'https://www.solvitaengineering.com/#order/' + ordCur().no + '/' + CF.pay + '/' + Math.round(cartNet()) + '/' + cartItems().map(function (x) { return encodeURIComponent(x.p.id) + ':' + x.q; }).join(',') + '/' + ordCur().key; }
 // the short link in the WhatsApp message: /o/<no>-<key> opens the same page. It works only once the order is in the orders book (api/_orders.js)
-function ordShort() { var o = ordCur(); return 'https://www.solvitaengineering.com/o/' + o.no.slice(4) + '-' + o.key; }
-// booked = the order is saved in the orders book: a short message with a short link. Otherwise the message carries every item, so no order is ever lost.
-// No emoji here: they reach WhatsApp as broken signs on some phones.
+function ordShort() { return 'solvitaengineering.com/o/' + ordCur().key; }
+/* THE WhatsApp order message. One fixed layout that Ahmed approved: customer, products by section, total, one tiny link. Keep it as it is.
+   No emoji (they reach WhatsApp as broken signs). booked = the order is in the orders book, so the short link works; if not, the link is left out, never the long one. */
 function ordText(booked) {
-  var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [];
-  l.push('*' + t('orderHead') + '*', A2('رقم الطلب: ', 'Order no.: ') + '*' + o.no + '*', '');
-  l.push(t('fName') + ': ' + CF.name, t('fPhone') + ': ' + CF.phone);
-  if (CF.addr) l.push(t('fAddr') + ': ' + CF.addr);
-  if (CF.note) l.push(t('fNote') + ': ' + CF.note);
-  l.push('');
-  if (booked) l.push(A2('عدد الأصناف: ', 'Items: ') + its.length);
-  else its.forEach(function (x, i) { l.push((i + 1) + '. ' + L(x.p.name) + '\n' + x.q + ' × ' + fmt(x.p.price) + ' = ' + fmt(x.q * x.p.price) + ' ' + e); });
+  var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [], bar = '──────────────', rl = ar ? '\u200f' : '', secs = [], by = {}, max = booked ? 40 : 999;
+  l.push('*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, bar);
+  l.push(rl + A2('الاسم: ', 'Name: ') + CF.name, rl + A2('التليفون: ', 'Phone: ') + CF.phone);
+  if (CF.addr) l.push(rl + A2('العنوان: ', 'Address: ') + CF.addr);
+  if (CF.note) l.push(rl + A2('ملاحظات: ', 'Notes: ') + CF.note);
+  l.push(bar);
+  its.slice(0, max).forEach(function (x) { var k = x.p.svc ? A2('التركيب والخدمات', 'Installation and services') : catName(catOf(x.p.cat)) || A2('أصناف تانية', 'Other items'); if (!by[k]) { by[k] = []; secs.push(k); } by[k].push(x); });
+  secs.forEach(function (k) {
+    l.push('*' + rl + k + '*');
+    by[k].forEach(function (x) { l.push(rl + '• ' + L(x.p.name), rl + '   ' + (x.q > 1 ? x.q + ' × ' + fmt(x.p.price) + ' = ' : '') + '*' + fmt(x.q * x.p.price) + ' ' + e + '*'); });
+    l.push('');
+  });
+  if (its.length > max) l.push(rl + A2('و' + (its.length - max) + ' صنف تاني في الفاتورة', 'and ' + (its.length - max) + ' more items in the invoice'), '');
   var inst = cartSvcs().filter(function (x) { return CINST[x.id]; });
-  if (inst.length) l.push(t('cInstLine') + ' ' + inst.map(function (x) { return L(x.name); }).join(ar ? '، ' : ', '));
-  if (cartDisc()) l.push(A2('كود الخصم: ', 'Discount code: ') + CPN.code + ' (- ' + fmt(cartDisc()) + ' ' + e + ')');
-  l.push('*' + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', payLine(), '', '*' + A2('افتح الطلب والفاتورة من هنا', 'Open the order and invoice') + ':*', booked ? ordShort() : ordLink());
+  if (inst.length) l.push(rl + t('cInstLine') + ' ' + inst.map(function (x) { return L(x.name); }).join(ar ? '، ' : ', '), '');
+  l.pop(); l.push(bar);
+  if (cartDisc()) l.push(rl + A2('خصم ', 'Discount ') + CPN.code + ': - ' + fmt(cartDisc()) + ' ' + e);
+  l.push('*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', rl + payLine());
+  if (booked) l.push('', '*' + rl + A2('الفاتورة ومتابعة الطلب:', 'Invoice and tracking:') + '*', ordShort());
   return l.join('\n');
 }
 function updateOrder() {
@@ -5605,7 +5629,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-lib')) { var lb = $('ed-lib'); lb.hidden = !lb.hidden; return; }
   if (el.hasAttribute('data-libk')) { readEditor(); ED.img = 'lib:' + el.getAttribute('data-libk'); drawEditor(); $('ed-lib').hidden = false; return; }
   if (el.id === 's-send') { if (!$('s-name').value.trim() || !$('s-phone').value.trim()) { ev.preventDefault(); var se = $('s-err'); se.textContent = t('need'); se.hidden = false; } else { $('s-err').hidden = true; updateSurvey(); } return; }
-  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else if (CF.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CF.email.trim())) { ev.preventDefault(); var om = $('o-err'); om.textContent = A2('راجع الإيميل، فيه حاجة ناقصة. أو سيبه فاضي.', 'Please check the email address, or leave it empty.'); om.hidden = false; } else { ev.preventDefault(); updateOrder(); var on = ordCur(); if (!on.saved) { on.saved = 1; saveOrder(); ordBook(); } ordDone(); } return; }
+  if (el.id === 'o-send') { if (!CF.name.trim() || !CF.phone.trim()) { ev.preventDefault(); var oe = $('o-err'); oe.textContent = t('need'); oe.hidden = false; } else if (CF.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CF.email.trim())) { ev.preventDefault(); var om = $('o-err'); om.textContent = A2('راجع الإيميل، فيه حاجة ناقصة. أو سيبه فاضي.', 'Please check the email address, or leave it empty.'); om.hidden = false; } else { ev.preventDefault(); if (el.getAttribute('aria-busy')) return; el.setAttribute('aria-busy', 'true'); el.style.opacity = .7; freshen(function () { updateOrder(); var on = ordCur(); if (!on.saved) { on.saved = 1; saveOrder(); ordBook(); } ordDone(); }); } return; }
   if (el.hasAttribute('data-x')) { if (el.tagName !== 'A') ev.preventDefault(); ED = null; closeLayer(); if (el.tagName === 'A') return; return; }
   if (el.hasAttribute('data-pick')) PICK = el.getAttribute('data-pick');
   if (el.matches('a[href^="#"]')) { var href = el.getAttribute('href'); if (href === (location.hash || '#home') || (href === '#home' && !location.hash)) { ev.preventDefault(); route(); } }

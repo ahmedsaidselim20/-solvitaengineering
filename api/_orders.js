@@ -85,7 +85,7 @@ function detail(o) {
 function place(row, o, last) {
   const at = (c, values, fields) => ({ updateCells: { start: { sheetId: GID, rowIndex: row, columnIndex: c }, rows: [{ values }], fields } });
   const lk = (label, uri) => uri ? { userEnteredValue: { stringValue: label }, userEnteredFormat: { textFormat: { link: { uri }, underline: true, foregroundColorStyle: { rgbColor: rgb('1155cc') } } } } : S('');
-  const short = /\/([a-z0-9]{6})$/.exec(o.link || ''), url = short ? 'https://www.solvitaengineering.com/o/' + o.no.slice(4) + '-' + short[1] : o.link;
+  const short = /\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(o.link || ''), url = short ? 'https://www.solvitaengineering.com/o/' + (short[1].length === 6 ? o.no.slice(4) + '-' : '') + short[1] : o.link;
   return [at(7, [last ? jump(DET, DTAB, 'E', o.no, nItems(o.items.length), last) : S(o.items.map(i => i.qty + ' × ' + i.name).join('\n'))], 'userEnteredValue'),
     at(10, [lk('كلّم العميل', o.wa), lk('افتح الفاتورة', url)], 'userEnteredValue,userEnteredFormat.textFormat.link,userEnteredFormat.textFormat.underline,userEnteredFormat.textFormat.foregroundColorStyle'), at(14, [S(o.link)], 'userEnteredValue')];
 }
@@ -116,14 +116,14 @@ async function add(o) {
 }
 // 0..4 = step, -1 = cancelled, null = not in the book
 async function track(no) { if (!NO.test(no)) return null; const v = ((await rows())[no] || {}).st; if (v == null) return null; const i = STATES.indexOf(v); return i === 5 ? -1 : Math.max(0, i); }
-// the short link /o/<date>-<time>-<key>: total and invoice link of one order, only when the key matches (no name, phone or address leaves the sheet)
+// the short link /o/<key> (older orders: /o/<date>-<time>-<key>): total and invoice link of one order, only when the key matches (no name, phone or address leaves the sheet)
 async function open(id) {
-  const m = /^(\d{6}-\d{6})-([a-z0-9]{6})$/.exec(id); if (!m) return null;
+  const old = /^(\d{6}-\d{6})-([a-z0-9]{6})$/.exec(id); if (!old && !/^[a-z0-9]{8}$/.test(id)) return null; const key = old ? old[2] : id;
   const q = ['A2:A5000', 'G2:G5000', 'O2:O5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&');
   const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + q)).valueRanges.map(x => x.values || []);
-  const i = v[0].findIndex(r => r[0] === 'SOL-' + m[1]); if (i < 0) return null;
-  const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + m[2])) return null;
-  return { no: 'SOL-' + m[1], total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
+  const i = old ? v[0].findIndex(r => r[0] === 'SOL-' + old[1]) : v[2].findIndex(r => String(r[0] || '').endsWith('/' + key)); if (i < 0) return null; const no = String((v[0][i] || [])[0] || '');
+  const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + key) || !NO.test(no)) return null;
+  return { no, total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
 module.exports = { mailer, add, disc, coupon, anyCode, track, open, phone, NO };

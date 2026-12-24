@@ -161,6 +161,8 @@ async function mark(no, text) {
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
 // column S «المدفوع»: what Ahmed received. Only for a page that knows the order's secret key, an order number alone shows nothing about money
 async function paid(no, key) { const r = (await rows())[no]; return r && r.paid && r.key && r.key === key ? { paid: r.paid, total: r.total } : {}; }
+// everything about an order needs its secret key (the end of its link): order numbers can be guessed. Only the few first orders, saved before links had keys, answer without one
+async function knows(no, key) { if (!NO.test(no)) return false; const r = (await rows())[no]; return !!r && r.key === key; }
 async function mailed(no) { return !!((await rows())[no] || {}).mail; }
 // the customer went back and changed an order he had not sent yet: the earlier row is closed. Its secret key must match, and only a row still «جديد» is touched
 async function replace(prev, no) {
@@ -169,4 +171,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

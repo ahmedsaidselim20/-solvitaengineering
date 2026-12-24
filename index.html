@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715201"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715202"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5321,7 +5321,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715201', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715202', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -6235,7 +6235,7 @@ function ordDone() {
       if (mail) say(j && j.customer ? A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail + A2('. لو مالقيتهاش بص في Spam.', '. If you cannot see it, check Spam.') : A2('الإيميل ماتبعتش. نزّل الفاتورة من الزرار اللي فوق.', 'The email was not sent. Please download the invoice above.')); else say('');
     }, function () {
       if (!mail) return say(''); var n = 0;
-      return new Promise(function (ok) { (function ask() { setTimeout(function () { ordInfo(o.no).then(function (j) { if (j.mail) { o.mailed = mail + '|' + who.phone; say(A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail + A2('. لو مالقيتهاش بص في Spam.', '. If you cannot see it, check Spam.')); ok(); } else if (++n < 4) ask(); else { say(A2('ماقدرناش نتأكد إن الإيميل وصل. تقدر تنزّل الفاتورة من الزرار اللي فوق.', 'We could not confirm the email. You can download the invoice above.')); ok(); } }); }, 3000); })(); });
+      return new Promise(function (ok) { (function ask() { setTimeout(function () { ordInfo(o.no, link.split('/').pop()).then(function (j) { if (j.mail) { o.mailed = mail + '|' + who.phone; say(A2('بعتنالك الفاتورة على ', 'Invoice sent to ') + mail + A2('. لو مالقيتهاش بص في Spam.', '. If you cannot see it, check Spam.')); ok(); } else if (++n < 4) ask(); else { say(A2('ماقدرناش نتأكد إن الإيميل وصل. تقدر تنزّل الفاتورة من الزرار اللي فوق.', 'We could not confirm the email. You can download the invoice above.')); ok(); } }); }, 3000); })(); });
     });
     });
   }, function () { say(A2('ماقدرناش نجهّز الـ PDF على الجهاز ده. ابعت الطلب عادي، ولينك الفاتورة في الرسالة.', 'The PDF could not be built on this device. Send the order; the invoice link is in the message.')); }).then(function () { return bk; }).then(function () { clearTimeout(tm); on(); });
@@ -6254,7 +6254,7 @@ function vOrder(h) {
 // a total below today's prices is either a discount code (the server knows the amount) or prices that changed since
 function fillOrder() {
   var o = ODP; if (!o || !$('odPg')) return; if (!o.miss && Math.round(o.sum) === o.was) return drawOrder();
-  ordInfo(o.no).then(function (j) {
+  ordInfo(o.no, o.key).then(function (j) {
     if (ODP !== o || !$('odPg')) return; o.disc = Math.min(o.sum, +j.disc || 0); drawOrder();
     if (o.miss || Math.abs(Math.round(o.sum - o.disc) - o.was) > 1) $('odMsg').textContent = A2('الأسعار أو الأصناف اتحدّثت بعد الطلب. الإجمالي وقت الطلب كان ', 'Prices or items changed after the order. The total at that time was ') + fmt(o.was) + ' ' + t('egp') + '.';
   });
@@ -6360,7 +6360,7 @@ function ordBook() {
 }
 var STEPS_O = [['استلمنا طلبك', 'Received', 'clipboard-list'], ['اتأكد', 'Confirmed', 'badge-check'], ['بيتجهز', 'Preparing', 'package'], ['خرج للتوصيل', 'On the way', 'car'], ['اتسلّم', 'Delivered', 'house']];
 function ordInfo(no, key) { return fetch('/api/invoice?track=' + encodeURIComponent(no) + (key ? '&k=' + encodeURIComponent(key) : ''), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
-function ordStep(no) { return ordInfo(no).then(function (j) { return typeof j.step === 'number' ? j.step : null; }); }
+function ordStep(no, key) { return ordInfo(no, key).then(function (j) { return typeof j.step === 'number' ? j.step : null; }); }
 function ordStepName(k) { return k < 0 ? A2('اتلغى', 'Cancelled') : A2(STEPS_O[k][0], STEPS_O[k][1]); }
 // what the owner wrote in «المدفوع» of the orders sheet: the customer sees that the money arrived and what is left
 function paidBox(j, k) {
@@ -6441,7 +6441,7 @@ function tkMine() { return MYO.filter(function (o) { return Date.now() - o.t < 4
 // with a recent order it sits above the hero, first thing the customer sees; without one it is a quiet line under it
 function trackBand() {
   var x = tkMine();
-  if (x) setTimeout(function () { ordStep(x.no).then(function (k) { var e = $('tkB'); if (e && k != null && k >= 0 && k < 4) { e.href = '#' + x.link; e.innerHTML = ic('package') + '<b>' + A2('طلبك ', 'Your order ') + '<bdi dir="ltr">' + esc(x.no) + '</bdi></b><span class="tk-s">' + ordStepName(k) + '</span>' + ic('arrow-right', 'chev'); } }); }, 0);
+  if (x) setTimeout(function () { ordStep(x.no, String(x.link || '').split('/')[5]).then(function (k) { var e = $('tkB'); if (e && k != null && k >= 0 && k < 4) { e.href = '#' + x.link; e.innerHTML = ic('package') + '<b>' + A2('طلبك ', 'Your order ') + '<bdi dir="ltr">' + esc(x.no) + '</bdi></b><span class="tk-s">' + ordStepName(k) + '</span>' + ic('arrow-right', 'chev'); } }); }, 0);
   return '<div class="wrap"><a class="tk-b" id="tkB" href="#track">' + ic('package') + '<b>' + t('trackH') + '</b><span>' + A2('شوف طلبك وصل لفين', 'See where your order is') + '</span>' + ic('arrow-right', 'chev') + '</a></div>';
 }
 document.addEventListener('click', function (e) {

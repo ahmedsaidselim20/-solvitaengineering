@@ -38,3 +38,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 ## Videos
 - Work videos for montage: `C:\Users\PC\Videos\Solvita Montage` on Ahmed's PC. Montage goes into the matching project's
   Drive folder (shows in مشروعاتنا), ≤10 MB upload (720p), never the homepage hero video.
+
+## Smart section «سمارت هوم وKNX» (id `smart-knx`, added 2026-12-24)
+- New section beside the old «المنزل الذكي» (`smart`): leave the old one alone until Ahmed says to delete it.
+- 159 products from Domotec's integrator price list (16 Dec 2026). Shop price = list price + 14% VAT + 100 EGP per piece (Ahmed's rule).
+  The list prices are his cost: never put them in the sheet, the repo or on the site.
+- KNX items stay in dollars: write the price in the sheet as `133 $`. Dollar products are ordered on WhatsApp, not through the EGP cart.
+- Codes: `av-zb-`/`av-wf-` Avatto Zigbee/Wi-Fi, `tb-<code>` Theben, `in-` Intesis, `dx-` Drapex, `sl-` Synclock, `oh-` 1Home. Grouping rules: `SKX` in `index.html`.
+- Products without a good photo are in the sheet with «يظهر» = لا. Theben photos: `og:image` of `https://www.theben.de/product/<code>`.

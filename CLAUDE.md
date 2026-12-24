@@ -50,7 +50,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Works ribbon (شريط أعمالنا, added 2026-12-24)
 - Home page, under the trust strip: `worksStrip()`. The list is Ahmed's own, in the settings tab, row «أعمالنا», one per line: `name | place | English name | English place`
-  (`WORKS0` in `index.html` is the fallback copy). Names only, no client logos. It replaced the old «اشتغلنا مع» strip.
+  (`WORKS0` in `index.html` is the fallback copy). Names only, no client logos. Ahmed wants ONE quiet row like global professional sites (no boxes, no gold fill, no second row). It replaced the old «اشتغلنا مع» strip.
 
 ## Avatto & KNX (added 2026-12-24)
 - Ahmed had the separate «سمارت هوم وKNX» section moved into «المنزل الذكي» (`smart`): Avatto is its own group, KNX its own group per brand

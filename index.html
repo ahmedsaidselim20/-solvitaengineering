@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715214"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715215"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4313,7 +4313,7 @@ function ltView(all) {
     '<div class="chips brands lsty">' + chip(-1, inK.length, ar ? 'كل الأشكال' : 'All styles') + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('') + '</div>',
     list: inK.filter(function (p) { return z < 0 || ltype(p).s === z; }) };
 }
-function ltRows(l) { return groupedRows(l).map(function (g) { return '<h3 class="lgh"><span>' + esc(LANG === 'ar' ? g.t.ar : g.t.en) + '</span><small>' + g.items.length + '</small></h3>' + wireRows(g.items); }).join(''); }
+function ltRows(l, all) { return groupedRows(l).map(function (g) { var tot = all.filter(function (p) { return ptype(p).ar === g.t.ar; }).length; return '<h3 class="lgh"><span>' + esc(LANG === 'ar' ? g.t.ar : g.t.en) + '</span><small>' + tot + '</small></h3>' + wireRows(g.items); }).join(''); }
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
@@ -4328,14 +4328,14 @@ function fillShop(catId, deptId) {
   $('shopN').textContent = list.length + ' ' + t('results');
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
   var grp = c && !ST.q ? groupedRows(list) : [], tiles = '';
-  if (c && c.id === 'chandeliers' && grp.length > 1) { var lv = ltView(list); tiles = lv.tiles; list = lv.list; shown = list; more = 0; $('shopN').textContent = list.length + ' ' + t('results'); }
+  if (c && c.id === 'chandeliers' && grp.length > 1) { var lv = ltView(list); tiles = lv.tiles; list = lv.list; shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   else if (grp.length > 1) {
     if (ST.ptype && !grp.some(function (x) { return x.t.ar === ST.ptype; })) ST.ptype = '';
     tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
     if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
   bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
-  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && c.id === 'chandeliers' && ST.sort === 'featured' && !ST.q ? ltRows(shown) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
+  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && c.id === 'chandeliers' && ST.sort === 'featured' && !ST.q ? ltRows(shown, list) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
 function vProduct(id) {
@@ -5379,7 +5379,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715214', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715215', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -87,6 +87,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Photos `img/cat/pv-<kind>-<size>.webp`: one real photo per kind, size written on top (grey pipes = the white photo darkened, «الصورة توضيحية»), ready files in `p/`.
 - Prices = Egyptian market December 2026; Ahmed edits them in the sheet. Empty price = on request (63 mm pipe, springs 32-50).
 
+## Boxes section (added 2026-12-25)
+- Category `boxes` «علب كهرباء وبواطات»: Ahmed asked for all kinds and sizes, Mostafa Mahmoud, «نوايجا» (= New Ega, نيو إيجا) and other makers, each kind on its own. Two rows of buttons: kind (`BXK`, sheet column «النوع», empty = worked out from the name in `btype()`), then maker (`BXS`). `Headings go by kind, then by maker once a kind is chosen. ltView()`/`ltRows()` are shared with the chandeliers through `lxOf()`.
+- 144 new rows `bx-<mm|ne|aa|eh|sg|se|bt>-…` + 24 older boxes moved in from the PVC, conduits and panels sections. Names, prices and photos: tawredaat.com (`/ar-eg/collections/junction-boxes/products.json`), some prices from ahmedelsallab.com and souqled.com, rounded up, 25 Dec 2026.
+- Photos in `p/` are hand-finished (`hand`): product larger, size on top, maker's logo kept. Rows hidden («يظهر» = لا): 14 Mostafa Mahmoud waterproof boxes (prices known, no clean photo: souqled's carry its own watermark) and `bx-aa-4w-32` (photo of another product).
+
 ## Cable tray & trunk, and plastic trunking (two sections since i715213, 2026-12-25)
 - Ahmed asked for plastic trunking ALONE in its own section and one full section for cable tray + cable trunk, sizes up to 1 m wide.
 - `trays` «كابل تراي وكابل ترنك»: galvanized perforated trays (`tr2-perf-*`, 50 and 100 mm high, 50-1000 wide, priced per metre), steel trunking (`tr2-trunk-*`), fittings of each (`tr2-elbow/b45/tee/cross/velbow/oriser/red/cover/conn-*`, `tr2-tf*`), brackets.

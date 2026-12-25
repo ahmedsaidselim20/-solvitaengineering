@@ -161,6 +161,13 @@ async function mark(no, text) {
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
 // column S «المدفوع»: what Ahmed received. Only for a page that knows the order's secret key, an order number alone shows nothing about money
 async function paid(no, key) { const r = (await rows())[no]; return r && r.paid && r.key && r.key === key ? { paid: r.paid, total: r.total } : {}; }
+// one order line for the status and payment mails, read fresh (Ahmed changed it a moment ago)
+async function row(no) {
+  if (!NO.test(no)) return null;
+  const r = ((await api('/values/' + encodeURIComponent(TAB + '!A2:S5000') + '?valueRenderOption=UNFORMATTED_VALUE')).values || []).find(x => x[0] === no); if (!r) return null;
+  const k = /\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || ''));
+  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
+}
 // everything about an order needs its secret key (the end of its link): order numbers can be guessed. Only the few first orders, saved before links had keys, answer without one
 async function knows(no, key) { if (!NO.test(no)) return false; const r = (await rows())[no]; return !!r && r.key === key; }
 async function mailed(no) { return !!((await rows())[no] || {}).mail; }
@@ -171,4 +178,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

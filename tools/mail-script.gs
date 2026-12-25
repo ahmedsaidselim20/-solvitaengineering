@@ -17,34 +17,41 @@ function test() {
   MailApp.sendEmail('solvitaengineering@gmail.com', 'تجربة إيميل سولفيتا', 'الإيميل شغال.');
 }
 
-var SAY = {
-  'اتأكد': ['طلبك اتأكد', 'راجعنا طلبك وأكدناه، وهنبدأ نجهزه.'],
-  'بيتجهز': ['طلبك بيتجهز', 'بنجهز الأصناف دلوقتي، وهنبلغك أول ما تخرج للتوصيل.'],
-  'خرج للتوصيل': ['طلبك خرج للتوصيل', 'طلبك في الطريق. خلي تليفونك قريب منك.'],
-  'اتسلّم': ['طلبك اتسلّم', 'شكرًا لثقتك في سولفيتا الهندسية. لو محتاج أي حاجة إحنا معاك.'],
-  'اتلغى': ['طلبك اتلغى', 'الطلب ده اتلغى. لو فيه أي استفسار كلمنا على واتساب.']
-};
+// Runs by itself when Ahmed changes «الحالة» (column C) or «المدفوع» (column S). The site writes the mail, so its look changes there and this code stays as it is.
+var SITE = 'https://www.solvitaengineering.com/api/invoice';
+function ask(o) {
+  o.kind = 'news'; o.key = SpreadsheetApp.getActive().getSheetByName('إعدادات خاصة').getRange('B3').getValue();
+  var r = UrlFetchApp.fetch(SITE, { method: 'post', contentType: 'application/json', payload: JSON.stringify(o), muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error('site ' + r.getResponseCode()); return JSON.parse(r.getContentText());
+}
 function setup() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'onStatus') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onStatus').forSpreadsheet(SpreadsheetApp.getActive()).onEdit().create();
+  var ok = false; try { ok = ask({ ping: 1 }).ok === true && MailApp.getRemainingDailyQuota() > 0; } catch (e) {}
+  SpreadsheetApp.getActive().getSheetByName('إعدادات خاصة').getRange('A5:B5').setValues([['رسايل الحالة والدفع', (ok ? 'شغالة' : 'فيها مشكلة') + ' ' + now()]]);
+  if (!ok) throw new Error('الموقع ماردش. جرّب تاني بعد دقيقة.');
 }
+function now() { return Utilities.formatDate(new Date(), 'Africa/Cairo', 'dd/MM HH:mm'); }
 function onStatus(e) {
-  var r = e.range, s = r.getSheet(), row = r.getRow();
-  if (s.getName() !== 'الطلبات' || r.getColumn() !== 3 || r.getNumRows() > 1 || r.getNumColumns() > 1 || row < 2) return;
-  var no = s.getRange(row, 1).getValue(), st = r.getValue();
-  if (!SAY[st] || !/^SOL-/.test(no)) return;
-  Utilities.sleep(20000);
-  var lock = LockService.getDocumentLock(); lock.waitLock(30000);
+  var r = e.range, s = r.getSheet(), c1 = r.getColumn(), c2 = c1 + r.getNumColumns() - 1, top = r.getRow(), n = r.getNumRows();
+  var st = c1 <= 3 && c2 >= 3, pd = c1 <= 19 && c2 >= 19; if (s.getName() !== 'الطلبات' || (!st && !pd) || n > 20) return;
+  var nos = s.getRange(top, 1, n, 1).getValues().map(function (x) { return x[0]; }).filter(function (x) { return /^SOL-/.test(x); }); if (!nos.length) return;
+  Utilities.sleep(8000); // a few seconds to fix a wrong tap before anything is sent
+  var lock = LockService.getDocumentLock(); lock.waitLock(120000);
+  try { nos.forEach(function (no) { if (st) tell(s, no, 'st'); if (pd) tell(s, no, 'paid'); }); } finally { lock.releaseLock(); }
+}
+function tell(s, no, what) {
+  var ids = s.getRange(1, 1, s.getLastRow(), 1).getValues(), at = 0; for (var i = 1; i < ids.length; i++) if (ids[i][0] === no) at = i + 1; if (!at) return;
+  var v = s.getRange(at, 1, 1, 19).getValues()[0], val = what === 'st' ? String(v[2]).trim() : Number(v[18]) || 0;
+  var P = PropertiesService.getDocumentProperties(), k = what + ':' + no, last = P.getProperty(k); if (String(val) === last) return;
+  if (val === 'جديد' || !val) { if (last) P.setProperty(k, String(val)); return; }
+  var log = what === 'st' ? val : 'دفع ' + val;
   try {
-    var ids = s.getRange(1, 1, s.getLastRow(), 1).getValues(), at = 0;
-    for (var i = 1; i < ids.length; i++) if (ids[i][0] === no) at = i + 1;
-    if (!at) return;
-    var v = s.getRange(at, 1, 1, 18).getValues()[0], to = String(v[13]).trim();
-    if (v[2] !== st || String(v[17]).indexOf(st + ' ') === 0 || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(to)) return;
-    var k = /\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(v[14]), link = k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com';
-    var name = String(v[3]).replace(/[<>&]/g, '');
-    var html = '<div dir="rtl" style="background:#eef1f6;padding:22px 10px;font-family:Tahoma,Arial,sans-serif"><div style="max-width:520px;margin:auto;background:#fff"><div style="background:#0b1b33;border-bottom:4px solid #e5ae33;padding:18px 24px;color:#fff;font-size:18px;font-weight:bold">سولفيتا الهندسية</div><div style="padding:26px 24px;color:#14213a;font-size:15px;line-height:1.9"><h2 style="margin:0 0 10px;font-size:21px">' + SAY[st][0] + '</h2>أهلاً ' + name + '،<br>' + SAY[st][1] + '<br><br>رقم الطلب: <b dir="ltr">' + no + '</b><br><br><a href="' + link + '" style="display:block;background:#e5ae33;color:#1a1204;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold">تابع طلبك</a><a href="https://wa.me/201032330331" style="display:block;background:#1f9d57;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px">كلمنا على واتساب</a></div></div></div>';
-    MailApp.sendEmail({ to: to, subject: SAY[st][0] + ' ' + no, body: SAY[st][1] + ' ' + link, htmlBody: html, name: 'سولفيتا الهندسية', replyTo: 'solvitaengineering@gmail.com' });
-    s.getRange(at, 18).setValue(st + ' ' + Utilities.formatDate(new Date(), 'Africa/Cairo', 'dd/MM HH:mm'));
-  } finally { lock.releaseLock(); }
+    var m = ask({ no: no, what: what, val: val, prev: what === 'paid' ? Number(last) || 0 : 0 });
+    if (m.skip === 'noemail') log += ': مفيش إيميل، استخدم «بلّغه واتساب»';
+    else if (m.skip) return;
+    else { if (!m.sent) MailApp.sendEmail({ to: m.to, subject: m.subject, body: m.text, htmlBody: m.html, name: 'سولفيتا الهندسية', replyTo: 'solvitaengineering@gmail.com' }); log += ': الرسالة اتبعتت'; }
+    P.setProperty(k, String(val));
+  } catch (err) { log += ': الإيميل فشل'; }
+  s.getRange(at, 18).setValue(log + ' ' + now());
 }

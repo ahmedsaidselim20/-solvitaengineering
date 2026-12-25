@@ -19,8 +19,8 @@ async function send(to, subject, html, name, pdf, own) {
   const gm = await orders.mailer();
   if (gm && gm.rs) { // the shop's own domain first; if Resend refuses (domain not verified yet, limit reached), the owner's Gmail takes over
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + gm.rs, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: 'سولفيتا الهندسية <invoice@solvitaengineering.com>', to: [to], reply_to: 'solvitaengineering@gmail.com', subject, html, text: plain(html), attachments: [{ filename: name, content: pdf }] }) }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
-    if (r.ok) return; console.error('resend', r.status, clip(await r.text(), 200)); if (!gm.url) throw new Error('resend ' + r.status);
+      body: JSON.stringify({ from: 'سولفيتا الهندسية <invoice@solvitaengineering.com>', to: [to], reply_to: 'solvitaengineering@gmail.com', subject, html, text: plain(html), ...(pdf ? { attachments: [{ filename: name, content: pdf }] } : {}) }) }).catch(e => ({ ok: false, status: 0, text: async () => e.message }));
+    if (r.ok) return; console.error('resend', r.status, clip(await r.text(), 200)); if (!gm.url || !pdf) throw new Error('resend ' + r.status);
   }
   if (gm && gm.url) {
     const r = await fetch(gm.url, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ key: gm.key, to, subject, html, name, pdf }) }), x = await r.text(); let j = {}; try { j = JSON.parse(x); } catch (e) {}
@@ -42,6 +42,39 @@ async function send(to, subject, html, name, pdf, own) {
     }
     console.error('mail', errs.join(' / ')); throw new Error(errs.join(' / '));
   } else throw new Error('not_configured');
+}
+
+// Mail clients only understand tables and inline styles. Gmail on phones repaints dark areas in dark mode (navy came out lilac), so the design is all light areas with dark text:
+// Gmail turns those into a clean dark version by itself. No navy blocks, no white text on colour.
+const F = 'font-family:Tahoma,Arial,sans-serif;', INK = '#14213a', DIM = '#5b6780', LINE = '#e3e7ef', cell = 'padding:14px 0;border-bottom:1px solid ' + LINE + ';font-size:15px;line-height:1.7;color:' + INK + ';' + F;
+const T = (inner, st) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;' + (st || '') + '">' + inner + '</table>';
+const sum = (k, v, st) => '<tr><td style="padding:7px 0;font-size:15px;color:' + DIM + ';' + F + (st || '') + '">' + k + '</td><td align="left" style="padding:7px 0;font-size:15px;white-space:nowrap;color:' + INK + ';' + F + (st || '') + '">' + v + '</td></tr>';
+const line = (k, v) => v ? '<tr><td style="padding:5px 0;color:' + DIM + ';font-size:14px;width:92px;vertical-align:top;' + F + '">' + k + '</td><td style="padding:5px 0;color:' + INK + ';font-size:14px;font-weight:bold;' + F + '">' + v + '</td></tr>' : '';
+const card = x => T('<tr><td bgcolor="#f4f6fa" style="padding:14px 18px;border-radius:12px;background:#f4f6fa">' + T(x) + '</td></tr>', 'margin:0 0 14px;');
+const btn = (href, label, bg, fg) => T('<tr><td align="center" bgcolor="' + bg + '" style="border-radius:12px;background:' + bg + ';border:1px solid ' + fg + '"><a href="' + esc(href) + '" style="display:block;padding:14px;color:' + fg + ';text-decoration:none;font-weight:bold;font-size:16px;' + F + '">' + label + '</a></td></tr>', 'margin-top:14px;border-collapse:separate;');
+const GOLD = ['#fdf1d3', '#6b4a05'], GREEN = ['#e6f5ea', '#175c33'], n2 = n => (Number(n) || 0).toLocaleString('en-US');
+const wrap = (title, intro, body, pre) => '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>' + title + '</title></head><body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden">' + pre + '</div>' +
+  '<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">' +
+  '<tr><td style="padding:0 0 16px;border-bottom:3px solid #d9a62e"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="https://www.solvitaengineering.com/icon-192.png" width="44" height="44" alt="S" style="display:block;border-radius:10px;font-size:20px;font-weight:bold;color:#d9a62e"></td><td style="padding:0 12px;color:' + INK + ';font-size:19px;font-weight:bold;' + F + '">سولفيتا الهندسية<br><span style="font-size:12px;font-weight:normal;color:' + DIM + '">كهرباء · إضاءة · تيار خفيف</span></td></tr></table></td></tr>' +
+  '<tr><td style="padding:24px 0;' + F + '"><h1 style="margin:0 0 8px;font-size:22px;line-height:1.5;color:' + INK + ';' + F + '">' + title + '</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.9;color:' + DIM + ';' + F + '">' + intro + '</p>' + body + '</td></tr>' +
+  '<tr><td style="padding:16px 0;border-top:1px solid ' + LINE + ';color:' + DIM + ';font-size:12px;line-height:1.9;' + F + '">سولفيتا الهندسية للمقاولات العامة<br>عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br><span dir="ltr">01032330331</span> · www.solvitaengineering.com</td></tr></table></td></tr></table></body></html>';
+
+// the mail a customer gets when Ahmed changes «الحالة» or writes an amount in «المدفوع» (sent by the edit trigger in tools/mail-script.gs)
+const SAY = { 'اتأكد': ['طلبك اتأكد', 'راجعنا طلبك وأكدناه، وهنبدأ نجهزه.'], 'بيتجهز': ['طلبك بيتجهز', 'بنجهز الأصناف دلوقتي، وهنبلغك أول ما تخرج للتوصيل.'], 'خرج للتوصيل': ['طلبك خرج للتوصيل', 'طلبك في الطريق. خلي تليفونك قريب منك.'], 'اتسلّم': ['طلبك اتسلّم', 'شكرًا لثقتك في سولفيتا الهندسية. لو محتاج أي حاجة إحنا معاك.'], 'اتلغى': ['طلبك اتلغى', 'الطلب ده اتلغى. لو فيه أي استفسار كلمنا.'] };
+const track5 = k => T('<tr>' + ['استلمناه', 'اتأكد', 'بيتجهز', 'في الطريق', 'اتسلّم'].map((x, i) => '<td align="center" width="20%" style="padding:4px 2px;' + F + '"><div style="width:30px;height:30px;line-height:30px;margin:0 auto 6px;border-radius:15px;text-align:center;font-size:14px;font-weight:bold;' + (i <= k ? 'background:#f2c14e;color:#3a2800' : 'background:#e6eaf2;color:#7a859c') + '">' + (i < k ? '✓' : i + 1) + '</div><span style="font-size:12px;color:' + (i <= k ? INK : DIM) + (i === k ? ';font-weight:bold' : '') + '">' + x + '</span></td>').join('') + '</tr>', 'margin:0 0 18px;');
+function newsMail(o, what, prev) {
+  const left = Math.max(0, Math.round((o.total - o.paid) * 100) / 100), full = o.total > 0 && o.paid > 0 && left === 0, live = o.step >= 0 && o.step < 5, egp = n => n2(n) + ' ج.م';
+  const money = o.paid ? line('المدفوع', '<span style="color:#1b6b3a">' + egp(o.paid) + '</span>') + (live && !full && o.total ? line('الباقي', egp(left)) : '') : '';
+  const end = btn(o.url, 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ رد على الرسالة دي، أو كلمنا على <span dir="ltr">01032330331</span>.</p>';
+  const num = line('رقم الطلب', '<span dir="ltr">' + esc(o.no) + '</span>'), hi = o.name ? 'أهلاً ' + esc(o.name) + '، ' : '';
+  let title, text, body;
+  if (what === 'paid') {
+    const more = prev > 0 ? Math.round((o.paid - prev) * 100) / 100 : 0;
+    title = more < 0 ? 'عدّلنا المبلغ المسجل لطلبك' : full ? 'تم دفع المبلغ بالكامل' : 'استلمنا دفعتك';
+    text = more < 0 ? 'المبلغ المسجل دلوقتي ' + egp(o.paid) + '.' : 'استلمنا منك ' + egp(more || o.paid) + (full ? '، وكده طلبك مدفوع بالكامل. شكرًا لثقتك.' : '. شكرًا لثقتك.');
+    body = card(num + line('الإجمالي', egp(o.total)) + (more > 0 ? line('الدفعة دي', egp(more)) : '') + money);
+  } else { title = SAY[o.st][0]; text = SAY[o.st][1]; body = (live ? track5(o.step) : '') + card(num + line('الإجمالي', egp(o.total)) + money); }
+  return { to: o.email, subject: title + ' - ' + o.no, html: wrap(title, hi + text, body + end, text), text: text + ' ' + o.url };
 }
 
 module.exports = async (req, res) => {
@@ -74,6 +107,19 @@ module.exports = async (req, res) => {
   }
   if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); return res.end(JSON.stringify({ on, codes: await orders.anyCode() })); }
   if (req.method !== 'POST') return fail(405, 'method');
+  if (/"?kind"?\s*:\s*"news"/.test(typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {}))) { // Ahmed's own sheet asks, with the password from its private tab
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany('news', 300)) return fail(429, 'busy');
+    try {
+      const q = typeof req.body === 'string' ? JSON.parse(req.body) : req.body, gm = await orders.mailer(), h = x => require('crypto').createHash('sha256').update(String(x)).digest();
+      if (!gm || !gm.key || !require('crypto').timingSafeEqual(h(q.key), h(gm.key))) return fail(403, 'key'); if (q.ping) return res.end('{"ok":true}');
+      const o = await orders.row(String(q.no)); if (!o) return res.end('{"skip":"none"}');
+      if (q.what === 'paid' ? !o.paid || o.paid !== Number(q.val) : !Object.prototype.hasOwnProperty.call(SAY, o.st) || o.st !== q.val) return res.end('{"skip":"changed"}');
+      if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email)) return res.end('{"skip":"noemail"}');
+      const m = newsMail(o, q.what, Number(q.prev) || 0);
+      if (gm.rs) try { await send(m.to, m.subject, m.html, '', null); return res.end('{"sent":true}'); } catch (e) { console.error('news', e.message); }
+      return res.end(JSON.stringify(m)); // no shop-domain mail yet: the sheet's script sends it from Ahmed's Gmail
+    } catch (e) { console.error('news', e.message); return fail(502, 'news'); }
+  }
   const origin = String(req.headers.origin || '');
   if (!origin || (!OK_ORIGIN.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin))) return fail(403, 'origin');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
@@ -94,30 +140,17 @@ module.exports = async (req, res) => {
   const total = Number(b.total) || 0, email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
   const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ name: clip(i.name, 160), sec: clip(i.sec, 60), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
   const owner = process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com';
-  const note = clip(b.note, 300), n2 = n => (Number(n) || 0).toLocaleString('en-US'), link = /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]{5,3000}$/.test(String(b.link || '')) ? b.link : '';
+  const note = clip(b.note, 300), link = /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]{5,3000}$/.test(String(b.link || '')) ? b.link : '';
   const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = orders.phone(phone).replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
   if (book) {
     if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length) return fail(400, 'bad');
     try { const sum = items.reduce((t, i) => t + i.qty * i.price, 0); const ok = await orders.add({ no, name, phone, addr, pay, note, email, code: clip(b.code, 30), total: sum, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }); if (ok === 'added' && b.prev) await orders.replace({ no: String(b.prev.no), key: String(b.prev.key) }, no).catch(e => console.error('replace', e.message)); return res.end(JSON.stringify({ ok })); }
     catch (e) { console.error('order', e.message); return fail(502, 'book'); }
   }
-  // Mail clients only understand tables and inline styles. Gmail on phones repaints dark areas in dark mode (navy came out lilac), so the design is all light areas with dark text:
-  // Gmail turns those into a clean dark version by itself. No navy blocks, no white text on colour.
-  const F = 'font-family:Tahoma,Arial,sans-serif;', INK = '#14213a', DIM = '#5b6780', LINE = '#e3e7ef', cell = 'padding:14px 0;border-bottom:1px solid ' + LINE + ';font-size:15px;line-height:1.7;color:' + INK + ';' + F;
-  const T = (inner, st) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;' + (st || '') + '">' + inner + '</table>';
   const rows = items.map((i, k) => '<tr><td style="' + cell + '">' + (k + 1) + '. ' + esc(i.name) + '<br><span style="color:' + DIM + ';font-size:13px">' + n2(i.qty) + ' × ' + n2(i.price) + ' ج.م</span></td><td align="left" valign="top" style="' + cell + 'padding-right:14px;white-space:nowrap;font-weight:bold">' + n2(i.qty * i.price) + ' ج.م</td></tr>').join('');
   const disc = Math.max(0, Number(b.disc) || 0), pct = (() => { const g = total + disc, k = Math.round(disc / g * 100); return k && Math.abs(disc - Math.round(g * k / 100)) <= 1 ? ' ' + k + '%' : ''; })();
-  const sum = (k, v, st) => '<tr><td style="padding:7px 0;font-size:15px;color:' + DIM + ';' + F + (st || '') + '">' + k + '</td><td align="left" style="padding:7px 0;font-size:15px;white-space:nowrap;color:' + INK + ';' + F + (st || '') + '">' + v + '</td></tr>';
   const table = T(rows) + T((disc ? sum('المجموع', n2(total + disc) + ' ج.م') + sum('خصم' + pct + ' بكود ' + esc(clip(b.code, 30)), '- ' + n2(disc) + ' ج.م', 'color:#1b6b3a;font-weight:bold;') : '') + sum('الإجمالي', n2(total) + ' ج.م', 'font-size:20px;font-weight:bold;color:' + INK + ';padding-top:12px;border-top:2px solid #d9a62e;'), 'margin-top:14px;');
-  const line = (k, v) => v ? '<tr><td style="padding:5px 0;color:' + DIM + ';font-size:14px;width:92px;vertical-align:top;' + F + '">' + k + '</td><td style="padding:5px 0;color:' + INK + ';font-size:14px;font-weight:bold;' + F + '">' + v + '</td></tr>' : '';
-  const card = x => T('<tr><td bgcolor="#f4f6fa" style="padding:14px 18px;border-radius:12px;background:#f4f6fa">' + T(x) + '</td></tr>', 'margin:0 0 14px;');
-  const btn = (href, label, bg, fg) => T('<tr><td align="center" bgcolor="' + bg + '" style="border-radius:12px;background:' + bg + ';border:1px solid ' + fg + '"><a href="' + esc(href) + '" style="display:block;padding:14px;color:' + fg + ';text-decoration:none;font-weight:bold;font-size:16px;' + F + '">' + label + '</a></td></tr>', 'margin-top:14px;border-collapse:separate;');
-  const GOLD = ['#fdf1d3', '#6b4a05'], GREEN = ['#e6f5ea', '#175c33'], lk = /\/([a-z0-9]{8})$/.exec(link), shortLink = lk ? 'https://www.solvitaengineering.com/o/' + lk[1] : link;
-  const wrap = (title, intro, body, pre) => '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>' + title + '</title></head><body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden">' + pre + '</div>' +
-    '<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">' +
-    '<tr><td style="padding:0 0 16px;border-bottom:3px solid #d9a62e"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="https://www.solvitaengineering.com/icon-192.png" width="44" height="44" alt="S" style="display:block;border-radius:10px;font-size:20px;font-weight:bold;color:#d9a62e"></td><td style="padding:0 12px;color:' + INK + ';font-size:19px;font-weight:bold;' + F + '">سولفيتا الهندسية<br><span style="font-size:12px;font-weight:normal;color:' + DIM + '">كهرباء · إضاءة · تيار خفيف</span></td></tr></table></td></tr>' +
-    '<tr><td style="padding:24px 0;' + F + '"><h1 style="margin:0 0 8px;font-size:22px;line-height:1.5;color:' + INK + ';' + F + '">' + title + '</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.9;color:' + DIM + ';' + F + '">' + intro + '</p>' + body + '</td></tr>' +
-    '<tr><td style="padding:16px 0;border-top:1px solid ' + LINE + ';color:' + DIM + ';font-size:12px;line-height:1.9;' + F + '">سولفيتا الهندسية للمقاولات العامة<br>عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br><span dir="ltr">01032330331</span> · www.solvitaengineering.com</td></tr></table></td></tr></table></body></html>';
+  const lk = /\/([a-z0-9]{8})$/.exec(link), shortLink = lk ? 'https://www.solvitaengineering.com/o/' + lk[1] : link;
   const mailOwner = wrap('طلب جديد من ' + esc(name), 'الفاتورة PDF مرفقة مع الرسالة.', card(line('رقم الطلب', '<span dir="ltr">' + esc(no) + '</span>') + line('الاسم', esc(name)) + line('التليفون', '<a href="tel:' + esc(d) + '" style="color:' + INK + '" dir="ltr">' + esc(phone) + '</a>') + line('العنوان', esc(addr)) + line('الإيميل', esc(email)) + line('الدفع', esc(pay)) + line('ملاحظات', esc(note))) + table +
     (custWa ? btn(waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.'), 'كلّم العميل على واتساب', ...GREEN) : '') + (link ? btn(shortLink, 'افتح الفاتورة على الموقع', ...GOLD) : ''), items.length + ' صنف، الإجمالي ' + n2(total) + ' ج.م');
   // the customer's copy links only to the shop's own site: chat links and long addresses push mail into Spam

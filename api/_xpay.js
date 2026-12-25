@@ -41,8 +41,9 @@ module.exports = orders => {
     if (s.paymentStatus !== 'paid') return { st: s.status === 'complete' ? 'pending' : 'open', no };
     // the customer may pay XPay's fee on top, never less than what we asked for
     if (s.currency !== 'EGP' || !(Number(s.amountTotal) >= amt)) { console.error('xpay amount', id, s.currency, s.amountTotal, amt); return { st: 'none' }; }
-    const seen = async () => ((await orders.api('/values/' + encodeURIComponent(LTAB + '!E2:E5000'))).values || []).some(r => r[0] === id);
-    if (await seen()) return { st: 'paid', no };
+    const seen = async () => ((await orders.api('/values/' + encodeURIComponent(LTAB + '!C2:F5000'))).values || []).find(r => r[2] === id);
+    const old = await seen(); // already written; if its mail failed (or was never sent), `fresh` asks for the mail again
+    if (old) return /^(بيتبعت|اتبعت)/.test(String(old[3] || '')) ? { st: 'paid', no } : { st: 'paid', no, fresh: true, prev: 0, amt: amt / 100, live: k.live };
     const at = await orders.where(no); if (!at) throw new Error('xpay no order ' + no);
     const S = v => ({ userEnteredValue: { stringValue: String(v) } }), N = v => ({ userEnteredValue: { numberValue: v } }), when = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false }).replace(',', '');
     // one all-or-nothing write. The number made from the session id must be unique in the sheet, so if XPay's notice and the customer's return arrive together, only one is written
@@ -51,10 +52,15 @@ module.exports = orders => {
       await orders.api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [
         { createDeveloperMetadata: { developerMetadata: { metadataId: uid, metadataKey: 'xpay', metadataValue: id, location: { spreadsheet: true }, visibility: 'DOCUMENT' } } },
         { insertDimension: { range: { sheetId: LGID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, inheritFromBefore: false } },
-        { updateCells: { start: { sheetId: LGID, rowIndex: 1, columnIndex: 0 }, rows: [{ values: [S(when), S(no), N(amt / 100), S(k.live ? 'حقيقي' : 'تجربة'), S(id)] }], fields: 'userEnteredValue' } },
+        { updateCells: { start: { sheetId: LGID, rowIndex: 1, columnIndex: 0 }, rows: [{ values: [S(when), S(no), N(amt / 100), S(k.live ? 'حقيقي' : 'تجربة'), S(id), S('بيتبعت')] }], fields: 'userEnteredValue' } },
         { updateCells: { start: { sheetId: 0, rowIndex: at.row, columnIndex: 18 }, rows: [{ values: [N(Math.round((at.paid + amt / 100) * 100) / 100)] }], fields: 'userEnteredValue' } }] }) });
     } catch (e) { if (await seen()) return { st: 'paid', no }; throw e; }
     orders.forget(); return { st: 'paid', fresh: true, no, prev: at.paid, amt: amt / 100, live: k.live };
+  }
+  // column F of the log: what happened to the mail of this payment
+  async function note(id, text) {
+    const v = (await orders.api('/values/' + encodeURIComponent(LTAB + '!E1:E5000'))).values || [], i = v.findIndex(r => r[0] === id); if (i < 1) return;
+    await orders.api('/values/' + encodeURIComponent(LTAB + '!F' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[text]] }) });
   }
   // is the key good, and does XPay know where to send its notices. Adds our address there when it is missing; safe to run again
   async function check() {
@@ -68,5 +74,5 @@ module.exports = orders => {
     } catch (e) { out.hookErr = e.message; }
     return out;
   }
-  return { mode, can, start, settle, check, SID };
+  return { note, mode, can, start, settle, check, SID };
 };

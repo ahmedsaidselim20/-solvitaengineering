@@ -87,13 +87,15 @@ function receipt(l) {
 }
 // a payment that XPay itself confirmed: tell the customer and the owner once (mail trouble never undoes the payment)
 async function paidIn(id) {
-  const r = await xpay.settle(id); if (!r.fresh) return r;
+  const r = await xpay.settle(id); if (!r.fresh) return r; let say = '';
   try {
     const o = await orders.row(r.no), jobs = [], t = r.live ? '' : 'تجربة: ', f = 'Solvita-Receipt-' + r.no + '.pdf', pdf = receipt(['Payment receipt' + (r.live ? '' : ' (TEST, no real money)'), 'Order: ' + r.no, 'Received: ' + n2(r.amt) + ' EGP (XPay)', 'Paid so far: ' + n2(o.paid) + ' of ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com']);
     if (/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email)) { const m = newsMail(o, 'paid', r.prev); jobs.push(send(m.to, t + m.subject, m.html, f, pdf)); }
     jobs.push(send(process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com', t + 'وصلك دفع أونلاين ' + n2(r.amt) + ' ج.م - ' + r.no, wrap('وصلك دفع أونلاين', esc(o.name) + ' دفع ' + n2(r.amt) + ' ج.م عن طريق XPay' + (r.live ? '.' : ' (تجربة، مش فلوس حقيقية).'), card(line('رقم الطلب', '<span dir="ltr">' + esc(r.no) + '</span>') + line('الإجمالي', n2(o.total) + ' ج.م') + line('المدفوع', n2(o.paid) + ' ج.م')) + btn(o.url, 'افتح الطلب', ...GOLD), 'دفع أونلاين'), f, pdf, true));
-    (await Promise.allSettled(jobs)).forEach(x => { if (x.reason) console.error('paid mail', x.reason.message); });
-  } catch (e) { console.error('paid mail', e.message); }
+    const bad = (await Promise.allSettled(jobs)).filter(x => x.reason).map(x => x.reason.message), at = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
+    say = bad.length ? 'فشل ' + at + ': ' + clip(bad.join(' / '), 200) : 'اتبعت ' + (jobs.length > 1 ? 'لك وللعميل ' : 'لك ') + at;
+  } catch (e) { say = 'فشل: ' + clip(e.message, 200); }
+  await xpay.note(id, say).catch(e => console.error('note', e.message));
   return r;
 }
 

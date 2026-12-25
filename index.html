@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715216"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715217"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2280,6 +2280,24 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .dept .shelf .ctile:hover .im::after{opacity:1}
 .dept .shelf .ctile:hover .im img{transform:scale(1.12) translateY(-4px);filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}
 .dept .shelf .ctile:hover h4{color:#ffe29a;letter-spacing:.3px;transition:color .3s,letter-spacing .3s}
+@media (min-width:861px) and (max-width:999px){.depts .dept .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* home section tiles on desktop (i715217): photo fills the tile, name and count under it, no stretched pill */
+@media (min-width:861px){
+ .depts .dept .shelf{gap:16px}
+ .depts .dept .shelf .ctile{border-radius:18px;border-color:rgba(242,193,78,.16);background:linear-gradient(170deg,#15203a,#0b1428)}
+ .depts .dept .shelf .ctile .im{flex:none;height:auto;min-height:0;aspect-ratio:1/.9;margin:7px 7px 0;padding:1%;border-radius:13px;overflow:hidden}
+ .depts .dept .shelf .ctile .im img{min-width:0;min-height:0}
+ .depts .dept .shelf .ctile:hover .im img{transform:scale(1.05);filter:none}
+ .depts .dept .shelf .ctile .tx{flex:1;justify-content:flex-start;gap:3px;min-height:76px;padding:12px 6px 13px;background:none;border-top:0}
+ .depts .dept .shelf .ctile .tx::before{display:none}
+ .depts .dept .shelf .ctile h4{font-size:clamp(.86rem,.98vw,1.02rem);font-weight:700;line-height:1.45;letter-spacing:0!important;text-wrap:balance}
+ .depts .dept .shelf .ctile::after{opacity:0}.depts .dept .shelf .ctile:hover::after{opacity:1}
+ .depts .dept .shelf .ctile small{display:block;width:auto;padding:0;border:0!important;background:none;font-size:.82rem;font-weight:600;letter-spacing:0;color:var(--amber-ink)}
+ .depts .dept .shelf .ctile small::before{display:none}
+ .depts .dept .shelf .ctile.all .im{display:grid;place-items:center;background:radial-gradient(80% 80% at 50% 40%,rgba(242,193,78,.2),rgba(242,193,78,.05))!important}
+ .depts .dept .shelf .ctile.all .im span{display:grid;place-items:center;width:44%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#ffd978,#e3a42a);color:#1a1205}
+ .depts .dept .shelf .ctile.all .im .ico{width:46%;height:46%}
+}
 /* product cards */
 .pc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .pc::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0 60%,#ffe29a 80%,#d9a93a 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
@@ -3575,15 +3593,17 @@ function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? pc
 // desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
 /* phones only (up to 860px): small tiles made for a phone, one swipeable row per department. Desktop keeps .depts as it is */
 function mxHome() { return '<div class="mx-all">' + (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); return cs.length ? '<div class="mx"><div class="mx-h"><h3>' + esc(catName(d)) + '</h3><a href="#d-' + esc(d.id) + '">' + A2('الكل', 'All') + ic('arrow-right', 'fwd') + '</a></div><div class="mx-r">' + cs.map(mxTile).join('') + '</div></div>' : ''; }).join('') + (loneCats().length ? '<div class="mx"><div class="mx-r">' + loneCats().map(mxTile).join('') + '</div></div>' : '') + '</div>'; }
-// phone tiles have their own chosen photo, img/cat/m-<id>.webp; when Ahmed changes the section's photo in the sheet, his photo wins (MXI = end of the sheet's link it was chosen for)
-var MXI = {"track": "cat-track.webp", "chandeliers": "andeliers.webp", "pendants": "-pendants.webp", "sconces": "9_86_D8_B2.jpg", "outdoor": "161d24b28.webp", "led": "a6644b712.webp", "frames": "at-frames.webp", "strips": "0d0344e7b.webp", "cables": "x6mm100m_1.jpg", "breakers": "Image_1500.jpg", "panels": "at-panels.webp", "wiring": "TB426_IS_7.png", "earthing": "-earthing.webp", "osa": "t/cat-osa.webp", "control": "/huyu-exc3.jpg", "energy": "uyu-dts881.jpg", "fans": "ngFan6Inch.png", "plugs": "rStrip2m_2.jpg", "power": "00VA600W_3.jpg", "conduits": "-conduits.webp", "trays": "cat-trays.webp", "fixings": "g_colour=white", "terminals": "ernPlain_1.png", "lcables": "cat6", "cameras": "3%E4%BE%A7.png", "alarm": "-Detector.webp", "access": "/DS-K1A802.png", "sound": "at-sound2.webp", "smart": "at-smart2.webp"};
+// section tiles on the home page (phone, and desktop since i715217) have their own chosen photo, img/cat/m-<id>.webp; when Ahmed changes the section's photo in the sheet, his photo wins (MXI = end of the sheet's link it was chosen for)
+var MXI = {"track": "cat-track.webp", "chandeliers": "andeliers.webp", "pendants": "-pendants.webp", "sconces": "9_86_D8_B2.jpg", "outdoor": "161d24b28.webp", "led": "a6644b712.webp", "frames": "at-frames.webp", "strips": "0d0344e7b.webp", "cables": "x6mm100m_1.jpg", "breakers": "Image_1500.jpg", "panels": "at-panels.webp", "wiring": "TB426_IS_7.png", "earthing": "-earthing.webp", "osa": "t/cat-osa.webp", "control": "/huyu-exc3.jpg", "energy": "uyu-dts881.jpg", "fans": "ngFan6Inch.png", "plugs": "rStrip2m_2.jpg", "power": "00VA600W_3.jpg", "conduits": "-conduits.webp", "trays": "cat-trays.webp", "fixings": "g_colour=white", "terminals": "ernPlain_1.png", "lcables": "cat6", "cameras": "3%E4%BE%A7.png", "alarm": "-Detector.webp", "access": "/DS-K1A802.png", "sound": "at-sound2.webp", "smart": "at-smart2.webp", "pvc": "/pv-cover.webp", "pvctrunk": "cover-pvc.webp"};
 function mxImg(c) { return MXI[c.id] && String(c.img || '').slice(-14) === MXI[c.id] ? 'img/cat/m-' + c.id + '.webp' : coverImg(c.img); }
 function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></a>'; }
-function shelfFill(cs) {
+function shelfFill(cs, d) {
+  // more than one row: every tile the same size; one empty place at the end becomes the "all products" tile
+  if (d && cs.length > 6 && cs.length % 6 === 5) return '<div class="shelf" style="--c:6">' + cs.map(ctile).join('') + '<a class="ctile all" href="#d-' + esc(d.id) + '"><div class="im"><span>' + ic(d.icon || 'package') + '</span></div><div class="tx"><h4>' + A2('كل منتجات ', 'All ') + esc(catName(d)) + '</h4><small>' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div></a></div>';
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
   return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
 }
-function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(coverImg(c.img)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></div></a>'; }
+function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
 // one globe button: shows the other language and switches to it (no flags)
@@ -4017,7 +4037,7 @@ function vHome() {
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + (tkMine() ? '' : trackBand()) + trustStrip() + worksStrip() + statsBand() + needBand() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div>' + mxHome() + '<div class="depts">' +
-    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs) + '</div>'; }).join('') +
+    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs, d) + '</div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
     '</div></div></section>' +
     '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
@@ -5379,7 +5399,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715216', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715217', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

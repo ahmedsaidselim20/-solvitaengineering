@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715228"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715229"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2745,6 +2745,9 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .od-b{width:100%;display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.od-b b{direction:ltr}
 .od .btn{width:100%;justify-content:center}.od .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 .ot-n{margin:-8px 0 14px;text-align:center;font-weight:600;color:var(--amber-ink)}
+#ordBar:empty{display:none}.ob{display:flex;align-items:stretch;margin:12px 0;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);overflow:hidden}.ob a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 14px;color:inherit;text-decoration:none}.ob-i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--on-amber,#1a1204)}.ob-i .ico{width:20px;height:20px}.ob-t{min-width:0;flex:1 1 auto}.ob-t b{display:block;font-size:.98rem;line-height:1.5}.ob-t small bdi{white-space:nowrap}.ob-t small{display:block;color:var(--muted);font-size:.8rem;line-height:1.5}.ob-p{display:flex;gap:4px;width:180px;flex:none}.ob-p i{flex:1;height:6px;border-radius:3px;background:var(--line-2)}.ob-p i.on{background:var(--amber)}.ob-go{flex:none;padding:7px 16px;border-radius:10px;background:var(--amber);color:var(--on-amber,#1a1204);font-weight:700;font-size:.88rem}.ob button{width:44px;flex:none;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}.ob button .ico{width:18px;height:18px}.ob.due{border-color:var(--amber)}
+@keyframes obn{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--amber-soft)}}.ob.new{animation:obn 1s 3}@media(prefers-reduced-motion:reduce){.ob.new{animation:none}}
+@media(max-width:620px){.ob{margin:10px 0}.ob a{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}.ob-m{display:none}.ob-t b{font-size:.92rem}.ob-i{width:34px;height:34px}.ob-t{flex:1 1 0}.ob-p{order:4;width:100%}.ob-go{padding:6px 12px;font-size:.82rem}.ob button{width:38px}}
 .pdx.pdn{background:#fdf1d3;color:#5a3d00}.pdx.pdn svg{color:#b27a00}.pot .btn{color:#14213a;border-color:#c9d2e3}
 .pon{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e3c06a;color:#14213a}.pon>div{flex:1 1 240px}.pon b{display:block;font-size:1.05rem}.pon b i{font-style:normal;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#fde7c8;color:#7a3d00}.pon div span{font-size:.9rem;line-height:1.7}.pon p{flex-basis:100%;margin:0;font-size:.9rem}.pon p:empty{display:none}@media(max-width:560px){.pon .btn{width:100%}}
 .pdx{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:13px 16px;border-radius:14px;background:#e3f3e6;color:#134d2c}.pdx svg{width:26px;height:26px;flex:none;color:#1c7a45}.pdx b{display:block;font-size:1rem}.pdx span{font-size:.92rem;font-weight:500}.pdx bdi{font-weight:700}.ord-pd{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:999px;background:#e3f3e6;color:#134d2c;font-size:.8rem;font-weight:700}.ord-pd svg{width:14px;height:14px}
@@ -3706,7 +3709,7 @@ function shell() {
     '<a class="hdr-ic fav-h" href="#fav" aria-label="' + esc(t('favs')) + '" title="' + esc(t('favs')) + '">' + ic('heart') + '<span class="cnt" id="favN" hidden>0</span></a>' +
     acctBtn() + '<button class="cart-btn" type="button" data-cart aria-label="' + esc(t('cart')) + '">' + ic('shopping-cart') + '<span class="lbl">' + t('cart') + '<small id="cartT"></small></span><span class="count" id="cartN">0</span></button></div></div></header>' +
     '<nav class="catnav" aria-label="' + esc(t('shopCats')) + '"><div class="wrap">' + nav + '</div></nav>' +
-    '<main id="view"></main>' + footer() +
+    '<div id="ordBar"></div><main id="view"></main>' + footer() +
     '<div class="tabbar"><nav><a href="#home" data-tab="home">' + ic('house') + t('home') + '</a><button type="button" data-cats data-tab="shop">' + ic('layout-grid') + (LANG === 'ar' ? 'الأقسام' : 'Categories') + '</button>' +
     '<button type="button" data-cart>' + ic('shopping-cart') + t('cart') + '<span class="count" id="cartN2">0</span></button><a href="#fav" data-tab="fav">' + ic('heart') + t('favs') + '</a><a class="wa" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></nav></div>' +
     '<div id="layer"></div><div id="toastBox"></div><div id="saveBox"></div><button class="ai-fab" type="button" data-ai aria-label="' + esc(t('aiName')) + '">' + ic('sparkles') + '<span>' + t('aiFab') + '</span></button><div id="aiBox"></div>';
@@ -4041,7 +4044,7 @@ function vHome() {
   // one full row, never a gap: only products whose card really shows (noPh), the 4th from a section not shown yet
   var fOk = CAT.products.filter(function (p) { return p.stock && !noPh(p); }), fAll = fOk.filter(function (p) { return p.featured; }).concat(fOk.filter(function (p) { return !p.featured; })), feat = fAll.slice(0, 3), f4 = fAll.slice(3), fNew = f4.filter(function (p) { return !feat.some(function (q) { return q.cat === p.cat; }); })[0] || f4[0];
   if (fNew) feat.push(fNew);
-  return (tkMine() ? trackBand() : '') + '<section class="hero"><div class="wrap"><div class="hero-card solo"' + (img(SET.heroBg) ? (SKIN === 'blue' ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.82)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : ' style="--hero-img:url(&quot;' + esc(img(SET.heroBg)) + '&quot;);--hero-img-m:url(&quot;' + esc(img(SET.heroBg)) + '&quot;)"') : '') + '>' + heroVid() + heroLogo() +
+  return '<section class="hero"><div class="wrap"><div class="hero-card solo"' + (img(SET.heroBg) ? (SKIN === 'blue' ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.82)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : ' style="--hero-img:url(&quot;' + esc(img(SET.heroBg)) + '&quot;);--hero-img-m:url(&quot;' + esc(img(SET.heroBg)) + '&quot;)"') : '') + '>' + heroVid() + heroLogo() +
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + (tkMine() ? '' : trackBand()) + trustStrip() + worksStrip() + statsBand() + needBand() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div>' + mxHome() + '<div class="depts">' +
@@ -5054,7 +5057,7 @@ function route(o) {
   var same = key === CUR && key === 'home';
   if (!same || o.force) { v.innerHTML = html; if (!o.quiet) { v.classList.remove('view-in'); void v.offsetWidth; v.classList.add('view-in'); } if (after) after(); }
   else if (after) after();
-  CUR = key;
+  CUR = key; obLoad();
   if (!o.keep) {
     var tgt = homeSecs.indexOf(h) >= 0 ? document.getElementById(h) : null;
     if (tgt) requestAnimationFrame(function () { tgt.scrollIntoView({ behavior: same && !o.init ? 'smooth' : 'instant', block: 'start' }); });
@@ -5425,7 +5428,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715228', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715229', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -6547,8 +6550,7 @@ function ordSync() {
 function ordShow() {
   if ($('myOrd')) ordList($('myOrd'), myOrders());
   if ($('ordList')) fillAccount();
-  var e = $('tkB'); if (!e) return; e.parentNode.remove();
-  var h = document.querySelector('#view .hero'); if (h) h.insertAdjacentHTML(tkMine() ? 'beforebegin' : 'afterend', trackBand());
+  obLoad(1); var e = $('tkB'); if (e && tkMine()) e.parentNode.remove(); else if (!e && !tkMine()) { var h = document.querySelector('#view .hero'); if (h) h.insertAdjacentHTML('afterend', trackBand()); }
 }
 function ordSave() { try { localStorage.setItem('solvita-orders', JSON.stringify(MYO)); } catch (e) {} }
 document.addEventListener('submit', function (e) {
@@ -6570,10 +6572,37 @@ function ordKeep(j, acc) {
 }
 /* thin line on the home page: this device's latest open order with its live status, otherwise a way to the tracking page */
 function tkMine() { return MYO.filter(function (o) { return Date.now() - o.t < 45 * 864e5; })[0]; }
-// with a recent order it sits above the hero, first thing the customer sees; without one it is a quiet line under it
+/* The order strip under the header, on every page, for a customer with an order on its way (this device's orders, or his account's on any device).
+   It shows the stage, a five-part bar and what to do next, asks again every 90 s while the page is open, and says so when the stage changes.
+   Closed with x it stays away until something changes. OBS = last answer per order. */
+var OBS = {}, OBT = 0, OBN = '';
+function obList() { return MYO.filter(function (o) { return Date.now() - o.t < 45 * 864e5 && /^order\//.test(o.link || ''); }).sort(function (a, b) { return b.t - a.t; }).slice(0, 3); }
+function obKey(x) { return String(x.link).split('/')[5] || ''; }
+function obSig(x) { var s = OBS[x.no]; return x.no + ':' + s.step + ':' + (s.need ? 1 : 0) + ':' + (s.paid || 0); }
+function obGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function obSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function obLoad(force) {
+  var l = obList(), n = l.map(function (x) { return x.no; }).join(); if (!l.length) { obDraw(); return; }
+  if (n === OBN && Date.now() - OBT < (force ? 5000 : 60000)) { obDraw(); return; } OBN = n; OBT = Date.now();
+  Promise.all(l.filter(function (x) { var s = OBS[x.no]; return !s || (s.step >= 0 && s.step < 4); }).map(function (x) { return ordInfo(x.no, obKey(x)).then(function (j) { if (typeof j.step === 'number') OBS[x.no] = j; }); })).then(function () { obDraw(1); });
+}
+function obText(s) {
+  if (s.need) return A2('طلبك اتأكد، يرجى الدفع', 'Order confirmed, please pay'); if (s.step === 0) return s.pay ? A2('استلمنا طلبك، تقدر تدفع دلوقتي', 'Order received, you can pay now') : A2('استلمنا طلبك وبنراجعه', 'Order received, being checked');
+  return s.step === 1 ? A2('طلبك اتأكد، وهنبدأ نجهزه', 'Order confirmed') : s.step === 2 ? A2('طلبك بيتجهز', 'Your order is being prepared') : A2('طلبك خرج للتوصيل، قرّب يوصلك', 'Your order is on its way');
+}
+function obDraw(fresh) {
+  var e = $('ordBar'); if (!e) return; var act = obList().filter(function (x) { var s = OBS[x.no]; return s && s.step >= 0 && s.step < 4; }), x = act[0];
+  if (!x || /^#(order\/|track|orders|invoice|admin)/.test(location.hash) || obGet('solvita-ob-x') === obSig(x)) { e.innerHTML = ''; return; }
+  var s = OBS[x.no], sig = obSig(x), was = obGet('solvita-ob-s'), pay = s.need || s.pay, ch = fresh && was.split(':')[0] === x.no && was !== sig; if (fresh) obSet('solvita-ob-s', sig);
+  e.innerHTML = '<div class="wrap"><div class="ob' + (s.need ? ' due' : '') + (ch ? ' new' : '') + '"><a href="#' + esc(x.link) + '"><span class="ob-i">' + ic(STEPS_O[s.step][2]) + '</span><span class="ob-t"><b>' + obText(s) + '</b><small><bdi dir="ltr">' + esc(x.no) + '</bdi>' + (act.length > 1 ? '<span class="ob-m">' + A2(' · ومعاه ' + (act.length === 2 ? 'طلب تاني' : 'طلبين تانيين'), ' · +' + (act.length - 1) + ' more') + '</span>' : '') + '</small></span>' +
+    '<span class="ob-p" role="img" aria-label="' + A2('الخطوة ', 'Step ') + (s.step + 1) + A2(' من 5', ' of 5') + '">' + STEPS_O.map(function (q, i) { return '<i' + (i <= s.step ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="ob-go">' + (pay ? A2('ادفع', 'Pay') + '<span class="ob-m">' + A2(' دلوقتي', ' now') + '</span>' : A2('تابع', 'Track') + '<span class="ob-m">' + A2(' طلبك', ' order') + '</span>') + '</span></a><button type="button" data-obx aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div></div>';
+  if (ch) toast(obText(s));
+}
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-obx]')) { var x = obList().filter(function (o) { var s = OBS[o.no]; return s && s.step >= 0 && s.step < 4; })[0]; if (x) obSet('solvita-ob-x', obSig(x)); obDraw(); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) obLoad(1); });
+setInterval(function () { if (!document.hidden && obList().length) obLoad(1); }, 90000);
+// without a recent order: a quiet line under the hero that leads to the tracking page
 function trackBand() {
-  var x = tkMine();
-  if (x) setTimeout(function () { ordStep(x.no, String(x.link || '').split('/')[5]).then(function (k) { var e = $('tkB'); if (e && k != null && k >= 0 && k < 4) { e.href = '#' + x.link; e.innerHTML = ic('package') + '<b>' + A2('طلبك ', 'Your order ') + '<bdi dir="ltr">' + esc(x.no) + '</bdi></b><span class="tk-s">' + ordStepName(k) + '</span>' + ic('arrow-right', 'chev'); } }); }, 0);
   return '<div class="wrap"><a class="tk-b" id="tkB" href="#track">' + ic('package') + '<b>' + t('trackH') + '</b><span>' + A2('شوف طلبك وصل لفين', 'See where your order is') + '</span>' + ic('arrow-right', 'chev') + '</a></div>';
 }
 document.addEventListener('click', function (e) {

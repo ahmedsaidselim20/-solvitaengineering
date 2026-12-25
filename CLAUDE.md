@@ -92,7 +92,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Photo sources: `cdn.webshopapp.com/shops/285094/files/<image_id>/image.jpg` (knxwarehouse.com, list with ids: `/en/brands/theben/page1.ajax?limit=100`), Avatto Zigbee modules/sensors from berrybase.de. These cut-out photos get a white margin in `_pcutcore.js`.
 
 ## Contact (Ahmed's rule, 2026-12-25)
-- Customers contact Solvita only through WhatsApp Business 01032330331. His personal number 01224427795 is only the InstaPay / Vodafone Cash payment number; never show it as a contact. «رقم الطوارئ» in the settings tab is empty on purpose (no fallback in code).
+- Every contact with customers (orders, questions, invoices, mails) goes through WhatsApp Business 01032330331. His personal number 01224427795 appears only as «للطوارئ فقط» in the footer (settings tab, «رقم الطوارئ») and as the InstaPay / Vodafone Cash number for transfers; never as a normal contact or a WhatsApp link.
 
 ## WhatsApp Business catalogue (added 2026-12-25)
 - Ahmed's own number 01032330331 is on the WhatsApp Business app. Products reach its catalogue through Meta Commerce Manager, which reads `/whatsapp-catalog.csv` on a schedule

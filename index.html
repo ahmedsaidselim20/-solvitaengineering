@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715219"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715220"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2744,6 +2744,7 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .od h3{margin:6px 0 0;font-size:1.25rem}.od>p{margin:0;color:var(--muted);max-width:34ch}
 .od-b{width:100%;display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.od-b b{direction:ltr}
 .od .btn{width:100%;justify-content:center}.od .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
+.pon{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e3c06a;color:#14213a}.pon>div{flex:1 1 240px}.pon b{display:block;font-size:1.05rem}.pon b i{font-style:normal;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#fde7c8;color:#7a3d00}.pon div span{font-size:.9rem;line-height:1.7}.pon p{flex-basis:100%;margin:0;font-size:.9rem}.pon p:empty{display:none}@media(max-width:560px){.pon .btn{width:100%}}
 .pdx{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:13px 16px;border-radius:14px;background:#e3f3e6;color:#134d2c}.pdx svg{width:26px;height:26px;flex:none;color:#1c7a45}.pdx b{display:block;font-size:1rem}.pdx span{font-size:.92rem;font-weight:500}.pdx bdi{font-weight:700}.ord-pd{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:999px;background:#e3f3e6;color:#134d2c;font-size:.8rem;font-weight:700}.ord-pd svg{width:14px;height:14px}
 .tk-b{display:flex;align-items:center;gap:10px;margin:14px 0 12px;padding:11px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;font-size:.92rem}.tk-b>svg:first-child{width:20px;height:20px;color:var(--amber);flex:none}.tk-b span{color:var(--muted);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tk-b .chev{width:16px;height:16px;margin-inline-start:auto;flex:none;color:var(--muted)}html[dir=rtl] .tk-b .chev{transform:scaleX(-1)}.tk-b .tk-s{padding:3px 12px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);font-weight:700}.tk-b b{white-space:nowrap}
 .tk .btn{margin-top:4px}.tk .btn[disabled]{opacity:.6}.tk .hint a{color:var(--primary-ink,var(--amber));text-decoration:underline}.tk-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px 16px;border:1px solid var(--line-2);border-radius:14px}.tk-in svg{width:20px;height:20px;color:var(--amber);flex:none}.tk-in span{flex:1 1 180px;font-size:.92rem}.tk-d{margin:14px 0}.tk-d>summary{cursor:pointer;padding:10px 4px;color:var(--primary-ink,var(--amber));font-weight:600}.tk-d[open]>summary{margin-bottom:6px}
@@ -5418,7 +5419,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715219', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715220', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -6469,12 +6470,24 @@ function paidBox(j, k) {
   if (!j.paid) return ''; var r = Math.max(0, Math.round((j.total - j.paid) * 100) / 100), full = j.total > 0 && r === 0, m = function (n) { return '<bdi>' + ivNum(n) + '</bdi> ' + t('egp'); };
   return '<div class="pdx">' + ic('circle-check') + '<div><b>' + (full ? A2('تم دفع المبلغ بالكامل', 'Paid in full') : A2('تم استلام دفعة من طلبك', 'Payment received')) + '</b><span>' + A2('استلمنا منك ', 'We received ') + m(j.paid) + (!full && k >= 0 && j.total ? A2('، والباقي ', ', remaining ') + m(r) : '') + '</span></div></div>';
 }
+// online payment (api/_xpay.js): j.pay comes only when the order is confirmed, something is left to pay, and XPay is switched on
+function payOnBox(j) {
+  if (!j.pay) return ''; var d = j.left, m = '<bdi>' + ivNum(d) + '</bdi> ' + t('egp');
+  return '<div class="pon"><div><b>' + A2('ادفع أونلاين', 'Pay online') + (j.pay === 'test' ? ' <i>' + A2('وضع التجربة', 'Test mode') + '</i>' : '') + '</b><span>' + A2('بالكارت أو الطرق المتاحة على صفحة XPay الآمنة. بيانات الكارت مابتعديش على موقعنا.', 'By card or the other methods on the secure XPay page. Card details never pass through our site.') + '</span></div><button class="btn amber" type="button" data-payon>' + ic('credit-card') + '<span>' + A2('ادفع ', 'Pay ') + m + '</span></button><p aria-live="polite"></p></div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-payon]'); if (!b || b.disabled || !ODP) return; b.disabled = true; var p = b.parentNode.querySelector('p'); p.textContent = A2('بنفتح صفحة الدفع...', 'Opening the payment page...');
+  fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'pay', no: b.closest('#odTr').getAttribute('data-no'), key: ODP.key }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.url) throw 0; location.href = j.url; })
+    .catch(function () { b.disabled = false; p.textContent = A2('صفحة الدفع مافتحتش. جرّب تاني بعد دقيقة، أو كلمنا على واتساب.', 'The payment page did not open. Try again in a minute, or message us on WhatsApp.'); });
+});
+// back from the payment page with the phone's back button: the button works again
+window.addEventListener('pageshow', function (e) { if (e.persisted && $('odTr')) ordTrack(); });
 function ordTrack() {
   var b = $('odTr'); if (!b) return;
   var o = ODP; ordInfo(b.getAttribute('data-no'), o && o.key).then(function (j) {
     var k = j.step; if (typeof k !== 'number' || !b.isConnected) return;
     if (o && ODP === o && j.paid) { o.paid = j.paid; o.tot = j.total; o.notes = ''; if ($('odPg').firstChild) drawOrder(); if (j.paid >= j.total && !o.miss && Math.abs(Math.round(o.sum - (o.disc || 0)) - o.was) <= 1) $('odMsg').textContent = A2('فاتورة مدفوعة بالكامل. شكرًا لثقتك.', 'This invoice is paid in full. Thank you.'); }
-    b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + paidBox(j, k);
+    b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + paidBox(j, k) + payOnBox(j);
   });
 }
 /* order again: every item still on sale goes back to the cart with the same quantity */

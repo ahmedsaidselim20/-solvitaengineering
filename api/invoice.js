@@ -5,6 +5,7 @@
 // GET ?track=<order no> answers {step} from the private orders book (api/_orders.js); POST {kind:'order'} writes an order there.
 // GET answers {on:true|false} so the page knows whether to bother building the PDF.
 const orders = require('./_orders.js');
+const xpay = require('./_xpay.js')(orders);
 const HITS = new Map();
 function tooMany(ip, max) {
   const now = Date.now(), h = (HITS.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
@@ -77,13 +78,38 @@ function newsMail(o, what, prev) {
   return { to: o.email, subject: title + ' - ' + o.no, html: wrap(title, hi + text, body + end, text), text: text + ' ' + o.url };
 }
 
+// a one-page receipt in plain PDF (Latin letters only): the Gmail script in the orders sheet sends nothing without a file
+function receipt(l) {
+  const c = x => String(x).replace(/[^ -~]/g, '').replace(/[\\()]/g, '\\$&'), body = 'BT /F1 20 Tf 50 340 Td (Solvita Engineering) Tj /F1 13 Tf 0 -40 Td 24 TL ' + l.map(x => '(' + c(x) + ') Tj T*').join(' ') + ' ET';
+  const o = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 420 400]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>', '<</Length ' + body.length + '>>stream\n' + body + '\nendstream', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];
+  let p = '%PDF-1.4\n'; const at = o.map((x, i) => { const n = p.length; p += (i + 1) + ' 0 obj\n' + x + '\nendobj\n'; return n; }), xr = p.length;
+  p += 'xref\n0 6\n0000000000 65535 f \n' + at.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer<</Size 6/Root 1 0 R>>\nstartxref\n' + xr + '\n%%EOF'; return Buffer.from(p, 'latin1').toString('base64');
+}
+// a payment that XPay itself confirmed: tell the customer and the owner once (mail trouble never undoes the payment)
+async function paidIn(id) {
+  const r = await xpay.settle(id); if (!r.fresh) return r;
+  try {
+    const o = await orders.row(r.no), jobs = [], t = r.live ? '' : 'تجربة: ', f = 'Solvita-Receipt-' + r.no + '.pdf', pdf = receipt(['Payment receipt' + (r.live ? '' : ' (TEST, no real money)'), 'Order: ' + r.no, 'Received: ' + n2(r.amt) + ' EGP (XPay)', 'Paid so far: ' + n2(o.paid) + ' of ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com']);
+    if (/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email)) { const m = newsMail(o, 'paid', r.prev); jobs.push(send(m.to, t + m.subject, m.html, f, pdf)); }
+    jobs.push(send(process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com', t + 'وصلك دفع أونلاين ' + n2(r.amt) + ' ج.م - ' + r.no, wrap('وصلك دفع أونلاين', esc(o.name) + ' دفع ' + n2(r.amt) + ' ج.م عن طريق XPay' + (r.live ? '.' : ' (تجربة، مش فلوس حقيقية).'), card(line('رقم الطلب', '<span dir="ltr">' + esc(r.no) + '</span>') + line('الإجمالي', n2(o.total) + ' ج.م') + line('المدفوع', n2(o.paid) + ' ج.م')) + btn(o.url, 'افتح الطلب', ...GOLD), 'دفع أونلاين'), f, pdf, true));
+    (await Promise.allSettled(jobs)).forEach(x => { if (x.reason) console.error('paid mail', x.reason.message); });
+  } catch (e) { console.error('paid mail', e.message); }
+  return r;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   const fail = (code, err) => { res.statusCode = code; res.end(JSON.stringify({ error: err })); };
+  const ip0 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  if (req.method === 'POST' && (req.query || {}).hook === 'xpay') { // XPay's notice: only the session number is read from it, the payment itself is checked with XPay
+    if (tooMany('hook' + ip0, 600)) return fail(429, 'busy');
+    try { const e = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}, id = String(((e.data || {}).object || {}).id || ''); if (xpay.SID.test(id)) await paidIn(id); return res.end('{"ok":true}'); } catch (e) { console.error('hook', e.message); return fail(502, 'hook'); }
+  }
+  if (req.method === 'GET' && (req.query || {}).xpay) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await xpay.check())); } catch (e) { console.error('xpay', e.message); return fail(502, 'xpay'); } }
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).mail) { // does the mail work: the Gmail script answers, the Resend key is accepted, the domain is verified; sends nothing
     const gm = await orders.mailer(), out = { gmail: false, key: false, domain: 'none' };
@@ -95,10 +121,12 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(out));
   }
   if (req.method === 'GET' && (req.query || {}).o) { // /o/<id>: a small page with a WhatsApp preview card that jumps to the order
-    let o = null, bad = false; try { o = await orders.open(String(req.query.o)); } catch (e) { bad = true; console.error('open', e.message); }
+    let o = null, bad = false, wait = false;
+    if (xpay.SID.test(String(req.query.s || '')) && !tooMany(ip0 + '#s', 40)) try { wait = (await paidIn(String(req.query.s))).st === 'pending'; } catch (e) { console.error('return', e.message); wait = true; } // back from XPay's page
+    try { o = await orders.open(String(req.query.o)); } catch (e) { bad = true; console.error('open', e.message); }
     const title = o ? 'طلب رقم ' + o.no : 'سولفيتا الهندسية', desc = o ? o.n + ' صنف، الإجمالي ' + o.total.toLocaleString('en-US') + ' ج.م. دوس هنا تشوف الفاتورة وتتابع الطلب.' : bad ? 'ماقدرناش نفتح الطلب دلوقتي. جرّب تاني بعد دقيقة.' : 'لينك الطلب مش صحيح. افتحه من رسالة الواتساب مرة تانية.';
     res.statusCode = o ? 200 : bad ? 502 : 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
-    return res.end('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta property="og:type" content="website"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:image" content="https://www.solvitaengineering.com/icon-512.png"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#0b1b33;color:#fff;font:600 17px/1.8 Tahoma,Arial,sans-serif}a{background:#e5ae33;color:#1a1204;padding:12px 26px;border-radius:12px;text-decoration:none}</style></head><body><img src="/icon-192.png" width="72" height="72" alt=""><div>' + esc(o ? 'بنفتح طلبك...' : desc) + '</div><a href="/' + esc(o ? o.hash : '') + '">' + (o ? 'افتح الطلب' : 'افتح الموقع') + '</a>' + (o ? '<script>location.replace(' + JSON.stringify('/' + o.hash) + ')</script>' : '') + '</body></html>');
+    return res.end('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><meta property="og:type" content="website"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:image" content="https://www.solvitaengineering.com/icon-512.png"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#0b1b33;color:#fff;font:600 17px/1.8 Tahoma,Arial,sans-serif}a{background:#e5ae33;color:#1a1204;padding:12px 26px;border-radius:12px;text-decoration:none}</style></head><body><img src="/icon-192.png" width="72" height="72" alt=""><div>' + esc(o ? wait ? 'الدفع لسه بيتأكد. لو اخترت فوري، ادفع بالكود اللي ظهرلك، وأول ما المبلغ يوصل هيظهر في صفحة طلبك.' : 'بنفتح طلبك...' : desc) + '</div><a href="/' + esc(o ? o.hash : '') + '">' + (o ? 'افتح الطلب' : 'افتح الموقع') + '</a>' + (o && !wait ? '<script>location.replace(' + JSON.stringify('/' + o.hash) + ')</script>' : '') + '</body></html>');
   }
   if (req.method === 'GET' && (req.query || {}).code) { // is this discount code good, and what does it give
     res.setHeader('Cache-Control', 'no-store');
@@ -127,6 +155,10 @@ module.exports = async (req, res) => {
   if (b && b.kind === 'find') {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#f', 10)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ hash: await orders.find(clip(b.no, 60), clip(b.phone, 30)) })); } catch (e) { console.error('find', e.message); return fail(502, 'find'); }
+  }
+  if (b && b.kind === 'pay') { // «ادفع أونلاين» on the order page → the address of XPay's page
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#p', 15)) return fail(429, 'busy');
+    try { const no = String(b.no); if (!await orders.knows(no, String(b.key || '')) || !b.key) return fail(403, 'key'); return res.end(JSON.stringify(await xpay.start(no))); } catch (e) { console.error('pay', e.message); return fail(502, 'pay'); }
   }
   if (b && b.kind === 'mine') {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');

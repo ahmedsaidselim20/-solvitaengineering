@@ -65,17 +65,20 @@ const SAY = { 'اتأكد': ['طلبك اتأكد', 'راجعنا طلبك وأ�
 // how near the order is: a bar that fills up, then the five steps
 const NEAR = ['باقي 4 خطوات لحد ما طلبك يوصلك', 'باقي 3 خطوات لحد ما طلبك يوصلك', 'باقي خطوتين لحد ما طلبك يوصلك', 'باقي خطوة واحدة، طلبك قرّب', 'طلبك وصلك'];
 const track5 = k => '<p style="margin:0 0 8px;font-size:15px;font-weight:bold;color:' + INK + ';' + F + '">' + NEAR[k] + '</p>' + T('<tr><td bgcolor="#f2c14e" width="' + (k * 20 + 20) + '%" style="height:8px;line-height:8px;font-size:0;background:#f2c14e;border-radius:4px">&nbsp;</td>' + (k < 4 ? '<td bgcolor="#e6eaf2" width="' + (80 - k * 20) + '%" style="height:8px;line-height:8px;font-size:0;background:#e6eaf2;border-radius:4px">&nbsp;</td>' : '') + '</tr>', 'margin:0 0 14px;') + T('<tr>' + ['استلمناه', 'اتأكد', 'بيتجهز', 'في الطريق', 'اتسلّم'].map((x, i) => '<td align="center" width="20%" style="padding:4px 2px;' + F + '"><div style="width:30px;height:30px;line-height:30px;margin:0 auto 6px;border-radius:15px;text-align:center;font-size:14px;font-weight:bold;' + (i <= k ? 'background:#f2c14e;color:#3a2800' : 'background:#e6eaf2;color:#7a859c') + '">' + (i < k ? '✓' : i + 1) + '</div><span style="font-size:12px;color:' + (i <= k ? INK : DIM) + (i === k ? ';font-weight:bold' : '') + '">' + x + '</span></td>').join('') + '</tr>', 'margin:0 0 18px;');
-function newsMail(o, what, prev, pay) {
+// how to pay, inside the mail: the online button when it is on, and Ahmed's transfer numbers
+const payCard = (o, pay, to) => (pay ? btn(o.url, 'ادفع أونلاين دلوقتي', ...GREEN) : '') + (to.length ? '<p style="margin:18px 0 8px;font-size:15px;font-weight:bold;color:' + INK + ';' + F + '">' + (pay ? 'أو حوّل المبلغ على' : 'حوّل المبلغ على') + '</p>' + card(to.map(x => line(x[0], '<span dir="ltr">' + esc(x[1]) + '</span>')).join('')) + '<p style="margin:0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">بعد التحويل ابعت صورته على واتساب <span dir="ltr">01032330331</span> ومعاها رقم الطلب.</p>' : '');
+function newsMail(o, what, prev, pay, to) {
   const left = Math.max(0, Math.round((o.total - o.paid) * 100) / 100), full = o.total > 0 && o.paid > 0 && left === 0, live = o.step >= 0 && o.step < 5, egp = n => n2(n) + ' ج.م';
   const money = o.paid ? line('المدفوع', '<span style="color:#1b6b3a">' + egp(o.paid) + '</span>') + (live && !full && o.total ? line('الباقي', egp(left)) : '') : '';
-  const end = btn(o.url, pay ? 'ادفع أونلاين وتابع طلبك' : 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>';
+  const end = btn(o.url, pay && !(what === 'st' && o.step === 1 && orders.needPay(o)) ? 'ادفع أونلاين وتابع طلبك' : 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>';
   const num = line('رقم الطلب', '<span dir="ltr">' + esc(o.no) + '</span>'), hi = o.name ? 'أهلاً ' + esc(o.name) + '، ' : '';
   let title, text, body;
   if (what === 'paid') {
     const more = prev > 0 ? Math.round((o.paid - prev) * 100) / 100 : 0;
     title = more < 0 ? 'عدّلنا المبلغ المسجل لطلبك' : full ? 'تم دفع المبلغ بالكامل' : 'استلمنا دفعتك';
-    text = more < 0 ? 'المبلغ المسجل دلوقتي ' + egp(o.paid) + '.' : 'استلمنا منك ' + egp(more || o.paid) + (full ? '، وكده طلبك مدفوع بالكامل. شكرًا لثقتك.' : '. شكرًا لثقتك.');
+    text = more < 0 ? 'المبلغ المسجل دلوقتي ' + egp(o.paid) + '.' : 'استلمنا منك ' + egp(more || o.paid) + (full ? '، وكده طلبك مدفوع بالكامل. شكرًا لثقتك.' : '. شكرًا لثقتك.') + (o.moved ? o.step === 2 ? ' وبدأنا نجهز طلبك.' : ' وطلبك اتأكد.' : '');
     body = (live ? track5(o.step) : '') + card(num + line('الإجمالي', egp(o.total)) + (more > 0 ? line('الدفعة دي', egp(more)) : '') + money);
+  } else if (o.step === 1 && orders.needPay(o)) { title = 'طلبك اتأكد، يرجى الدفع'; text = 'راجعنا طلبك وأكدناه. ادفع عشان نبدأ نجهزه على طول.'; body = track5(1) + card(num + line('المطلوب دفعه', egp(o.total))) + payCard(o, pay, to || []);
   } else { title = SAY[o.st][0]; text = SAY[o.st][1]; body = (live ? track5(o.step) : '') + card(num + line('الإجمالي', egp(o.total)) + money); }
   return { to: o.email, subject: title + ' - ' + o.no, html: wrap(title, hi + text, body + end, text), text: text + ' ' + o.url };
 }
@@ -91,9 +94,9 @@ function receipt(l) {
 async function paidIn(id) {
   const r = await xpay.settle(id); if (!r.fresh) return r; let say = '';
   try {
-    const o = await orders.row(r.no), jobs = [], cust = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email), t = r.live ? '' : 'تجربة: ', f = 'Solvita-Receipt-' + r.no + '.pdf', pdf = receipt(['Payment receipt' + (r.live ? '' : ' (TEST, no real money)'), 'Order: ' + r.no, 'Received: ' + n2(r.amt) + ' EGP (XPay)', 'Paid so far: ' + n2(o.paid) + ' of ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com']);
+    const o0 = await orders.row(r.no), o = await orders.advance(o0), jobs = [], cust = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email), t = r.live ? '' : 'تجربة: ', f = 'Solvita-Receipt-' + r.no + '.pdf', pdf = receipt(['Payment receipt' + (r.live ? '' : ' (TEST, no real money)'), 'Order: ' + r.no, 'Received: ' + n2(r.amt) + ' EGP (XPay)', 'Paid so far: ' + n2(o.paid) + ' of ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com']);
     if (cust) { const m = newsMail(o, 'paid', r.prev); jobs.push(send(m.to, t + m.subject, m.html, f, pdf)); }
-    for (const to of await orders.owners()) jobs.push(send(to, t + 'وصلك دفع أونلاين ' + n2(r.amt) + ' ج.م - ' + r.no, wrap('وصلك دفع أونلاين', esc(o.name) + ' دفع ' + n2(r.amt) + ' ج.م عن طريق XPay' + (r.live ? '.' : ' (تجربة، مش فلوس حقيقية).') + (o.step === 0 ? ' الطلب لسه جديد: راجع التوفر وأكده في الشيت، ولو فيه صنف مش موجود رجّع المبلغ من لوحة XPay.' : ''), card(line('رقم الطلب', '<span dir="ltr">' + esc(r.no) + '</span>') + line('الإجمالي', n2(o.total) + ' ج.م') + line('المدفوع', n2(o.paid) + ' ج.م')) + btn(o.url, 'افتح الطلب', ...GOLD), 'دفع أونلاين'), f, pdf, true));
+    for (const to of await orders.owners()) jobs.push(send(to, t + 'وصلك دفع أونلاين ' + n2(r.amt) + ' ج.م - ' + r.no, wrap('وصلك دفع أونلاين', esc(o.name) + ' دفع ' + n2(r.amt) + ' ج.م عن طريق XPay' + (r.live ? '.' : ' (تجربة، مش فلوس حقيقية).') + (o.moved ? ' وحالة الطلب بقت «' + o.st + '» لوحدها.' : '') + (o0.step === 0 ? ' راجع إن الأصناف موجودة عندك، ولو فيه صنف مش موجود رجّع المبلغ من لوحة XPay.' : ''), card(line('رقم الطلب', '<span dir="ltr">' + esc(r.no) + '</span>') + line('الإجمالي', n2(o.total) + ' ج.م') + line('المدفوع', n2(o.paid) + ' ج.م')) + btn(o.url, 'افتح الطلب', ...GOLD), 'دفع أونلاين'), f, pdf, true));
     const bad = (await Promise.allSettled(jobs)).filter(x => x.reason).map(x => x.reason.message), at = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
     say = bad.length ? 'فشل ' + at + ': ' + clip(bad.join(' / '), 200) : 'اتبعت ' + (cust ? 'لك وللعميل ' : 'لك ') + at;
   } catch (e) { say = 'فشل: ' + clip(e.message, 200); }
@@ -113,7 +116,7 @@ module.exports = async (req, res) => {
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); const ro = await orders.row(no); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).mail) { // does the mail work: the Gmail script answers, the Resend key is accepted, the domain is verified; sends nothing
     const gm = await orders.mailer(), out = { gmail: false, key: false, domain: 'none', env: String(process.env.OWNER_EMAIL || '').replace(/^(.{3}).*?(.{3}@.*)$/, '$1…$2'), owners: (await orders.owners()).length };
@@ -144,14 +147,23 @@ module.exports = async (req, res) => {
     try {
       const q = typeof req.body === 'string' ? JSON.parse(req.body) : req.body, gm = await orders.mailer(), h = x => require('crypto').createHash('sha256').update(String(x)).digest();
       if (!gm || !gm.key || !require('crypto').timingSafeEqual(h(q.key), h(gm.key))) return fail(403, 'key'); if (q.ping) return res.end('{"ok":true}');
-      const o = await orders.row(String(q.no)); if (!o) return res.end('{"skip":"none"}');
+      let o = await orders.row(String(q.no)); if (!o) return res.end('{"skip":"none"}');
       if (q.what === 'paid' ? !o.paid || o.paid !== Number(q.val) : !Object.prototype.hasOwnProperty.call(SAY, o.st) || o.st !== q.val) return res.end('{"skip":"changed"}');
-      if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email)) return res.end('{"skip":"noemail"}');
-      const m = newsMail(o, q.what, Number(q.prev) || 0, (await xpay.can(o.no)).pay);
+      const cust = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email), back = q.what === 'st' && o.step >= 2 && o.step <= 4 && orders.needPay(o);
+      // not paid yet: the order goes back to «اتأكد» and the customer is asked to pay instead
+      if (back) { if (!await orders.setState(o.no, o.st, 'اتأكد')) return res.end('{"skip":"changed"}'); o = Object.assign({}, o, { st: 'اتأكد', step: 1 }); }
+      else if (q.what === 'paid') o = await orders.advance(o);
+      const hm = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
+      if (!cust) { if (!back) return res.end('{"skip":"noemail"}'); await orders.mark(o.no, 'لسه مادفعش، رجّعناه «اتأكد». مفيش إيميل، استخدم «بلّغه واتساب» ' + hm()).catch(() => {}); return res.end('{"skip":"pay"}'); }
+      const m = newsMail(o, q.what, Number(q.prev) || 0, (await xpay.can(o.no, o)).pay, await orders.payTo());
       // Ahmed gets the same mail his customer gets (he asked on 2026-12-25), with the customer's name on top; trouble here never stops the customer's mail
       const mine = (await orders.owners()).filter(x => x.toLowerCase() !== o.email.toLowerCase()), sub = 'نسخة ليك: ' + m.subject;
       const copies = Promise.allSettled(mine.map(x => send(x, sub, m.html.replace(/(<h1 )/, '<p style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#eef3fb;font-size:14px;line-height:1.8;color:' + INK + ';' + F + '">دي نسخة من الرسالة اللي بتتبعت للعميل ' + esc(o.name) + ' على <span dir="ltr">' + esc(o.email) + '</span></p>$1'), 'Solvita-' + o.no + '.pdf', receipt(['Order: ' + o.no, 'Total: ' + n2(o.total) + ' EGP', 'Paid: ' + n2(o.paid) + ' EGP', 'Copy of the message sent to the customer', 'www.solvitaengineering.com']), true))).then(l => l.forEach(x => { if (x.reason) console.error('copy', x.reason.message); }));
       await copies;
+      if (back) { // sent from here with the amount as a small file, because the sheet's script must not log it as the status Ahmed picked
+        let ok = true; await send(m.to, m.subject, m.html, 'Solvita-' + o.no + '.pdf', receipt(['Order confirmed: ' + o.no, 'Amount to pay: ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com'])).catch(e => { ok = false; console.error('back', e.message); });
+        await orders.mark(o.no, 'لسه مادفعش، رجّعناه «اتأكد»' + (ok ? ' وطلبنا منه الدفع ' : '، والإيميل فشل ') + hm()).catch(() => {}); return res.end('{"skip":"pay"}');
+      }
       if (gm.rs) try { await send(m.to, m.subject, m.html, '', null); return res.end('{"sent":true}'); } catch (e) { console.error('news', e.message); }
       return res.end(JSON.stringify(m)); // no shop-domain mail yet: the sheet's script sends it from Ahmed's Gmail
     } catch (e) { console.error('news', e.message); return fail(502, 'news'); }

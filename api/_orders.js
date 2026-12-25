@@ -173,13 +173,31 @@ async function row(no) {
   if (!NO.test(no)) return null;
   const r = ((await api('/values/' + encodeURIComponent(TAB + '!A2:S5000') + '?valueRenderOption=UNFORMATTED_VALUE')).values || []).find(x => x[0] === no); if (!r) return null;
   const k = /\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || ''));
-  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), link: String(r[14] || ''), disc: money(r[16]), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
+  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), link: String(r[14] || ''), disc: money(r[16]), by: String(r[8] || ''), memo: String(r[12] || ''), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
 }
 // everything about an order needs its secret key (the end of its link): order numbers can be guessed. Only the few first orders, saved before links had keys, answer without one
 // the row of an order in the sheet (counting from 0) and what is written as paid, read fresh: used when an online payment arrives
 async function where(no) {
   const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'S1:S5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === no);
   return i < 1 ? null : { row: i, paid: money((v[1][i] || [])[0]) };
+}
+// Ahmed's rule (2026-12-25): nothing is prepared before it is paid. Free from it: cash on delivery, and a customer he lets pay later (the word «آجل» in «ملاحظاتك»)
+const needPay = o => !!o && o.total > 0 && !(o.paid > 0) && !/استلام/.test(o.by || '') && !/(^|[\s،,.])[آأا]جل($|[\s،,.])/.test(o.memo || '');
+// changes «الحالة» only if it is still what we think it is
+async function setState(no, from, to) {
+  if (!NO.test(no) || !STATES.includes(to)) return false; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:C5000'))).values || [], i = v.findIndex(r => r[0] === no);
+  if (i < 1 || String(v[i][2] || '').trim() !== from) return false;
+  await api('/values/' + encodeURIComponent(TAB + '!C' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[to]] }) }); ROWS = null; return true;
+}
+// paid in full: a new order becomes «اتأكد», a confirmed one «بيتجهز». → the order as it stands now
+async function advance(o) { const to = { 'جديد': 'اتأكد', 'اتأكد': 'بيتجهز' }[o.st]; if (!to || !(o.total > 0) || o.paid < o.total) return o; try { if (await module.exports.setState(o.no, o.st, to)) return Object.assign({}, o, { st: to, step: STATES.indexOf(to), moved: true }); } catch (e) { console.error('advance', e.message); } return o; }
+// the transfer numbers Ahmed keeps in the shop sheet, settings tab
+let PT = null, PT_T = 0;
+async function payTo() {
+  if (PT && Date.now() - PT_T < 300000) return PT;
+  try { const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + SHOP + '/values/' + encodeURIComponent('settings!A1:B60'), { headers: { authorization: 'Bearer ' + await token() } }), j = await r.json(), l = [];
+    if (!r.ok) throw new Error('settings ' + r.status); (j.values || []).forEach(x => { const k = String(x[0] || '').trim(), v = String(x[1] || '').trim(); if ((k === 'إنستاباي' || k === 'فودافون كاش') && v) l.push([k, v]); }); PT = l; PT_T = Date.now(); return l;
+  } catch (e) { console.error('payTo', e.message); return PT || []; }
 }
 const forget = () => { ROWS = null; };
 async function knows(no, key) { if (!NO.test(no)) return false; let r = (await rows())[no]; if (!r && Date.now() - ROWS_T > 2000) r = (await rows(true))[no]; return !!r && r.key === key; }
@@ -217,4 +235,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

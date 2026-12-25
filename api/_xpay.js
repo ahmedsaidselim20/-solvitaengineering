@@ -23,7 +23,7 @@ module.exports = orders => {
   // what the order page may offer: 'live', 'test' or nothing
   function offer(k, o, now) { return k && o && o.step >= (now ? 0 : 1) && o.step <= 4 && o.total > 0 && o.total - o.paid >= 1 && (k.live || /تجرب|test/i.test(o.name) || OWNER.includes(o.email.toLowerCase())) ? (k.live ? 'live' : 'test') : ''; }
   // payWait: the page says the button comes after Ahmed confirms
-  async function can(no) { try { const k = await key(), o = k && await orders.row(no), on = !!o && o.step === 0 && /\/online\//.test(o.link), pay = offer(k, o, on && !!offer(k, o, true) && await orders.payable(o).catch(e => { console.error('payable', e.message); return false; })); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : on && offer(k, o, true) ? { payWait: true } : {}; } catch (e) { console.error('xpay can', e.message); return {}; } }
+  async function can(no, row) { try { const k = await key(), o = k && (row || await orders.row(no)), on = !!o && o.step === 0 && /\/online\//.test(o.link), pay = offer(k, o, on && !!offer(k, o, true) && await orders.payable(o).catch(e => { console.error('payable', e.message); return false; })); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : on && offer(k, o, true) ? { payWait: true } : {}; } catch (e) { console.error('xpay can', e.message); return {}; } }
   async function mode() { try { const k = await key(); return k ? k.live ? 'live' : 'test' : ''; } catch (e) { return ''; } }
   async function start(no) {
     const k = await key(), o = await orders.row(no); if (!offer(k, o, !!o && o.step === 0 && !!k && await orders.payable(o, true))) return { no: CLOSED };

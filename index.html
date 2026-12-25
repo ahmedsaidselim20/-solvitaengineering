@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715217"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715218"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3664,7 +3664,7 @@ function cyrb(s) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0, ch; i <
 /* photos made ahead of time by tools/bake.js: p/<hash>.webp is the white-plate photo, p/no-<hash>.webp (never exists) is a photo that cannot be shown cleanly */
 var PM_OK = {}, PM_NO = {}; (function () { var m = window.PMAN || {}; String(m.ok || '').split(',').forEach(function (h) { if (h) PM_OK[h] = 1; }); String(m.no || '').split(',').forEach(function (h) { if (h) PM_NO[h] = 1; }); })();
 function pcutApi(u) { var h = cyrb(u); if (PM_OK[h]) return '/p/' + h + '.webp'; if (PM_NO[h]) return '/p/no-' + h + '.webp'; return '/api/pcut?v=' + PCUT_V + '&u=' + encodeURIComponent(u); }
-function pcut(u) { u = String(u || ''); if (/^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\/285094\/files\/|www\.berrybase\.de\/media\/|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/)/.test(u)) return pcutApi(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://www.solvitaengineering.com/' + u.replace(/^\//, ''); return pcutApi(u); }
+function pcut(u) { u = String(u || ''); if (/^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\/285094\/files\/|www\.berrybase\.de\/media\/|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0813\/6602\/4410\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/)/.test(u)) return pcutApi(u); if (/download\.se\.com/.test(u)) return /_IOP/.test(u) && /^https:/.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u; if (/^https:\/\/(elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)\//.test(u)) return '/api/img?u=' + encodeURIComponent(u); if (!u || /^(data:|blob:|\/api\/)/.test(u) || !/^(https:\/\/(download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|solvitaengineering.vercel.app\/img\/cat\/)|\/?img\/cat\/[\w.-]+\.(webp|png|jpe?g)$)/i.test(u)) return u; if (!/^https:/.test(u)) u = 'https://www.solvitaengineering.com/' + u.replace(/^\//, ''); return pcutApi(u); }
 function thumb(u) { return String(u || '').replace(/(download\.se\.com\/files\?(?![^"']*_IOP)[^"']*?)rendition_1500_jpg/, '$1rendition_520_jpg').replace(/(lh3\.googleusercontent\.com\/d\/[\w-]+)=w\d+$/, '$1=w720').replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=720,height=720'); }
 /* a product whose photo has no clean white-plate version is not shown (no broken photo, no gap, no wasted request) */
 function noPh(p) { if (ADMIN.on || !p || !p.img) return false; try { return String(pcut(thumb(img(p.img)))).indexOf('/p/no-') === 0; } catch (e) { return false; } }
@@ -4237,7 +4237,17 @@ function ltype(p) {
   var a = k(ty), b = st(ty); if (a < 0) a = Math.max(0, k(n)); if (b < 0) b = Math.max(0, st(n));
   return { k: a, s: b };
 }
+/* boxes section: kind of box x maker. The sheet's «النوع» column holds the kind; an empty cell is worked out from the name. A maker that is not listed goes to «ماركات تانية» */
+var BXK = [['علب مفاتيح وماجيك', 'Switch & magic boxes', 'layout-grid'], ['بواطات حيطة', 'Wall junction boxes', 'package'], ['بواطات مواسير PVC', 'Conduit boxes', 'plus'], ['بواطات سقف وسبوت', 'Ceiling & spot boxes', 'lightbulb'], ['بواطات ووتر بروف', 'Waterproof boxes', 'shield-check'], ['بواطات صاعد', 'Riser boxes', 'rows-3'], ['علب أرضية', 'Floor boxes', 'grid-2x2'], ['أغطية وإكسسوارات', 'Lids & accessories', 'drill']], BXS = [['مصطفى محمود', 'Mostafa Mahmoud'], ['نيو إيجا', 'New Ega'], ['علاء الدين', 'Alaa Eldin'], ['بيت الهندسة', 'Engineering Home'], ['سيجا إم', 'Sega M'], ['شنايدر', 'Schneider'], ['ماركات تانية', 'Other makers']];
+function btype(p) {
+  var n = p.name.ar, k = BXK.map(function (x) { return x[0]; }).indexOf(String(p.type || '').trim()), b = String(p.brand || '');
+  if (k < 0) k = /^غطا|حلقة|وصلة/.test(n) ? 7 : /أرضية/.test(n) ? 6 : /صاعد/.test(n) ? 5 : /ماء|مياه|IP\d\d|ووتر/i.test(n) ? 4 : /سقف|سبوت/.test(n) ? 3 : /PVC.*مم/.test(n) ? 2 : /^علب/.test(n) ? 0 : 1;
+  var z = [/مصطف[ىي] محمود|mostafa/i, /نيو [إا]يجا|new ega/i, /علاء الدين|alaa/i, /بيت الهندسة|engineering home/i, /سيجا|sega/i, /شنايدر|schneider/i].findIndex(function (r) { return r.test(b); });
+  return { k: k, s: z < 0 ? 6 : z };
+}
+function lxOf(cat) { return cat === 'boxes' ? { K: BXK, S: BXS, f: btype, all: ['كل الماركات', 'All makers'] } : { K: LTK, S: LTS, f: ltype, all: ['كل الأشكال', 'All styles'] }; }
 function ptype(p) {
+  if (p.cat === 'boxes') { var bt = btype(p), bk1 = BXK[bt.k], bs1 = BXS[bt.s]; PTIC[bk1[0] + ' - ' + bs1[0]] = bk1[2]; return { ar: bk1[0] + ' - ' + bs1[0], en: bk1[1] + ' - ' + bs1[1], o: bt.k + bt.s / 10 }; }
   if (p.cat === 'chandeliers') { var lt = ltype(p), lk = LTK[lt.k], ls = LTS[lt.s]; PTIC[lk[0] + ' ' + ls[0]] = lk[2]; return { ar: lk[0] + ' ' + ls[0], en: lk[1] + ', ' + ls[1].toLowerCase(), o: lt.k + lt.s / 10 }; }
   /* wires & cables: one sub-section per maker (Elsewedy, Cairo Cables, ...), Elsewedy first */
   var wc = catOf(p.cat);
@@ -4265,6 +4275,9 @@ function groupedRows(list) {
   g.forEach(function (x) { if (x.items[0].cat !== 'pvc') return; var mm = function (p) { return +((/(\d+) مم/.exec(p.name.ar) || [])[1] || 999); }, kd = {}; x.items.forEach(function (p) { var k = p.name.ar.replace(/\d+ مم.*/, ''); if (!(k in kd)) kd[k] = Object.keys(kd).length; p._k = kd[k]; }); if (x.t.ar === 'مواسير رمادي') x.items.forEach(function (p) { p._k = 0; }); x.items.sort(function (a, b) { return a._k - b._k || mm(a) - mm(b); }); });
   g.forEach(function (x) { if (!/^(trays|pvctrunk)$/.test(x.items[0].cat)) return; var kd = {}, plas = /^ترنك بلاستيك/.test(x.t.ar), sz = function (p) { var m = /(\d+)×(\d+)/.exec(p.name.ar), w = /(\d+) (?:لـ|مم)/.exec(p.name.ar); return m ? (plas ? m[1] * 1000 + +m[2] : m[2] * 10000 + +m[1]) : w ? +w[1] : 0; };
     x.items.forEach(function (p) { var k = p.name.ar.replace(/(من )?[\d×]+( لـ \d+)? مم.*/, ''); if (!(k in kd)) kd[k] = Object.keys(kd).length; p._k = kd[k]; if (/^إكسسوارات التراي$/.test(x.t.ar)) p._k = ['كوع أفقي 90', 'كوع أفقي 45', 'كوع رأسي داخلي', 'كوع رأسي خارجي', 'مشترك T', 'مشترك رباعي', 'مسلوب', 'وصلة', 'غطا'].findIndex(function (w) { return p.name.ar.indexOf(w) === 0; }); }); x.items.sort(function (a, b) { return a._k - b._k || sz(a) - sz(b); }); });
+  /* boxes: same kind of box together, small sizes first */
+  g.forEach(function (x) { if (x.items[0].cat !== 'boxes') return; var kd = {}, sz = function (p) { var m = /(\d+(?:\.\d+)?)×(\d+(?:\.\d+)?)/.exec(p.name.ar), w = /(\d+) مم/.exec(p.name.ar); return m ? m[1] * m[2] : w ? +w[1] : 0; };
+    x.items.forEach(function (p) { var k = p.name.ar.replace(/[\d.]+(×[\d.]+)*( مم| سم)?.*/, ''); if (!(k in kd)) kd[k] = Object.keys(kd).length; p._k = kd[k]; }); x.items.sort(function (a, b) { return a._k - b._k || sz(a) - sz(b); }); });
   return g.sort(function (a, b) { return (a.t.o == null ? 500 : a.t.o) - (b.t.o == null ? 500 : b.t.o); });
 }
 /* wires & cables section: tidy and self-ordering. Per maker (Elsewedy, Cairo, others): cables first (by cores, then size), then wires 1, 1.5, 2 ... up;
@@ -4323,14 +4336,15 @@ document.addEventListener('input', function (e) { var el = e.target; if (!el.has
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wcadd]'); if (!b) return; var a = b.getAttribute('data-wcadd').split('|'); addToCart(a[0], +a[1] || 1); });
 /* chandeliers section: first row = chandeliers / pendants / wall lights, second row = modern / new classic / classic. ST.ptype = "kind|style", either side may be empty */
 var LTGO = '';
-function ltView(all) {
+function ltView(all, cat) {
+  var X = lxOf(cat), LTK = X.K, LTS = X.S, ltype = X.f;
   var sp = String(ST.ptype || '').split('|'), k = LTK.map(function (x) { return x[0]; }).indexOf(sp[0]), z = LTS.map(function (x) { return x[0]; }).indexOf(sp[1] || ''), ar = LANG === 'ar';
   var inK = all.filter(function (p) { return k < 0 || ltype(p).k === k; }); if (z >= 0 && !inK.some(function (p) { return ltype(p).s === z; })) z = -1;
   var val = function (a, b) { return a < 0 && b < 0 ? '' : (a < 0 ? '' : LTK[a][0]) + '|' + (b < 0 ? '' : LTS[b][0]); };
   var tile = function (i, n, icon, name) { return n ? '<button type="button" role="tab" data-ptype="' + esc(val(i, z)) + '" class="pt' + (i === k ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></button>' : ''; };
   var chip = function (j, n, name) { return n ? '<button type="button" data-ptype="' + esc(val(k, j)) + '" class="' + (j === z ? 'on' : '') + '">' + esc(name) + ' <small>' + n + '</small></button>' : ''; };
   return { tiles: '<div class="ptiles" role="tablist">' + tile(-1, all.length, 'layout-grid', ar ? 'الكل' : 'All') + LTK.map(function (x, i) { return tile(i, all.filter(function (p) { return ltype(p).k === i; }).length, x[2], ar ? x[0] : x[1]); }).join('') + '</div>' +
-    '<div class="chips brands lsty">' + chip(-1, inK.length, ar ? 'كل الأشكال' : 'All styles') + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('') + '</div>',
+    '<div class="chips brands lsty">' + chip(-1, inK.length, ar ? X.all[0] : X.all[1]) + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('') + '</div>',
     list: inK.filter(function (p) { return z < 0 || ltype(p).s === z; }) };
 }
 function ltRows(l, all) { return groupedRows(l).map(function (g) { var tot = all.filter(function (p) { return ptype(p).ar === g.t.ar; }).length; return '<h3 class="lgh"><span>' + esc(LANG === 'ar' ? g.t.ar : g.t.en) + '</span><small>' + tot + '</small></h3>' + wireRows(g.items); }).join(''); }
@@ -4348,14 +4362,14 @@ function fillShop(catId, deptId) {
   $('shopN').textContent = list.length + ' ' + t('results');
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
   var grp = c && !ST.q ? groupedRows(list) : [], tiles = '';
-  if (c && c.id === 'chandeliers' && grp.length > 1) { var lv = ltView(list); tiles = lv.tiles; list = lv.list; shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
+  if (c && /^(chandeliers|boxes)$/.test(c.id) && grp.length > 1) { var lv = ltView(list, c.id); tiles = lv.tiles; list = lv.list; shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   else if (grp.length > 1) {
     if (ST.ptype && !grp.some(function (x) { return x.t.ar === ST.ptype; })) ST.ptype = '';
     tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
     if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
   bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
-  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && c.id === 'chandeliers' && ST.sort === 'featured' && !ST.q ? ltRows(shown, list) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
+  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && /^(chandeliers|boxes)$/.test(c.id) && ST.sort === 'featured' && !ST.q ? ltRows(shown, list) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t('noResP') + '</p>' + (ST.q ? '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
 function vProduct(id) {
@@ -5399,7 +5413,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715217', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715218', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

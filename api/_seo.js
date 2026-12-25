@@ -5,7 +5,7 @@
 // so the two can never disagree. If one of the names below is renamed in index.html, rename it here (tools/seo-test.js checks).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = 'https://www.solvitaengineering.com', SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk', GID = '717566397';
-const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
+const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'BXK', 'btype', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
 let CODE = null;
 function code() {
   if (CODE) return CODE;
@@ -105,7 +105,7 @@ function sitemap(d) {
 // Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
 // The app's catalogue holds 500 items, so each section has a share (WAQ), spread over its product types. Pound prices and available products only
 // (dollar prices are agreed on WhatsApp first). Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
-const WAMAX = 500, WAQ = { cables: 60, breakers: 45, wiring: 45, x1: 35, smart: 90, cameras: 24, access: 21, track: 30, chandeliers: 40, outdoor: 35, led: 30, x5: 12, x6: 8, x7: 15, panels: 10 };
+const WAMAX = 500, WAQ = { cables: 50, breakers: 45, wiring: 45, x1: 35, smart: 75, cameras: 24, access: 21, track: 30, chandeliers: 40, outdoor: 35, led: 30, x5: 12, x6: 8, x7: 15, panels: 10, boxes: 25 };
 function waPick(d) {
   const out = [], seen = {};
   Object.keys(WAQ).forEach(id => {

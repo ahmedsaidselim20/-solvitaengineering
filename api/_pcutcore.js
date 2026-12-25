@@ -3,7 +3,7 @@
 // any other code is a final answer: no clean photo for this link.
 const sharp = require('sharp');
 const fs = require('fs'), path = require('path');
-const OK = /^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\/285094\/files\/|www\.berrybase\.de\/media\/|download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/|solvitaengineering\.vercel\.app\/)/i;
+const OK = /^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\/285094\/files\/|www\.berrybase\.de\/media\/|download\.se\.com|img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|assets\.hikvision\.com|lh3\.googleusercontent\.com|egytrayelsewedy\.com\/|unitech-ikk\.com\/|image\.made-in-china\.com\/|media\.fischer\.group\/|cdn\.shopify\.com\/s\/files\/1\/0985\/5238\/1716\/|cdn\.shopify\.com\/s\/files\/1\/0095\/4079\/6497\/|cdn\.shopify\.com\/s\/files\/1\/0607\/5970\/3779\/|cdn\.shopify\.com\/s\/files\/1\/0813\/6602\/4410\/|cdn\.shopify\.com\/s\/files\/1\/0893\/6960\/8513\/|solvitaengineering\.vercel\.app\/)/i;
 const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 async function make(u, BT, BF) {

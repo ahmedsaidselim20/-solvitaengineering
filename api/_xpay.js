@@ -21,7 +21,8 @@ module.exports = orders => {
   }
   // what the order page may offer: 'live', 'test' or nothing
   function offer(k, o) { return k && o && o.step >= 1 && o.step <= 4 && o.total > 0 && o.total - o.paid >= 1 && (k.live || /تجرب|test/i.test(o.name) || OWNER.includes(o.email.toLowerCase())) ? (k.live ? 'live' : 'test') : ''; }
-  async function can(no) { try { const k = await key(), o = k && await orders.row(no), pay = offer(k, o); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : k && o && o.step === 0 && offer(k, { ...o, step: 1 }) ? { payWait: true } : {}; } // payWait: the page says the button comes after Ahmed confirms catch (e) { console.error('xpay can', e.message); return {}; } }
+  // payWait: the page says the button comes after Ahmed confirms
+  async function can(no) { try { const k = await key(), o = k && await orders.row(no), pay = offer(k, o); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : k && o && o.step === 0 && offer(k, { ...o, step: 1 }) ? { payWait: true } : {}; } catch (e) { console.error('xpay can', e.message); return {}; } }
   async function mode() { try { const k = await key(); return k ? k.live ? 'live' : 'test' : ''; } catch (e) { return ''; } }
   async function start(no) {
     const k = await key(), o = await orders.row(no); if (!offer(k, o)) return { no: CLOSED };

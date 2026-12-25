@@ -85,6 +85,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Photos `img/cat/pv-<kind>-<size>.webp`: one real photo per kind, size written on top (grey pipes = the white photo darkened, «الصورة توضيحية»), ready files in `p/`.
 - Prices = Egyptian market December 2026; Ahmed edits them in the sheet. Empty price = on request (63 mm pipe, springs 32-50).
 
+## Trays and trunking section (rebuilt 2026-12-25)
+- Category `trays` «تريهات وترنكات وإكسسواراتها»: perforated/ladder/mesh trays, steel trunking (`tr2-trunk-*`), PVC trunking (`tr2-pvc-*`), slotted panel trunking (`tr2-slot-*`) and the fittings of each (`tr2-tf*` steel, `tr2-pa-*` PVC, `un-lf-*` ladder). Groups and size order: `TV` in `ptype()`, `groupedRows()`.
+- Photos `img/cat/tg-<kind>-<size>.webp`: one real photo per kind with the size on top, ready files in `p/` (`hand`). Ladder fittings come from unitech-ikk.com (`/assets/img/prd/cable-ladders-welded-swaged/`); `un-lf-welded-curved-90` stays hidden because the maker shows the 45° photo for it.
+- Priced: galvanized perforated trays (per metre, 1.2 mm) and PVC trunking (2 m length). Everything else is on request until Ahmed gives prices.
+
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.
 - An order changed after going back, before it was sent, gets a new number and closes the earlier row (`prev` → `replace()`: «اتلغى» + a note), so the orders book has no doubles.

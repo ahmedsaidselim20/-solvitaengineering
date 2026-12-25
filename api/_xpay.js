@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const API = process.env.XPAY_API || 'https://api.xpay.app', SITE = 'https://www.solvitaengineering.com', HOOK = SITE + '/api/invoice?hook=xpay';
 const EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
 const LGID = 80, LTAB = 'مدفوعات أونلاين', SID = /^cs_(test|live)_[\w-]{6,120}$/;
-const CLOSED = 'closed';
+const CLOSED = 'closed', OWNER = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com']; // same as ADMINS in index.html
 module.exports = orders => {
   let K = null, K_T = 0;
   async function key() {
@@ -20,8 +20,9 @@ module.exports = orders => {
     if (!r.ok) { const e = new Error('xpay ' + r.status + ' ' + String((j.error || {}).message || j.message || '').slice(0, 160)); e.status = r.status; throw e; } return j;
   }
   // what the order page may offer: 'live', 'test' or nothing
-  function offer(k, o) { return k && o && o.step >= 1 && o.step <= 4 && o.total > 0 && o.total - o.paid >= 1 && (k.live || /تجرب|test/i.test(o.name)) ? (k.live ? 'live' : 'test') : ''; }
+  function offer(k, o) { return k && o && o.step >= 1 && o.step <= 4 && o.total > 0 && o.total - o.paid >= 1 && (k.live || /تجرب|test/i.test(o.name) || OWNER.includes(o.email.toLowerCase())) ? (k.live ? 'live' : 'test') : ''; }
   async function can(no) { try { const k = await key(), o = k && await orders.row(no), pay = offer(k, o); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : {}; } catch (e) { console.error('xpay can', e.message); return {}; } }
+  async function mode() { try { const k = await key(); return k ? k.live ? 'live' : 'test' : ''; } catch (e) { return ''; } }
   async function start(no) {
     const k = await key(), o = await orders.row(no); if (!offer(k, o)) return { no: CLOSED };
     const left = Math.round((o.total - o.paid) * 100), back = o.url;
@@ -67,5 +68,5 @@ module.exports = orders => {
     } catch (e) { out.hookErr = e.message; }
     return out;
   }
-  return { can, start, settle, check, SID };
+  return { mode, can, start, settle, check, SID };
 };

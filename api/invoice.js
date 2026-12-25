@@ -63,10 +63,10 @@ const wrap = (title, intro, body, pre) => '<!DOCTYPE html><html lang="ar" dir="r
 // the mail a customer gets when Ahmed changes «الحالة» or writes an amount in «المدفوع» (sent by the edit trigger in tools/mail-script.gs)
 const SAY = { 'اتأكد': ['طلبك اتأكد', 'راجعنا طلبك وأكدناه، وهنبدأ نجهزه.'], 'بيتجهز': ['طلبك بيتجهز', 'بنجهز الأصناف دلوقتي، وهنبلغك أول ما تخرج للتوصيل.'], 'خرج للتوصيل': ['طلبك خرج للتوصيل', 'طلبك في الطريق. خلي تليفونك قريب منك.'], 'اتسلّم': ['طلبك اتسلّم', 'شكرًا لثقتك في سولفيتا الهندسية. لو محتاج أي حاجة إحنا معاك.'], 'اتلغى': ['طلبك اتلغى', 'الطلب ده اتلغى. لو فيه أي استفسار كلمنا.'] };
 const track5 = k => T('<tr>' + ['استلمناه', 'اتأكد', 'بيتجهز', 'في الطريق', 'اتسلّم'].map((x, i) => '<td align="center" width="20%" style="padding:4px 2px;' + F + '"><div style="width:30px;height:30px;line-height:30px;margin:0 auto 6px;border-radius:15px;text-align:center;font-size:14px;font-weight:bold;' + (i <= k ? 'background:#f2c14e;color:#3a2800' : 'background:#e6eaf2;color:#7a859c') + '">' + (i < k ? '✓' : i + 1) + '</div><span style="font-size:12px;color:' + (i <= k ? INK : DIM) + (i === k ? ';font-weight:bold' : '') + '">' + x + '</span></td>').join('') + '</tr>', 'margin:0 0 18px;');
-function newsMail(o, what, prev) {
+function newsMail(o, what, prev, pay) {
   const left = Math.max(0, Math.round((o.total - o.paid) * 100) / 100), full = o.total > 0 && o.paid > 0 && left === 0, live = o.step >= 0 && o.step < 5, egp = n => n2(n) + ' ج.م';
   const money = o.paid ? line('المدفوع', '<span style="color:#1b6b3a">' + egp(o.paid) + '</span>') + (live && !full && o.total ? line('الباقي', egp(left)) : '') : '';
-  const end = btn(o.url, 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>';
+  const end = btn(o.url, pay ? 'ادفع أونلاين وتابع طلبك' : 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>';
   const num = line('رقم الطلب', '<span dir="ltr">' + esc(o.no) + '</span>'), hi = o.name ? 'أهلاً ' + esc(o.name) + '، ' : '';
   let title, text, body;
   if (what === 'paid') {
@@ -133,7 +133,7 @@ module.exports = async (req, res) => {
     if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#c', 15)) return fail(429, 'busy');
     try { const c = await orders.coupon(String(req.query.code)); return res.end(JSON.stringify(!c || c.why === 'off' ? { no: 'none' } : c.why ? { no: c.why } : { code: c.code, pct: c.pct, val: c.val, min: c.min, cap: c.cap })); } catch (e) { console.error('code', e.message); return fail(502, 'code'); }
   }
-  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); return res.end(JSON.stringify({ on, codes: await orders.anyCode() })); }
+  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); return res.end(JSON.stringify({ on, codes: await orders.anyCode(), pay: await xpay.mode() })); }
   if (req.method !== 'POST') return fail(405, 'method');
   if (/"?kind"?\s*:\s*"news"/.test(typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {}))) { // Ahmed's own sheet asks, with the password from its private tab
     res.setHeader('Cache-Control', 'no-store'); if (tooMany('news', 300)) return fail(429, 'busy');
@@ -143,7 +143,7 @@ module.exports = async (req, res) => {
       const o = await orders.row(String(q.no)); if (!o) return res.end('{"skip":"none"}');
       if (q.what === 'paid' ? !o.paid || o.paid !== Number(q.val) : !Object.prototype.hasOwnProperty.call(SAY, o.st) || o.st !== q.val) return res.end('{"skip":"changed"}');
       if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(o.email)) return res.end('{"skip":"noemail"}');
-      const m = newsMail(o, q.what, Number(q.prev) || 0);
+      const m = newsMail(o, q.what, Number(q.prev) || 0, (await xpay.can(o.no)).pay);
       if (gm.rs) try { await send(m.to, m.subject, m.html, '', null); return res.end('{"sent":true}'); } catch (e) { console.error('news', e.message); }
       return res.end(JSON.stringify(m)); // no shop-domain mail yet: the sheet's script sends it from Ahmed's Gmail
     } catch (e) { console.error('news', e.message); return fail(502, 'news'); }

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715221"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715222"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3366,18 +3366,22 @@ function loadSheet() {
     var open = !!$('cartPanel'); shell(); CUR = ''; route({ keep: true, quiet: true }); if (open) openCart();
   });
 }
+// online payment in the cart: PAYON comes from GET /api/invoice ('live', 'test' or ''). On trial only the owner (his email) or a customer name with «تجربة» sees it, as in api/_xpay.js
+var PAYON = '';
+function payOn() { return PAYON === 'live' || (PAYON === 'test' && (/تجرب|test/i.test(CF.name) || ADMINS.indexOf(String(CF.email || '').trim().toLowerCase()) >= 0)); }
 function payOpts() {
   var o = [];
   if (SET.instapay) o.push(['instapay', t('payInsta'), SET.instapay]);
   if (SET.wallet) o.push(['wallet', t('payWallet'), SET.wallet]);
   if (yes(SET.cod)) o.push(['cod', t('payCod'), '']);
+  if (payOn()) o.push(['online', t('payOnline'), '']);
   if (!o.length) o.push(['instapay', t('payInsta'), '']);
   return o;
 }
 function payBlock() {
   var o = payOpts(); if (!CF.pay || !o.some(function (x) { return x[0] === CF.pay; })) CF.pay = o[0][0];
   var cur = o.filter(function (x) { return x[0] === CF.pay; })[0];
-  var box = cur[0] === 'cod' ? '<div class="pay-box"><span>' + t('payCodHint') + '</span></div>'
+  var box = cur[0] === 'online' ? '<div class="pay-box"><span>' + t('payOnHint') + (PAYON === 'test' ? ' <b>' + A2('(وضع التجربة)', '(test mode)') + '</b>' : '') + '</span></div>' : cur[0] === 'cod' ? '<div class="pay-box"><span>' + t('payCodHint') + '</span></div>'
     : cur[2] ? '<div class="pay-box"><span>' + t('payTo') + ' <b>' + esc(cur[2]) + '</b><br><small>' + t('payHint') + '</small></span><button class="btn line sm" type="button" data-copy="' + esc(cur[2]) + '">' + ic('copy') + t('copy') + '</button></div>'
     : '<div class="pay-box"><span>' + t('payLater') + '</span></div>';
   return '<div class="pay"><h4>' + t('payH') + '</h4><div class="pay-opts">' + o.map(function (x) { return '<label class="pay-opt"><input type="radio" name="pay" value="' + x[0] + '"' + (x[0] === CF.pay ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</div>' + box + '</div>';
@@ -3510,7 +3514,7 @@ var T = {
 };
 Object.assign(T, {
   install: ['ثبّت التطبيق', 'Install app'], iosHint: ['على الآيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».', 'On iPhone: tap Share in Safari, then "Add to Home Screen".'],
-  payH: ['طريقة الدفع', 'Payment'], payInsta: ['إنستاباي', 'InstaPay'], payWallet: ['فودافون كاش', 'Vodafone Cash'], payCod: ['الدفع عند الاستلام', 'Cash on delivery'],
+  payH: ['طريقة الدفع', 'Payment'], payInsta: ['إنستاباي', 'InstaPay'], payWallet: ['فودافون كاش', 'Vodafone Cash'], payCod: ['الدفع عند الاستلام', 'Cash on delivery'], payOnline: ['كارت أو فوري أو ValU', 'Card, Fawry or ValU'], payOnHint: ['ابعت الطلب، وأول ما نأكد التوفر هيظهرلك زرار الدفع في صفحة طلبك.', 'Send the order. Once we confirm availability, the pay button appears on your order page.'],
   payTo: ['حوّل الإجمالي على:', 'Transfer the total to:'], payHint: ['وابعت صورة التحويل في محادثة واتساب مع الطلب.', 'and send the transfer screenshot in the WhatsApp chat with your order.'],
   payLater: ['سنرسل لك بيانات التحويل بإنستاباي بعد تأكيد الطلب.', 'We will send you the InstaPay details after confirming the order.'], payCodHint: ['تدفع عند الاستلام أو التركيب.', 'Pay on delivery or installation.'],
   copy: ['نسخ', 'Copy'], copied: ['تم النسخ', 'Copied']
@@ -5419,7 +5423,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715221', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715222', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5546,7 +5550,7 @@ var CF = { name: '', phone: '', addr: '', note: '', email: '' };
 var INVMAIL = null, MAILP = null;
 function openCart(changed) {
   if (!CF.email && FB.user && FB.user.email) CF.email = FB.user.email;
-  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
+  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); PAYON = (j && j.pay) || ''; var pb = document.querySelector('#cartPanel .pay'); if (pb && payOn()) pb.outerHTML = payBlock(); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
   var items = cartItems();
   var body = items.length ? items.map(function (x) {
@@ -6287,7 +6291,7 @@ function ivPic(p) {
 }
 // an order from the shop as an invoice state; used for the PDF, the emails and the order page
 function ordState(no, list, pay, who) {
-  who = who || {}; var d = new Date(), md = no.match(/^SOL-(\d\d)(\d\d)(\d\d)-/), P = payOpts().filter(function (o) { return o[0] === pay; })[0];
+  who = who || {}; var d = new Date(), md = no.match(/^SOL-(\d\d)(\d\d)(\d\d)-/), P = pay === 'online' ? ['online', t('payOnline'), ''] : payOpts().filter(function (o) { return o[0] === pay; })[0];
   return { order: true, no: no, date: md ? '20' + md[1] + '/' + md[2] + '/' + md[3] : d.toLocaleDateString('en-GB'), pay: P ? P[1] : '', cn: who.name || '', cp: who.phone || '', ca: who.addr || '', disc: 0, vat: false,
     items: list.map(function (x) { return { id: x.p.id, b: L(x.p.name), u: '', q: x.q, p: x.p.price, img: ivPic(x.p) }; }),
     notes: '• فاتورة مبدئية: بنأكد معاك توفر الأصناف والأسعار على واتساب قبل الدفع.' + (P && P[2] ? '\n• الدفع بعد التأكيد عن طريق ' + P[1] + ': ' + P[2] : '') + (who.note ? '\n• ملاحظاتك: ' + who.note : '') };

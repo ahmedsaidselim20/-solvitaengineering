@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715205"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715206"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3064,6 +3064,23 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
  html body #view .promo > div{padding:26px 28px!important;align-self:center}
  html body #view .promo img,html body #view .promo img.ph-real{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;padding:16px!important;object-fit:contain!important;background:#fff!important;box-shadow:none!important}
 }
+
+/* home sections: large white cards (gxCard) */
+.gx{margin-top:44px}.gx-s .depts{display:block}.gx-s .gx:first-child{margin-top:8px}
+.gx-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.gx-h h3{margin:0;font-size:1.7rem;font-weight:700;line-height:1.35;color:var(--ink);letter-spacing:0;text-wrap:balance}.gx-h h3 span{color:var(--muted);font-weight:600}.gx-h h3 i{font-style:normal}
+.gx-h a{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:44px;color:var(--amber-ink);font-weight:600;font-size:1rem}.gx-h a .ico{width:18px;height:18px}
+.gx-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.gx-c{display:flex;flex-direction:column;min-width:0;border-radius:26px;background:#fff;color:#0b1b33;overflow:hidden}
+.gx-t{display:block;padding:20px 20px 0}.gx-t b{display:block;font-size:1.12rem;font-weight:700;line-height:1.4;color:#0b1b33}.gx-t small{display:block;margin-top:3px;font-size:.86rem;font-weight:500;color:#5d6880}
+.gx-i{display:block;margin-top:auto;aspect-ratio:1/1;padding:4px 10px 10px}.gx-i img{display:block;width:100%;height:100%;object-fit:contain}
+.gx-c:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (min-width:1100px){.gx-r{grid-template-columns:repeat(var(--c,5),minmax(0,1fr))}.gx-c{grid-column:span var(--s,1)}.gx-i{aspect-ratio:auto;height:230px}.gx-t{padding:18px 18px 0}}
+@media (hover:hover){.gx-i img{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.gx-c:hover .gx-i img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.gx-i img{transition:none}}
+@media (max-width:860px){.gx{margin-top:40px}.gx-s .gx:first-child{margin-top:26px}.gx-h h3{font-size:1.5rem}.gx-h h3 i{display:none}.gx-h h3 span{display:block;font-size:1rem;font-weight:500;line-height:1.6}.gx-h{align-items:center;margin-bottom:14px}
+.gx-r{display:flex;gap:12px;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.gx-r::-webkit-scrollbar{display:none}
+.gx-c{flex:0 0 min(54vw,250px);scroll-snap-align:start;border-radius:24px}.gx-t{padding:16px 16px 0}.gx-t b{font-size:1.04rem}}
 </style>
 </head>
 <body>
@@ -3558,6 +3575,12 @@ function fillShopH(h) { var a = shopArgs(h) || [null, null]; fillShop(a[0], a[1]
 /* category covers always go through the white plate (/api/pcut); library renders stay as they are */
 function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? pcutApi(thumb(s)) : s; }
 // desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
+/* home page sections: big white cards, name first and the product large under it, in one row that swipes on phones (the way the large international shops do it) */
+var GXT = { light: ['من السبوت للنجفة.', 'From spots to chandeliers.'], power: ['من السلك للوحة.', 'From wire to board.'], rough: ['من الماسورة للترمينال.', 'From conduit to terminal.'], low: ['أمان وتحكم من موبايلك.', 'Security and control from your phone.'] };
+function gxCard(c) { return '<a class="gx-c" href="#cat-' + esc(c.id) + '"><span class="gx-t"><b>' + esc(catName(c)) + '</b><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></span><span class="gx-i"><img src="' + esc(coverImg(c.img)) + '" alt="" loading="lazy"></span></a>'; }
+function gxDept(d, cs) { var x = GXT[d.id]; return '<div class="gx"><div class="gx-h"><h3>' + esc(catName(d)) + '<i>. </i>' + (x ? '<span>' + L({ ar: x[0], en: x[1] }) + '</span>' : '') + '</h3><a href="#d-' + esc(d.id) + '">' + A2('الكل', 'All') + ic('arrow-right', 'fwd') + '</a></div>' + gxRow(cs) + '</div>'; }
+// desktop: up to 6 cards on one row, more on two rows that both fill the full width (11 = 6 + 5)
+function gxRow(cs) { var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, even = n <= 6 || top === bot; return '<div class="gx-r" style="--c:' + (even ? Math.max(4, top) : top * bot) + '">' + cs.map(function (c, i) { return even ? gxCard(c) : gxCard(c).replace('<a class="gx-c"', '<a class="gx-c" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>'; }
 function shelfFill(cs) {
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
   return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
@@ -3994,9 +4017,9 @@ function vHome() {
   return (tkMine() ? trackBand() : '') + '<section class="hero"><div class="wrap"><div class="hero-card solo"' + (img(SET.heroBg) ? (SKIN === 'blue' ? ' style="background-image:linear-gradient(135deg,rgba(8,26,56,.93),rgba(14,46,96,.82)),url(&quot;' + esc(img(SET.heroBg)) + '&quot;);background-size:cover;background-position:center"' : ' style="--hero-img:url(&quot;' + esc(img(SET.heroBg)) + '&quot;);--hero-img-m:url(&quot;' + esc(img(SET.heroBg)) + '&quot;)"') : '') + '>' + heroVid() + heroLogo() +
     '<span class="hr-line"></span><p class="hr-h">' + t('heroH') + '</p><p class="hr-p">' + t('heroP') + '</p><p class="hr-tag">' + t('heroTag') + '</p>' +
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + (tkMine() ? '' : trackBand()) + trustStrip() + worksStrip() + statsBand() + needBand() +
-    '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div><div class="depts">' +
-    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs) + '</div>'; }).join('') +
-    (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
+    '<section class="sec gx-s" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div><div class="depts">' +
+    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); return cs.length ? gxDept(d, cs) : ''; }).join('') +
+    (loneCats().length ? '<div class="gx"><div class="gx-r">' + loneCats().map(gxCard).join('') + '</div></div>' : '') +
     '</div></div></section>' +
     '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
     ((CAT.services || []).length ? '<section class="sec tight" id="labor-home"><div class="wrap"><div class="sh"><div><h2>' + t('laborH') + '</h2><p>' + t('laborP') + '</p></div><a class="more" href="#labor">' + t('browseL') + '</a></div><div class="shelf">' + CAT.services.map(svcTile).join('') + '</div></div></section>' : '') +
@@ -5321,7 +5344,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715205', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715206', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

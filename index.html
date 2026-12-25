@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715229"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715230"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2075,6 +2075,7 @@ html[data-skin="intl"] .side .sg[style*="--dc"] .dh,html[data-skin="sand"] .side
   .hdr .acct{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important}
   .hdr .acct .av,.hdr .acct img{width:30px!important;height:30px!important}
   .hdr .acct .ico{width:17px!important;height:17px!important}
+  .hdr .acct.in{display:grid!important;place-items:center;overflow:visible!important}.hdr .acct.in .uav{width:30px!important;height:30px!important;margin:0}.hdr .acct.in .uav img{width:100%!important;height:100%!important}.hdr .acct.in .dot-on{top:0;inset-inline-start:auto;inset-inline-end:0}
   .chips{gap:6px!important;padding-bottom:8px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chips a,.chips button{flex:none;min-height:32px!important;height:32px!important;padding:0 13px!important;font-size:.78rem!important;white-space:nowrap!important;line-height:1!important;border-radius:999px!important;display:inline-flex!important;align-items:center;box-shadow:none!important}
@@ -3097,11 +3098,11 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
 .mx{margin-top:26px}.mx:first-child{margin-top:4px}
 .mx-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.mx-h h3{margin:0;font-size:1.2rem;font-weight:700;line-height:1.5;color:var(--ink)}
 .mx-h a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-inline-start:16px;color:var(--amber-ink);font-size:.92rem;font-weight:600}.mx-h a .ico{width:16px;height:16px}
-.mx-r{display:flex;gap:12px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scroll-padding-inline:16px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.mx-r::-webkit-scrollbar{display:none}
-.mx-c{flex:0 0 clamp(90px,25.5vw,132px);min-width:0;scroll-snap-align:start;text-align:center;color:var(--ink)}
-.mx-i{display:block;position:relative;height:0;padding:0 0 100%;border-radius:20px;background:#fff;overflow:hidden}.mx-i img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-.mx-c b{display:block;margin-top:9px;font-size:.86rem;font-weight:600;line-height:1.45;text-wrap:balance}.mx-c small{display:block;margin-top:2px;font-size:.76rem;color:var(--muted)}
-.mx-c:active .mx-i{opacity:.85}.mx-c:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:20px}}
+.mx-r{display:flex;gap:10px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scroll-padding-inline:16px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.mx-r::-webkit-scrollbar{display:none}
+.mx-c{flex:0 0 clamp(96px,27.4vw,146px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;padding:6px 6px 9px;border:1px solid var(--line-2);border-radius:18px;background:var(--surface);text-align:center;color:var(--ink)}
+.mx-i{display:block;position:relative;height:0;padding:0 0 100%;border-radius:13px;background:#fff;overflow:hidden}.mx-i img{position:absolute;inset:7%;display:block;width:86%;height:86%;object-fit:contain}
+.mx-c b{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.8em;margin:8px 0 5px;font-size:.8rem;font-weight:600;line-height:1.4;text-wrap:balance}.mx-c small{display:block;font-size:.74rem;font-weight:600;line-height:1.4;color:var(--amber-ink)}
+.mx-c b{margin-inline:-3px}@media (max-width:410px){.mx-c b{font-size:.75rem}}@media (max-width:374px){.mx-c b{font-size:.7rem}}.mx-c:active{border-color:var(--amber)}.mx-c:focus-visible{outline:2px solid var(--amber);outline-offset:3px}}
 @media (min-width:861px) and (max-width:1100px){#featured .pc:nth-child(n+4){display:none!important}}
 </style>
 </head>
@@ -5428,7 +5429,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715229', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715230', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

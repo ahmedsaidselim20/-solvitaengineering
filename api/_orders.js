@@ -38,7 +38,7 @@ async function codes(fresh) {
   if (!fresh && CODES && Date.now() - CODES_T < 20000) return CODES;
   const v = (await api('/values/' + encodeURIComponent(CTAB + '!A2:H300') + '?valueRenderOption=UNFORMATTED_VALUE')).values || [], today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   CODES = v.map((r, i) => {
-    const raw = west(r[1]), n = parseFloat(raw), pct = /%/.test(raw) || (typeof r[1] === 'number' && r[1] < 1), val = typeof r[1] === 'number' && r[1] < 1 ? r[1] * 100 : n, num = x => blank(x) ? 0 : parseFloat(west(x));
+    const raw = west(r[1]), n = parseFloat(raw.replace(/[%\s\u200e\u200f]/g, '')), /* «10%» and «%10» are the same */ pct = /%/.test(raw) || (typeof r[1] === 'number' && r[1] < 1), val = typeof r[1] === 'number' && r[1] < 1 ? r[1] * 100 : n, num = x => blank(x) ? 0 : parseFloat(west(x));
     const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(west(r[4])), end = blank(r[4]) ? '' : typeof r[4] === 'number' ? new Date(Date.UTC(1899, 11, 30) + r[4] * 864e5).toISOString().slice(0, 10) : m ? m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') : '0';
     const c = { row: i + 1, code: normCode(r[0]), pct, val, min: num(r[2]), cap: num(r[3]), max: num(r[5]), used: Number(r[7]) || 0 };
     // anything unreadable in the row switches the code off instead of giving a wrong discount

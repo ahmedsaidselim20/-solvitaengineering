@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715220"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715221"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5419,7 +5419,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715220', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715221', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -6462,7 +6462,7 @@ function ordBook() {
   });
 }
 var STEPS_O = [['استلمنا طلبك', 'Received', 'clipboard-list'], ['اتأكد', 'Confirmed', 'badge-check'], ['بيتجهز', 'Preparing', 'package'], ['خرج للتوصيل', 'On the way', 'car'], ['اتسلّم', 'Delivered', 'house']];
-function ordInfo(no, key) { return fetch('/api/invoice?track=' + encodeURIComponent(no) + (key ? '&k=' + encodeURIComponent(key) : ''), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+function ordInfo(no, key) { var f = ''; try { if (sessionStorage.getItem('solvita-fresh')) { f = '&f=1'; setTimeout(function () { sessionStorage.removeItem('solvita-fresh'); }, 9000); } } catch (e) {} return fetch('/api/invoice?track=' + encodeURIComponent(no) + (key ? '&k=' + encodeURIComponent(key) : '') + f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
 function ordStep(no, key) { return ordInfo(no, key).then(function (j) { return typeof j.step === 'number' ? j.step : null; }); }
 function ordStepName(k) { return k < 0 ? A2('اتلغى', 'Cancelled') : A2(STEPS_O[k][0], STEPS_O[k][1]); }
 // what the owner wrote in «المدفوع» of the orders sheet: the customer sees that the money arrived and what is left

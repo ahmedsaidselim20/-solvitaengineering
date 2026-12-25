@@ -175,7 +175,7 @@ async function where(no) {
   return i < 1 ? null : { row: i, paid: money((v[1][i] || [])[0]) };
 }
 const forget = () => { ROWS = null; };
-async function knows(no, key) { if (!NO.test(no)) return false; const r = (await rows())[no]; return !!r && r.key === key; }
+async function knows(no, key) { if (!NO.test(no)) return false; let r = (await rows())[no]; if (!r && Date.now() - ROWS_T > 2000) r = (await rows(true))[no]; return !!r && r.key === key; }
 async function mailed(no) { return !!((await rows())[no] || {}).mail; }
 // the customer went back and changed an order he had not sent yet: the earlier row is closed. Its secret key must match, and only a row still «جديد» is touched
 async function replace(prev, no) {

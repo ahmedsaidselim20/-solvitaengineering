@@ -93,6 +93,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Groups and size order for both: `TV` in `ptype()`, `groupedRows()`. Photos `img/cat/tg-<kind>-<size>.webp`: one photo per kind with the size on top, ready files in `p/` (`hand`).
 - Priced: perforated trays (Egyptian market level) and PVC trunking. Everything else on request until Ahmed gives prices.
 
+## Chandeliers, pendants and wall lights (one section since i715214, 2026-12-25)
+- Ahmed asked for all of them inside the chandeliers section, each kind and each style on its own. Category `chandeliers` «نجف ودلايات وأباليك»; rows `pendants` and `sconces` are hidden, their old links open the right kind (`LTGO`).
+- The new sheet column Q «النوع» decides: kind + style, e.g. «نجف مودرن», «دلايات كلاسيك», «أباليك نيو كلاسيك» (oriental brass = كلاسيك). Empty = worked out from the name (`ltype()`). Two rows of buttons: `ltView()`; headings between groups: `ltRows()`.
+- Styles and photos come from the maker, by code: `https://kandilegypt.com/search/suggest.json?q=<code without kd->&resources[type]=product&resources[limit]=1` (tags Modern / New Classic / Classic / Oriental). On 2026-12-25 twelve wrong or missing photos were replaced from there. Check the photo against the code when adding Kandil products.
+
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.
 - An order changed after going back, before it was sent, gets a new number and closes the earlier row (`prev` → `replace()`: «اتلغى» + a note), so the orders book has no doubles.

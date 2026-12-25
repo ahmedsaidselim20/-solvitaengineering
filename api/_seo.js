@@ -5,7 +5,7 @@
 // so the two can never disagree. If one of the names below is renamed in index.html, rename it here (tools/seo-test.js checks).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = 'https://www.solvitaengineering.com', SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk', GID = '717566397';
-const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
+const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
 let CODE = null;
 function code() {
   if (CODE) return CODE;
@@ -86,7 +86,7 @@ function product(d, id) {
     (rel.length ? '<h2>منتجات من ' + esc(c.ar) + '</h2>' + grid(rel) + '<p style="margin-top:18px"><a class="bt l" href="' + curl(c) + '">كل ' + esc(c.ar) + ' (' + c.n + ')</a></p>' : '') });
 }
 function category(d, id) {
-  const c = d.cat[id]; if (!c) return null;
+  const c = d.cat[id] || d.cat[{ pendants: 'chandeliers', sconces: 'chandeliers' }[id]]; if (!c) return null; // moved sections: same page, canonical = the new one
   const all = [].concat.apply([], c.groups.map(g => g.ids)).map(x => d.by[x]), pr = all.filter(p => p.price && !p.usd).map(p => p.price), min = pr.length ? Math.min.apply(null, pr) : 0;
   const brands = Object.keys(all.reduce((o, p) => { if (p.brand) o[p.brand] = (o[p.brand] || 0) + 1; return o; }, {})).slice(0, 6), dep = d.depts.filter(x => x.id === c.dept)[0], tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog'], [c.ar, curl(c)]];
   const intro = 'أسعار ' + c.ar + ' في مصر: ' + all.length + ' منتج' + (min ? '، والأسعار من ' + n(min) + ' ج.م' : '') + (brands.length ? '. الماركات: ' + brands.join('، ') : '') + '. توريد وتركيب من سولفيتا الهندسية.';

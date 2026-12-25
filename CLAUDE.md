@@ -76,6 +76,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - DESKTOP STAYS AS IT IS: Ahmed had the 2026-12-25 desktop redesign (large white cards) taken back the same hour. Never restyle desktop when he sends a phone screenshot; phone changes go inside `max-width:860px`.
 - Phones have their own block: `mxHome()`/`mxTile()` (`.mx-*`, shown up to 860px, where `.depts` is hidden): small white rounded photo tiles, name and count under the tile, 3 and a bit per row, one swipeable row per department. He rejected big cards on phones, and the gold circles inside dark boxes.
 
+- «منتجات مقترحة» on the home page = 4 products, always a full row (2x2 on phones): pick only products whose card shows (`!noPh(p)`) BEFORE cutting the list, otherwise hidden cards leave a gap (Ahmed complained 2026-12-25).
+
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.
 - An order changed after going back, before it was sent, gets a new number and closes the earlier row (`prev` → `replace()`: «اتلغى» + a note), so the orders book has no doubles.

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715209"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715210"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5341,7 +5341,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715209', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715210', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -6171,7 +6171,7 @@ function ivPages(I, host) {
   var mt = cell('العميل', I.cn) + cell('التليفون', I.cp) + cell('العنوان / المشروع', I.ca) + cell('التاريخ', I.date) + cell('الدفع', I.pay);
   m.innerHTML = '<div class="ip-mt">' + mt + '</div>' + th;
   its.forEach(function (r, i) {
-    m = put(m, '<div class="ip-tr"><span class="c0">' + (i + 1) + '</span><span class="c1">' + (r.img ? '<div class="ip-ph" style="background-image:url(&quot;' + esc(r.img) + '&quot;)"></div>' : '') + '</span><span class="c2">' + esc(r.b) + '</span><span class="c3">' + esc(r.q) + (r.u && r.u !== 'قطعة' ? ' ' + esc(r.u) : '') + '</span>' + (np ? '' : '<span class="c4">' + (r.p !== '' ? ivNum(r.p) : '') + '</span><span class="c5">' + (r.t ? ivNum(r.t) : '') + '</span>') + '</div>', true);
+    m = put(m, '<div class="ip-tr"><span class="c0">' + (i + 1) + '</span><span class="c1">' + (r.img ? '<div class="ip-ph" style="background-image:' + [].concat(r.img).map(function (u) { return 'url(&quot;' + esc(u) + '&quot;)'; }).join(',') + '"></div>' : '') + '</span><span class="c2">' + esc(r.b) + '</span><span class="c3">' + esc(r.q) + (r.u && r.u !== 'قطعة' ? ' ' + esc(r.u) : '') + '</span>' + (np ? '' : '<span class="c4">' + (r.p !== '' ? ivNum(r.p) : '') + '</span><span class="c5">' + (r.t ? ivNum(r.t) : '') + '</span>') + '</div>', true);
   });
   var l = function (k, v) { return '<div><span>' + k + '</span><span>' + v + '</span></div>'; };
   m = put(m, '<div class="ip-end"><div class="ip-wd">' + (np ? '' : '<b>المبلغ بالحروف</b><p>' + (c.T > 0 ? ivWords(c.T) : '—') + '</p>') + (I.notes ? '<b>ملاحظات</b><p>' + esc(I.notes) + '</p>' : '') + '</div>' +
@@ -6202,11 +6202,16 @@ function ivPdf(mode) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); ivMsg('تم تنزيل الـ PDF');
   }).catch(function () { ivMsg('تعذر تجهيز الـ PDF، جرّب طباعة / حفظ PDF'); });
 }
+// photo of an ordered product: never blank. A photo the shop hides (/p/no-…) is shown here as it is; one still being prepared has the original under it; no photo at all = the shop's logo
+function ivPic(p) {
+  var im = img(p.img); if (!im) return 'icon-192.png'; var raw = thumb(im), u = String(pcut(raw)), r = /^https:/.test(raw) ? '/api/img?u=' + encodeURIComponent(raw) : raw;
+  return u.indexOf('/p/no-') === 0 ? r : /^\/api\/pcut/.test(u) ? [u, r] : u;
+}
 // an order from the shop as an invoice state; used for the PDF, the emails and the order page
 function ordState(no, list, pay, who) {
   who = who || {}; var d = new Date(), md = no.match(/^SOL-(\d\d)(\d\d)(\d\d)-/), P = payOpts().filter(function (o) { return o[0] === pay; })[0];
   return { order: true, no: no, date: md ? '20' + md[1] + '/' + md[2] + '/' + md[3] : d.toLocaleDateString('en-GB'), pay: P ? P[1] : '', cn: who.name || '', cp: who.phone || '', ca: who.addr || '', disc: 0, vat: false,
-    items: list.map(function (x) { var im = img(x.p.img); return { id: x.p.id, b: L(x.p.name), u: '', q: x.q, p: x.p.price, img: im ? pcut(thumb(im)) : '' }; }),
+    items: list.map(function (x) { return { id: x.p.id, b: L(x.p.name), u: '', q: x.q, p: x.p.price, img: ivPic(x.p) }; }),
     notes: '• فاتورة مبدئية: بنأكد معاك توفر الأصناف والأسعار على واتساب قبل الدفع.' + (P && P[2] ? '\n• الدفع بعد التأكيد عن طريق ' + P[1] + ': ' + P[2] : '') + (who.note ? '\n• ملاحظاتك: ' + who.note : '') };
 }
 // phones only: opens the share sheet with the PDF itself (WhatsApp links can carry text only, never a file)

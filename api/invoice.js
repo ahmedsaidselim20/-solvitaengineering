@@ -65,7 +65,7 @@ const track5 = k => T('<tr>' + ['استلمناه', 'اتأكد', 'بيتجهز'
 function newsMail(o, what, prev) {
   const left = Math.max(0, Math.round((o.total - o.paid) * 100) / 100), full = o.total > 0 && o.paid > 0 && left === 0, live = o.step >= 0 && o.step < 5, egp = n => n2(n) + ' ج.م';
   const money = o.paid ? line('المدفوع', '<span style="color:#1b6b3a">' + egp(o.paid) + '</span>') + (live && !full && o.total ? line('الباقي', egp(left)) : '') : '';
-  const end = btn(o.url, 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ رد على الرسالة دي، أو كلمنا على <span dir="ltr">01032330331</span>.</p>';
+  const end = btn(o.url, 'تابع طلبك والفاتورة', ...GOLD) + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>';
   const num = line('رقم الطلب', '<span dir="ltr">' + esc(o.no) + '</span>'), hi = o.name ? 'أهلاً ' + esc(o.name) + '، ' : '';
   let title, text, body;
   if (what === 'paid') {
@@ -155,7 +155,7 @@ module.exports = async (req, res) => {
     (custWa ? btn(waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.'), 'كلّم العميل على واتساب', ...GREEN) : '') + (link ? btn(shortLink, 'افتح الفاتورة على الموقع', ...GOLD) : ''), items.length + ' صنف، الإجمالي ' + n2(total) + ' ج.م');
   // the customer's copy links only to the shop's own site: chat links and long addresses push mail into Spam
   const mailCust = wrap('شكرًا لطلبك يا ' + esc(name), 'استلمنا طلبك، وهنتواصل معاك نأكد توفر الأصناف والأسعار قبل الدفع. الفاتورة المبدئية PDF مرفقة مع الرسالة.', card(line('رقم الطلب', '<span dir="ltr">' + esc(no) + '</span>') + line('العنوان', esc(addr)) + line('الدفع', esc(pay))) + table +
-    (link ? btn(shortLink, 'تابع طلبك والفاتورة', ...GOLD) : '') + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ رد على الرسالة دي، أو كلمنا على <span dir="ltr">01032330331</span>.</p>', 'استلمنا طلبك رقم ' + esc(no) + '، والفاتورة مرفقة.');
+    (link ? btn(shortLink, 'تابع طلبك والفاتورة', ...GOLD) : '') + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>', 'استلمنا طلبك رقم ' + esc(no) + '، والفاتورة مرفقة.');
   const out = { owner: false, customer: false };
   const jobs = [send(owner, 'طلب جديد: ' + name + ' - ' + total.toLocaleString('en-US') + ' ج.م - ' + no, mailOwner, file, b.pdf, true).then(() => { out.owner = true; })];
   if (/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) && email.toLowerCase() !== owner.toLowerCase()) jobs.push(send(email, 'فاتورة طلبك من سولفيتا الهندسية ' + no, mailCust, file, b.pdf).then(() => { out.customer = true; }));

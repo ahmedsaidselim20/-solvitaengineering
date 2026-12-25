@@ -91,6 +91,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Products without a good photo are in the sheet with «يظهر» = لا. Theben photos: `og:image` of `https://www.theben.de/product/<code>`.
 - Photo sources: `cdn.webshopapp.com/shops/285094/files/<image_id>/image.jpg` (knxwarehouse.com, list with ids: `/en/brands/theben/page1.ajax?limit=100`), Avatto Zigbee modules/sensors from berrybase.de. These cut-out photos get a white margin in `_pcutcore.js`.
 
+## Contact (Ahmed's rule, 2026-12-25)
+- Customers contact Solvita only through WhatsApp Business 01032330331. His personal number 01224427795 is only the InstaPay / Vodafone Cash payment number; never show it as a contact. «رقم الطوارئ» in the settings tab is empty on purpose (no fallback in code).
+
 ## WhatsApp Business catalogue (added 2026-12-25)
 - Ahmed's own number 01032330331 is on the WhatsApp Business app. Products reach its catalogue through Meta Commerce Manager, which reads `/whatsapp-catalog.csv` on a schedule
   (`waFeed` in `api/_seo.js`, from the live sheet). Then in the app: Tools > Catalog > More > Catalog settings > Connect catalog (needs his Facebook page linked).

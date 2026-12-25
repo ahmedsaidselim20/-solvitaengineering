@@ -166,7 +166,7 @@ async function row(no) {
   if (!NO.test(no)) return null;
   const r = ((await api('/values/' + encodeURIComponent(TAB + '!A2:S5000') + '?valueRenderOption=UNFORMATTED_VALUE')).values || []).find(x => x[0] === no); if (!r) return null;
   const k = /\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || ''));
-  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
+  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), link: String(r[14] || ''), disc: money(r[16]), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
 }
 // everything about an order needs its secret key (the end of its link): order numbers can be guessed. Only the few first orders, saved before links had keys, answer without one
 // the row of an order in the sheet (counting from 0) and what is written as paid, read fresh: used when an online payment arrives
@@ -176,6 +176,32 @@ async function where(no) {
 }
 const forget = () => { ROWS = null; };
 async function knows(no, key) { if (!NO.test(no)) return false; let r = (await rows())[no]; if (!r && Date.now() - ROWS_T > 2000) r = (await rows(true))[no]; return !!r && r.key === key; }
+// ---- paying before Ahmed confirms: is every line of the order in the shop sheet, available, and at today's price
+const SHOP = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk'; let GOODS = null, GOODS_T = 0;
+function parseShop(v) {
+  const at = n => (v[0] || []).findIndex(x => String(x).trim() === n), c = ['الكود', 'الاسم بالعربي', 'السعر', 'متوفر', 'يظهر'].map(at), m = new Map(); if (c.some(i => i < 0)) return m;
+  v.slice(1).forEach(r => {
+    const id = String(r[c[0]] || '').trim(), t = String(r[c[2]] == null ? '' : r[c[2]]).replace(/,/g, '').trim(); if (!id) return;
+    // the same code twice, a dollar price, no price, hidden or «متوفر» other than نعم: not payable before confirmation
+    m.set(id, { name: String(r[c[1]] || '').trim(), price: /^\d+(\.\d+)?$/.test(t) ? Math.round(Number(t)) : 0, ok: !m.has(id) && String(r[c[3]] || '').trim() === 'نعم' && String(r[c[4]] || '').trim() !== 'لا' });
+  }); return m;
+}
+async function goods(fresh) {
+  if (!fresh && GOODS && Date.now() - GOODS_T < 60000) return GOODS;
+  const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + SHOP + '/values/' + encodeURIComponent('products!A1:P6000') + '?valueRenderOption=UNFORMATTED_VALUE', { headers: { authorization: 'Bearer ' + await token() } }), j = await r.json();
+  if (!r.ok) throw new Error('shop ' + r.status); GOODS = parseShop(j.values || []); GOODS_T = Date.now(); return GOODS;
+}
+// the product lines Ahmed sees for this order in «الأصناف»: name, quantity, price
+function parseLines(v, no) { const i = v.findIndex(r => r[4] === no), out = []; if (i < 0) return out; for (let k = i + 1; k < v.length && !(v[k] && v[k][4]); k++) { const r = v[k] || []; if (typeof r[1] === 'number' && typeof r[2] === 'number') out.push({ name: String(r[0] || ''), qty: r[1], price: r[2] }); } return out; }
+async function lines(no) { return parseLines((await api('/values/' + encodeURIComponent(DTAB + '!A1:E9000') + '?valueRenderOption=UNFORMATTED_VALUE')).values || [], no); }
+async function payable(o, fresh) {
+  const p = String(o.link || '').split('#order/')[1], a = p ? p.split('/') : []; if (a.length !== 5 || a[0] !== o.no || a[1] !== 'online') return false;
+  const want = []; for (const x of a[3].split(',')) { const m = /^(.+):(\d{1,4})$/.exec(x); if (!m || !+m[2]) return false; want.push({ id: decodeURIComponent(m[1]), q: +m[2] }); }
+  if (!want.length || new Set(want.map(x => x.id)).size !== want.length) return false;
+  const [g, l] = await Promise.all([module.exports.goods(fresh), module.exports.lines(o.no)]); if (l.length !== want.length) return false;
+  let sum = 0; for (const x of want) { const s = g.get(x.id); if (!s || !s.ok || !(s.price > 0)) return false; const i = l.findIndex(y => y.name.slice(0, 160) === s.name.slice(0, 160) && y.qty === x.q && Math.abs(y.price - s.price) <= 1); if (i < 0) return false; l.splice(i, 1); sum += s.price * x.q; }
+  return Math.abs(sum - (o.disc || 0) - o.total) <= 1;
+}
 async function mailed(no) { return !!((await rows())[no] || {}).mail; }
 // the customer went back and changed an order he had not sent yet: the earlier row is closed. Its secret key must match, and only a row still «جديد» is touched
 async function replace(prev, no) {
@@ -184,4 +210,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

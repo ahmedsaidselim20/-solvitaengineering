@@ -1,6 +1,7 @@
 // Online payment through XPay (docs.xpay.app), hosted page: the card is typed on XPay's page, never on ours.
 // Secret key: Ahmed's private sheet, tab «إعدادات خاصة» B6 (never in chat or repo). sk_test_ = trial: the button shows only on orders whose
-// customer name has «تجربة»; sk_live_ = every confirmed order. An order is payable only after Ahmed confirms it (prices reach the book from the customer's page).
+// customer name has «تجربة»; sk_live_ = every order. An order is payable at once when every line is available in the shop sheet at today's price (orders.payable);
+// anything else (services, dollar prices, not available, changed total) waits until Ahmed confirms it, because prices reach the book from the customer's page.
 // A payment is never believed from the browser or from the notice: settle() asks XPay itself about the session, with the secret key.
 const crypto = require('crypto');
 const API = process.env.XPAY_API || 'https://api.xpay.app', SITE = 'https://www.solvitaengineering.com', HOOK = SITE + '/api/invoice?hook=xpay';
@@ -20,12 +21,12 @@ module.exports = orders => {
     if (!r.ok) { const e = new Error('xpay ' + r.status + ' ' + String((j.error || {}).message || j.message || '').slice(0, 160)); e.status = r.status; throw e; } return j;
   }
   // what the order page may offer: 'live', 'test' or nothing
-  function offer(k, o) { return k && o && o.step >= 1 && o.step <= 4 && o.total > 0 && o.total - o.paid >= 1 && (k.live || /تجرب|test/i.test(o.name) || OWNER.includes(o.email.toLowerCase())) ? (k.live ? 'live' : 'test') : ''; }
+  function offer(k, o, now) { return k && o && o.step >= (now ? 0 : 1) && o.step <= 4 && o.total > 0 && o.total - o.paid >= 1 && (k.live || /تجرب|test/i.test(o.name) || OWNER.includes(o.email.toLowerCase())) ? (k.live ? 'live' : 'test') : ''; }
   // payWait: the page says the button comes after Ahmed confirms
-  async function can(no) { try { const k = await key(), o = k && await orders.row(no), pay = offer(k, o); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : k && o && o.step === 0 && offer(k, { ...o, step: 1 }) ? { payWait: true } : {}; } catch (e) { console.error('xpay can', e.message); return {}; } }
+  async function can(no) { try { const k = await key(), o = k && await orders.row(no), on = !!o && o.step === 0 && /\/online\//.test(o.link), pay = offer(k, o, on && !!offer(k, o, true) && await orders.payable(o).catch(e => { console.error('payable', e.message); return false; })); return pay ? { pay, left: Math.round((o.total - o.paid) * 100) / 100 } : on && offer(k, o, true) ? { payWait: true } : {}; } catch (e) { console.error('xpay can', e.message); return {}; } }
   async function mode() { try { const k = await key(); return k ? k.live ? 'live' : 'test' : ''; } catch (e) { return ''; } }
   async function start(no) {
-    const k = await key(), o = await orders.row(no); if (!offer(k, o)) return { no: CLOSED };
+    const k = await key(), o = await orders.row(no); if (!offer(k, o, !!o && o.step === 0 && !!k && await orders.payable(o, true))) return { no: CLOSED };
     const left = Math.round((o.total - o.paid) * 100), back = o.url;
     // the same order and amount within ten minutes gives the same XPay page (double taps)
     const idem = crypto.createHash('sha256').update([no, left, o.paid, Math.floor(Date.now() / 6e5)].join('|')).digest('hex');

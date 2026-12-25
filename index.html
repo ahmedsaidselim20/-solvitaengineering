@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715225"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715226"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3367,7 +3367,7 @@ function loadSheet() {
   });
 }
 // online payment in the cart: PAYON comes from GET /api/invoice ('live', 'test' or ''). On trial only the owner (his email) or a customer name with «تجربة» sees it, as in api/_xpay.js
-var PAYON = '';
+var PAYON = null, PAYW = false; // PAYW: he had chosen online before the answer arrived (page updated itself and reopened the cart)
 function payOn() { return PAYON === 'live' || (PAYON === 'test' && (/تجرب|test/i.test(CF.name) || ADMINS.concat('future7company@gmail.com').indexOf(String(CF.email || '').trim().toLowerCase()) >= 0)); }
 function payOpts() {
   var o = [];
@@ -3379,7 +3379,7 @@ function payOpts() {
   return o;
 }
 function payBlock() {
-  var o = payOpts(); if (!CF.pay || !o.some(function (x) { return x[0] === CF.pay; })) CF.pay = o[0][0];
+  if (PAYON === null && CF.pay === 'online') PAYW = true; var o = payOpts(); if (!CF.pay || !o.some(function (x) { return x[0] === CF.pay; })) CF.pay = o[0][0];
   var cur = o.filter(function (x) { return x[0] === CF.pay; })[0];
   var box = cur[0] === 'online' ? '<div class="pay-box"><span>' + t('payOnHint') + (PAYON === 'test' ? ' <b>' + A2('(وضع التجربة)', '(test mode)') + '</b>' : '') + '</span></div>' : cur[0] === 'cod' ? '<div class="pay-box"><span>' + t('payCodHint') + '</span></div>'
     : cur[2] ? '<div class="pay-box"><span>' + t('payTo') + ' <b>' + esc(cur[2]) + '</b><br><small>' + t('payHint') + '</small></span><button class="btn line sm" type="button" data-copy="' + esc(cur[2]) + '">' + ic('copy') + t('copy') + '</button></div>'
@@ -3514,7 +3514,7 @@ var T = {
 };
 Object.assign(T, {
   install: ['ثبّت التطبيق', 'Install app'], iosHint: ['على الآيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».', 'On iPhone: tap Share in Safari, then "Add to Home Screen".'],
-  payH: ['طريقة الدفع', 'Payment'], payInsta: ['إنستاباي', 'InstaPay'], payWallet: ['فودافون كاش', 'Vodafone Cash'], payCod: ['الدفع عند الاستلام', 'Cash on delivery'], payOnline: ['كارت أو فوري أو ValU', 'Card, Fawry or ValU'], payOnHint: ['ابعت الطلب، وأول ما نأكد التوفر هيظهرلك زرار الدفع في صفحة طلبك.', 'Send the order. Once we confirm availability, the pay button appears on your order page.'],
+  payH: ['طريقة الدفع', 'Payment'], payInsta: ['إنستاباي', 'InstaPay'], payWallet: ['فودافون كاش', 'Vodafone Cash'], payCod: ['الدفع عند الاستلام', 'Cash on delivery'], payOnline: ['كارت أو فوري أو ValU', 'Card, Fawry or ValU'], payOnHint: ['لو كل الأصناف متاحة هتدفع على طول بعد إتمام الطلب. ولو فيه صنف محتاج تأكيد، زرار الدفع هيظهر في صفحة طلبك أول ما نأكده.', 'If everything is available you pay right after placing the order. If something needs confirming, the pay button appears on your order page once we confirm it.'],
   payTo: ['حوّل الإجمالي على:', 'Transfer the total to:'], payHint: ['وابعت صورة التحويل في محادثة واتساب مع الطلب.', 'and send the transfer screenshot in the WhatsApp chat with your order.'],
   payLater: ['سنرسل لك بيانات التحويل بإنستاباي بعد تأكيد الطلب.', 'We will send you the InstaPay details after confirming the order.'], payCodHint: ['تدفع عند الاستلام أو التركيب.', 'Pay on delivery or installation.'],
   copy: ['نسخ', 'Copy'], copied: ['تم النسخ', 'Copied']
@@ -5423,7 +5423,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715225', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715226', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5550,7 +5550,7 @@ var CF = { name: '', phone: '', addr: '', note: '', email: '' };
 var INVMAIL = null, MAILP = null;
 function openCart(changed) {
   if (!CF.email && FB.user && FB.user.email) CF.email = FB.user.email;
-  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); PAYON = (j && j.pay) || ''; var pb = document.querySelector('#cartPanel .pay'); if (pb && payOn()) pb.outerHTML = payBlock(); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
+  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); PAYON = (j && j.pay) || ''; if (PAYW && payOn()) CF.pay = 'online'; PAYW = false; var pb = document.querySelector('#cartPanel .pay'); if (pb && payOn()) pb.outerHTML = payBlock(); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
   var items = cartItems();
   var body = items.length ? items.map(function (x) {
@@ -6315,7 +6315,11 @@ function ordDone() {
     '<button class="btn line" id="odPdf" type="button" aria-disabled="true">' + ic('download') + A2('تحميل الفاتورة PDF', 'Download invoice PDF') + '</button><button class="btn line" id="odShare" type="button" hidden>' + ic('receipt-text') + A2('ابعت الفاتورة ملف PDF', 'Send the invoice as a PDF file') + '</button><p class="od-s" id="odS" aria-live="polite"></p>' +
     '</div></div></aside></div>';
   document.body.style.overflow = 'hidden';
-  var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
+  var on = function () { var b = $('odWa'); if (b && b.getAttribute('aria-disabled')) { b.removeAttribute('aria-disabled'); b.querySelector('span').textContent = A2('إرسال على واتساب', 'Send on WhatsApp'); if (CF.pay === 'online') bk.then(function () { return o.ok ? ordInfo(o.no, o.key) : {}; }).then(function (j) {
+    // every item is available: pay at once. The box comes last, after the invoice was mailed, because paying leaves this page
+    var w = $('odWa'); if (!w || !j.pay || w.getAttribute('data-used') || document.querySelector('#ordPanel .pon')) return; w.insertAdjacentHTML('beforebegin', payOnBox(j, o.no, o.key)); w.classList.remove('wa'); w.classList.add('line');
+    document.querySelector('#ordPanel .od h3').textContent = A2('كل الأصناف متاحة، ادفع دلوقتي', 'Everything is available, pay now'); document.querySelector('#ordPanel .od h3 + p').textContent = A2('طلبك اتسجل. ادفع أونلاين على طول، أو ابعته على واتساب وادفع بعدين.', 'Your order is saved. Pay online now, or send it on WhatsApp and pay later.');
+  }); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
   var tm = setTimeout(on, 22000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
   // sending on WhatsApp empties the cart at once (phones pause the page as soon as WhatsApp opens), then this panel turns into «your order is on its way to us»
   // WhatsApp ADDS the text to an unsent draft, so a second tap (or a second try) writes the message twice in one bubble: only the first tap opens it
@@ -6475,14 +6479,14 @@ function paidBox(j, k) {
   return '<div class="pdx">' + ic('circle-check') + '<div><b>' + (full ? A2('تم دفع المبلغ بالكامل', 'Paid in full') : A2('تم استلام دفعة من طلبك', 'Payment received')) + '</b><span>' + A2('استلمنا منك ', 'We received ') + m(j.paid) + (!full && k >= 0 && j.total ? A2('، والباقي ', ', remaining ') + m(r) : '') + '</span></div></div>';
 }
 // online payment (api/_xpay.js): j.pay comes only when the order is confirmed, something is left to pay, and XPay is switched on
-function payOnBox(j) {
-  if (j.payWait) return '<div class="pon"><div><b>' + A2('الدفع أونلاين بعد التأكيد', 'Pay online after confirmation') + '</b><span>' + A2('بنراجع توفر الأصناف والأسعار الأول، وأول ما نأكد طلبك هيظهرلك زرار الدفع هنا في نفس الصفحة.', 'We check stock and prices first. Once your order is confirmed, the pay button appears here on this page.') + '</span></div></div>';
+function payOnBox(j, no, key) {
+  if (j.payWait) return '<div class="pon"><div><b>' + A2('الدفع أونلاين بعد التأكيد', 'Pay online after confirmation') + '</b><span>' + A2('فيه صنف في طلبك محتاج نأكد توفره أو سعره الأول، وأول ما نأكد طلبك هيظهرلك زرار الدفع هنا في نفس الصفحة.', 'We check stock and prices first. Once your order is confirmed, the pay button appears here on this page.') + '</span></div></div>';
   if (!j.pay) return ''; var d = j.left, m = '<bdi>' + ivNum(d) + '</bdi> ' + t('egp');
-  return '<div class="pon"><div><b>' + A2('ادفع أونلاين', 'Pay online') + (j.pay === 'test' ? ' <i>' + A2('وضع التجربة', 'Test mode') + '</i>' : '') + '</b><span>' + A2('بالكارت أو الطرق المتاحة على صفحة XPay الآمنة. بيانات الكارت مابتعديش على موقعنا.', 'By card or the other methods on the secure XPay page. Card details never pass through our site.') + '</span></div><button class="btn amber" type="button" data-payon>' + ic('credit-card') + '<span>' + A2('ادفع ', 'Pay ') + m + '</span></button><p aria-live="polite"></p></div>';
+  return '<div class="pon"><div><b>' + A2('ادفع أونلاين', 'Pay online') + (j.pay === 'test' ? ' <i>' + A2('وضع التجربة', 'Test mode') + '</i>' : '') + '</b><span>' + A2('بالكارت أو الطرق المتاحة على صفحة XPay الآمنة. بيانات الكارت مابتعديش على موقعنا.', 'By card or the other methods on the secure XPay page. Card details never pass through our site.') + '</span></div><button class="btn amber" type="button" data-payon data-no="' + esc(no) + '" data-key="' + esc(key || '') + '">' + ic('credit-card') + '<span>' + A2('ادفع ', 'Pay ') + m + '</span></button><p aria-live="polite"></p></div>';
 }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('[data-payon]'); if (!b || b.disabled || !ODP) return; b.disabled = true; var p = b.parentNode.querySelector('p'); p.textContent = A2('بنفتح صفحة الدفع...', 'Opening the payment page...');
-  fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'pay', no: b.closest('#odTr').getAttribute('data-no'), key: ODP.key }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.url) throw 0; location.href = j.url; })
+  var b = e.target.closest && e.target.closest('[data-payon]'); if (!b || b.disabled) return; var pn = !!b.closest('#ordPanel'); b.disabled = true; var p = b.parentNode.querySelector('p'); p.textContent = A2('بنفتح صفحة الدفع...', 'Opening the payment page...');
+  fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'pay', no: b.getAttribute('data-no'), key: b.getAttribute('data-key') }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.url) throw 0; if (pn) { CART = {}; ORD = null; CPN = null; CPT = CPM = ''; CF.note = ''; saveCart(); updateCount(); syncQ(); } location.href = j.url; })
     .catch(function () { b.disabled = false; p.textContent = A2('صفحة الدفع مافتحتش. جرّب تاني بعد دقيقة، أو كلمنا على واتساب.', 'The payment page did not open. Try again in a minute, or message us on WhatsApp.'); });
 });
 // back from the payment page with the phone's back button: the button works again
@@ -6492,7 +6496,7 @@ function ordTrack() {
   var o = ODP; ordInfo(b.getAttribute('data-no'), o && o.key).then(function (j) {
     var k = j.step; if (typeof k !== 'number' || !b.isConnected) return;
     if (o && ODP === o && j.paid) { o.paid = j.paid; o.tot = j.total; o.notes = ''; if ($('odPg').firstChild) drawOrder(); if (j.paid >= j.total && !o.miss && Math.abs(Math.round(o.sum - (o.disc || 0)) - o.was) <= 1) $('odMsg').textContent = A2('فاتورة مدفوعة بالكامل. شكرًا لثقتك.', 'This invoice is paid in full. Thank you.'); }
-    b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + paidBox(j, k) + payOnBox(j);
+    b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + paidBox(j, k) + payOnBox(j, o && o.no || b.getAttribute('data-no'), o && o.key);
   });
 }
 /* order again: every item still on sale goes back to the cart with the same quantity */

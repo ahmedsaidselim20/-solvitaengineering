@@ -3,7 +3,7 @@ name: android-app
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,10 +21,11 @@ jobs:
       - run: node tools/android/make.js "$RUNNER_TEMP/app"
       - run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease assembleRelease
         working-directory: ${{ runner.temp }}/app
-      - uses: actions/upload-artifact@v4
-        with:
-          name: solvita-unsigned
-          path: |
-            ${{ runner.temp }}/app/app/build/outputs/bundle/release/*.aab
-            ${{ runner.temp }}/app/app/build/outputs/apk/release/*.apk
-          retention-days: 7
+      - name: Keep the unsigned bundle in the repo (no key in it)
+        run: |
+          mkdir -p tools/android/out
+          cp "$RUNNER_TEMP"/app/app/build/outputs/bundle/release/*.aab tools/android/out/unsigned.aab
+          git config user.name "solvita-app"
+          git config user.email "app@users.noreply.github.com"
+          git add tools/android/out
+          git diff --cached --quiet || { git commit -m "Android app bundle (unsigned)"; git pull --rebase; git push; }

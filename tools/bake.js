@@ -34,7 +34,7 @@ function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   let man = { v: BAKE_V, ok: {}, no: {} };
-  try { const m = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')); if (m.v === BAKE_V) man = m; } catch (e) {}
+  try { const m = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')); if (m.v === BAKE_V) man = m; else for (const h of Object.keys(m.hand || {})) { man.ok[h] = m.ok[h]; (man.hand = man.hand || {})[h] = 1; } /* hand-finished photos are never remade */ } catch (e) {}
   let prod, cats = [];
   if (arg('rows')) prod = JSON.parse(fs.readFileSync(arg('rows'), 'utf8')); else { prod = await sheet('products'); cats = await sheet('categories'); }
   const want = new Set();

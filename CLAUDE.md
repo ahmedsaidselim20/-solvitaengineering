@@ -21,6 +21,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Elsewedy stranded wire photos: 1-6 mm² = `img/cat/sv-<size>-<colour>.webp` (Elsewedy's own spool photo recoloured); 10-300 mm² = `img/cat/rl-<size>-<colour>.webp` (one real photo of a wooden reel, cable recoloured, size caption on top, description says «الصورة توضيحية»). Ahmed asked for real reel photos, not 3D drawings. `sw-*`/`fx-*` = older set (fx = flexible).
 - Wires section: a colour shows once per size (stranded wins; flexible and no-colour rolls stay in the sheet but are not listed). Sizes 25+ are priced per metre (unit «متر»); the wire calculator multiplies those by metres.
 - Ahmed does not want tilted, upside-down or side-on spool photos: wires are shown upright, label facing the camera.
+- Hand-finished photos (2026-12-25): 94 products were hidden only because the maker's photo touches its own edges; their white-plate files were made by hand and marked in `p/manifest.json` → `hand` (bake.js keeps them). Still hidden on purpose: dark-background chandeliers, photos that show another product (door locks on KNX interfaces, black reel on red/black cable, patch cord on CAT6 boxes), and 22 Unitech ladder fittings (`un-lf-*`) whose links are dead (404).
 - Never send makers' studio photos through `/api/cut` (the phone-photo background remover): it eats white products.
 
 ## Importing a maker's catalogue (Ahmed drops PDFs in «📥 ارمي هنا - صور وكتالوجات المنتجات»)
@@ -78,6 +79,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Phones have their own block: `mxHome()`/`mxTile()` (`.mx-*`, shown up to 860px, where `.depts` is hidden): small white rounded photo tiles, name and count under the tile, 3 and a bit per row, one swipeable row per department. He rejected big cards on phones, and the gold circles inside dark boxes. Tile photos: `img/cat/m-<id>.webp` (480px, product trimmed to fill the tile, real product photos chosen 2026-12-25 because he asked for the best ones), phones only, through `mxImg()`; a new photo in the categories tab replaces it by itself.
 
 - «منتجات مقترحة» on the home page = 4 products, always a full row (2x2 on phones): pick only products whose card shows (`!noPh(p)`) BEFORE cutting the list, otherwise hidden cards leave a gap (Ahmed complained 2026-12-25).
+
+## PVC conduit section (added 2026-12-25)
+- Category `pvc` «مواسير PVC وإكسسواراتها» (before `conduits`, which keeps hoses, flexible and EMT). 79 Engineering Home products: codes `pvc-*` plus the 13 older `hz-m-*` fittings moved in. Groups and size order: `PV` in `ptype()` and `groupedRows()`.
+- Photos `img/cat/pv-<kind>-<size>.webp`: one real photo per kind, size written on top (grey pipes = the white photo darkened, «الصورة توضيحية»), ready files in `p/`.
+- Prices = Egyptian market December 2026; Ahmed edits them in the sheet. Empty price = on request (63 mm pipe, springs 32-50).
 
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.

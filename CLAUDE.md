@@ -146,7 +146,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Cover pictures for the profile are 2000x803; the profile picture covers the bottom middle (35-65% across, from 40% down).
 
 ## Google Play app (started 2026-12-26)
-- The app is the live site in a Trusted Web Activity: package `com.solvitaengineering.app` (can never change after the first upload). Settings: `tools/android/twa-manifest.json`; the GitHub workflow `android-app` builds the UNSIGNED bundle; it is signed in the workspace with the upload key. The key and its password were given to Ahmed as a file: never in the repo or in chat.
+- The app is the live site in a Trusted Web Activity: package `com.solvitaengineering.app` (can never change after the first upload). Settings: `tools/android/twa-manifest.json`; the GitHub workflow `android-app` builds the UNSIGNED bundle and commits it as `tools/android/out/unsigned.aab` (the workspace cannot download workflow artifacts); it is signed (jarsigner, alias `solvita`) in the workspace with the upload key. The key and its password were given to Ahmed as a file: never in the repo or in chat.
 - Site changes reach the app at once; a new bundle is needed only for name, icon, colours or Android version (raise `appVersionCode`).
 - `.well-known/assetlinks.json` must hold the SHA-256 of Google's own signing key too (Play Console > App integrity) after the first upload, otherwise the app shows a browser bar.
 - Google asks for `privacy.html` and `delete-account.html` (static) and account deletion inside the app (`delAccount()`). Keep them true when the data we collect changes.

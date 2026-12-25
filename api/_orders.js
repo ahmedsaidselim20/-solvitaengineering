@@ -58,6 +58,13 @@ async function mailer() {
   try { const v = (await api('/values/' + encodeURIComponent('إعدادات خاصة!B2:B4'))).values || [], url = String((v[0] || [])[0] || '').trim(), key = String((v[1] || [])[0] || '').trim(); const rs = String((v[2] || [])[0] || '').trim(); MB = { url: /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(url) && key.length > 20 ? url : '', key, rs: /^re_\w{15,}$/.test(rs) ? rs : '' }; if (!MB.url && !MB.rs) MB = null; } catch (e) { console.error('mailer', e.message); MB = null; }
   MB_T = Date.now(); return MB;
 }
+// where Ahmed's own copies go: private sheet, «إعدادات خاصة» B8 (one address or more, with commas); empty = the Vercel variable, then the shop's mail
+let OW = null, OW_T = 0;
+async function owners() {
+  if (OW && Date.now() - OW_T < 60000) return OW; let v = '';
+  try { v = String((((await api('/values/' + encodeURIComponent('إعدادات خاصة!B8'))).values || [])[0] || [])[0] || ''); } catch (e) { console.error('owners', e.message); }
+  const l = v.split(/[,،;\s]+/).filter(x => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)).slice(0, 3); OW = l.length ? l : [process.env.OWNER_EMAIL || 'solvitaengineering@gmail.com']; OW_T = Date.now(); return OW;
+}
 const DET = 77, DTAB = 'الأصناف';
 const rgb = h => ({ red: parseInt(h.slice(0, 2), 16) / 255, green: parseInt(h.slice(2, 4), 16) / 255, blue: parseInt(h.slice(4, 6), 16) / 255 });
 const S = v => ({ userEnteredValue: { stringValue: String(v == null ? '' : v) } }), N = v => ({ userEnteredValue: { numberValue: Number(v) || 0 } });
@@ -210,4 +217,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

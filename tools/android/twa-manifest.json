@@ -1,0 +1,33 @@
+{
+  "packageId": "com.solvitaengineering.app",
+  "host": "www.solvitaengineering.com",
+  "name": "سولفيتا الهندسية",
+  "launcherName": "سولفيتا",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#060D1A",
+  "themeColorDark": "#060D1A",
+  "navigationColor": "#060D1A",
+  "navigationColorDark": "#060D1A",
+  "navigationDividerColor": "#060D1A",
+  "navigationDividerColorDark": "#060D1A",
+  "backgroundColor": "#060D1A",
+  "enableNotifications": false,
+  "startUrl": "/?src=android",
+  "iconUrl": "https://www.solvitaengineering.com/icon-512.png",
+  "maskableIconUrl": "https://www.solvitaengineering.com/maskable-512.png",
+  "webManifestUrl": "https://www.solvitaengineering.com/manifest.webmanifest",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": { "path": "./none.keystore", "alias": "solvita" },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    { "name": "المتجر", "shortName": "المتجر", "url": "/?src=android#shop", "chosenIconUrl": "https://www.solvitaengineering.com/icon-192.png" },
+    { "name": "تابع طلبك", "shortName": "تابع طلبك", "url": "/?src=android#track", "chosenIconUrl": "https://www.solvitaengineering.com/icon-192.png" }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "enableSiteSettingsShortcut": true,
+  "minSdkVersion": 23,
+  "additionalTrustedOrigins": ["solvitaengineering.com"]
+}

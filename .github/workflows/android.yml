@@ -1,0 +1,30 @@
+# Google Play app: builds the UNSIGNED bundle. It is signed afterwards with the upload key, which is never in this repo.
+name: android-app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install --no-save @bubblewrap/core@1.28.1
+      - run: node tools/android/make.js "$RUNNER_TEMP/app"
+      - run: chmod +x gradlew && ./gradlew --no-daemon bundleRelease assembleRelease
+        working-directory: ${{ runner.temp }}/app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solvita-unsigned
+          path: |
+            ${{ runner.temp }}/app/app/build/outputs/bundle/release/*.aab
+            ${{ runner.temp }}/app/app/build/outputs/apk/release/*.apk
+          retention-days: 7

@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const API = process.env.XPAY_API || 'https://api.xpay.app', SITE = 'https://www.solvitaengineering.com', HOOK = SITE + '/api/invoice?hook=xpay';
 const EVENTS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
 const LGID = 80, LTAB = 'مدفوعات أونلاين', SID = /^cs_(test|live)_[\w-]{6,120}$/;
-const CLOSED = 'closed', OWNER = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com']; // same as ADMINS in index.html
+const CLOSED = 'closed', OWNER = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com', 'future7company@gmail.com']; // who sees the trial: same list as payOn() in index.html (no admin rights come from it)
 module.exports = orders => {
   let K = null, K_T = 0;
   async function key() {

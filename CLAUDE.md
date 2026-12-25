@@ -76,7 +76,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Online payment, XPay (added 2026-12-25)
 - `api/_xpay.js`, called from `api/invoice.js`. Hosted page (`POST https://api.xpay.app/checkout/sessions`); cards never touch our site. Key: Ahmed's private sheet, «إعدادات خاصة» B6, he pastes it himself (never in chat or repo).
-- The «ادفع أونلاين» button (`payOnBox`, order page) shows only after Ahmed sets «اتأكد» or later: order prices come from the customer's page, so he checks them first. Never offer payment on a new, unconfirmed order.
+- The «ادفع أونلاين» button (`payOnBox`, order page) shows only after Ahmed sets «اتأكد» or later: order prices come from the customer's page, so he checks them first. Never offer payment on a new, unconfirmed order (Ahmed confirmed this on 2026-12-25: he checks stock first). Until then the page says so (`payWait`).
 - The cart has it too, as the payment method `online` (`payOn()`, `PAYON` from `GET /api/invoice`): he orders, Ahmed confirms, then the button appears on the order page.
 - `sk_test_` key = shown only for the owner's emails or a customer name with «تجربة»; `sk_live_` = all confirmed orders, at once.
 - The browser and the webhook (`/api/invoice?hook=xpay`) are never believed: `settle()` reads the session from XPay with the key, then writes the log tab «مدفوعات أونلاين» (sheetId 80) and adds to «المدفوع» in one all-or-nothing write (unique metadata id = no doubles). Mails to customer and owner: `paidIn()`.

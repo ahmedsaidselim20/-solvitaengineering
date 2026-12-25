@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715212"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715213"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3616,7 +3616,7 @@ var SYS = [
     i: ['نصمم إضاءة كل مساحة بحسابات دقيقة على برنامج DIALux evo، ونختار لها الكشافات المناسبة: تراك ماجنتك وسبوتات، نجف ودلايات، شرائط LED مخفية، وإضاءة واجهات وحدائق، ثم نوردها ونركبها ونسلمها جاهزة للعمل.', 'We design the lighting for every space with accurate DIALux evo calculations and choose the right fixtures: magnetic track and spots, chandeliers and pendants, hidden LED strips, and façade and garden lighting, then supply, install and hand it over ready to use.'],
     f: [['compass', 'تصميم بالـ DIALux evo', 'DIALux evo design', 'حساب شدة الإضاءة وتوزيعها ورندر للمكان قبل التنفيذ.', 'Illuminance, layout and a render of the space before installation.'], ['lamp-wall-down', 'تراك ماجنتك', 'Magnetic track', 'سبوتات ولينير تتحرك وتتوجه بسهولة.', 'Spots and linears you can move and aim.'], ['lamp-ceiling', 'نجف ودلايات', 'Chandeliers and pendants', 'تركيب وتعليق آمن ومضبوط بدقة.', 'Safe, level installation.'], ['lightbulb', 'LED وجبس', 'LED and gypsum', 'شرايط مخفية وسبوتات وبانل.', 'Hidden strips, downlights and panels.'], ['trees', 'إضاءة خارجية', 'Outdoor lighting', 'واجهات وحدائق ومداخل.', 'Façades, gardens and entrances.'], ['sliders-horizontal', 'التحكم والديمر', 'Dimming and control', 'ديمر ومشاهد وتحكم ذكي.', 'Dimmers, scenes and smart control.'], ['sun-medium', 'درجات الإضاءة', 'Colour temperature', 'دافي وأبيض حسب المكان.', 'Warm or cool to suit each room.']],
     tech: ['DIALux evo', '48V Magnetic', 'LED', 'IP65', 'DALI', '3000K · 4000K'] },
-  { id: 'power', icon: 'zap', img: 'svc-panel', hero: 'svc-power-photo.webp', cat: 'heavy', cats: ['electrical', 'cables', 'wiring', 'earthing', 'pvc', 'conduits', 'trays', 'fixings'], t: ['الكهرباء والباور', 'Power & Electrical'], s: ['تأسيس وتشطيب، لوحات توزيع، مولدات و UPS.', 'Wiring, distribution boards, generators and UPS.'],
+  { id: 'power', icon: 'zap', img: 'svc-panel', hero: 'svc-power-photo.webp', cat: 'heavy', cats: ['electrical', 'cables', 'wiring', 'earthing', 'pvc', 'conduits', 'trays', 'pvctrunk', 'fixings'], t: ['الكهرباء والباور', 'Power & Electrical'], s: ['تأسيس وتشطيب، لوحات توزيع، مولدات و UPS.', 'Wiring, distribution boards, generators and UPS.'],
     i: ['كل أعمال الكهرباء من التأسيس حتى التشغيل: حساب الأحمال، الكابلات، اللوحات، المولدات بتحويل أوتوماتيك، والباور الاحتياطي.', 'Every electrical job from first fix to energizing: load calculations, cabling, panels, generators with ATS and backup power.'],
     f: [['cable', 'التأسيس والتشطيب', 'Wiring and finishing', 'مواسير وكابلات ومخارج.', 'Conduits, cables and outlets.'], ['layout-panel-top', 'لوحات التوزيع', 'Distribution boards', 'MDB و SMDB و DB.', 'MDB, SMDB and DB.'], ['fuel', 'المولدات و ATS', 'Generators and ATS', 'تحويل تلقائي عند الانقطاع.', 'Automatic changeover.'], ['battery-charging', 'أنظمة UPS', 'UPS systems', 'باور لا ينقطع للأجهزة الحساسة.', 'Uninterrupted power.'], ['cloud-lightning', 'الأرضي والصواعق', 'Earthing', 'حماية الأفراد والأجهزة.', 'Protects people and equipment.'], ['lamp-ceiling', 'الإضاءة', 'Lighting', 'داخلية وخارجية وطوارئ LED.', 'Indoor, outdoor and emergency LED.']],
     tech: ['3Φ 380V', '1Φ 220V', '50Hz', 'ATS', 'UPS'] }
@@ -4089,7 +4089,7 @@ function sorted(list) {
   else if (ST.sort === 'high') l.sort(function (a, b) { return egpv(b) - egpv(a); });
   else if (ST.sort === 'name') l.sort(function (a, b) { return L(a.name).localeCompare(L(b.name), LANG); });
   else l.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
-  if (ST.sort === 'featured' && l.length && l.every(function (p) { return p.cat === l[0].cat && (p.cat === 'pvc' || p.cat === 'trays'); })) l = [].concat.apply([], groupedRows(l).map(function (g) { return g.items; })); // pipes first, then fittings
+  if (ST.sort === 'featured' && l.length && l.every(function (p) { return p.cat === l[0].cat && /^(pvc|trays|pvctrunk)$/.test(p.cat); })) l = [].concat.apply([], groupedRows(l).map(function (g) { return g.items; })); // pipes first, then fittings
   return l;
 }
 function matches(p, q) { if (!q) return true; q = q.toLowerCase(); return (p.name.ar + ' ' + p.name.en + ' ' + (p.brand || '') + ' ' + bnd(p.brand) + ' ' + (p.specs || []).join(' ') + ' ' + (catName(catOf(p.cat)))).toLowerCase().indexOf(q) >= 0; }
@@ -4191,7 +4191,7 @@ var UFOR = [
 ];
 function useFor(p) {
   var n = (p.name && p.name.ar) || '', m, z;
-  if (p.cat === 'trays') return ''; // the name and photo say it all
+  if (/^(trays|pvctrunk)$/.test(p.cat)) return ''; // the name and photo say it all
   if (/^(tb|in|oh)-/.test(p.id)) return ''; // KNX devices: the description says what they do
   if (/^(av|dx)-/.test(p.id) && /ستارة|ستارتين|ستائر/.test(n)) return 'للتحكم في الستاير والشيش';
   if (/ترمو/.test(n)) return 'كابل مرن للسخان والغسالة والأجهزة التقيلة';
@@ -4221,7 +4221,7 @@ function ptype(p) {
   if (p.cat === 'pvc') { var PV = [[/^ماسورة PVC بيضا خفيف/, 'مواسير بيضا - سمك خفيف', 'White pipes, light gauge'], [/^ماسورة PVC بيضا وسط/, 'مواسير بيضا - سمك وسط', 'White pipes, medium gauge'], [/^ماسورة PVC بيضا تقيل/, 'مواسير بيضا - سمك تقيل', 'White pipes, heavy gauge'], [/^ماسورة/, 'مواسير رمادي', 'Grey pipes'], [/^جلبة/, 'جلب وصل', 'Couplers'], [/^كوع/, 'كيعان', 'Bends'], [/^أدابتور/, 'أدابتورات', 'Adaptors'], [/بواط/, 'بواطات', 'Boxes'], [/^أفيز/, 'أفيزات تثبيت', 'Saddles'], [/^سوستة/, 'سوست تكريب', 'Bending springs']];
     for (var v = 0; v < PV.length; v++) if (PV[v][0].test(p.name.ar)) { PTIC[PV[v][1]] = v < 4 ? 'cylinder' : v === 7 ? 'layout-grid' : v > 7 ? 'drill' : 'plus'; return { ar: PV[v][1], en: PV[v][2], o: v / 10 }; } }
   /* trays + trunking section: straight lengths first, then the fittings of each kind */
-  if (p.cat === 'trays') { var TV = [[/^تراي كابلات/, 'تراي مثقب', 'Perforated trays', 'layout-grid'], [/^سلم كابلات/, 'سلم كابلات', 'Cable ladders', 'layout-grid'], [/^تراي سلك/, 'تراي سلك شبكي', 'Wire mesh trays', 'grid-2x2'], [/^ترنك صاج/, 'ترنك صاج', 'Steel trunking', 'package'], [/^ترنك بلاستيك/, 'ترنك بلاستيك PVC', 'PVC trunking', 'package'], [/^ترنك لوحات/, 'ترنك لوحات مشقوق', 'Slotted panel trunking', 'package'], [/للتراي المثقب/, 'إكسسوارات التراي', 'Tray fittings', 'plus'], [/لترنك الصاج/, 'إكسسوارات ترنك الصاج', 'Steel trunking fittings', 'plus'], [/لترنك البلاستيك/, 'إكسسوارات ترنك البلاستيك', 'PVC trunking fittings', 'plus'], [/لسلم الكابلات/, 'إكسسوارات سلم الكابلات', 'Ladder fittings', 'plus'], [/^(حامل|وصلة أرضي)/, 'حوامل وتثبيت', 'Brackets & fixing', 'drill']];
+  if (/^(trays|pvctrunk)$/.test(p.cat)) { var TV = [[/^تراي كابلات/, 'تراي مثقب', 'Perforated trays', 'layout-grid'], [/^سلم كابلات/, 'سلم كابلات', 'Cable ladders', 'layout-grid'], [/^تراي سلك/, 'تراي سلك شبكي', 'Wire mesh trays', 'grid-2x2'], [/^ترنك صاج/, 'ترنك صاج', 'Steel trunking', 'package'], [/^ترنك بلاستيك/, 'ترنك بلاستيك PVC', 'PVC trunking', 'package'], [/^ترنك لوحات/, 'ترنك لوحات مشقوق', 'Slotted panel trunking', 'package'], [/للتراي المثقب/, 'إكسسوارات التراي', 'Tray fittings', 'plus'], [/لترنك الصاج/, 'إكسسوارات ترنك الصاج', 'Steel trunking fittings', 'plus'], [/لترنك البلاستيك/, 'إكسسوارات ترنك البلاستيك', 'PVC trunking fittings', 'plus'], [/لسلم الكابلات/, 'إكسسوارات سلم الكابلات', 'Ladder fittings', 'plus'], [/^(حامل|وصلة أرضي)/, 'حوامل وتثبيت', 'Brackets & fixing', 'drill']];
     for (var q = 0; q < TV.length; q++) if (TV[q][0].test(p.name.ar)) { PTIC[TV[q][1]] = TV[q][3]; return { ar: TV[q][1], en: TV[q][2], o: q / 10 }; } }
   if (p.type) return { ar: p.type, en: p.type };
   var n = (p.name && (p.name.ar + ' ' + p.name.en)) || '';
@@ -4233,7 +4233,7 @@ function groupedRows(list) {
   list.forEach(function (p) { var ty = ptype(p), k = ty.ar; if (!(k in at)) { at[k] = g.length; g.push({ t: ty, items: [] }); } g[at[k]].items.push(p); });
   /* PVC section: inside each group, kind by kind and small sizes first */
   g.forEach(function (x) { if (x.items[0].cat !== 'pvc') return; var mm = function (p) { return +((/(\d+) مم/.exec(p.name.ar) || [])[1] || 999); }, kd = {}; x.items.forEach(function (p) { var k = p.name.ar.replace(/\d+ مم.*/, ''); if (!(k in kd)) kd[k] = Object.keys(kd).length; p._k = kd[k]; }); if (x.t.ar === 'مواسير رمادي') x.items.forEach(function (p) { p._k = 0; }); x.items.sort(function (a, b) { return a._k - b._k || mm(a) - mm(b); }); });
-  g.forEach(function (x) { if (x.items[0].cat !== 'trays') return; var kd = {}, plas = /^ترنك بلاستيك/.test(x.t.ar), sz = function (p) { var m = /(\d+)×(\d+)/.exec(p.name.ar), w = /(\d+) (?:لـ|مم)/.exec(p.name.ar); return m ? (plas ? m[1] * 1000 + +m[2] : m[2] * 10000 + +m[1]) : w ? +w[1] : 0; };
+  g.forEach(function (x) { if (!/^(trays|pvctrunk)$/.test(x.items[0].cat)) return; var kd = {}, plas = /^ترنك بلاستيك/.test(x.t.ar), sz = function (p) { var m = /(\d+)×(\d+)/.exec(p.name.ar), w = /(\d+) (?:لـ|مم)/.exec(p.name.ar); return m ? (plas ? m[1] * 1000 + +m[2] : m[2] * 10000 + +m[1]) : w ? +w[1] : 0; };
     x.items.forEach(function (p) { var k = p.name.ar.replace(/(من )?[\d×]+( لـ \d+)? مم.*/, ''); if (!(k in kd)) kd[k] = Object.keys(kd).length; p._k = kd[k]; if (/^إكسسوارات التراي$/.test(x.t.ar)) p._k = ['كوع أفقي 90', 'كوع أفقي 45', 'كوع رأسي داخلي', 'كوع رأسي خارجي', 'مشترك T', 'مشترك رباعي', 'مسلوب', 'وصلة', 'غطا'].findIndex(function (w) { return p.name.ar.indexOf(w) === 0; }); }); x.items.sort(function (a, b) { return a._k - b._k || sz(a) - sz(b); }); });
   return g.sort(function (a, b) { return (a.t.o == null ? 500 : a.t.o) - (b.t.o == null ? 500 : b.t.o); });
 }
@@ -5354,7 +5354,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715212', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715213', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);

@@ -85,10 +85,13 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Photos `img/cat/pv-<kind>-<size>.webp`: one real photo per kind, size written on top (grey pipes = the white photo darkened, «الصورة توضيحية»), ready files in `p/`.
 - Prices = Egyptian market December 2026; Ahmed edits them in the sheet. Empty price = on request (63 mm pipe, springs 32-50).
 
-## Trays and trunking section (rebuilt 2026-12-25)
-- Category `trays` «تريهات وترنكات وإكسسواراتها»: perforated/ladder/mesh trays, steel trunking (`tr2-trunk-*`), PVC trunking (`tr2-pvc-*`), slotted panel trunking (`tr2-slot-*`) and the fittings of each (`tr2-tf*` steel, `tr2-pa-*` PVC, `un-lf-*` ladder). Groups and size order: `TV` in `ptype()`, `groupedRows()`.
-- Photos `img/cat/tg-<kind>-<size>.webp`: one real photo per kind with the size on top, ready files in `p/` (`hand`). Ladder fittings come from unitech-ikk.com (`/assets/img/prd/cable-ladders-welded-swaged/`); `un-lf-welded-curved-90` stays hidden because the maker shows the 45° photo for it.
-- Priced: galvanized perforated trays (per metre, 1.2 mm) and PVC trunking (2 m length). Everything else is on request until Ahmed gives prices.
+## Cable tray & trunk, and plastic trunking (two sections since i715213, 2026-12-25)
+- Ahmed asked for plastic trunking ALONE in its own section and one full section for cable tray + cable trunk, sizes up to 1 m wide.
+- `trays` «كابل تراي وكابل ترنك»: galvanized perforated trays (`tr2-perf-*`, 50 and 100 mm high, 50-1000 wide, priced per metre), steel trunking (`tr2-trunk-*`), fittings of each (`tr2-elbow/b45/tee/cross/velbow/oriser/red/cover/conn-*`, `tr2-tf*`), brackets.
+- `pvctrunk` «ترنك بلاستيك وإكسسواراته»: `tr2-pvc-*`, `tr2-slot-*`, `tr2-pa-*`.
+- Old trays taken off the site at his request, still in the sheet with «يظهر» = لا: ladders (`tr2-lad-*`, `un-lf-*`), wire mesh (`tr2-mesh-*`), stainless (`tr2-perf-ss-*`).
+- Groups and size order for both: `TV` in `ptype()`, `groupedRows()`. Photos `img/cat/tg-<kind>-<size>.webp`: one photo per kind with the size on top, ready files in `p/` (`hand`).
+- Priced: perforated trays (Egyptian market level) and PVC trunking. Everything else on request until Ahmed gives prices.
 
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.

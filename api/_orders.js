@@ -239,11 +239,27 @@ async function told(no, amt) {
   const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'W1:W5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === no); if (i < 1) return null;
   const was = (v[1][i] || [])[0]; if (amt != null) await api('/values/' + encodeURIComponent(TAB + '!W' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[r2(amt)]] }) }); return typeof was === 'number' ? was : null;
 }
-// money given back is kept beside «المدفوع» (which is what we hold now): hidden column X = the sum of what went back, Y = the day. «استرداد للعميل» (Z) reads X
+// money given back is kept beside «المدفوع» (which is what we hold now): hidden column X = the sum of what went back, Y = the day; Z «استرداد للعميل» = the cell Ahmed types in
 const day = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }).replace(/-/g, '/');
 async function gave(no, amt) {
   const at = await where(no); if (!at) return null; const back = r2(at.back + amt), backAt = day();
-  await api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ updateCells: { start: { sheetId: GID, rowIndex: at.row, columnIndex: 23 }, rows: [{ values: [N(back), S(backAt)] }], fields: 'userEnteredValue' } }] }) }); ROWS = null; return { back, backAt };
+  await api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ updateCells: { start: { sheetId: GID, rowIndex: at.row, columnIndex: 23 }, rows: [{ values: [N(back), S(backAt), N(back)] }], fields: 'userEnteredValue' } }] }) }); ROWS = null; return { back, backAt };
+}
+// Ahmed types in Z how much he sent back in all. Nobody is asked to press anything: a formula in Y1 calls the site when Z changes, and the site reads the sheet itself (the call carries nothing to trust).
+// → the refunds that are new, each written once: the number made from the row's state must be unique in the sheet, so two calls at once count one
+async function refunds() {
+  const read = async () => { const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'C1:C5000', 'G1:G5000', 'R1:S5000', 'X1:Z5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), at = (c, i, k) => { const x = (v[c][i] || [])[k]; return x == null ? '' : x; };
+    return v[0].map((r, i) => ({ no: String(r[0] || ''), row: i, off: String(at(1, i, 0)).trim() === 'اتلغى', total: money(at(2, i, 0)), log: String(at(3, i, 0)), paid: money(at(3, i, 1)), back: money(at(4, i, 0)), raw: String(at(4, i, 2)).trim(), typed: money(at(4, i, 2)) })).filter(x => NO.test(x.no) && x.raw && Math.abs(x.typed - x.back) >= 1); };
+  let l = await read(); await new Promise(ok => setTimeout(ok, module.exports.PAUSE)); l = await read(); const done = []; // a few seconds to fix a wrong digit
+  for (const x of l) {
+    const owed = r2(x.back + (x.off ? x.paid : Math.max(0, x.paid - x.total)));
+    if (!x.typed || x.typed > owed + 1) { const say = !x.typed ? 'استرداد: اكتب المبلغ أرقام بس' : owed >= 1 ? 'استرداد: المبلغ أكبر من اللي ليه عندك (' + owed.toLocaleString('en-US') + ')، مااتبعتش' : 'استرداد: مالوش مبلغ زيادة عندك. عدّل الفاتورة أو الغي الطلب الأول'; if (x.log !== say) await mark(x.no, say); continue; }
+    const back = Math.abs(x.typed - owed) < 1 ? owed : x.typed, now = r2(x.paid - (back - x.back)), backAt = day(), uid = (require('crypto').createHash('sha256').update([x.no, x.back, back, x.paid, Math.floor(Date.now() / 12e4)].join('|')).digest().readUInt32BE(0) & 0x7fffffff) || 1;
+    const one = (c, values) => ({ updateCells: { start: { sheetId: GID, rowIndex: x.row, columnIndex: c }, rows: [{ values }], fields: 'userEnteredValue' } });
+    try { await api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ createDeveloperMetadata: { developerMetadata: { metadataId: uid, metadataKey: 'refund', metadataValue: x.no, location: { spreadsheet: true }, visibility: 'DOCUMENT' } } }, one(18, [now ? N(now) : {}]), one(22, [N(now), N(back), S(backAt), N(back)])] }) }); } catch (e) { console.error('refund', e.message); continue; }
+    ROWS = null; if (back > x.back) done.push({ no: x.no, prev: x.paid }); else await mark(x.no, 'اتعدل الاسترداد لـ ' + back.toLocaleString('en-US') + '، مااتبعتش رسالة');
+  }
+  return done;
 }
 async function setPaid(no, amt) {
   const at = await where(no); if (!at) return null; await api('/values/' + encodeURIComponent(TAB + '!S' + (at.row + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[amt > 0 ? r2(amt) : '']] }) }); ROWS = null; return at.paid;
@@ -284,4 +300,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { PAUSE: 4000, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

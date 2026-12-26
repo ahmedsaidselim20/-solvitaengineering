@@ -76,9 +76,10 @@ function newsMail(o, what, prev, pay, to) {
   let title, text, body;
   const credit = Math.max(0, Math.round((o.step === 5 ? o.paid : o.paid - o.total) * 100) / 100), owe = credit ? line('ليك عندنا', '<span style="color:#1b6b3a">' + egp(credit) + '</span>') : '';
   if (what === 'paid' && isBack(o, prev)) { // money given back: he had paid more than the invoice (lines were removed), or the order was cancelled
-    const gave = egp(Math.round((prev - o.paid) * 100) / 100); title = 'تم استرداد المبلغ: ' + gave;
+    const gave = egp(Math.round((prev - o.paid) * 100) / 100); title = 'تم استرداد المبلغ لك: ' + gave;
     text = 'حوّلنالك ' + gave + ' من حساب طلبك.' + (credit ? ' ولسه ليك عندنا ' + egp(credit) + '.' : ' وكده حسابك خالص.') + (o.file ? ' فاتورتك بعد الاسترداد PDF مرفقة مع الرسالة.' : '') + (credit ? '' : ' شكرًا لثقتك.');
-    body = card(num + (o.step === 5 ? '' : line('إجمالي الفاتورة', egp(o.total))) + line('كنت دافع', egp(prev)) + line('تم استرداده', '<span style="color:#1b6b3a">' + gave + '</span>') + owe);
+    body = card(num + (o.step === 5 ? '' : line('إجمالي الفاتورة', egp(o.total))) + line('كنت دافع', egp(prev)) + line('تم استرداده لك', '<span style="color:#1b6b3a">' + gave + '</span>') + owe);
+    if (o.lines) { const t = invTable(o.lines, o); body += '<p style="margin:20px 0 6px;font-size:16px;font-weight:bold;color:' + INK + ';' + F + '">فاتورتك بعد الاسترداد</p>' + T(t.rows) + T(t.money, 'margin:14px 0 18px;'); }
   } else if (what === 'paid') {
     const more = prev > 0 ? Math.round((o.paid - prev) * 100) / 100 : 0;
     title = more < 0 ? 'عدّلنا المبلغ المسجل لطلبك' : full ? more > 0 && prev < o.total ? 'استلمنا باقي المبلغ' : 'تم دفع المبلغ بالكامل' : 'استلمنا دفعتك';
@@ -122,18 +123,34 @@ const clock = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/C
 function waSay(o, prev) {
   const left = Math.max(0, Math.round((o.total - o.paid) * 100) / 100), n = x => String(Math.round(x * 100) / 100), S = { 'اتأكد': orders.needPay(o) ? ' اتأكد. يرجى الدفع عشان نبدأ نجهزه.\nالمطلوب: ' + n(o.total) + ' ج.م، وطرق الدفع في اللينك.' : ' اتأكد، وهنبدأ نجهزه.', 'بيتجهز': ' بيتجهز دلوقتي.', 'خرج للتوصيل': ' خرج للتوصيل، خلي تليفونك قريب منك.', 'اتسلّم': ' اتسلّم. شكرًا لثقتك.', 'اتلغى': ' اتلغى. لو فيه استفسار رد علينا هنا.' };
   const credit = Math.max(0, o.step === 5 ? o.paid : o.paid - o.total), back = prev != null && isBack(o, prev), got = prev > 0 && o.paid > prev;
-  return 'أهلاً ' + o.name + '، مع حضرتك سولفيتا الهندسية.\nطلبك رقم \u200E' + o.no + (back ? '\nتم استرداد المبلغ: حوّلنالك ' + n(prev - o.paid) + ' ج.م.' : (prev == null ? S[o.st] || ' اتسجل عندنا.' : '') + (o.paid > 0 || (o.back && prev == null) ? '\nاستلمنا منك ' + (got ? (left > 0 || prev >= o.total ? '' : 'الباقي ') + n(o.paid - prev) : n(o.paid + (o.back || 0))) + ' ج.م' + (o.back && !got ? '، ورجّعنالك ' + n(o.back) + ' ج.م' : '') + (o.st === 'اتلغى' ? '.' : left > 0 ? '، والباقي ' + n(left) + ' ج.م.' : '، وكده الطلب مدفوع بالكامل.') : '')) + (credit ? '\nليك عندنا ' + n(credit) + ' ج.م.' : back ? '\nوكده حسابك خالص.' : '') + (back ? '\n\nفاتورتك بعد الاسترداد، وتابع طلبك من هنا:\n' : '\n\nتابع طلبك من هنا:\n') + o.url + '\n\nسولفيتا الهندسية';
+  return 'أهلاً ' + o.name + '، مع حضرتك سولفيتا الهندسية.\nطلبك رقم \u200E' + o.no + (back ? '\nتم استرداد المبلغ لك: ' + n(prev - o.paid) + ' ج.م.' : (prev == null ? S[o.st] || ' اتسجل عندنا.' : '') + (o.paid > 0 || (o.back && prev == null) ? '\nاستلمنا منك ' + (got ? (left > 0 || prev >= o.total ? '' : 'الباقي ') + n(o.paid - prev) : n(o.paid + (o.back || 0))) + ' ج.م' + (o.back && !got ? '، ورجّعنالك ' + n(o.back) + ' ج.م' : '') + (o.st === 'اتلغى' ? '.' : left > 0 ? '، والباقي ' + n(left) + ' ج.م.' : '، وكده الطلب مدفوع بالكامل.') : '')) + (credit ? '\nليك عندنا ' + n(credit) + ' ج.م.' : back ? '\nوكده حسابك خالص.' : '') + (back ? '\n\nفاتورتك بعد الاسترداد، وتابع طلبك من هنا:\n' : '\n\nتابع طلبك من هنا:\n') + o.url + '\n\nسولفيتا الهندسية';
+}
+// the lines of an invoice and its money, as mail tables
+function invTable(d, o) {
+  const m = orders.invSum(d), egp = n => n2(n) + ' ج.م', left = Math.round((m.total - o.paid) * 100) / 100;
+  const rows = d.items.slice(0, 60).map((i, k) => '<tr><td style="' + cell + '">' + (k + 1) + '. ' + esc(i.b) + '<br><span style="color:' + DIM + ';font-size:13px">' + n2(i.q) + (i.u && i.u !== 'قطعة' ? ' ' + esc(i.u) : '') + ' × ' + egp(i.p) + '</span></td><td align="left" valign="top" style="' + cell + 'padding-right:14px;white-space:nowrap;font-weight:bold">' + egp(i.q * i.p) + '</td></tr>').join('') + (d.items.length > 60 ? '<tr><td colspan="2" style="' + cell + '">وباقي الأصناف في ملف الـ PDF المرفق.</td></tr>' : '');
+  const money = (m.disc || m.vat ? sum('المجموع', egp(m.s)) : '') + (m.disc ? sum('خصم' + (d.dp ? ' ' + Math.min(100, Number(d.disc) || 0) + '%' : ''), '- ' + egp(m.disc), 'color:#1b6b3a;font-weight:bold;') : '') + (m.vat ? sum('ضريبة القيمة المضافة 14%', egp(m.vat)) : '') + sum('الإجمالي', egp(m.total), 'font-size:20px;font-weight:bold;color:' + INK + ';padding-top:12px;border-top:2px solid #d9a62e;') +
+    (o.paid || o.back ? sum('المدفوع', egp(o.paid + (o.back || 0)), 'color:#1b6b3a;font-weight:bold;') + (o.back ? sum('تم استرداد المبلغ لك' + (o.backAt ? ' بتاريخ ' + esc(o.backAt) : ''), '- ' + egp(o.back), 'color:#1b6b3a;font-weight:bold;') : '') + (o.step === 5 ? '' : sum(left < 0 ? 'ليك عندنا' : 'الباقي', egp(Math.abs(left)), 'font-weight:bold;color:' + INK + ';')) : '');
+  return { rows, money };
 }
 // the invoice mail: the PDF, the lines, the money, where the order stands and «تابع طلبك»
 function invMail(o, pay, to, edit) {
   const d = o.data, m = orders.invSum(d), egp = n => n2(n) + ' ج.م', left = Math.round((m.total - o.paid) * 100) / 100, due = orders.needPay(o) || (o.paid > 0 && left >= 1 && o.step < 5);
-  const rows = d.items.slice(0, 60).map((i, k) => '<tr><td style="' + cell + '">' + (k + 1) + '. ' + esc(i.b) + '<br><span style="color:' + DIM + ';font-size:13px">' + n2(i.q) + (i.u && i.u !== 'قطعة' ? ' ' + esc(i.u) : '') + ' × ' + egp(i.p) + '</span></td><td align="left" valign="top" style="' + cell + 'padding-right:14px;white-space:nowrap;font-weight:bold">' + egp(i.q * i.p) + '</td></tr>').join('') + (d.items.length > 60 ? '<tr><td colspan="2" style="' + cell + '">وباقي الأصناف في ملف الـ PDF المرفق.</td></tr>' : '');
-  const money = (m.disc || m.vat ? sum('المجموع', egp(m.s)) : '') + (m.disc ? sum('خصم' + (d.dp ? ' ' + Math.min(100, Number(d.disc) || 0) + '%' : ''), '- ' + egp(m.disc), 'color:#1b6b3a;font-weight:bold;') : '') + (m.vat ? sum('ضريبة القيمة المضافة 14%', egp(m.vat)) : '') + sum('الإجمالي', egp(m.total), 'font-size:20px;font-weight:bold;color:' + INK + ';padding-top:12px;border-top:2px solid #d9a62e;') +
-    (o.paid || o.back ? sum('المدفوع', egp(o.paid + (o.back || 0)), 'color:#1b6b3a;font-weight:bold;') + (o.back ? sum('تم استرداده', '- ' + egp(o.back)) : '') + sum(left < 0 ? 'ليك عندنا' : 'الباقي', egp(Math.abs(left)), 'font-weight:bold;color:' + INK + ';') : '');
+  const { rows, money } = invTable(d, o);
   const bal = o.paid > 0 && left >= 1 ? ' الباقي عليك ' + egp(left) + '.' : o.paid > 0 && left < 0 ? ' ليك عندنا ' + egp(-left) + ' وهنرجعهالك.' : '';
   const say = edit ? 'عدّلنا فاتورتك، والإجمالي بقى ' + egp(m.total) + '.' + bal + ' الفاتورة الجديدة PDF مرفقة مع الرسالة.' : 'دي فاتورتك من سولفيتا الهندسية، وملف الـ PDF مرفق مع الرسالة. من زرار «تابع طلبك» هتشوف طلبك وصل لفين في أي وقت.';
   return { to: o.email, subject: (edit ? 'فاتورتك اتعدلت - ' : 'فاتورتك من سولفيتا الهندسية - ') + o.no, html: wrap(edit ? 'فاتورتك اتعدلت' : 'فاتورتك جاهزة', (o.name ? 'أهلاً ' + esc(o.name) + '، ' : '') + say, (o.step >= 0 && o.step < 5 ? track5(o.step) : '') + btn(o.url, 'تابع طلبك', ...GOLD) + '<div style="height:18px;line-height:18px">&nbsp;</div>' + card(line('رقم الفاتورة', '<span dir="ltr">' + esc(o.no) + '</span>') + line('التاريخ', esc(d.date)) + line('العنوان', esc(o.addr)) + line('الدفع', esc(o.by))) + T(rows) + T(money, 'margin:14px 0 18px;') + (due ? payCard(o, pay, to) : '') + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>', 'الإجمالي ' + egp(m.total) + '. الفاتورة مرفقة، وتقدر تتابع طلبك.') };
 }
+// refunds Ahmed typed in the orders sheet: the customer gets the mail with his invoice after the refund, and column R says what happened
+async function refundsIn() {
+  for (const r of await orders.refunds()) try {
+    const o = await orders.full(r.no); let say = ': مفيش إيميل، استخدم «بلّغه واتساب» '; o.lines = await linesOf(o);
+    if (MAIL.test(o.email)) { const m = newsMail(o, 'paid', r.prev, '', []); say = ': الرسالة اتبعتت '; await send(m.to, m.subject, m.html, 'Solvita-Refund-' + r.no + '.pdf', receipt(['Refund receipt', 'Order: ' + r.no, 'Refunded: ' + n2(r.prev - o.paid) + ' EGP', 'Date: ' + o.backAt, 'Invoice total: ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com'])).catch(e => { say = ': الإيميل فشل '; console.error('refund mail', e.message); }); if (!/فشل/.test(say)) await copyOwner(o, m); }
+    await orders.mark(r.no, 'تم رد ' + n2(r.prev - o.paid) + say + clock());
+  } catch (e) { console.error('refund', r.no, e.message); }
+}
+// what the order's invoice holds: the owner's own invoice, or the lines of a shop order
+async function linesOf(o) { try { if (o.data) return o.data; const l = await orders.lines(o.no); return l.length ? { items: l.map(x => ({ b: x.name, u: '', q: x.qty, p: x.price })), disc: o.disc, dp: false, vat: false } : null; } catch (e) { return null; } }
 async function bossDo(b) {
   const no = String(b.no || ''); if (!orders.NO.test(no)) return { code: 400, err: 'bad' };
   if (b.kind === 'inv') {
@@ -165,7 +182,7 @@ async function bossDo(b) {
   let mail = what ? 'none' : 'same'; const c = await orders.full(no);
   if (what && MAIL.test(o.email)) {
     // a refund goes out with the invoice itself, made by the owner's page with «تم استرداد المبلغ» on it
-    const inv = what === 'paid' && isBack(o, prev) && typeof b.pdf === 'string' && b.pdf.length > 1000 && b.pdf.length < 4000000 && b.pdf.slice(0, 5) === 'JVBER'; o.file = inv;
+    const inv = what === 'paid' && isBack(o, prev) && typeof b.pdf === 'string' && b.pdf.length > 1000 && b.pdf.length < 4000000 && b.pdf.slice(0, 5) === 'JVBER'; o.file = inv; if (what === 'paid' && isBack(o, prev)) o.lines = await linesOf(c);
     const m = newsMail(o, what, prev, (await xpay.can(no, o)).pay, await orders.payTo()), pdf = inv ? b.pdf : receipt(['Order: ' + no, 'Total: ' + n2(o.total) + ' EGP', 'Paid: ' + n2(o.paid) + ' EGP', 'www.solvitaengineering.com']); if (inv) Object.assign(m, { file: 'Solvita-' + no + '.pdf', pdf }); mail = 'sent';
     await send(m.to, m.subject, m.html, 'Solvita-' + no + '.pdf', pdf).catch(e => { mail = 'fail'; console.error('stage', e.message); }); if (mail === 'sent') await copyOwner(o, m);
   }
@@ -180,6 +197,10 @@ module.exports = async (req, res) => {
   if (req.method === 'POST' && (req.query || {}).hook === 'xpay') { // XPay's notice: only the session number is read from it, the payment itself is checked with XPay
     if (tooMany('hook' + ip0, 600)) return fail(429, 'busy');
     try { const e = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}, id = String(((e.data || {}).object || {}).id || ''); if (xpay.SID.test(id)) await paidIn(id); return res.end('{"ok":true}'); } catch (e) { console.error('hook', e.message); return fail(502, 'hook'); }
+  }
+  if (req.method === 'GET' && (req.query || {}).refunds) { // called by the formula in Y1 of the orders sheet; the answer becomes that hidden cell
+    res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); if (tooMany('refunds', 120)) return fail(429, 'busy');
+    try { await refundsIn(); return res.end('آخر فحص ' + clock()); } catch (e) { console.error('refunds', e.message); return fail(502, 'refunds'); }
   }
   if (req.method === 'GET' && (req.query || {}).xpay) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await xpay.check())); } catch (e) { console.error('xpay', e.message); return fail(502, 'xpay'); } }
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));

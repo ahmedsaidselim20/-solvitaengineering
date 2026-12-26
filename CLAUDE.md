@@ -109,6 +109,12 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - 144 new rows `bx-<mm|ne|aa|eh|sg|se|bt>-…` + 24 older boxes moved in from the PVC, conduits and panels sections. Names, prices and photos: tawredaat.com (`/ar-eg/collections/junction-boxes/products.json`), some prices from ahmedelsallab.com and souqled.com, rounded up, 25 Dec 2026.
 - Photos in `p/` are hand-finished (`hand`): product larger, size on top, maker's logo kept. Rows hidden («يظهر» = لا): 14 Mostafa Mahmoud waterproof boxes (prices known, no clean photo: souqled's carry its own watermark) and `bx-aa-4w-32` (photo of another product).
 
+## Tapes, heat shrink, ties, terminals (one section since i715239, 2026-12-26)
+- Ahmed asked for «شريط لحام وريكم وقفزان بلاستيك وترامل وكل الاكسسوارات دي» alone in one section. Category id `terminals`, now «شريط لحام وريكم وترامل وإكسسواراتها». His trade words: ريكم = heat shrink, قفيز/قفزان بلاستيك = cable ties, ترامل = insulated crimp terminals, روزتة = terminal strip. Use them in names.
+- Kinds and order: `AC` in `ptype()` (by the start of the name), sizes in `groupedRows()`. Lugs, sleeves, glands, nail clips and wire pullers are in it too.
+- New rows `ac-*` (89 with some `hz-lug-*`/`hz-servel-*`). Photos `img/cat/ac-<...>.webp` are our own renders or recoloured photos with the size on top («الصورة توضيحية»), ready files in `p/` (`hand`). Never take photos from makerselectronics.com (other shops' marks removed) and do not read totalmsr.com (robots.txt).
+- Prices = Egyptian market level 26 Dec 2026, ties and some terminals estimated; strips 10-40 mm on request until Ahmed gives prices.
+
 ## Cable tray & trunk, and plastic trunking (two sections since i715213, 2026-12-25)
 - Ahmed asked for plastic trunking ALONE in its own section and one full section for cable tray + cable trunk, sizes up to 1 m wide.
 - `trays` «كابل تراي وكابل ترنك»: galvanized perforated trays (`tr2-perf-*`, 50 and 100 mm high, 50-1000 wide, priced per metre), steel trunking (`tr2-trunk-*`), fittings of each (`tr2-elbow/b45/tee/cross/velbow/oriser/red/cover/conn-*`, `tr2-tf*`), brackets.

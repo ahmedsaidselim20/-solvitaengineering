@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715234"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715235"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2718,6 +2718,7 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 .iv-tb th{background:#0b1b33;color:#f7d46a;padding:9px 6px;font-size:.76rem;text-align:center}
 .iv-tb td{padding:6px;border-bottom:1px solid #e5e7eb;vertical-align:middle}.iv-tb td.c{text-align:center}
 .iv-tb td .iv-i{border-bottom-color:transparent;text-align:center}
+.iv-q{display:flex;align-items:center;gap:2px;direction:rtl}.iv-q button{flex:none;width:28px;height:28px;border:1px solid #d5d9e0;border-radius:8px;background:#fff;color:#1c2433;font:700 16px/1 Arial,sans-serif;cursor:pointer}.iv-q button:hover{background:#fff8e1;border-color:#e0ac2b}
 .iv-tb tbody tr:nth-child(even) td{background:#fafbfc}
 .iv-t{font-weight:700;white-space:nowrap}
 .iv-x{border:0;background:none;color:#b9bfca;font-size:1.1rem;cursor:pointer}
@@ -2787,6 +2788,8 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .ord-st:not(:empty){display:inline-block;margin:6px 0 0;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--amber-soft);color:var(--amber-ink)}.ord-st.s4{background:var(--ok-soft);color:var(--ok)}.ord-st.sx{background:var(--surface-2);color:var(--muted)}
 .ord-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .od-s{min-height:1.6em;font-size:.88rem;color:var(--muted)}
+/* invoice editor on a phone: each item on two lines (name, then unit, quantity, price, total) */
+@media (max-width:640px){#ivBox .iv-tb,#ivBox .iv-tb tbody{display:block}#ivBox .iv-tb thead{display:none}#ivBox .iv-tb tr{display:grid;grid-template-columns:46px 96px minmax(0,1fr) minmax(0,1fr) 26px;align-items:center;border-bottom:1px solid #e5e7eb;padding:5px 0}#ivBox .iv-tb td{border:0;padding:4px 3px;background:none;grid-row:2}#ivBox .iv-tb td:nth-child(1),#ivBox .iv-tb td:nth-child(2),#ivBox .iv-tb td:last-child{grid-row:1}#ivBox .iv-tb td:nth-child(1){grid-column:1}#ivBox .iv-tb td:nth-child(2){grid-column:2/5}#ivBox .iv-tb td:last-child{grid-column:5}#ivBox .iv-tb td.iv-t{grid-column:4/6}}
 @media (max-width:640px){.iv-hd{flex-wrap:wrap;padding:14px}.iv-tag{margin:0;width:100%;display:flex;justify-content:space-between;align-items:center}.iv-bd{padding:14px 10px}.iv-meta{grid-template-columns:1fr}.iv-sum{flex-direction:column}.iv-tot{width:100%}.iv-tb{font-size:.76rem}.iv-tb th,.iv-tb td{padding:5px 2px}}
 @media print{body.pinv>*:not(#ivPrint){display:none!important}body.pinv #ivPrint{display:block!important}body.pinv{background:#fff!important;padding:0!important}#ivPrint .ip{break-after:page}#ivPrint .ip:last-child{break-after:auto}#ivPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.iv-noprint{display:none}@page{size:A4;margin:0}}
 .rmapp{display:none;background:none;border:0;color:var(--muted,#8a94a7);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:4px 0}html.is-app .rmapp{display:inline-block}
@@ -5474,10 +5477,10 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715234', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715235', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-  return typing || !!($('layer') && $('layer').innerHTML);
+  return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
 }
 /* A phone can keep the site open for hours, and then it sends orders with an old version (Ahmed saw the old message come back that way).
    So an order never leaves from an old version: the page updates first, then the cart opens again as it was. */
@@ -6245,18 +6248,18 @@ function ivPaper(ed) {
     var ix = I.items.indexOf(r);
     return '<tr><td class="c">' + (i + 1) + '</td><td>' + (ed ? '<input class="iv-i" style="text-align:right" data-ir="b" data-ix="' + ix + '" value="' + esc(r.b) + '" placeholder="وصف البند">' : esc(r.b)) + '</td>' +
       '<td class="c">' + (ed ? '<input class="iv-i" data-ir="u" data-ix="' + ix + '" value="' + esc(r.u) + '" placeholder="قطعة">' : esc(r.u)) + '</td>' +
-      '<td class="c">' + (ed ? '<input class="iv-i" type="number" min="0" step="any" data-ir="q" data-ix="' + ix + '" value="' + esc(r.q) + '">' : esc(r.q)) + '</td>' +
-      (I.np ? '' : '<td class="c">' + (ed ? '<input class="iv-i" type="number" min="0" step="any" data-ir="p" data-ix="' + ix + '" value="' + esc(r.p) + '">' : (r.p ? invF(r.p) : '')) + '</td>' +
+      '<td class="c">' + (ed ? '<span class="iv-q"><button type="button" data-iq="1" data-ix="' + ix + '" aria-label="زوّد الكمية">+</button><input class="iv-i" type="text" inputmode="decimal" aria-label="الكمية" data-ir="q" data-ix="' + ix + '" value="' + esc(r.q) + '"><button type="button" data-iq="-1" data-ix="' + ix + '" aria-label="قلّل الكمية">−</button></span>' : esc(r.q)) + '</td>' +
+      (I.np ? '' : '<td class="c">' + (ed ? '<input class="iv-i" type="text" inputmode="decimal" aria-label="سعر الوحدة" data-ir="p" data-ix="' + ix + '" value="' + esc(r.p) + '">' : (r.p ? invF(r.p) : '')) + '</td>' +
       '<td class="c iv-t" data-it="' + ix + '">' + (r.t ? invF(r.t) : '') + '</td>') + (ed ? '<td><button class="iv-x" type="button" data-idel="' + ix + '">×</button></td>' : '') + '</tr>';
   }).join('');
   return '<div class="iv-paper"><div class="iv-hd"><img src="icon-192.png" alt=""><div><h1>سولفيتا الهندسية للمقاولات العامة</h1><div class="iv-en">SOLVITA ENGINEERING</div><p>كهرباء · إضاءة · تيار خفيف · تأسيس وتركيب<br>الرقم الضريبي 100-908-233 · سجل تجاري 315821 (استثمار القاهرة)</p></div><div class="iv-tag">' + (I.np ? '<b>قائمة مستلزمات</b><small>MATERIALS LIST</small>' : '<b>فاتورة</b><small>INVOICE</small>') + '</div></div>' +
     '<div class="iv-bd"><div class="iv-meta"><div class="iv-box"><h4>بيانات الفاتورة</h4><div class="iv-row"><label>رقم الفاتورة</label>' + f('no', 'SOL-') + '</div><div class="iv-row"><label>التاريخ</label>' + f('date', '') + '</div><div class="iv-row"><label>شروط الدفع</label>' + f('pay', 'نقدًا / إنستاباي / تحويل') + '</div></div>' +
     '<div class="iv-box"><h4>بيانات العميل</h4><div class="iv-row"><label>الاسم</label>' + f('cn', 'اسم العميل') + '</div><div class="iv-row"><label>التليفون</label>' + f('cp', '01xxxxxxxxx', ' inputmode="tel"') + '</div><div class="iv-row"><label>العنوان / المشروع</label>' + f('ca', 'العنوان أو المشروع') + '</div>' + (ed ? '<div class="iv-row iv-noprint"><label>الإيميل</label>' + f('ce', 'للإرسال بالإيميل', ' type="email" dir="ltr"') + '</div>' : '') + '</div></div>' +
-    '<table class="iv-tb"><thead><tr><th style="width:30px">م</th><th>البيان</th><th style="width:64px">الوحدة</th><th style="width:58px">الكمية</th>' + (I.np ? '' : '<th style="width:92px">سعر الوحدة</th><th style="width:100px">الإجمالي</th>') + '' + (ed ? '<th style="width:24px"></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table>' + (ed ? '<button class="iv-add" type="button" data-iadd>+ إضافة بند</button>' : '') +
+    '<table class="iv-tb"><thead><tr><th style="width:30px">م</th><th>البيان</th><th style="width:64px">الوحدة</th><th style="width:' + (ed ? 104 : 58) + 'px">الكمية</th>' + (I.np ? '' : '<th style="width:92px">سعر الوحدة</th><th style="width:100px">الإجمالي</th>') + '' + (ed ? '<th style="width:24px"></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table>' + (ed ? '<button class="iv-add" type="button" data-iadd>+ إضافة بند</button>' : '') +
     (I.np ? '' : '<div class="iv-sum"><div class="iv-words"><b>المبلغ بالحروف</b><span id="ivW">' + (c.T > 0 ? ivWords(c.T) : '—') + '</span></div><div class="iv-tot"><div class="iv-l"><span>المجموع الفرعي</span><span id="ivS">' + invF(c.s) + '</span></div>' +
-    '<div class="iv-l"><span>الخصم</span>' + (ed ? '<input class="iv-i iv-n" type="number" min="0" step="any" data-ik="disc" value="' + esc(I.disc) + '">' : '<span>' + invF(c.d) + '</span>') + '</div>' +
+    '<div class="iv-l"><span>الخصم</span>' + (ed ? '<input class="iv-i iv-n" type="text" inputmode="decimal" data-ik="disc" value="' + esc(I.disc) + '">' : '<span>' + invF(c.d) + '</span>') + '</div>' +
     (ed ? '<div class="iv-l"><label><input type="checkbox" data-ivat ' + (I.vat ? 'checked' : '') + '> ضريبة القيمة المضافة 14%</label><span id="ivV">' + invF(c.v) + '</span></div>' : (I.vat ? '<div class="iv-l"><span>ضريبة القيمة المضافة 14%</span><span>' + invF(c.v) + '</span></div>' : '')) +
-    '<div class="iv-g"><span>الإجمالي المستحق</span><span id="ivT">' + invF(c.T) + ' ج.م</span></div>' + (ed ? '<div class="iv-l"><span>المدفوع</span><input class="iv-i iv-n" type="number" min="0" step="any" data-ik="paid" value="' + esc(I.paid || '') + '"></div><div class="iv-l"><span>الباقي</span><span id="ivR">' + invF(Math.max(0, c.T - (parseFloat(I.paid) || 0))) + '</span></div>' : '') + '</div></div>') +
+    '<div class="iv-g"><span>الإجمالي المستحق</span><span id="ivT">' + invF(c.T) + ' ج.م</span></div>' + (ed ? '<div class="iv-l"><span>المدفوع</span><input class="iv-i iv-n" type="text" inputmode="decimal" data-ik="paid" value="' + esc(I.paid || '') + '"></div><div class="iv-l"><span>الباقي</span><span id="ivR">' + invF(Math.max(0, c.T - (parseFloat(I.paid) || 0))) + '</span></div>' : '') + '</div></div>') +
     '<div class="iv-notes"><b>الشروط والملاحظات</b>' + (ed ? '<textarea class="iv-i" data-ik="notes" rows="4">' + esc(I.notes) + '</textarea>' : '<div style="white-space:pre-line">' + esc(I.notes) + '</div>') + '</div>' +
     '<div class="iv-sig"><div>توقيع العميل</div><div>ختم وتوقيع الشركة</div></div></div>' +
     '<div class="iv-ft"><b>سولفيتا الهندسية</b> · عمارات العبور - صلاح سالم، عقار 4، الدور السابع، مكتب A1 شقة 5، مصر الجديدة، القاهرة<br>01032330331 · solvitaengineering@gmail.com · www.solvitaengineering.com</div></div>';
@@ -6442,9 +6445,16 @@ function ivPrint() {
 }
 document.addEventListener('input', function (ev) {
   var e = ev.target; if (!INV || !e.closest || !e.closest('#ivBox')) return;
+  // amounts are plain text boxes: digits typed on an Arabic keyboard (٣ or ۳) and «٫» count too, a thousands comma is dropped
+  if (/^[qp]$/.test(e.getAttribute('data-ir') || '') || /^(disc|paid)$/.test(e.getAttribute('data-ik') || '')) { var nv = ivDig(e.value); if (nv !== e.value) { var ps = e.selectionStart - (e.value.length - nv.length); e.value = nv; try { e.setSelectionRange(ps, ps); } catch (x) {} } }
   if (e.hasAttribute('data-ik')) INV[e.getAttribute('data-ik')] = e.value;
   else if (e.hasAttribute('data-ir')) INV.items[+e.getAttribute('data-ix')][e.getAttribute('data-ir')] = e.value;
   else return; ivRefresh();
+});
+function ivDig(v) { return String(v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/٫/g, '.').replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'); }
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('#ivBox [data-iq]'); if (!b || !INV) return; var i = +b.getAttribute('data-ix'), it = INV.items[i]; if (!it) return;
+  it.q = String(Math.max(0, Math.round(((parseFloat(it.q) || 0) + +b.getAttribute('data-iq')) * 1000) / 1000)); b.parentNode.querySelector('input').value = it.q; ivRefresh();
 });
 document.addEventListener('change', function (ev) { if (INV && ev.target.hasAttribute && ev.target.hasAttribute('data-ivat')) { INV.vat = ev.target.checked; ivRefresh(); } });
 document.addEventListener('click', function (ev) {

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715250"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715251"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5506,7 +5506,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715250', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715251', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -5690,7 +5690,7 @@ function ordShort() { return 'https://www.solvitaengineering.com/o/' + ordCur().
    No emoji (they reach WhatsApp as broken signs). booked = the order is in the orders book, so the link works; if not, the full list is written, because the order would be lost otherwise. */
 function ordText(booked) {
   var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [], bar = '──────────────', rl = ar ? '\u200f' : '', secs = [], by = {}, num = 0, max = 999;
-  if (booked) return ['*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, rl + A2('الاسم: ', 'Name: ') + CF.name, '*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', '', '*' + rl + A2('افتح الفاتورة كاملة بالصور:', 'Open the full invoice with photos:') + '*', ordShort(), '', rl + A2('شكرًا لاختياركم سولفيتا', 'Thank you for choosing Solvita')].join('\n');
+  if (booked) return ['*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, rl + A2('الاسم: ', 'Name: ') + CF.name, '*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', '', '*' + rl + A2('افتح الفاتورة وتابع طلبك:', 'Open the invoice and track your order:') + '*', ordShort(), '', '*' + rl + A2('قيّم الشركة:', 'Rate us:') + '*', 'https://www.solvitaengineering.com/rate', '', rl + A2('شكرًا لاختياركم سولفيتا', 'Thank you for choosing Solvita')].join('\n');
   l.push('*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, bar);
   l.push(rl + A2('الاسم: ', 'Name: ') + CF.name, rl + A2('التليفون: ', 'Phone: ') + CF.phone);
   if (CF.addr) l.push(rl + A2('العنوان: ', 'Address: ') + CF.addr);
@@ -6473,12 +6473,12 @@ function vOrder(h) {
   ODP = null;
   if (a[2] === 'inv' && /^SOL-\d{6}-\d{6}$/.test(no) && /^[a-z0-9]{6,8}$/.test(a[5] || '')) { // an invoice the owner made: its lines come from the server, with the key
     ODP = { inv: true, no: no, key: a[5], items: null, was: +a[3] || 0, url: ivUrl(a[5]), hash: '#' + h };
-    return '<div class="wrap ord-w"><h1>' + A2('متابعة الطلب', 'Your order') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p id="odMsg">' + A2('هنا تشوف طلبك وصل لفين، وفاتورتك تحته.', 'Follow your order here. Your invoice is below.') + '</p><div id="odTr" data-no="' + esc(no) + '"></div><div id="odOw"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-odpdf>' + ic('download') + A2('تحميل الفاتورة PDF', 'Download the invoice PDF') + '</button><a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink(A2('السلام عليكم، بخصوص طلبي رقم ', 'Hello, about my order ') + no)) + '">' + ic('message-circle') + A2('كلمنا', 'Message us') + '</a>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل الفاتورة</button>' : '') + '</div><div id="odPg"></div></div>';
+    return '<div class="wrap ord-w"><h1>' + A2('متابعة الطلب', 'Your order') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p id="odMsg">' + A2('هنا تشوف طلبك وصل لفين، وفاتورتك تحته.', 'Follow your order here. Your invoice is below.') + '</p><div id="odTr" data-no="' + esc(no) + '"></div><div id="odOw"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-odpdf>' + ic('download') + A2('تحميل الفاتورة PDF', 'Download the invoice PDF') + '</button><a class="btn line sm" href="#rate">' + ic('star') + A2('قيّم الشركة', 'Rate us') + '</a><a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink(A2('السلام عليكم، بخصوص طلبي رقم ', 'Hello, about my order ') + no)) + '">' + ic('message-circle') + A2('كلمنا', 'Message us') + '</a>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل الفاتورة</button>' : '') + '</div><div id="odPg"></div></div>';
   }
   if (!/^SOL-\d{6}-\d{6}$/.test(no) || !list.length) return '<div class="wrap ord-w"><div class="empty">' + ic('receipt-text') + '<h3>' + A2('لينك الفاتورة مش كامل. افتحه من رسالة الواتساب مرة تانية.', 'This invoice link is incomplete. Please open it again from the WhatsApp message.') + '</h3></div></div>';
   ODP = ordState(no, list, a[2]); if (a[5]) ODP.url = 'https://www.solvitaengineering.com/o/' + (a[5].length === 6 ? no.slice(4) + '-' : '') + a[5]; ODP.sum = list.reduce(function (s, x) { return s + x.q * x.p.price; }, 0); ODP.was = +a[3] || 0; ODP.miss = miss; ODP.key = a[5] || '';
   return '<div class="wrap ord-w"><h1>' + A2('فاتورة الطلب', 'Order invoice') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p id="odMsg">' + A2('فاتورة مبدئية بالأصناف والأسعار.', 'Proforma invoice with items and prices.') + '</p>' +
-    '<div id="odTr" data-no="' + esc(no) + '"></div><div id="odOw"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-reodp>' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button><button class="btn line sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
+    '<div id="odTr" data-no="' + esc(no) + '"></div><div id="odOw"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-reodp>' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button><button class="btn line sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button><a class="btn line sm" href="#rate">' + ic('star') + A2('قيّم الشركة', 'Rate us') + '</a>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
 }
 // a total below today's prices is either a discount code (the server knows the amount) or prices that changed since
 function fillOrder() {
@@ -6526,7 +6526,7 @@ function waChat(phone, text) { var p = normPhone(phone), n = p ? '2' + p : ''; r
 function ivSay(I, c, url, ch) {
   var n = function (x) { return String(Math.round(x * 100) / 100); }, pd = parseFloat(I.paid) || 0, l = ['أهلاً ' + I.cn.trim() + '، مع حضرتك سولفيتا الهندسية.', (ch ? 'عدّلنا فاتورتك، رقم ' : 'فاتورتك جاهزة، رقم ') + '\u200E' + I.no, '', (ch ? 'الإجمالي الجديد: ' : 'الإجمالي: ') + n(c.T) + ' ج.م'];
   if (pd > 0) { l.push('المدفوع: ' + n(pd + (+I.back || 0)) + ' ج.م'); if (I.back) l.push('تم استرداده: ' + n(I.back) + ' ج.م'); l.push(pd > c.T ? 'ليك عندنا: ' + n(pd - c.T) + ' ج.م' : pd < c.T ? 'الباقي: ' + n(c.T - pd) + ' ج.م' : 'الفاتورة مدفوعة بالكامل'); }
-  return l.concat(['', '*افتح الفاتورة كاملة بالصور، وتابع طلبك:*', url, '', 'هنبلغك بكل خطوة. شكرًا لثقتك.']).join('\n');
+  return l.concat(['', '*افتح الفاتورة وتابع طلبك:*', url, '', '*قيّم الشركة:*', 'https://www.solvitaengineering.com/rate', '', 'هنبلغك بكل خطوة. شكرًا لثقتك.']).join('\n');
 }
 function ivFocus(k, m) { ivMsg(m); var d = $('ivDock'); if (d) d.innerHTML = '<div class="ivd bad">' + ic('circle-alert') + '<p>' + esc(m) + '</p></div>'; var e = document.querySelector('#ivBox [data-ik="' + k + '"]'); if (e) { e.focus(); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
 function ivB64(blob) { return new Promise(function (ok, no) { var fr = new FileReader(); fr.onload = function () { ok(String(fr.result).split(',')[1]); }; fr.onerror = no; fr.readAsDataURL(blob); }); }

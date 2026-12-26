@@ -159,6 +159,11 @@
       ],
       "destination": "https://www.solvitaengineering.com/:path",
       "permanent": true
+    },
+    {
+      "source": "/rate",
+      "destination": "/#rate",
+      "permanent": false
     }
   ]
 }

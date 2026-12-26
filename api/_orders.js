@@ -80,7 +80,8 @@ function detail(o) {
     put([S(k), S(nItems(l.length)), S(''), N(l.reduce((t, i) => t + i.qty * i.price, 0))], 'f7e7c1', '14213a', true, 11, 30);
     l.forEach(i => put([S(i.name), N(i.qty), N(i.price), N(i.qty * i.price)], 'ffffff', '14213a', false, 10, 28));
   });
-  if (o.disc) put([S('خصم' + (o.pct ? ' ' + o.pct + '%' : '') + ' بكود ' + o.code), S(''), S(''), N(-o.disc)], 'e3f3e6', '1b6b3a', true, 11, 30);
+  if (o.disc) put([S('خصم' + (o.pct ? ' ' + o.pct + '%' : '') + (o.code ? ' بكود ' + o.code : '')), S(''), S(''), N(-o.disc)], 'e3f3e6', '1b6b3a', true, 11, 30);
+  if (o.vat) put([S('ضريبة القيمة المضافة 14%'), S(''), S(''), N(o.vat)], 'eef3fb', '14213a', true, 11, 30);
   put([S('الإجمالي'), S(''), S(''), N(o.total)], 'e8edf5', '0b1b33', true, 12, 34); put([], 'ffffff', '14213a', false, 10, 22);
   const n = rows.length, line = { style: 'SOLID', colorStyle: { rgbColor: rgb('e3e8f0') } }, R = (i, c0, c1) => ({ sheetId: DET, startRowIndex: 1 + i, endRowIndex: 2 + i, startColumnIndex: c0, endColumnIndex: c1 });
   const q = [{ insertDimension: { range: { sheetId: DET, dimension: 'ROWS', startIndex: 1, endIndex: 1 + n }, inheritFromBefore: false } }, { updateCells: { start: { sheetId: DET, rowIndex: 1, columnIndex: 0 }, rows, fields: 'userEnteredValue' } }];
@@ -135,7 +136,7 @@ async function open(id) {
   const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + q)).valueRanges.map(x => x.values || []);
   const i = old ? v[0].findIndex(r => r[0] === 'SOL-' + old[1]) : v[2].findIndex(r => String(r[0] || '').endsWith('/' + key)); if (i < 0) return null; const no = String((v[0][i] || [])[0] || '');
   const link = String((v[2][i] || [])[0] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link) || !link.endsWith('/' + key) || !NO.test(no)) return null;
-  return { no, total: Number((v[1][i] || [])[0]) || 0, n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
+  return { no, total: Number((v[1][i] || [])[0]) || 0, inv: link.split('/')[5] === 'inv', n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
 // the tracking page: order number + the phone in the order. Both must match, and only the order's page address comes back (no name, phone or address)
 async function find(no, ph) {
@@ -182,7 +183,7 @@ async function where(no) {
   return i < 1 ? null : { row: i, paid: money((v[1][i] || [])[0]) };
 }
 // Ahmed's rule (2026-12-25): nothing is prepared before it is paid. Free from it: cash on delivery, and a customer he lets pay later (the word «آجل» in «ملاحظاتك»)
-const needPay = o => !!o && o.total > 0 && !(o.paid > 0) && !/استلام/.test(o.by || '') && !/(^|[\s،,.])[آأا]جل($|[\s،,.])/.test(o.memo || '');
+const needPay = o => !!o && o.total > 0 && !(o.paid > 0) && !/استلام/.test(o.by || '') && !/(^|[\s،,.])[آأا]جل($|[\s،,.])/.test((o.memo || '') + ' ، ' + (o.by || ''));
 // changes «الحالة» only if it is still what we think it is
 async function setState(no, from, to) {
   if (!NO.test(no) || !STATES.includes(to)) return false; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:C5000'))).values || [], i = v.findIndex(r => r[0] === no);
@@ -198,6 +199,48 @@ async function payTo() {
   try { const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + SHOP + '/values/' + encodeURIComponent('settings!A1:B60'), { headers: { authorization: 'Bearer ' + await token() } }), j = await r.json(), l = [];
     if (!r.ok) throw new Error('settings ' + r.status); (j.values || []).forEach(x => { const k = String(x[0] || '').trim(), v = String(x[1] || '').trim(); if ((k === 'إنستاباي' || k === 'فودافون كاش') && v) l.push([k, v]); }); PT = l; PT_T = Date.now(); return l;
   } catch (e) { console.error('payTo', e.message); return PT || []; }
+}
+// ---- the owner's own invoices (#invoice): each one is an order too, so the customer can follow it. Hidden column V keeps the invoice itself (lines, discount, tax, notes)
+const r2 = n => Math.round(n * 100) / 100, KEY = /\/([a-z0-9]{6}|[a-z0-9]{8})$/;
+function invSum(d) { const s = r2(d.items.reduce((t, i) => t + i.q * i.p, 0)), x = Math.max(0, Number(d.disc) || 0), disc = r2(d.dp ? s * Math.min(x, 100) / 100 : Math.min(x, s)), vat = d.vat ? r2((s - disc) * .14) : 0; return { s, disc, vat, total: r2(s - disc + vat) }; }
+// → {clash} when the number belongs to another order; otherwise the state, the key and what is really written as paid
+async function saveInv(o) {
+  if (!NO.test(o.no) || !/^[a-z0-9]{6,8}$/.test(o.key)) throw new Error('bad_no');
+  const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'C1:C5000', 'O1:O5000', 'S1:S5000', 'G1:G5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === o.no), at = c => String((v[c][i] || [])[0] == null ? '' : v[c][i][0]).trim();
+  if (i > 0 && (KEY.exec(at(2)) || [])[1] !== o.key) return { clash: true };
+  const m = invSum(o.data), was = i > 0 ? money((v[3][i] || [])[0]) : 0; let paid = r2(Math.max(0, o.paid || 0)), moved = false;
+  // a payment that arrived while the invoice was open is never overwritten
+  if (i > 0 && was !== r2(o.paid0 || 0)) { moved = paid !== was; paid = was; }
+  const st0 = i > 0 ? at(1) : STATES[0], st = st0 === STATES[0] || !st0 ? (paid > 0 && paid >= m.total ? STATES[2] : STATES[1]) : st0;
+  const ids = o.data.items.filter(x => x.id && x.q >= 1).map(x => encodeURIComponent(x.id) + ':' + Math.round(x.q)).join(',') || '-', json = JSON.stringify(o.data); if (json.length > 49000) throw new Error('long');
+  Object.assign(o, { total: m.total, disc: m.disc, vat: m.vat, pct: o.data.dp ? Math.min(100, Number(o.data.disc) || 0) : 0, code: '', link: 'https://www.solvitaengineering.com/#order/' + o.no + '/inv/' + Math.round(m.total) + '/' + ids + '/' + o.key, items: o.data.items.map(x => ({ name: x.b, sec: x.sec, qty: x.q, price: x.p })) });
+  const row = i > 0 ? i : 1, one = (c, values) => ({ updateCells: { start: { sheetId: GID, rowIndex: row, columnIndex: c }, rows: [{ values }], fields: 'userEnteredValue' } });
+  const when = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+  const line = last => (i > 0 ? [] : [{ insertDimension: { range: { sheetId: GID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, inheritFromBefore: false } }, one(0, [S(o.no), S(when)]), one(12, [S('فاتورة منك')]),
+    { setDataValidation: { range: { sheetId: GID, startRowIndex: 1, endRowIndex: 2, startColumnIndex: 2, endColumnIndex: 3 }, rule: { condition: { type: 'ONE_OF_LIST', values: STATES.map(x => ({ userEnteredValue: x })) }, strict: true, showCustomUi: true } } }])
+    .concat([one(2, [S(st), S(o.name), S(phone(o.phone)), S(o.addr), N(o.total)]), one(8, [S(o.pay)]), one(13, [S(o.email)]), one(15, [S(''), o.disc ? N(o.disc) : S('')]), one(18, [paid ? N(paid) : S('')]), one(21, [S(json), N(paid)])], place(row, o, last));
+  const send = requests => api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests }) }), d = detail(o); let old = [];
+  if (i > 0) { const t = (await api('/values/' + encodeURIComponent(DTAB + '!E1:E9000'))).values || [], a = t.findIndex(r => r[0] === o.no); if (a > 0) { let b = a + 1; while (b < t.length && !(t[b] && t[b][0])) b++; if (b >= t.length) { const u = (await api('/values/' + encodeURIComponent(DTAB + '!A1:A9000'))).values || []; b = Math.max(a + 1, u.length); } old = [{ deleteDimension: { range: { sheetId: DET, dimension: 'ROWS', startIndex: a, endIndex: b } } }]; } }
+  try { await send(old.concat(d.q, line(d.last))); } catch (e) { console.error('inv detail', e.message); await send(line(0)); }
+  ROWS = null; return { st, paid, moved, isNew: i < 1, before: i > 0 ? money((v[4][i] || [])[0]) : 0, total: m.total };
+}
+// the invoice behind an order, for a page that knows its key: lines, discount, tax and notes. No name, phone or address
+async function invoiceOf(no) {
+  const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:A5000'))).values || [], i = v.findIndex(r => r[0] === no); if (i < 1) return null;
+  try { const d = JSON.parse(String((((await api('/values/' + encodeURIComponent(TAB + '!V' + (i + 1)))).values || [])[0] || [])[0] || '')); return Array.isArray(d.items) ? d : null; } catch (e) { return null; }
+}
+// the owner opens an order again in the invoice editor: everything he needs, customer's data too (the caller checks who asks)
+async function full(no) {
+  const o = await row(no); if (!o) return null; const r = ((await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'E1:F5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || [])), i = r[0].findIndex(x => x[0] === no), c = r[1][i] || [];
+  return Object.assign(o, { phone: String(c[0] || ''), addr: String(c[1] || ''), key: (KEY.exec(o.link) || [])[1] || '', data: await invoiceOf(no) });
+}
+// hidden column W: the amount the customer was last told we received. A balance that arrives, or money given back, is the difference from it
+async function told(no, amt) {
+  const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'W1:W5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === no); if (i < 1) return null;
+  const was = (v[1][i] || [])[0]; if (amt != null) await api('/values/' + encodeURIComponent(TAB + '!W' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[r2(amt)]] }) }); return typeof was === 'number' ? was : null;
+}
+async function setPaid(no, amt) {
+  const at = await where(no); if (!at) return null; await api('/values/' + encodeURIComponent(TAB + '!S' + (at.row + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[amt > 0 ? r2(amt) : '']] }) }); ROWS = null; return at.paid;
 }
 const forget = () => { ROWS = null; };
 async function knows(no, key) { if (!NO.test(no)) return false; let r = (await rows())[no]; if (!r && Date.now() - ROWS_T > 2000) r = (await rows(true))[no]; return !!r && r.key === key; }
@@ -235,4 +278,4 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

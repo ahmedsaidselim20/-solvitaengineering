@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715242"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715243"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2697,6 +2697,11 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 }
 .iv-wrap{max-width:860px;margin:0 auto;padding:14px 10px 120px}
 .iv-bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.ip-tk{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:12px 18px;border:1px solid #e3c06a;border-radius:12px;background:#fdf8ea;color:#14213a}.ip-tk b{display:block;font-size:13px}.ip-tk span{font-size:11px;color:#66718a}.ip-tk bdi{font-size:13px;font-weight:700;color:#6b4a05}
+.ivd,.owb{margin:0 0 16px;padding:16px 18px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface)}.ivd h3,.owb h3{margin:0 0 10px;font-size:1.05rem}.ivd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ivd li{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted)}.ivd li .ico{width:20px;height:20px;flex:none}.ivd li.ok{color:var(--ink)}.ivd li.ok .ico{color:var(--ok)}.ivd li.bad,.ivd.bad,.owb .bad{color:var(--danger,#e0574b)}
+.ivd-s{width:18px;height:18px;margin:1px;flex:none;border:2px solid var(--line-2);border-top-color:var(--amber);border-radius:50%;animation:ivds .8s linear infinite}@keyframes ivds{to{transform:rotate(360deg)}}.ivd-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}.ivd-a .btn[disabled],.owb .btn[disabled]{opacity:.5}.ivd-h,.ivd-n{margin:10px 0 0;font-size:.84rem;color:var(--muted)}.ivd.bad{display:flex;align-items:center;gap:10px}.ivd.bad p{margin:0}.ivd.bad .ico{width:22px;height:22px;flex:none}
+.owb h3{display:flex;align-items:center;gap:8px}.owb h3 .ico{width:20px;height:20px;color:var(--amber)}.owb h3 small{font-weight:500;color:var(--muted);font-size:.8rem}.owb-s,.owb-p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.owb-p{margin-top:12px}.owb-p input{width:120px;margin-inline-start:6px;padding:8px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit}.owb-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--amber-soft);color:var(--ink);font-weight:600}#owR:not(:empty){margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}#owR p{margin:0;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.ivd-s{animation-duration:3s}}
 .iv-hint{min-height:1.4em;color:var(--muted);font-size:.85rem}
 .iv-paper{background:#fff;color:#1c2433;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(11,27,51,.55);font-family:inherit;direction:rtl;text-align:right}
 .iv-hd{background:linear-gradient(135deg,#0b1b33,#13294b);color:#fff;padding:20px 24px;display:flex;gap:16px;align-items:center;position:relative}
@@ -5496,7 +5501,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715242', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715243', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -5920,7 +5925,7 @@ function initAccounts() {
     firebase.initializeApp(FB.cfg); FB.auth = firebase.auth(); FB.db = firebase.firestore(); loadReviews();
     try { FB.auth.languageCode = LANG; } catch (e) {}
     FB.auth.onAuthStateChanged(function (u) {
-      FB.user = u; FB.ready = true; FB.orders = null; ordSync(); if (/^#(track|orders)$/.test(location.hash)) route();
+      FB.user = u; FB.ready = true; FB.orders = null; ordSync(); if (/^#(track|orders)$/.test(location.hash) || (/^#order\//.test(location.hash) && isAdmin())) route(); else if ($('odTr')) odKeep();
       if (u) loadProfile(); else FB.prof = null;
       aiSwitch();
       refreshAcct();
@@ -6241,14 +6246,13 @@ function fillCustomers() {
 }
 /* ---------- invoice (owner only): edit, print/PDF, share to customer ---------- */
 var INV = null, INVP = null;
+function ivNo() { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }; return 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)); }
 function invNew(p) {
-  p = p || {}; var d = new Date(), k = 'solvita-inv-' + d.toISOString().slice(0, 10), n = 1;
-  try { n = (parseInt(localStorage.getItem(k), 10) || 0) + 1; localStorage.setItem(k, n); } catch (e) {}
-  var no = 'SOL-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + ('00' + n).slice(-3);
-  var its = (p.items || []).map(function (i) { return { id: i.id || '', b: i.name || '', u: 'قطعة', q: i.qty || 1, p: i.price || 0 }; });
+  p = p || {}; var d = new Date(), no = p.no || ivNo();
+  var its = (p.items || []).map(function (i) { return { id: i.id || '', b: i.name || '', u: i.u || 'قطعة', q: i.qty || 1, p: i.price || 0 }; });
   while (its.length < 4) its.push({ b: '', u: '', q: '', p: '' });
-  return { no: no, date: d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2), pay: p.pay || '', cn: p.name || '', cp: p.phone || '', ce: p.email || '', ca: p.address || '', items: its, disc: '', dp: true, paid: p.paid || '', vat: true, // dp: the discount is a percentage (Ahmed asked), false = pounds
-    notes: '• الأسعار بالجنيه المصري. الدفع: دفعة مقدمة عند التعاقد والباقي عند التسليم.\n• الضمان على الأصناف حسب الصانع، وضمان التركيب سنة من تاريخ التسليم ما لم يُذكر غير ذلك.\n• البضاعة المباعة لا تُرد ولا تُستبدل بعد التركيب إلا لوجود عيب صناعة.' };
+  return { no: no, key: p.key || rndKey(), paid0: +p.paid0 || 0, date: p.date || d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2), pay: p.pay || '', cn: p.name || '', cp: p.phone || '', ce: p.email || '', ca: p.address || '', items: its, disc: p.disc || '', dp: p.dp == null ? true : !!p.dp, paid: p.paid || '', vat: p.vat == null ? true : !!p.vat, // dp: the discount is a percentage (Ahmed asked), false = pounds
+    notes: p.notes != null ? p.notes : '• الأسعار بالجنيه المصري. الدفع: دفعة مقدمة عند التعاقد والباقي عند التسليم.\n• الضمان على الأصناف حسب الصانع، وضمان التركيب سنة من تاريخ التسليم ما لم يُذكر غير ذلك.\n• البضاعة المباعة لا تُرد ولا تُستبدل بعد التركيب إلا لوجود عيب صناعة.' };
 }
 function invCalc() {
   var s = 0; INV.items.forEach(function (r) { var q = parseFloat(r.q), p = parseFloat(r.p); r.t = (q > 0 && p >= 0) ? q * p : 0; s += r.t; });
@@ -6299,7 +6303,7 @@ function vInvoice() {
   if (!FB.ready) return head + '<div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!isAdmin()) return head + '<div class="empty">' + ic('lock') + '<h3>الفواتير لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
   if (!INV) { INV = invNew(INVP); INVP = null; }
-  return head + '<div class="iv-bar"><button class="btn amber sm" type="button" data-ipdf>' + ic('send') + 'إرسال PDF للعميل</button><button class="btn line sm" type="button" data-iprint>' + ic('download') + 'طباعة / حفظ PDF</button><button class="btn wa sm" type="button" data-iwa>' + ic('message-circle') + 'واتساب PDF</button><button class="btn line sm" type="button" data-imail>' + ic('send') + 'إيميل</button><button class="btn line sm" type="button" data-inp>' + (INV.np ? 'بالأسعار' : 'بدون أسعار') + '</button><button class="btn line sm" type="button" data-inew>فاتورة جديدة</button></div><div id="ivBox">' + ivPaper(true) + '</div><p class="iv-hint" id="ivMsg"></p></div>';
+  return head + '<div class="iv-bar"><button class="btn amber sm" type="button" data-ipdf>' + ic('send') + 'إرسال للعميل</button><button class="btn line sm" type="button" data-iprint>' + ic('download') + 'طباعة / حفظ PDF</button><button class="btn wa sm" type="button" data-iwa>' + ic('message-circle') + 'واتساب</button><button class="btn line sm" type="button" data-imail>' + ic('mail') + 'إيميل</button><button class="btn line sm" type="button" data-inp>' + (INV.np ? 'بالأسعار' : 'بدون أسعار') + '</button><button class="btn line sm" type="button" data-inew>فاتورة جديدة</button></div><div id="ivDock" role="status"></div><div id="ivBox">' + ivPaper(true) + '</div><p class="iv-hint" id="ivMsg"></p></div>';
 }
 function fillInvoice() {}
 function ivRefresh() {
@@ -6342,6 +6346,7 @@ function ivPages(I, host) {
   var l = function (k, v) { return '<div><span>' + k + '</span><span>' + v + '</span></div>'; };
   m = put(m, '<div class="ip-end"><div class="ip-wd">' + (np ? '' : '<b>المبلغ بالحروف</b><p>' + (c.T > 0 ? ivWords(c.T) : '—') + '</p>') + (I.notes ? '<b>ملاحظات</b><p>' + esc(I.notes) + '</p>' : '') + '</div>' +
     (np ? '' : '<div class="ip-sm">' + (c.d || c.v ? l('المجموع', ivNum(c.s) + ' ج.م') : '') + (c.d ? l('الخصم' + (I.order ? discPct(c.d, c.s) : ivPctL(I)), ivNum(c.d) + ' ج.م') : '') + (c.v ? l('ضريبة القيمة المضافة 14%', ivNum(c.v) + ' ج.م') : '') + '<div class="tt"><span>الإجمالي</span><span>' + ivNum(c.T) + ' ج.م</span></div>' + (pd ? '<div class="pd"><span>المدفوع</span><span>' + ivNum(pd) + ' ج.م</span></div>' + (same ? '<div class="lf"><span>' + (!I.order && pd > c.T ? 'زيادة للعميل' : 'الباقي') + '</span><span>' + ivNum(!I.order && pd > c.T ? ivOver(c, pd) : left) + ' ج.م</span></div>' : '') : '') + '</div>') + '</div>', false);
+  if (I.url && !np) m = put(m, '<div class="ip-tk"><div><b>تابع طلبك أونلاين</b><span>شوف طلبك وصل لفين، والمدفوع والباقي، في أي وقت</span></div><bdi dir="ltr">' + esc(I.url.replace(/^https:\/\/(www\.)?/, '')) + '</bdi></div>', false);
   if (!I.order) m = put(m, '<div class="ip-sg"><div>توقيع العميل</div><div>ختم وتوقيع الشركة</div></div>', false);
   pages.forEach(function (p, i) { p.querySelector('.pn').textContent = 'صفحة ' + (i + 1) + ' من ' + pages.length; });
   return pages;
@@ -6355,7 +6360,7 @@ function ivBlob(state) {
     pdf.setProperties({ title: 'Solvita ' + state.no, author: 'Solvita Engineering' });
     return pages.reduce(function (pr, p, i) {
       return pr.then(function () { return html2canvas(p, { scale: pages.length > 6 ? 1.6 : 2, backgroundColor: '#ffffff', useCORS: true, imageTimeout: 7000, logging: false, ignoreElements: function (e) { return e.id === 'app' || e.id === 'layer' || (e !== host && e.classList && e.classList.contains('iv-off')); } }); })
-        .then(function (cv) { if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', q), 'JPEG', 0, 0, 210, 297); cv.width = cv.height = 0; });
+        .then(function (cv) { if (i) pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg', q), 'JPEG', 0, 0, 210, 297); cv.width = cv.height = 0; var k = state.url && p.querySelector('.ip-tk'); if (k) { var a = p.getBoundingClientRect(), r = k.getBoundingClientRect(), f = 210 / a.width; pdf.link((r.left - a.left) * f, (r.top - a.top) * f, r.width * f, r.height * f, { url: state.url }); } });
     }, Promise.resolve()).then(function () { end(); return pdf.output('blob'); });
   }).catch(function (e) { end(); throw e; });
 }
@@ -6448,21 +6453,30 @@ var ODP = null;
 function vOrder(h) {
   var a = h.split('/'), no = a[1] || '', miss = 0, list = (a[4] || '').split(',').slice(0, 200).map(function (x) { var i = x.lastIndexOf(':'), p = prod(x.slice(0, i)), q = Math.min(9999, parseInt(x.slice(i + 1), 10) || 0); if (!p || !q) { miss++; return null; } return { p: p, q: q }; }).filter(Boolean);
   ODP = null;
+  if (a[2] === 'inv' && /^SOL-\d{6}-\d{6}$/.test(no) && /^[a-z0-9]{6,8}$/.test(a[5] || '')) { // an invoice the owner made: its lines come from the server, with the key
+    ODP = { inv: true, no: no, key: a[5], items: null, was: +a[3] || 0, url: ivUrl(a[5]), hash: '#' + h };
+    return '<div class="wrap ord-w"><h1>' + A2('متابعة الطلب', 'Your order') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p id="odMsg">' + A2('هنا تشوف طلبك وصل لفين، وفاتورتك تحته.', 'Follow your order here. Your invoice is below.') + '</p><div id="odTr" data-no="' + esc(no) + '"></div><div id="odOw"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-odpdf>' + ic('download') + A2('تحميل الفاتورة PDF', 'Download the invoice PDF') + '</button><a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink(A2('السلام عليكم، بخصوص طلبي رقم ', 'Hello, about my order ') + no)) + '">' + ic('message-circle') + A2('كلمنا', 'Message us') + '</a>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل الفاتورة</button>' : '') + '</div><div id="odPg"></div></div>';
+  }
   if (!/^SOL-\d{6}-\d{6}$/.test(no) || !list.length) return '<div class="wrap ord-w"><div class="empty">' + ic('receipt-text') + '<h3>' + A2('لينك الفاتورة مش كامل. افتحه من رسالة الواتساب مرة تانية.', 'This invoice link is incomplete. Please open it again from the WhatsApp message.') + '</h3></div></div>';
-  ODP = ordState(no, list, a[2]); ODP.sum = list.reduce(function (s, x) { return s + x.q * x.p.price; }, 0); ODP.was = +a[3] || 0; ODP.miss = miss; ODP.key = a[5] || '';
+  ODP = ordState(no, list, a[2]); if (a[5]) ODP.url = 'https://www.solvitaengineering.com/o/' + (a[5].length === 6 ? no.slice(4) + '-' : '') + a[5]; ODP.sum = list.reduce(function (s, x) { return s + x.q * x.p.price; }, 0); ODP.was = +a[3] || 0; ODP.miss = miss; ODP.key = a[5] || '';
   return '<div class="wrap ord-w"><h1>' + A2('فاتورة الطلب', 'Order invoice') + ' <bdi dir="ltr">' + esc(no) + '</bdi></h1><p id="odMsg">' + A2('فاتورة مبدئية بالأصناف والأسعار.', 'Proforma invoice with items and prices.') + '</p>' +
-    '<div id="odTr" data-no="' + esc(no) + '"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-reodp>' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button><button class="btn line sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
+    '<div id="odTr" data-no="' + esc(no) + '"></div><div id="odOw"></div><div class="iv-bar"><button class="btn amber sm" type="button" data-reodp>' + ic('refresh-cw') + A2('اطلب تاني', 'Order again') + '</button><button class="btn line sm" type="button" data-odpdf>' + ic('download') + A2('تحميل PDF', 'Download PDF') + '</button>' + (isAdmin() ? '<button class="btn line sm" type="button" data-odedit>' + ic('pencil') + 'تعديل كفاتورة نهائية</button>' : '') + '</div><div id="odPg"></div></div>';
 }
 // a total below today's prices is either a discount code (the server knows the amount) or prices that changed since
 function fillOrder() {
-  var o = ODP; if (!o || !$('odPg')) return; if (!o.miss && Math.round(o.sum) === o.was) return drawOrder();
+  var o = ODP; if (!o || !$('odPg')) return;
+  if (o.inv) return void fetch('/api/invoice?inv=' + encodeURIComponent(o.no) + '&k=' + encodeURIComponent(o.key), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    if (ODP !== o || !$('odPg')) return; if (!d.items) { $('odMsg').textContent = A2('مالقيناش الفاتورة دي. افتح اللينك من رسالتنا مرة تانية.', 'We could not find this invoice. Open the link from our message again.'); return; }
+    ['items', 'disc', 'dp', 'vat', 'date', 'notes'].forEach(function (k) { o[k] = d[k]; }); o.disc = String(o.disc || ''); drawOrder();
+  }).catch(function () { if (ODP === o && $('odMsg')) $('odMsg').textContent = A2('الفاتورة مافتحتش. راجع النت وحدّث الصفحة.', 'The invoice did not load. Check your connection and refresh.'); });
+  if (!o.miss && Math.round(o.sum) === o.was) return drawOrder();
   ordInfo(o.no, o.key).then(function (j) {
     if (ODP !== o || !$('odPg')) return; o.disc = Math.min(o.sum, +j.disc || 0); drawOrder();
     if (o.miss || Math.abs(Math.round(o.sum - o.disc) - o.was) > 1) $('odMsg').textContent = A2('الأسعار أو الأصناف اتحدّثت بعد الطلب. الإجمالي وقت الطلب كان ', 'Prices or items changed after the order. The total at that time was ') + fmt(o.was) + ' ' + t('egp') + '.';
   });
 }
 function drawOrder() {
-  var box = $('odPg'); if (!box || !ODP) return;
+  var box = $('odPg'); if (!box || !ODP || !ODP.items) return;
   var host = document.createElement('div'); host.className = 'iv-off'; document.body.appendChild(host);
   var pages = ivPages(ODP, host); box.innerHTML = '';
   pages.forEach(function (p) { var w = document.createElement('div'); w.className = 'ord-pg'; w.appendChild(p); box.appendChild(w); }); host.remove(); fitOrder();
@@ -6471,9 +6485,80 @@ function fitOrder() { document.querySelectorAll('.ord-pg').forEach(function (w) 
 window.addEventListener('resize', fitOrder);
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-odpdf],[data-odedit]'); if (!b || !ODP) return;
+  if (!ODP.items && !b.hasAttribute('data-odedit')) return;
+  if (b.hasAttribute('data-odedit') && ODP.key) { // the same order opens in the editor with the customer's data, and saving updates it
+    var od = ODP; b.disabled = true; ownApi({ kind: 'invget', no: od.no }).then(function (r) {
+      var d = r.data, it = d ? d.items.map(function (x) { return { id: x.id, name: x.b, u: x.u, qty: x.q, price: x.p }; }) : od.items.map(function (x) { return { id: x.id, name: x.b, qty: x.q, price: x.p }; });
+      INVP = { no: od.no, key: r.key || od.key, items: it, name: r.name, phone: r.phone, address: r.addr, email: r.email, pay: r.pay, paid: r.paid || '', paid0: r.paid || 0, disc: d ? d.disc || '' : od.disc || '', dp: d ? d.dp : false, vat: d ? d.vat : false, notes: d ? d.notes : null, date: d ? d.date : od.date }; INV = null; location.hash = '#invoice';
+    }).catch(function () { b.disabled = false; toast('الفاتورة مافتحتش، جرّب تاني'); }); return;
+  }
   if (b.hasAttribute('data-odedit')) { INVP = { items: ODP.items.map(function (r) { return { id: r.id, name: r.b, qty: r.q, price: r.p }; }), pay: ODP.pay, paid: ODP.paid }; INV = null; location.hash = '#invoice'; return; }
   if (b.getAttribute('aria-disabled')) return; b.setAttribute('aria-disabled', 'true'); b.style.opacity = .6; var fin = function () { b.removeAttribute('aria-disabled'); b.style.opacity = ''; };
   ivBlob(ODP).then(function (x) { ivSave(x, 'Solvita-' + ODP.no + '.pdf'); fin(); }, fin);
+});
+/* SENDING AN INVOICE (Ahmed, 2026-12-26). The invoice is saved as an order in the orders book, so the customer follows it with «تابع طلبك» and gets every step by mail.
+   mode: all = mail + WhatsApp, wa, mail. WhatsApp opens on the customer's own chat with the message ready; the message carries the order's link (invoice, PDF, tracking) */
+var IVS = { sig: '', no: '', mail: '', busy: false };
+function ownApi(body) {
+  return (FB.user ? FB.user.getIdToken() : Promise.reject(new Error('owner'))).then(function (k) { body.token = k; return fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || 'net'); throw e; } return j; }); });
+}
+function ivUrl(key) { return 'https://www.solvitaengineering.com/o/' + key; }
+function waChat(phone, text) { var p = normPhone(phone), n = p ? '2' + p : ''; return matchMedia('(pointer:coarse)').matches ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(text) : 'https://web.whatsapp.com/send?' + (n ? 'phone=' + n + '&' : '') + 'text=' + encodeURIComponent(text); }
+function ivSay(I, c, url, ch) {
+  var n = function (x) { return String(Math.round(x * 100) / 100); }, pd = parseFloat(I.paid) || 0, l = ['أهلاً ' + I.cn.trim() + '، مع حضرتك سولفيتا الهندسية.', (ch ? 'عدّلنا فاتورتك، رقم ' : 'فاتورتك جاهزة، رقم ') + '\u200E' + I.no, '', (ch ? 'الإجمالي الجديد: ' : 'الإجمالي: ') + n(c.T) + ' ج.م'];
+  if (pd > 0) { l.push('المدفوع: ' + n(pd) + ' ج.م'); l.push(pd > c.T ? 'ليك عندنا: ' + n(pd - c.T) + ' ج.م' : pd < c.T ? 'الباقي: ' + n(c.T - pd) + ' ج.م' : 'الفاتورة مدفوعة بالكامل'); }
+  return l.concat(['', 'الفاتورة PDF، وتابع طلبك وصل لفين من هنا:', url, '', 'هنبلغك بكل خطوة. شكرًا لثقتك.']).join('\n');
+}
+function ivFocus(k, m) { ivMsg(m); var d = $('ivDock'); if (d) d.innerHTML = '<div class="ivd bad">' + ic('circle-alert') + '<p>' + esc(m) + '</p></div>'; var e = document.querySelector('#ivBox [data-ik="' + k + '"]'); if (e) { e.focus(); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+function ivB64(blob) { return new Promise(function (ok, no) { var fr = new FileReader(); fr.onload = function () { ok(String(fr.result).split(',')[1]); }; fr.onerror = no; fr.readAsDataURL(blob); }); }
+function ivGo(mode) {
+  if (!INV || IVS.busy) return; if (INV.np) return ivPdf(mode === 'wa' ? 'wa' : 'share');
+  var I = INV, em = String(I.ce || '').trim(), mail = mode !== 'wa' && !!em, okMail = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em);
+  if (!String(I.cn || '').trim()) return ivFocus('cn', 'اكتب اسم العميل الأول.');
+  if (!normPhone(I.cp)) return ivFocus('cp', 'اكتب رقم موبايل العميل صح، 11 رقم.');
+  if (em && !okMail) return ivFocus('ce', 'إيميل العميل مكتوب غلط، راجعه.');
+  if (mode === 'mail' && !em) return ivFocus('ce', 'اكتب إيميل العميل عشان تتبعتله الفاتورة.');
+  var c = invCalc(); if (!(c.T > 0)) return ivMsg('ضيف أصناف بأسعار الأول.');
+  if (!/^SOL-\d{6}-\d{6}$/.test(I.no)) { I.no = ivNo(); I.key = rndKey(); }
+  var st = { save: 'run', pdf: 'wait', mail: mail ? 'wait' : em && mode === 'wa' ? 'off' : 'none' }, note = '', url = '', pdf = null, fail = '', ch = false;
+  var data = function () { return { items: I.items.filter(function (r) { return String(r.b || '').trim() && parseFloat(r.q) > 0; }).map(function (r) { var p = r.id && prod(r.id); return { id: p ? r.id : '', b: String(r.b).trim(), u: r.u || '', q: parseFloat(r.q), p: parseFloat(r.p) || 0, sec: p ? p.svc ? 'التركيب والخدمات' : (catOf(p.cat) || {}).ar || '' : '' }; }), disc: parseFloat(I.disc) || 0, dp: !!I.dp, vat: !!I.vat, date: I.date, notes: I.notes }; };
+  var draw = function () {
+    var d = $('ivDock'); if (!d || INV !== I) return; var li = function (k, a, b, x) { var s = st[k]; return s === 'none' && k !== 'mail' ? '' : '<li class="' + s + '">' + (s === 'run' ? '<i class="ivd-s"></i>' : ic(s === 'ok' ? 'circle-check' : s === 'bad' ? 'circle-alert' : 'minus')) + '<span>' + (s === 'ok' ? b : s === 'bad' ? x : s === 'none' ? 'العميل من غير إيميل، هيتابع من واتساب' : s === 'off' ? 'الإيميل ماتبعتش، انت اخترت واتساب بس' : a) + '</span></li>'; };
+    d.innerHTML = '<div class="ivd"><h3>' + (fail ? 'فيه حاجة ماكملتش' : st.save !== 'ok' || st.mail === 'run' || st.mail === 'wait' ? 'بنجهز فاتورة ' + esc(I.cn) : 'فاتورة ' + esc(I.cn) + ' جاهزة') + '</h3><ul>' + li('save', 'بنسجلها في دفتر الطلبات', 'اتسجلت طلب رقم <bdi dir="ltr">' + esc(I.no) + '</bdi>', esc(fail)) + li('pdf', 'ملف الـ PDF', 'ملف الـ PDF جاهز', 'ملف الـ PDF ماتجهزش') + li('mail', 'الإيميل للعميل', 'اتبعتت على <bdi dir="ltr">' + esc(em) + '</bdi>', 'الإيميل ماوصلش، جرّب «إيميل» تاني') + '</ul>' + (note ? '<p class="ivd-n">' + note + '</p>' : '') +
+      (st.save === 'ok' ? '<div class="ivd-a">' + (mode !== 'mail' ? '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waChat(I.cp, ivSay(I, c, url, ch))) + '">' + ic('message-circle') + 'ابعت على واتساب</a>' : '') + '<button class="btn line sm" type="button" data-ivf' + (pdf ? '' : ' disabled') + '>' + ic('download') + 'ملف الـ PDF</button><a class="btn line sm" href="#order/' + esc(I.no) + '/inv/' + Math.round(c.T) + '/-/' + esc(I.key) + '">' + ic('receipt-text') + 'متابعة الطلب</a><button class="btn line sm" type="button" data-copy="' + esc(url) + '">' + ic('copy') + 'انسخ اللينك</button></div>' + (mode !== 'mail' ? '<p class="ivd-h">شات العميل هيفتح والرسالة مكتوبة، دوس إرسال. اتأكد إن واتساب المفتوح هو رقم الشركة 01032330331.</p>' : '') : '') + '</div>';
+    var f = d.querySelector('[data-ivf]'); if (f) f.onclick = function () { var name = 'Solvita-' + I.no + '.pdf', x; try { x = new File([pdf], name, { type: 'application/pdf' }); } catch (e) {} if (x && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [x] })) navigator.share({ files: [x] }).catch(function (e) { if (e && e.name !== 'AbortError') ivSave(pdf, name); }); else ivSave(pdf, name); };
+  };
+  var post = function (again) {
+    return ownApi({ kind: 'inv', no: I.no, key: I.key, name: I.cn, phone: normPhone(I.cp), addr: I.ca, email: em, pay: I.pay, paid: parseFloat(I.paid) || 0, paid0: I.paid0 || 0, inv: data() }).catch(function (e) { if (e.message === 'clash' && !again) { I.no = ivNo(); I.key = rndKey(); I.paid0 = 0; return post(1); } throw e; });
+  };
+  IVS.busy = true; draw(); $('ivDock').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  post().then(function (r) {
+    ch = !r.isNew && !!r.before && Math.abs(r.before - r.total) >= .01; st.save = 'ok'; url = I.url = ivUrl(I.key); I.paid0 = r.paid;
+    if (r.moved) { I.paid = String(r.paid || ''); c = invCalc(); note = 'وصل دفع للطلب ده وانت فاتح الفاتورة، فالمدفوع بقى ' + ivNum(r.paid) + ' ج.م.'; }
+    if ($('ivBox') && INV === I) { $('ivBox').innerHTML = ivPaper(true); ivRefresh(); }
+    st.pdf = 'run'; if (mail) st.mail = 'run'; draw();
+    return ivBlob(I).then(function (b) { pdf = b; st.pdf = 'ok'; draw(); return mail ? ivB64(b).then(function (x) { return ownApi({ kind: 'invmail', no: I.no, pdf: x, edit: ch || undefined }); }).then(function () { st.mail = 'ok'; }, function () { st.mail = 'bad'; }) : 0; }, function () { st.pdf = 'bad'; if (mail) st.mail = 'bad'; });
+  }, function (e) { st.save = 'bad'; if (mail) st.mail = 'off'; fail = e.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع وجرّب تاني.' : e.message === 'long' ? 'الفاتورة طويلة جدًا، قسمها فاتورتين.' : 'الفاتورة ماتسجلتش. راجع النت وجرّب تاني.'; if (mail) st.mail = 'wait'; }).then(function () { IVS.busy = false; draw(); });
+}
+/* the order page when the owner opens it: he moves the order and writes what he received; the customer gets the mail at once and the WhatsApp message is ready */
+var OWB = { no: '', html: '' };
+// the customer's device remembers the order, so the strip under the header follows it; the owner's device does not
+function odKeep() { if (!ODP || !ODP.inv || !ODP.hash || (FB.cfg && !FB.ready) || isAdmin()) return; ordKeep({ hash: ODP.hash }); ODP.hash = ''; obLoad(1); }
+function ownBox(j) {
+  var b = $('odOw'); if (!b) return; if (!isAdmin() || !ODP) { b.innerHTML = ''; return; } var k = j.step, S = ['اتأكد', 'بيتجهز', 'خرج للتوصيل', 'اتسلّم'], keep = OWB.no === ODP.no ? OWB.html : '', T = +j.total || 0, pd = +j.paid || 0, df = Math.round((k < 0 ? -pd : T - pd) * 100) / 100, amt = '<bdi>' + ivNum(Math.abs(df)) + '</bdi> ج.م',
+    own = !pd || Math.abs(df) < .01 ? '' : '<div class="owb-b"><span>' + (df > 0 ? 'الباقي على العميل ' : 'ليه عندك ') + amt + '</span><button type="button" class="btn sm amber" data-owpd data-amt="' + (k < 0 ? 0 : T) + '" data-ask="' + (df > 0 ? 'استلمت الباقي ' : 'رجّعتله ') + ivNum(Math.abs(df)) + ' ج.م؟ العميل هيوصله تأكيد.">' + ic('check') + (df > 0 ? 'استلمت الباقي' : 'رجّعتله المبلغ') + '</button></div>';
+  b.innerHTML = '<div class="owb"><h3>' + ic('settings') + 'إدارة الطلب <small>بتظهر لك انت بس</small></h3><div class="owb-s">' + S.map(function (s, i) { return '<button type="button" class="btn sm ' + (k === i + 1 ? 'amber' : 'line') + '" data-owst="' + s + '"' + (k === i + 1 ? ' aria-pressed="true"' : '') + '>' + ic(STEPS_O[i + 1][2]) + s + '</button>'; }).join('') + '<button type="button" class="btn sm line owb-x" data-owst="اتلغى"' + (k < 0 ? ' aria-pressed="true"' : '') + '>' + ic('x') + (k < 0 ? 'ملغي' : 'إلغاء') + '</button></div><div class="owb-p"><label>المدفوع <input id="owP" type="text" inputmode="decimal" value="' + esc(j.paid || '') + '" placeholder="0"></label><button type="button" class="btn sm line" data-owpd>' + ic('check') + 'سجّل المدفوع</button></div>' + own + '<div id="owR" role="status">' + keep + '</div></div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-owst],[data-owpd]'); if (!b || !ODP || b.disabled) return; var o = ODP, st = b.getAttribute('data-owst'), R = $('owR'), body = { kind: 'stage', no: o.no };
+  if (st) { if (st === 'اتلغى' && !confirm('تلغي الطلب ده؟ العميل هيوصله إن الطلب اتلغى.')) return; body.st = st; } else { var am = b.getAttribute('data-amt'); if (am != null && !confirm(b.getAttribute('data-ask'))) return; var v = parseFloat(am != null ? am : ivDig($('owP').value) || 0); if (!(v >= 0)) { R.innerHTML = '<p class="bad">اكتب المبلغ بالأرقام.</p>'; return; } body.paid = v; }
+  document.querySelectorAll('.owb button').forEach(function (x) { x.disabled = true; }); R.innerHTML = '<p>بنبلّغ العميل...</p>';
+  ownApi(body).then(function (j) {
+    if (j.need) { OWB = { no: o.no, html: '<p class="bad">الطلب ده لسه مادفعش (' + ivNum(j.total) + ' ج.م). سجّل المدفوع الأول، أو اكتب «آجل» في شروط الدفع لو هيدفع بعدين.</p>' }; }
+    else OWB = { no: o.no, html: '<p>' + (j.mail === 'sent' ? 'اتحدّث، والعميل وصله إيميل.' : j.mail === 'fail' ? 'اتحدّث، بس الإيميل ماوصلش.' : j.mail === 'same' ? 'مفيش تغيير.' : 'اتحدّث. العميل من غير إيميل، بلّغه على واتساب.') + '</p>' + (j.phone ? '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waChat(j.phone.replace(/^2/, ''), j.wa)) + '">' + ic('message-circle') + 'بلّغه على واتساب</a>' : '') };
+    OBS = {}; ordTrack();
+  }).catch(function (x) { OWB = { no: o.no, html: '<p class="bad">' + (x.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : x.message === 'changed' ? 'الحالة اتغيرت من مكان تاني، راجعها.' : 'ماتحدّثش. جرّب تاني.') + '</p>' }; ordTrack(); });
 });
 function ivPrint() {
   var host = document.createElement('div'); host.id = 'ivPrint'; document.body.appendChild(host); ivPages(INV, host); document.body.classList.add('pinv');
@@ -6541,13 +6626,13 @@ document.addEventListener('click', function (ev) {
   var b = ev.target.closest && ev.target.closest('[data-ipdf],[data-iprint],[data-iwa],[data-imail],[data-inew],[data-inp],[data-iadd],[data-idel],[data-invord]'); if (!b) return;
   if (b.hasAttribute('data-invord')) {
     var pr = b.getAttribute('data-invord').split(':'), o = (CUS.orders[pr[0]] || [])[+pr[1]] || {}, u = (CUS.list || []).filter(function (x) { return x.uid === pr[0]; })[0] || {};
-    INVP = { items: o.items, name: o.name || u.name, phone: o.phone || u.phone, address: o.address || u.address, email: u.email, pay: o.pay }; INV = null; location.hash = '#invoice'; return;
+    var lk = String(o.link || '').split('/'); INVP = { no: /^SOL-\d{6}-\d{6}$/.test(o.no || '') && lk[5] ? o.no : '', key: lk[5] || '', items: o.items, name: o.name || u.name, phone: o.phone || u.phone, address: o.address || u.address, email: u.email, pay: o.pay }; INV = null; location.hash = '#invoice'; return;
   }
   if (!INV) return;
   if (b.hasAttribute('data-iprint')) ivPrint();
-  else if (b.hasAttribute('data-ipdf')) ivPdf('share');
-  else if (b.hasAttribute('data-iwa')) ivPdf('wa');
-  else if (b.hasAttribute('data-imail')) { location.href = 'mailto:' + encodeURIComponent(INV.ce || '') + '?subject=' + encodeURIComponent('فاتورة سولفيتا الهندسية ' + INV.no) + '&body=' + encodeURIComponent(ivText() + '\n\n(الـ PDF مرفق)'); ivMsg('اضغط "إرسال PDF" أو "طباعة / حفظ PDF" ثم أرفقه بالإيميل'); }
+  else if (b.hasAttribute('data-ipdf')) ivGo('all');
+  else if (b.hasAttribute('data-iwa')) ivGo('wa');
+  else if (b.hasAttribute('data-imail')) ivGo('mail');
   else if (b.hasAttribute('data-inp')) { INV.np = !INV.np; route({ keep: true, quiet: true, force: true }); }
   else if (b.hasAttribute('data-inew')) { INV = invNew({}); route({ keep: true, quiet: true, force: true }); }
   else if (b.hasAttribute('data-iadd')) ivPick();
@@ -6629,15 +6714,15 @@ function ordStep(no, key) { return ordInfo(no, key).then(function (j) { return t
 function ordStepName(k) { return k < 0 ? A2('اتلغى', 'Cancelled') : A2(STEPS_O[k][0], STEPS_O[k][1]); }
 // what the owner wrote in «المدفوع» of the orders sheet: the customer sees that the money arrived and what is left
 function paidBox(j, k) {
-  if (!j.paid) return ''; var r = Math.max(0, Math.round((j.total - j.paid) * 100) / 100), full = j.total > 0 && r === 0, m = function (n) { return '<bdi>' + ivNum(n) + '</bdi> ' + t('egp'); };
-  return '<div class="pdx">' + ic('circle-check') + '<div><b>' + (full ? A2('تم دفع المبلغ بالكامل', 'Paid in full') : A2('تم استلام دفعة من طلبك', 'Payment received')) + '</b><span>' + A2('استلمنا منك ', 'We received ') + m(j.paid) + (!full && k >= 0 && j.total ? A2('، والباقي ', ', remaining ') + m(r) : '') + '</span></div></div>';
+  if (!j.paid) return ''; var r = Math.max(0, Math.round((j.total - j.paid) * 100) / 100), cr = k < 0 ? j.paid : Math.round((j.paid - j.total) * 100) / 100, full = j.total > 0 && r === 0, m = function (n) { return '<bdi>' + ivNum(n) + '</bdi> ' + t('egp'); };
+  return '<div class="pdx">' + ic('circle-check') + '<div><b>' + (full ? A2('تم دفع المبلغ بالكامل', 'Paid in full') : A2('تم استلام دفعة من طلبك', 'Payment received')) + '</b><span>' + A2('استلمنا منك ', 'We received ') + m(j.paid) + (!full && k >= 0 && j.total ? A2('، والباقي ', ', remaining ') + m(r) : '') + (j.total && cr >= 1 ? A2('، وليك عندنا ', ', and we owe you ') + m(cr) : '') + '</span></div></div>';
 }
 // online payment (api/_xpay.js): j.pay comes only when the order is confirmed, something is left to pay, and XPay is switched on
 // confirmed and not paid yet: say it plainly, then every way to pay (online above, transfer numbers below)
 function needBox(j) { return j.need ? '<div class="pdx pdn">' + ic('badge-check') + '<div><b>' + A2('طلبك اتأكد، يرجى الدفع', 'Order confirmed, please pay') + '</b><span>' + A2('المطلوب ', 'Amount due ') + '<bdi>' + ivNum(j.need) + '</bdi> ' + t('egp') + A2('. أول ما الدفع يوصل هنبدأ نجهز طلبك.', '. We start preparing it as soon as the payment arrives.') + '</span></div></div>' : ''; }
 function sendTo(j) {
-  var l = j.need ? [[t('payInsta'), SET.instapay], [t('payWallet'), SET.wallet]].filter(function (x) { return x[1]; }) : []; if (!l.length) return '';
-  return '<div class="pon pot"><div><b>' + (j.pay ? A2('أو حوّل المبلغ', 'Or transfer the amount') : A2('حوّل المبلغ', 'Transfer the amount')) + '</b><span>' + A2('وابعت صورة التحويل على واتساب مع رقم الطلب.', 'and send the transfer screenshot on WhatsApp with the order number.') + '</span></div>' + l.map(function (x) { return '<button class="btn line sm" type="button" data-copy="' + esc(x[1]) + '">' + ic('copy') + x[0] + ' <bdi dir="ltr">' + esc(x[1]) + '</bdi></button>'; }).join('') + '</div>';
+  var bal = !j.need && j.paid && j.step >= 1 && j.step <= 4 && j.total - j.paid >= 1, l = j.need || bal ? [[t('payInsta'), SET.instapay], [t('payWallet'), SET.wallet]].filter(function (x) { return x[1]; }) : []; if (!l.length) return '';
+  return '<div class="pon pot"><div><b>' + (j.pay ? A2('أو حوّل ', 'Or transfer ') + (bal ? A2('الباقي', 'the balance') : A2('المبلغ', 'the amount')) : bal ? A2('حوّل الباقي ', 'Transfer the balance ') + '<bdi>' + ivNum(Math.round((j.total - j.paid) * 100) / 100) + '</bdi> ' + t('egp') : A2('حوّل المبلغ', 'Transfer the amount')) + '</b><span>' + A2('وابعت صورة التحويل على واتساب مع رقم الطلب.', 'and send the transfer screenshot on WhatsApp with the order number.') + '</span></div>' + l.map(function (x) { return '<button class="btn line sm" type="button" data-copy="' + esc(x[1]) + '">' + ic('copy') + x[0] + ' <bdi dir="ltr">' + esc(x[1]) + '</bdi></button>'; }).join('') + '</div>';
 }
 function payOnBox(j, no, key) {
   if (j.payWait) return '<div class="pon"><div><b>' + A2('الدفع أونلاين بعد التأكيد', 'Pay online after confirmation') + '</b><span>' + A2('فيه صنف في طلبك محتاج نأكد توفره أو سعره الأول، وأول ما نأكد طلبك هيظهرلك زرار الدفع هنا في نفس الصفحة.', 'We check stock and prices first. Once your order is confirmed, the pay button appears here on this page.') + '</span></div></div>';
@@ -6654,7 +6739,8 @@ window.addEventListener('pageshow', function (e) { if (e.persisted && $('odTr'))
 function ordTrack() {
   var b = $('odTr'); if (!b) return;
   var o = ODP; ordInfo(b.getAttribute('data-no'), o && o.key).then(function (j) {
-    var k = j.step; if (typeof k !== 'number' || !b.isConnected) return;
+    var k = j.step; if (typeof k !== 'number' || !b.isConnected) return; ownBox(j); odKeep();
+    if (o && ODP === o && o.inv) { if ((o.paid || 0) !== (j.paid || 0)) { o.paid = j.paid || 0; if ($('odPg').firstChild) drawOrder(); } } else
     if (o && ODP === o && j.paid) { o.paid = j.paid; o.tot = j.total; o.notes = ''; if ($('odPg').firstChild) drawOrder(); if (j.paid >= j.total && !o.miss && Math.abs(Math.round(o.sum - (o.disc || 0)) - o.was) <= 1) $('odMsg').textContent = A2('فاتورة مدفوعة بالكامل. شكرًا لثقتك.', 'This invoice is paid in full. Thank you.'); }
     b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + (k >= 0 ? '<p class="ot-n">' + (k > 3 ? A2('طلبك وصلك. شكرًا لثقتك.', 'Delivered. Thank you.') : A2(['باقي 4 خطوات لحد ما طلبك يوصلك', 'باقي 3 خطوات لحد ما طلبك يوصلك', 'باقي خطوتين لحد ما طلبك يوصلك', 'باقي خطوة واحدة، طلبك قرّب'][k], (4 - k) + (k === 3 ? ' step' : ' steps') + ' to go')) + '</p>' : '') + paidBox(j, k) + needBox(j) + payOnBox(j, o && o.no || b.getAttribute('data-no'), o && o.key) + sendTo(j);
   });

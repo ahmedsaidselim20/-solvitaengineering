@@ -142,8 +142,11 @@ function invMail(o, pay, to, edit) {
   return { to: o.email, subject: (edit ? 'فاتورتك اتعدلت - ' : 'فاتورتك من سولفيتا الهندسية - ') + o.no, html: wrap(edit ? 'فاتورتك اتعدلت' : 'فاتورتك جاهزة', (o.name ? 'أهلاً ' + esc(o.name) + '، ' : '') + say, (o.step >= 0 && o.step < 5 ? track5(o.step) : '') + btn(o.url, 'تابع طلبك', ...GOLD) + '<div style="height:18px;line-height:18px">&nbsp;</div>' + card(line('رقم الفاتورة', '<span dir="ltr">' + esc(o.no) + '</span>') + line('التاريخ', esc(d.date)) + line('العنوان', esc(o.addr)) + line('الدفع', esc(o.by))) + T(rows) + T(money, 'margin:14px 0 18px;') + (due ? payCard(o, pay, to) : '') + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>', 'الإجمالي ' + egp(m.total) + '. الفاتورة مرفقة، وتقدر تتابع طلبك.') };
 }
 // refunds Ahmed typed in the orders sheet: the customer gets the mail with his invoice after the refund, and column R says what happened
-async function refundsIn() {
-  for (const r of await orders.refunds()) try {
+let RF_T = 0;
+// quick = called by ordinary visits to the site (the sheet's formula works only after «Allow access»): at most one look in 20 seconds
+async function refundsIn(quick) {
+  if (quick) { if (Date.now() - RF_T < 20000) return; RF_T = Date.now(); }
+  for (const r of await orders.refunds(quick)) try {
     const o = await orders.full(r.no); let say = ': مفيش إيميل، استخدم «بلّغه واتساب» '; o.lines = await linesOf(o);
     if (MAIL.test(o.email)) { const m = newsMail(o, 'paid', r.prev, '', []); say = ': الرسالة اتبعتت '; await send(m.to, m.subject, m.html, 'Solvita-Refund-' + r.no + '.pdf', receipt(['Refund receipt', 'Order: ' + r.no, 'Refunded: ' + n2(r.prev - o.paid) + ' EGP', 'Date: ' + o.backAt, 'Invoice total: ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com'])).catch(e => { say = ': الإيميل فشل '; console.error('refund mail', e.message); }); if (!/فشل/.test(say)) await copyOwner(o, m); }
     await orders.mark(r.no, 'تم رد ' + n2(r.prev - o.paid) + say + clock());
@@ -206,7 +209,7 @@ module.exports = async (req, res) => {
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); const ro = await orders.row(no); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); await refundsIn(true).catch(e => console.error('refunds', e.message)); const ro = await orders.row(no); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).inv) { // the lines of an invoice the owner made, for a page that knows its key
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');
@@ -234,7 +237,7 @@ module.exports = async (req, res) => {
     if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#c', 15)) return fail(429, 'busy');
     try { const c = await orders.coupon(String(req.query.code)); return res.end(JSON.stringify(!c || c.why === 'off' ? { no: 'none' } : c.why ? { no: c.why } : { code: c.code, pct: c.pct, val: c.val, min: c.min, cap: c.cap })); } catch (e) { console.error('code', e.message); return fail(502, 'code'); }
   }
-  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); return res.end(JSON.stringify({ on, codes: await orders.anyCode(), pay: await xpay.mode() })); }
+  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); res.end(JSON.stringify({ on, codes: await orders.anyCode(), pay: await xpay.mode() })); return refundsIn(true).catch(e => console.error('refunds', e.message)); }
   if (req.method !== 'POST') return fail(405, 'method');
   if (/"?kind"?\s*:\s*"news"/.test(typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {}))) { // Ahmed's own sheet asks, with the password from its private tab
     res.setHeader('Cache-Control', 'no-store'); if (tooMany('news', 300)) return fail(429, 'busy');

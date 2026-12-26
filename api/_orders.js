@@ -247,10 +247,11 @@ async function gave(no, amt) {
 }
 // Ahmed types in Z how much he sent back in all. Nobody is asked to press anything: a formula in Y1 calls the site when Z changes, and the site reads the sheet itself (the call carries nothing to trust).
 // → the refunds that are new, each written once: the number made from the row's state must be unique in the sheet, so two calls at once count one
-async function refunds() {
+async function refunds(only) {
   const read = async () => { const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'C1:C5000', 'G1:G5000', 'R1:S5000', 'X1:Z5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), at = (c, i, k) => { const x = (v[c][i] || [])[k]; return x == null ? '' : x; };
     return v[0].map((r, i) => ({ no: String(r[0] || ''), row: i, off: String(at(1, i, 0)).trim() === 'اتلغى', total: money(at(2, i, 0)), log: String(at(3, i, 0)), paid: money(at(3, i, 1)), back: money(at(4, i, 0)), raw: String(at(4, i, 2)).trim(), typed: money(at(4, i, 2)) })).filter(x => NO.test(x.no) && x.raw && Math.abs(x.typed - x.back) >= 1); };
-  let l = await read(); await new Promise(ok => setTimeout(ok, module.exports.PAUSE)); l = await read(); const done = []; // a few seconds to fix a wrong digit
+  // on a page visit nothing new = nothing more to do; the sheet's own call looks again, his edit may be a second old
+  let l = await read(); if (only && !l.length) return []; await new Promise(ok => setTimeout(ok, module.exports.PAUSE)); l = await read(); const done = []; // a few seconds to fix a wrong digit
   for (const x of l) {
     const owed = r2(x.back + (x.off ? x.paid : Math.max(0, x.paid - x.total)));
     if (!x.typed || x.typed > owed + 1) { const say = !x.typed ? 'استرداد: اكتب المبلغ أرقام بس' : owed >= 1 ? 'استرداد: المبلغ أكبر من اللي ليه عندك (' + owed.toLocaleString('en-US') + ')، مااتبعتش' : 'استرداد: مالوش مبلغ زيادة عندك. عدّل الفاتورة أو الغي الطلب الأول'; if (x.log !== say) await mark(x.no, say); continue; }

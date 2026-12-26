@@ -1,0 +1,13 @@
+# «استرداد للعميل» in the orders sheet: the site looks for new amounts by itself, also when nobody is on it
+name: refunds
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -sS --fail --max-time 70 "https://www.solvitaengineering.com/api/invoice?refunds=timer"

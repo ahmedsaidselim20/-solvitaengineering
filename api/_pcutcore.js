@@ -27,8 +27,8 @@ async function make(u, BT, BF) {
       if (!got.buf) return { code: 502, why: 'maker photo not available' };
       src = got.buf;
     } else {
-      const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(25000) });
-      if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch' };
+      const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', accept: 'image/webp,image/png,image/jpeg,image/*;q=0.8' }, signal: AbortSignal.timeout(25000) });
+      if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch ' + r.status };
       src = Buffer.from(await r.arrayBuffer());
     }
     // These shops' photos (Theben, Avatto) are cut out right to the product's edge (transparent): give them a white margin first

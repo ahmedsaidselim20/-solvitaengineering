@@ -54,7 +54,7 @@ function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
     if (r.code === 502) r = await make(u);                       // one more try for a hiccup
     if (r.buf) { fs.writeFileSync(path.join(OUT, h + '.webp'), r.buf); man.ok[h] = u; ok++; }
     else if (r.code === 502) retry++;                            // site down or blocked us: leave it for the next run
-    else { man.no[h] = u; no++; }
+    else { man.no[h] = u; no++; console.log('no', r.code, r.why, u); }
     if (++done % 50 === 0) { console.log(done, 'ok', ok, 'no', no, 'retry', retry); save(); } } };
   await Promise.all(Array.from({ length: 6 }, work)); save();
   console.log('done: made', ok, 'no clean photo', no, 'try later', retry);

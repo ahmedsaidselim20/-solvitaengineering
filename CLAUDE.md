@@ -179,6 +179,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Ahmed wants WhatsApp to answer customers by itself and does NOT want to pay (no ads, no WhatsApp API). Free way: the greeting / away message of his WhatsApp Business app (he pastes it himself) carries `/ask` → `/#ask`, which opens the site's assistant (`api/ai.js`, Gemini) over the home page.
 - The assistant reads about 100 product lines, not the whole shop: `aiCatalog()` picks the ones that fit the customer's words (`aiAsked`, `AISYN` synonyms) and adds the list of all sections. Before this it saw only the first ~150 products and denied selling 3 mm wire and LED profiles. It must send refunds, invoices, complaints and special prices to Ahmed.
 
+## Facebook page (2026-12-27)
+- Page «Solvita Engineering» (id 1585629567956596, profile.php?id=61598241170918), managed from Ahmed's login. Facebook Shops do not exist for Egypt («المتاجر غير متوفرة في بلدك»), so products are shown as posts that link to `/category/<id>`; the picture is `img/fb/<id>.jpg` (`SHARE` in `api/_seo.js`). The desktop app's browser cannot upload files, so photo posts are published by Ahmed; link posts can be made for him after he approves the text.
+
 ## Google Play app (started 2026-12-26)
 - The app is the live site in a Trusted Web Activity: package `com.solvitaengineering.app` (can never change after the first upload). Settings: `tools/android/twa-manifest.json`; the GitHub workflow `android-app` builds the UNSIGNED bundle and commits it as `tools/android/out/unsigned.aab` (the workspace cannot download workflow artifacts); it is signed (jarsigner, alias `solvita`) in the workspace with the upload key. The key and its password were given to Ahmed as a file: never in the repo or in chat.
 - Site changes reach the app at once; a new bundle is needed only for name, icon, colours or Android version (raise `appVersionCode`).

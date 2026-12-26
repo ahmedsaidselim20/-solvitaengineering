@@ -85,12 +85,14 @@ function product(d, id) {
     (p.desc ? '<p class="in">' + esc(p.desc) + '</p>' : '') + (p.specs.length ? '<h2>المواصفات</h2><ul class="sp">' + p.specs.map(s => '<li><bdi>' + esc(s) + '</bdi></li>').join('') + '</ul>' : '') + '</div></div>' +
     (rel.length ? '<h2>منتجات من ' + esc(c.ar) + '</h2>' + grid(rel) + '<p style="margin-top:18px"><a class="bt l" href="' + curl(c) + '">كل ' + esc(c.ar) + ' (' + c.n + ')</a></p>' : '') });
 }
+// section pictures for shared links (1200x630, made by hand): a changed picture needs a new ?v=
+const SHARE = { cables: 1, chandeliers: 1, track: 1, smart: 1, cameras: 1, breakers: 1, strips: 1, outdoor: 1 };
 function category(d, id) {
   const c = d.cat[id] || d.cat[{ pendants: 'chandeliers', sconces: 'chandeliers' }[id]]; if (!c) return null; // moved sections: same page, canonical = the new one
   const all = [].concat.apply([], c.groups.map(g => g.ids)).map(x => d.by[x]), pr = all.filter(p => p.price && !p.usd).map(p => p.price), min = pr.length ? Math.min.apply(null, pr) : 0;
   const brands = Object.keys(all.reduce((o, p) => { if (p.brand) o[p.brand] = (o[p.brand] || 0) + 1; return o; }, {})).slice(0, 6), dep = d.depts.filter(x => x.id === c.dept)[0], tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog'], [c.ar, curl(c)]];
   const intro = 'أسعار ' + c.ar + ' في مصر: ' + all.length + ' منتج' + (min ? '، والأسعار من ' + n(min) + ' ج.م' : '') + (brands.length ? '. الماركات: ' + brands.join('، ') : '') + '. توريد وتركيب من سولفيتا الهندسية.';
-  return page(d, { path: curl(c), title: 'أسعار ' + c.ar + ' في مصر | سولفيتا الهندسية', desc: clip(intro, 158), image: all[0] && all[0].big, ld: [crumbLd(tr), { '@context': 'https://schema.org', '@type': 'ItemList', name: c.ar, numberOfItems: all.length, itemListElement: all.slice(0, 60).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + purl(p) })) }],
+  return page(d, { path: curl(c), title: 'أسعار ' + c.ar + ' في مصر | سولفيتا الهندسية', desc: clip(intro, 158), image: SHARE[c.id] ? '/img/fb/' + c.id + '.jpg?v=1' : all[0] && all[0].big, ld: [crumbLd(tr), { '@context': 'https://schema.org', '@type': 'ItemList', name: c.ar, numberOfItems: all.length, itemListElement: all.slice(0, 60).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + purl(p) })) }],
     body: crumbs(tr) + '<h1>' + esc(c.ar) + '</h1><p class="in">' + esc(intro) + '</p><div class="cta"><a class="bt" href="/#cat-' + esc(c.id) + '">افتح القسم في المتجر</a></div>' + (c.groups.length > 1 ? c.groups.map(g => '<h2>' + esc(g.t) + ' (' + g.ids.length + ')</h2>' + grid(g.ids.map(x => d.by[x]))).join('') : grid(all)) });
 }
 function catalog(d) {

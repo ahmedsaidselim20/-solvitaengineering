@@ -181,6 +181,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Facebook page (2026-12-27)
 - Page «Solvita Engineering» (id 1585629567956596, profile.php?id=61598241170918), managed from Ahmed's login. Facebook Shops do not exist for Egypt («المتاجر غير متوفرة في بلدك»), so products are shown as posts that link to `/category/<id>`; the picture is `img/fb/<id>.jpg` (`SHARE` in `api/_seo.js`). The desktop app's browser cannot upload files, so photo posts are published by Ahmed; link posts can be made for him after he approves the text.
+- 8 link posts published 2026-12-27 (strips, breakers, cameras, smart, track, outdoor, chandeliers, cables). Facebook allows this page only 8 links a MONTH in posts, reels and comments (more = paid Meta One, he does not pay): December 2026 is used up, so other posts carry no link, only the WhatsApp number. New pictures need og width/height (already in `page()`), else the first share shows no picture.
 
 ## Google Play app (started 2026-12-26)
 - The app is the live site in a Trusted Web Activity: package `com.solvitaengineering.app` (can never change after the first upload). Settings: `tools/android/twa-manifest.json`; the GitHub workflow `android-app` builds the UNSIGNED bundle and commits it as `tools/android/out/unsigned.aab` (the workspace cannot download workflow artifacts); it is signed (jarsigner, alias `solvita`) in the workspace with the upload key. The key and its password were given to Ahmed as a file: never in the repo or in chat.

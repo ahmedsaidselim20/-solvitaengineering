@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715253"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715254"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3760,6 +3760,7 @@ function card(p) {
 
 /* ---------- shell ---------- */
 function shell() {
+  var aiT = $('aiQ') ? $('aiQ').value : '';
   var app = $('app'); app.dir = LANG === 'ar' ? 'rtl' : 'ltr'; app.lang = LANG;
   document.documentElement.lang = LANG; document.documentElement.dir = app.dir;
   var nav = '<a href="#shop" data-nav="shop">' + ic('store') + t('all') + '</a>' + (CAT.depts || []).map(function (d) { return '<a href="#d-' + esc(d.id) + '" data-nav="d-' + esc(d.id) + '">' + ic(d.icon || 'package') + esc(catName(d)) + '</a>'; }).join('') + loneCats().map(function (c) { return '<a href="#cat-' + esc(c.id) + '" data-nav="cat-' + esc(c.id) + '">' + ic(c.icon || 'package') + esc(catName(c)) + '</a>'; }).join('') +
@@ -3779,6 +3780,7 @@ function shell() {
     '<button type="button" data-cart>' + ic('shopping-cart') + t('cart') + '<span class="count" id="cartN2">0</span></button><a href="#fav" data-tab="fav">' + ic('heart') + t('favs') + '</a><a class="wa" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a></nav></div>' +
     '<div id="layer"></div><div id="toastBox"></div><div id="saveBox"></div><button class="ai-fab" type="button" data-ai aria-label="' + esc(t('aiName')) + '">' + ic('sparkles') + '<span>' + t('aiFab') + '</span></button><div id="aiBox"></div>';
   updateCount(); updateFavN(); renderSaveBar();
+  if (document.body.classList.contains('ai-on') && typeof aiRender === 'function') { aiRender(); if (aiT && $('aiQ')) $('aiQ').value = aiT; } // the frame is redrawn when the sheet arrives: keep the assistant open, with what was being typed
 }
 function footer() {
   return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><p>' + t('footP') + '</p></div>' +
@@ -5345,8 +5347,6 @@ function aiAsk(text) {
   AI.msgs.push({ role: 'user', content: text }); AI.busy = true; AI.live = ''; aiSave(); aiRender();
   var company = { phone: PHONE, pay: [SET.instapay ? 'InstaPay ' + SET.instapay : '', SET.wallet ? 'Vodafone Cash ' + SET.wallet : '', yes(SET.cod) ? (LANG === 'ar' ? 'الدفع عند الاستلام' : 'cash on delivery') : ''].filter(Boolean).join(', ') || 'InstaPay' };
   var p = FB.prof || {}, contact = FB.user ? [p.name || (FB.user.displayName || ''), p.phone || '', FB.user.email || ''].filter(Boolean).join(' - ') : '';
-  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact };
-  if (own) { body.owner = true; body.stats = aiStats(); } else if (AI.mem) body.memory = aiMemText();
   var finish = function (j) {
     if (AI !== mine) return;
     AI.busy = false; AI.live = '';
@@ -5358,6 +5358,10 @@ function aiAsk(text) {
     aiSave(); aiRender();
     if (j && !j.error) { aiLog(); aiMemSave(); if (j.missing) aiMissing(j.missing); }
   };
+  var ask = function () {
+  if (AI !== mine) return;
+  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact };
+  if (own) { body.owner = true; body.stats = aiStats(); } else if (AI.mem) body.memory = aiMemText();
   fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
     var ct = r.headers.get('content-type') || '';
     if (!r.ok || ct.indexOf('ndjson') < 0 || !r.body || !r.body.getReader) return r.json().catch(function () { return { error: 'bad' }; }).then(finish);
@@ -5376,6 +5380,8 @@ function aiAsk(text) {
     };
     return pump();
   }).catch(function () { finish(AI.live ? { reply: AI.live } : { error: 'ai' }); });
+  };
+  var t0 = Date.now(); (function w() { if (SHEET_DONE || Date.now() - t0 > 7000) ask(); else setTimeout(w, 150); })(); // a first visit: wait for the live product list, else it would answer from the small built-in one
 }
 document.addEventListener('click', function (ev) {
   if (ev.target.closest('[data-ai]')) { if (document.body.classList.contains('ai-on')) aiClose(); else aiOpen(); return; }
@@ -5542,7 +5548,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715253', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715254', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it

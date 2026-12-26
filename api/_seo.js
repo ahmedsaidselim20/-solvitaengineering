@@ -105,7 +105,7 @@ function sitemap(d) {
 // Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
 // The app's catalogue holds 500 items, so each section has a share (WAQ), spread over its product types. Pound prices and available products only
 // (dollar prices are agreed on WhatsApp first). Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
-const WAMAX = 500, WAQ = { cables: 40, breakers: 45, wiring: 45, x1: 35, smart: 75, cameras: 24, access: 21, track: 30, chandeliers: 40, outdoor: 35, led: 30, x5: 12, x6: 8, x7: 15, panels: 10, boxes: 20, terminals: 15 };
+const WAMAX = 500, WAQ = { cables: 40, breakers: 45, wiring: 35, x1: 35, smart: 60, cameras: 24, access: 21, track: 30, chandeliers: 40, outdoor: 35, led: 30, x5: 12, x6: 8, x7: 15, panels: 10, boxes: 20, terminals: 15, strips: 15, profile: 10 };
 function waPick(d) {
   const out = [], seen = {};
   Object.keys(WAQ).forEach(id => {

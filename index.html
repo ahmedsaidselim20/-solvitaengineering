@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715240"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715241"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3659,7 +3659,7 @@ function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? pc
 /* phones only (up to 860px): small tiles made for a phone, one swipeable row per department. Desktop keeps .depts as it is */
 function mxHome() { return '<div class="mx-all">' + (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); return cs.length ? '<div class="mx"><div class="mx-h"><h3>' + esc(catName(d)) + '</h3><a href="#d-' + esc(d.id) + '">' + A2('الكل', 'All') + ic('arrow-right', 'fwd') + '</a></div><div class="mx-r">' + cs.map(mxTile).join('') + '</div></div>' : ''; }).join('') + (loneCats().length ? '<div class="mx"><div class="mx-r">' + loneCats().map(mxTile).join('') + '</div></div>' : '') + '</div>'; }
 // section tiles on the home page (phone, and desktop since i715217) have their own chosen photo, img/cat/m-<id>.webp; when Ahmed changes the section's photo in the sheet, his photo wins (MXI = end of the sheet's link it was chosen for)
-var MXI = {"boxes": "/bx-cover.webp", "track": "cat-track.webp", "chandeliers": "andeliers.webp", "pendants": "-pendants.webp", "sconces": "9_86_D8_B2.jpg", "outdoor": "161d24b28.webp", "led": "a6644b712.webp", "frames": "at-frames.webp", "strips": "0d0344e7b.webp", "cables": "x6mm100m_1.jpg", "breakers": "Image_1500.jpg", "panels": "at-panels.webp", "wiring": "TB426_IS_7.png", "earthing": "-earthing.webp", "osa": "t/cat-osa.webp", "control": "/huyu-exc3.jpg", "energy": "uyu-dts881.jpg", "fans": "ngFan6Inch.png", "plugs": "rStrip2m_2.jpg", "power": "00VA600W_3.jpg", "conduits": "-conduits.webp", "trays": "cat-trays.webp", "fixings": "g_colour=white", "terminals": "/ac-cover.webp", "lcables": "cat6", "cameras": "3%E4%BE%A7.png", "alarm": "-Detector.webp", "access": "/DS-K1A802.png", "sound": "at-sound2.webp", "smart": "at-smart2.webp", "pvc": "/pv-cover.webp", "pvctrunk": "cover-pvc.webp"};
+var MXI = {"boxes": "/bx-cover.webp", "track": "cat-track.webp", "chandeliers": "andeliers.webp", "pendants": "-pendants.webp", "sconces": "9_86_D8_B2.jpg", "outdoor": "161d24b28.webp", "led": "a6644b712.webp", "frames": "at-frames.webp", "strips": "/ls-cover.webp", "profile": "/lp-cover.webp", "cables": "x6mm100m_1.jpg", "breakers": "Image_1500.jpg", "panels": "at-panels.webp", "wiring": "TB426_IS_7.png", "earthing": "-earthing.webp", "osa": "t/cat-osa.webp", "control": "/huyu-exc3.jpg", "energy": "uyu-dts881.jpg", "fans": "ngFan6Inch.png", "plugs": "rStrip2m_2.jpg", "power": "00VA600W_3.jpg", "conduits": "-conduits.webp", "trays": "cat-trays.webp", "fixings": "g_colour=white", "terminals": "/ac-cover.webp", "lcables": "cat6", "cameras": "3%E4%BE%A7.png", "alarm": "-Detector.webp", "access": "/DS-K1A802.png", "sound": "at-sound2.webp", "smart": "at-smart2.webp", "pvc": "/pv-cover.webp", "pvctrunk": "cover-pvc.webp"};
 function mxImg(c) { return MXI[c.id] && String(c.img || '').slice(-14) === MXI[c.id] ? 'img/cat/m-' + c.id + '.webp' : coverImg(c.img); }
 function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></a>'; }
 function shelfFill(cs, d) {
@@ -4177,7 +4177,7 @@ function sorted(list) {
   else if (ST.sort === 'high') l.sort(function (a, b) { return egpv(b) - egpv(a); });
   else if (ST.sort === 'name') l.sort(function (a, b) { return L(a.name).localeCompare(L(b.name), LANG); });
   else l.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
-  if (ST.sort === 'featured' && l.length && l.every(function (p) { return p.cat === l[0].cat && /^(pvc|trays|pvctrunk|chandeliers|terminals)$/.test(p.cat); })) l = [].concat.apply([], groupedRows(l).map(function (g) { return g.items; })); // pipes first, then fittings
+  if (ST.sort === 'featured' && l.length && l.every(function (p) { return p.cat === l[0].cat && /^(pvc|trays|pvctrunk|chandeliers|terminals|profile|strips)$/.test(p.cat); })) l = [].concat.apply([], groupedRows(l).map(function (g) { return g.items; })); // pipes first, then fittings
   return l;
 }
 function matches(p, q) { if (!q) return true; q = q.toLowerCase(); return (p.name.ar + ' ' + p.name.en + ' ' + (p.brand || '') + ' ' + bnd(p.brand) + ' ' + (p.specs || []).join(' ') + ' ' + (catName(catOf(p.cat)))).toLowerCase().indexOf(q) >= 0; }
@@ -4334,6 +4334,10 @@ function ptype(p) {
   /* accessories section (Ahmed, 2026-12-26): tape, heat shrink, cable ties, insulated terminals, strips, lugs, sleeves, glands, nail clips */
   if (p.cat === 'terminals') { var AC = [[/شريط لحام|^لاصق/, 'شريط لحام', 'Insulating tape', 'cylinder'], [/^(ريكم|طقم ريكم)/, 'ريكم (خرطوم حراري)', 'Heat shrink', 'cable'], [/^(قفيز|قاعدة لاصقة)/, 'قفزان بلاستيك', 'Cable ties', 'group'], [/^ترامل/, 'ترامل', 'Insulated terminals', 'plug'], [/^روزتة/, 'روزتات توصيل', 'Terminal strips', 'grid-2x2'], [/^كوس/, 'كوس نحاس', 'Copper lugs', 'plug'], [/^سرفيل/, 'سرافيل نحاس', 'Copper sleeves', 'cylinder'], [/^جلاند/, 'جلاندات كابلات', 'Cable glands', 'dot'], [/كلبسات/, 'كلبسات بمسمار', 'Nail clips', 'drill'], [/^سوستة/, 'سوستة سحب أسلاك', 'Cable pullers', 'cable']];
     for (var a = 0; a < AC.length; a++) if (AC[a][0].test(p.name.ar)) { PTIC[AC[a][1]] = AC[a][3]; return { ar: AC[a][1], en: AC[a][2], o: a / 10 }; } }
+  /* LED profiles, and LED strips / hose / power supplies (Ahmed, 2026-12-26): kind = sheet column «النوع», or worked out from the name for the older rows */
+  if (/^(profile|strips)$/.test(p.cat)) { var LL = p.cat === 'profile' ? [['بروفيل داخل (غاطس)', 'Recessed profiles', 'view', /داخل/], ['بروفيل خارج (لطش)', 'Surface profiles', 'layout-panel-top', /خارج|لطش/], ['بروفيل زاوية', 'Corner profiles', 'landmark', /زاوية|زوايا/], ['بروفيل جبس مخفي', 'Trimless plaster-in profiles', 'brick-wall', /جبس|شادو/], ['بروفيل معلق', 'Suspended profiles', 'lamp-ceiling', /معلق/], ['بروفيل أرضي وسلم', 'Floor and stair profiles', 'rows-3', /أرضي|سلم/], ['بروفيل مرن وسيليكون', 'Flexible and silicone profiles', 'cable', /./]]
+      : [['وصلات وفيش', 'Connectors and plugs', 'plug', /^(وصلة|فيشة|ترنس)/, 5], ['باور ومحولات', 'Power supplies', 'zap', /^(باور|أدابتور|محول)/, 4], ['خراطيم ليد', 'LED hose', 'cable', /خرطوم/, 3], ['شرايط 220 فولت', '220 V strips', 'sun', /220/, 2], ['شرايط 24 فولت', '24 V strips', 'sun-medium', /24|^شريط اضاءة/, 1], ['شرايط 12 فولت', '12 V strips', 'lightbulb', /./, 0]];
+    for (var z = 0; z < LL.length; z++) if (p.type ? p.type === LL[z][0] : LL[z][3].test(p.name.ar)) { PTIC[LL[z][0]] = LL[z][2]; return { ar: LL[z][0], en: LL[z][1], o: (LL[z][4] == null ? z : LL[z][4]) / 10 }; } }
   if (p.type) return { ar: p.type, en: p.type };
   var n = (p.name && (p.name.ar + ' ' + p.name.en)) || '';
   for (var i = 0; i < PTYPES.length; i++) if (PTYPES[i][0].test(n)) return { ar: PTYPES[i][1], en: PTYPES[i][2], o: PTORD[PTYPES[i][1]] != null ? PTORD[PTYPES[i][1]] : i };
@@ -5490,7 +5494,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715240', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715241', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -6293,7 +6297,7 @@ function vInvoice() {
   if (!FB.ready) return head + '<div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!isAdmin()) return head + '<div class="empty">' + ic('lock') + '<h3>الفواتير لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
   if (!INV) { INV = invNew(INVP); INVP = null; }
-  return head + '<div class="iv-bar"><button class="btn amber sm" type="button" data-ipdf>' + ic('send') + 'إرسال PDF للعميل</button><button class="btn line sm" type="button" data-iprint>' + ic('download') + 'طباعة / حفظ PDF</button><button class="btn wa sm" type="button" data-iwa>' + ic('message-circle') + 'واتساب</button><button class="btn line sm" type="button" data-imail>' + ic('send') + 'إيميل</button><button class="btn line sm" type="button" data-inp>' + (INV.np ? 'بالأسعار' : 'بدون أسعار') + '</button><button class="btn line sm" type="button" data-inew>فاتورة جديدة</button></div><div id="ivBox">' + ivPaper(true) + '</div><p class="iv-hint" id="ivMsg"></p></div>';
+  return head + '<div class="iv-bar"><button class="btn amber sm" type="button" data-ipdf>' + ic('send') + 'إرسال PDF للعميل</button><button class="btn line sm" type="button" data-iprint>' + ic('download') + 'طباعة / حفظ PDF</button><button class="btn wa sm" type="button" data-iwa>' + ic('message-circle') + 'واتساب PDF</button><button class="btn line sm" type="button" data-imail>' + ic('send') + 'إيميل</button><button class="btn line sm" type="button" data-inp>' + (INV.np ? 'بالأسعار' : 'بدون أسعار') + '</button><button class="btn line sm" type="button" data-inew>فاتورة جديدة</button></div><div id="ivBox">' + ivPaper(true) + '</div><p class="iv-hint" id="ivMsg"></p></div>';
 }
 function fillInvoice() {}
 function ivRefresh() {
@@ -6303,7 +6307,8 @@ function ivRefresh() {
 }
 function ivMsg(m) { var e = $('ivMsg'); if (e) { e.textContent = m; setTimeout(function () { if (e.textContent === m) e.textContent = ''; }, 4000); } }
 function ivText() {
-  var c = invCalc(), L2 = ['*فاتورة سولفيتا الهندسية*', 'رقم: ' + INV.no, 'التاريخ: ' + INV.date]; if (INV.cn) L2.push('العميل: ' + INV.cn); L2.push('');
+  var invF = function (n) { return String(Math.round(Number(n) * 100) / 100); }; /* no commas: WhatsApp shows 1,550.00 inside Arabic text as 550.00,1 */
+  var c = invCalc(), L2 = ['*فاتورة سولفيتا الهندسية*', 'رقم: \u200E' + INV.no, 'التاريخ: ' + INV.date]; if (INV.cn) L2.push('العميل: ' + INV.cn); L2.push('');
   INV.items.forEach(function (r, i) { if (r.b && INV.np) L2.push((i + 1) + '- ' + r.b + ' × ' + r.q); else if (r.b && r.t) L2.push((i + 1) + '- ' + r.b + ' × ' + r.q + ' × ' + r.p + ' = ' + invF(r.t)); });
   if (INV.np) { L2[0] = '*قائمة مستلزمات - سولفيتا الهندسية*'; L2.push(''); L2.push('سولفيتا الهندسية - 01032330331'); return L2.join('\n'); }
   L2.push(''); L2.push('المجموع: ' + invF(c.s)); if (c.d) L2.push('الخصم' + ivPctL(INV) + ': ' + invF(c.d)); if (c.v) L2.push('الضريبة 14%: ' + invF(c.v)); L2.push('*الإجمالي المستحق: ' + invF(c.T) + ' ج.م*'); if (parseFloat(INV.paid) > 0) { L2.push('المدفوع: ' + invF(parseFloat(INV.paid)) + ' ج.م'); L2.push((ivOver(c, INV.paid) > 0 ? 'زيادة للعميل: ' : 'الباقي: ') + invF(Math.abs(ivOver(c, INV.paid))) + ' ج.م'); } L2.push('سولفيتا الهندسية - 01032330331'); return L2.join('\n');
@@ -6353,12 +6358,19 @@ function ivBlob(state) {
   }).catch(function (e) { end(); throw e; });
 }
 function ivSave(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+/* the invoice always goes out as a PDF file (Ahmed, 2026-12-26). Phones: the share sheet with the file in it. Computers: a WhatsApp link cannot carry a file,
+   so the PDF is saved and the customer's chat opens with one short line; the file is dropped into the chat by hand */
 function ivPdf(mode) {
   ivMsg('جاري تجهيز الـ PDF...');
   ivBlob(INV).then(function (blob) {
-    var name = 'فاتورة-' + INV.no + '.pdf', file = new File([blob], name, { type: 'application/pdf' });
-    if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'فاتورة سولفيتا ' + INV.no, text: 'فاتورة من سولفيتا الهندسية' }).then(function () { ivMsg('تم'); }, function () { ivMsg(''); });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); ivMsg('تم تنزيل الـ PDF');
+    var name = 'فاتورة-' + INV.no + '.pdf', file = new File([blob], name, { type: 'application/pdf' }), touch = matchMedia('(pointer:coarse)').matches;
+    var save = function () {
+      ivSave(blob, name); if (mode !== 'wa') return ivMsg('تم تنزيل الـ PDF');
+      var np = normPhone(INV.cp), u = 'https://wa.me/' + (np ? '20' + np.slice(1) : '') + '?text=' + encodeURIComponent((INV.np ? 'قائمة المستلزمات' : 'الفاتورة') + ' رقم \u200E' + INV.no + ' من سولفيتا الهندسية. الملف مرفق PDF.'), w = window.open(u, '_blank'), e = $('ivMsg');
+      if (e) e.innerHTML = 'ملف الـ PDF نزل على جهازك. اسحبه وحطه في شات العميل على واتساب.' + (w ? '' : ' <a href="' + esc(u) + '" target="_blank" rel="noopener">افتح واتساب</a>');
+    };
+    if ((mode === 'share' || touch) && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'فاتورة سولفيتا ' + INV.no, text: 'فاتورة من سولفيتا الهندسية' }).then(function () { ivMsg('تم'); }, function (er) { if (er && er.name === 'AbortError') ivMsg(''); else save(); });
+    save();
   }).catch(function () { ivMsg('تعذر تجهيز الـ PDF، جرّب طباعة / حفظ PDF'); });
 }
 // photo of an ordered product: never blank. A photo the shop hides (/p/no-…) is shown here as it is; one still being prepared has the original under it; no photo at all = the shop's logo
@@ -6532,7 +6544,7 @@ document.addEventListener('click', function (ev) {
   if (!INV) return;
   if (b.hasAttribute('data-iprint')) ivPrint();
   else if (b.hasAttribute('data-ipdf')) ivPdf('share');
-  else if (b.hasAttribute('data-iwa')) { var np = normPhone(INV.cp); window.open('https://wa.me/' + (np ? '20' + np.slice(1) : '') + '?text=' + encodeURIComponent(ivText()), '_blank'); }
+  else if (b.hasAttribute('data-iwa')) ivPdf('wa');
   else if (b.hasAttribute('data-imail')) { location.href = 'mailto:' + encodeURIComponent(INV.ce || '') + '?subject=' + encodeURIComponent('فاتورة سولفيتا الهندسية ' + INV.no) + '&body=' + encodeURIComponent(ivText() + '\n\n(الـ PDF مرفق)'); ivMsg('اضغط "إرسال PDF" أو "طباعة / حفظ PDF" ثم أرفقه بالإيميل'); }
   else if (b.hasAttribute('data-inp')) { INV.np = !INV.np; route({ keep: true, quiet: true, force: true }); }
   else if (b.hasAttribute('data-inew')) { INV = invNew({}); route({ keep: true, quiet: true, force: true }); }

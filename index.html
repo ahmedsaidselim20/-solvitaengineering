@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715237"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715238"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5483,7 +5483,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715237', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715238', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -6476,7 +6476,7 @@ function ivFold(v) { return String(v || '').toLowerCase().replace(/[\u064b-\u065
 function ivFind() {
   var w = ivFold(IVP.q).split(/\s+/).filter(Boolean).map(function (x) { return x.length > 4 ? x.replace(/^ال/, '') : x; }), l = CAT.products.concat(CAT.services || []), o = [];
   l.forEach(function (p, i) {
-    if (!p.name || (IVP.c && (p.svc ? 'svc' : p.cat) !== IVP.c)) return; var c = p.svc ? 'التركيب والخدمات' : catName(catOf(p.cat)), n = p._ivn || (p._ivn = ivFold(p.name.ar + ' ' + p.name.en)), a = p._iva || (p._iva = n + ' ' + ivFold((p.brand || '') + ' ' + bnd(p.brand) + ' ' + p.id + ' ' + c + ' ' + (p.cat === 'chandeliers' ? ltype(p) : p.cat === 'boxes' ? btype(p) : '')));
+    if (!p.name || (IVP.c && (p.svc ? 'svc' : p.cat) !== IVP.c)) return; var c = p.svc ? 'التركيب والخدمات' : catName(catOf(p.cat)), n = p._ivn || (p._ivn = ivFold(p.name.ar + ' ' + p.name.en)), a = p._iva || (p._iva = n + ' ' + ivFold((p.brand || '') + ' ' + bnd(p.brand) + ' ' + p.id + ' ' + c + ' ' + (p.svc ? '' : (ptype(p) || {}).ar || '')));
     if (!w.every(function (x) { return a.indexOf(x) >= 0; })) return; // whole numbers and words in the name come first
     var sc = 0; w.forEach(function (x) { var k = (' ' + n + ' ').indexOf(' ' + x + ' '); sc += k === 0 ? 0 : k > 0 ? 1 : n.indexOf(x) >= 0 ? 3 : 8; }); o.push([sc + (noPh(p) ? 2 : 0), i, p]);
   });

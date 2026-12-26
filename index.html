@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715232"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715233"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -455,10 +455,25 @@ a.c-line:hover{background:rgba(255,255,255,.11)}
 .dr-f{border-top:1px solid var(--line);padding:16px 18px;display:grid;gap:12px;background:var(--bg);max-height:62vh;overflow-y:auto}
 .pay{display:grid;gap:8px}
 .pay h4{font-family:var(--f-body);font-size:.9rem;font-weight:600}
-.pay-opts{display:flex;flex-wrap:wrap;gap:8px}
-.pay-opt{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);cursor:pointer;font-size:.88rem;font-weight:600}
-.pay-opt input{accent-color:var(--primary);margin:0}
-.pay-opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink)}
+.pay-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay-opts.n1{grid-template-columns:minmax(0,180px)}.pay-opts.n2,.pay-opts.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pay-opt{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;padding:14px 6px 12px;border:1.5px solid var(--line-2);border-radius:16px;background:var(--surface);cursor:pointer;text-align:center;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.pay-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pay-opt b{font-size:.88rem;font-weight:700;line-height:1.5}.pay-opt small{font-size:.74rem;color:var(--muted);line-height:1.5}
+.po-i{display:grid;place-items:center;width:74px;height:58px;margin-bottom:6px;border-radius:14px;background:radial-gradient(circle at 50% 40%,var(--pc),transparent 72%);transition:transform .25s}
+.po-i svg{width:62px;height:47px;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}
+.po-instapay{--pc:rgba(140,82,220,.38)}.po-wallet{--pc:rgba(226,42,58,.34)}.po-online{--pc:rgba(66,130,226,.38)}.po-cod{--pc:rgba(201,139,60,.36)}
+.po-c{position:absolute;top:7px;inset-inline-start:7px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--amber);color:#1a1204;transform:scale(0);transition:transform .2s}.po-c .ico{width:13px;height:13px;stroke-width:3.2}
+.pay-opt:active{transform:scale(.97)}
+@media (hover:hover){.pay-opt:hover{border-color:var(--amber);transform:translateY(-2px)}}
+.pay-opt:has(input:checked){border-color:var(--amber);background:var(--amber-soft);box-shadow:0 0 0 1px var(--amber),0 8px 22px -8px rgba(226,170,50,.55)}
+.pay-opt:has(input:checked) .po-c{transform:none}.pay-opt:has(input:checked) .po-i{transform:scale(1.07)}
+.pay-opt:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+@keyframes poMove{50%{transform:translateY(-3px)}}@keyframes poShine{from{transform:translateX(130%) skewX(-18deg)}to{transform:translateX(-230%) skewX(-18deg)}}
+.pay-opts.pop .pay-opt:has(input:checked)::after{content:"";position:absolute;inset-block:0;left:0;width:55%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-230%);animation:poShine .8s ease-out;pointer-events:none}
+.pay-opt:has(input:checked) .pi-m{animation:poMove 1.9s ease-in-out infinite}
+@media (max-width:359px){.po-i{width:60px}.pay-opt b{font-size:.8rem}.pay-opt small{font-size:.7rem}}
+@media (prefers-reduced-motion:reduce){.pay-opt,.po-i,.po-c{transition:none}.pay-opts .pay-opt::after,.pay-opt .pi-m{animation:none!important}}
 .pay-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--amber-soft);font-size:.86rem;line-height:1.6}
 .pay-box b{font-family:var(--f-display);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .pay-box small{color:var(--muted)}
@@ -3388,13 +3403,25 @@ function payOpts() {
   if (!o.length) o.push(['instapay', t('payInsta'), '']);
   return o;
 }
+// payment tiles: our own drawings, one per method (no company logos)
+var PAYPOP = false, PAYPIC = {
+  instapay: '<rect x="20" y="3" width="24" height="42" rx="5" fill="#7c4bd0"/><rect x="22.5" y="7" width="19" height="33" rx="2.5" fill="#f4effc"/><path d="M27 19h10m-3.6-3.6L37 19l-3.6 3.6" fill="none" stroke="#7a3fd0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 29H27m3.6-3.6L27 29l3.6 3.6" fill="none" stroke="#f28a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g class="pi-m"><circle cx="50" cy="14" r="7" fill="#f2c14e"/><circle cx="50" cy="14" r="4.6" fill="none" stroke="#a8741a" stroke-width="1.3"/></g>',
+  wallet: '<g class="pi-m"><rect x="17" y="5" width="30" height="18" rx="2.5" fill="#3fa66b"/><rect x="19.5" y="7.5" width="25" height="13" rx="1.5" fill="none" stroke="#d8f3e2" stroke-width="1.1"/><circle cx="32" cy="14" r="3.6" fill="#d8f3e2"/></g><path d="M12 17a4 4 0 0 1 4-4h33a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#c8202f"/><path d="M12 21h41v-4a4 4 0 0 0-4-4H16a4 4 0 0 0-4 4z" fill="#9d1522"/><path d="M41 25h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H41a6 6 0 0 1 0-12z" fill="#f7e3e5"/><circle cx="42.5" cy="31" r="2.3" fill="#c8202f"/>',
+  online: '<g class="pi-m"><rect x="16" y="4" width="40" height="26" rx="4" fill="#d9a531"/><rect x="16" y="9" width="40" height="5" fill="#8a6210"/></g><rect x="7" y="14" width="44" height="29" rx="4.5" fill="#1d4f9c"/><path d="M7 33c14 2 30-4 44-15v20.500a4.500 4.500 0 0 1-4.500 4.500h-35A4.500 4.500 0 0 1 7 38.500z" fill="#2f6dc8"/><rect x="12" y="20" width="9" height="7" rx="1.600" fill="#f2c14e"/><path d="M12 23.500h9M16.500 20v7" stroke="#a8741a" stroke-width=".9"/><path d="M12 33.500h6m3 0h6m3 0h6" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><path d="M12 38.500h13" stroke="#bcd3f5" stroke-width="1.600" stroke-linecap="round"/>',
+  cod: '<path d="M6 12h30v23H6z" fill="#c98b3c"/><path d="M17 12h8v9h-8z" fill="#f1d9b0"/><path d="M36 19h10l8 9v7H36z" fill="#2f6dc8"/><path d="M40 22.500h5l4.500 5.500H40z" fill="#d6e6fb"/><circle cx="17" cy="37" r="4.500" fill="#1c2433" stroke="#cfd6e2" stroke-width="1.600"/><circle cx="45" cy="37" r="4.500" fill="#1c2433" stroke="#cfd6e2" stroke-width="1.600"/>'
+};
+function payTile(x) {
+  var k = x[0], on = k === CF.pay, nm = k === 'online' ? A2('كارت بنكي', 'Bank card') : x[1], sm = { instapay: A2('تحويل فوري', 'Instant transfer'), wallet: A2('محفظة موبايل', 'Mobile wallet'), online: A2('أو فوري أو ValU', 'or Fawry or ValU'), cod: A2('كاش', 'Cash') }[k] || '';
+  if (k === 'cod') nm = A2('عند الاستلام', 'On delivery');
+  return '<label class="pay-opt po-' + k + '"><input type="radio" name="pay" value="' + k + '"' + (on ? ' checked' : '') + '><span class="po-i"><svg viewBox="0 0 64 48" aria-hidden="true">' + PAYPIC[k] + '</svg></span><b>' + nm + '</b><small>' + sm + '</small><i class="po-c" aria-hidden="true">' + ic('check') + '</i></label>';
+}
 function payBlock() {
   if (PAYON === null && CF.pay === 'online') PAYW = true; var o = payOpts(); if (!CF.pay || !o.some(function (x) { return x[0] === CF.pay; })) CF.pay = o[0][0];
   var cur = o.filter(function (x) { return x[0] === CF.pay; })[0];
   var box = cur[0] === 'online' ? '<div class="pay-box"><span>' + t('payOnHint') + (PAYON === 'test' ? ' <b>' + A2('(وضع التجربة)', '(test mode)') + '</b>' : '') + '</span></div>' : cur[0] === 'cod' ? '<div class="pay-box"><span>' + t('payCodHint') + '</span></div>'
     : cur[2] ? '<div class="pay-box"><span>' + t('payTo') + ' <b>' + esc(cur[2]) + '</b><br><small>' + t('payHint') + '</small></span><button class="btn line sm" type="button" data-copy="' + esc(cur[2]) + '">' + ic('copy') + t('copy') + '</button></div>'
     : '<div class="pay-box"><span>' + t('payLater') + '</span></div>';
-  return '<div class="pay"><h4>' + t('payH') + '</h4><div class="pay-opts">' + o.map(function (x) { return '<label class="pay-opt"><input type="radio" name="pay" value="' + x[0] + '"' + (x[0] === CF.pay ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</div>' + box + '</div>';
+  return '<div class="pay"><h4>' + t('payH') + '</h4><div class="pay-opts n' + o.length + (PAYPOP ? ' pop' : '') + '" role="radiogroup" aria-label="' + t('payH') + '">' + o.map(payTile).join('') + '</div>' + box + '</div>';
 }
 function payLine() { var x = payOpts().filter(function (o) { return o[0] === CF.pay; })[0] || payOpts()[0]; return t('payH') + ': ' + x[1] + (x[2] ? ' (' + x[2] + ')' : ''); }
 function setupInstall() {
@@ -3434,7 +3461,7 @@ document.addEventListener('click', function (ev) {
     instGo();
   }
 });
-document.addEventListener('change', function (ev) { if (ev.target.name === 'pay') { CF.pay = ev.target.value; openCart(); } });
+document.addEventListener('change', function (ev) { if (ev.target.name === 'pay') { CF.pay = ev.target.value; PAYPOP = true; openCart(); PAYPOP = false; var pr = document.querySelector('#cartPanel .pay input:checked'); if (pr) pr.focus({ preventScroll: true }); } });
 var SKIN = 'navy'; try { var sk0 = localStorage.getItem('solvita-skin'); if (/^(navy|sand|lux|intl|blue)$/.test(sk0)) SKIN = sk0; } catch (e) {}
 function skDark() { return SKIN === 'navy' || SKIN === 'lux'; }
 var THEME = skDark() ? 'dark' : 'light';
@@ -5433,7 +5460,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715232', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715233', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML);
@@ -5560,7 +5587,7 @@ var CF = { name: '', phone: '', addr: '', note: '', email: '' };
 var INVMAIL = null, MAILP = null;
 function openCart(changed) {
   if (!CF.email && FB.user && FB.user.email) CF.email = FB.user.email;
-  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice').then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); PAYON = (j && j.pay) || ''; if (PAYW && payOn()) CF.pay = 'online'; PAYW = false; var pb = document.querySelector('#cartPanel .pay'); if (pb && payOn()) pb.outerHTML = payBlock(); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
+  if (INVMAIL === null) { INVMAIL = false; MAILP = fetch('/api/invoice', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { INVMAIL = !!(j && j.on); CPON = !!(j && j.codes); PAYON = (j && j.pay) || ''; if (PAYW && payOn()) CF.pay = 'online'; PAYW = false; var pb = document.querySelector('#cartPanel .pay'); if (pb && payOn()) pb.outerHTML = payBlock(); var cb = document.querySelector('.cp[hidden]'); if (CPON && cb) cb.hidden = false; if (INVMAIL) { ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').catch(function () {}); ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').catch(function () {}); } }).catch(function () { INVMAIL = true; }); }
   var was = $('cartPanel'), wb = was && was.querySelector('.dr-b'), wf = was && was.querySelector('.dr-f'), sb = wb ? wb.scrollTop : 0, sf = wf ? wf.scrollTop : 0;
   var items = cartItems();
   var body = items.length ? items.map(function (x) {

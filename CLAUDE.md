@@ -80,6 +80,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 ## Online payment, XPay (added 2026-12-25)
 - `api/_xpay.js`, called from `api/invoice.js`. Hosted page (`POST https://api.xpay.app/checkout/sessions`); cards never touch our site. Key: Ahmed's private sheet, «إعدادات خاصة» B6, he pastes it himself (never in chat or repo).
 - WHEN the customer pays (Ahmed, 2026-12-25): available products = at once, right after placing the order (box in the last order step, and on the order page); anything else = after he sets «اتأكد» or later. `payable()` in `_orders.js` decides on the server: order placed with method `online`, every line in the shop sheet with «متوفر» = نعم, an EGP price equal to today's, the same lines in «الأصناف», and the total adds up (minus the discount). Services, dollar prices and changed totals wait. Never loosen it: order prices come from the customer's page.
+- Payment choices in the cart = tiles side by side with a drawing each (`payTile()`, `PAYPIC`, Ahmed asked 2026-12-26): our own drawings, no company logos.
+- `sw.js` must never answer `/api/invoice` from its cache: until i715232 installed copies showed the previous payment options and order stage first.
 - Cart option: `payOn()`, `PAYON` from `GET /api/invoice`. `payWait` = the page says the button comes after confirmation.
 - `sk_test_` key = shown only for the owner's emails or a customer name with «تجربة»; `sk_live_` = all confirmed orders, at once.
 - The browser and the webhook (`/api/invoice?hook=xpay`) are never believed: `settle()` reads the session from XPay with the key, then writes the log tab «مدفوعات أونلاين» (sheetId 80) and adds to «المدفوع» in one all-or-nothing write (unique metadata id = no doubles). Mails to customer and owner: `paidIn()`.

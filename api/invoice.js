@@ -143,10 +143,10 @@ function invMail(o, pay, to, edit) {
 }
 // refunds Ahmed typed in the orders sheet: the customer gets the mail with his invoice after the refund, and column R says what happened
 let RF_T = 0;
-// quick = called by ordinary visits to the site (the sheet's formula works only after «Allow access»): at most one look in 20 seconds
-async function refundsIn(quick) {
-  if (quick) { if (Date.now() - RF_T < 20000) return; RF_T = Date.now(); }
-  for (const r of await orders.refunds(quick)) try {
+// quick = called by ordinary visits to the site (the sheet's formula works only after «Allow access»): at most one look a minute, because Google counts the reads
+async function refundsIn(quick, twice) {
+  if (quick) { if (Date.now() - RF_T < 60000) return; RF_T = Date.now(); if (!await orders.fresh()) return; }
+  for (const r of await orders.refunds(!twice)) try {
     const o = await orders.full(r.no); let say = ': مفيش إيميل، استخدم «بلّغه واتساب» '; o.lines = await linesOf(o);
     if (MAIL.test(o.email)) { const m = newsMail(o, 'paid', r.prev, '', []); say = ': الرسالة اتبعتت '; await send(m.to, m.subject, m.html, 'Solvita-Refund-' + r.no + '.pdf', receipt(['Refund receipt', 'Order: ' + r.no, 'Refunded: ' + n2(r.prev - o.paid) + ' EGP', 'Date: ' + o.backAt, 'Invoice total: ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com'])).catch(e => { say = ': الإيميل فشل '; console.error('refund mail', e.message); }); if (!/فشل/.test(say)) await copyOwner(o, m); }
     await orders.mark(r.no, 'تم رد ' + n2(r.prev - o.paid) + say + clock());
@@ -203,13 +203,13 @@ module.exports = async (req, res) => {
   }
   if (req.method === 'GET' && (req.query || {}).refunds) { // called by the formula in Y1 of the orders sheet; the answer becomes that hidden cell
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); if (tooMany('refunds', 120)) return fail(429, 'busy');
-    try { await refundsIn(); return res.end('آخر فحص ' + clock()); } catch (e) { console.error('refunds', e.message); return fail(502, 'refunds'); }
+    try { await refundsIn(false, true); return res.end('آخر فحص ' + clock()); } catch (e) { console.error('refunds', e.message); return fail(502, 'refunds'); }
   }
   if (req.method === 'GET' && (req.query || {}).xpay) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await xpay.check())); } catch (e) { console.error('xpay', e.message); return fail(502, 'xpay'); } }
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); await refundsIn(true).catch(e => console.error('refunds', e.message)); const ro = await orders.row(no); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const ro = await orders.row(no); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).inv) { // the lines of an invoice the owner made, for a page that knows its key
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');

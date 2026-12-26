@@ -14,17 +14,19 @@ async function token() {
   const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=' + h + '.' + sig });
   const j = await r.json(); if (!j.access_token) throw new Error('auth'); TOK = j.access_token; TOK_T = Date.now(); return TOK;
 }
-async function api(path, opt) {
+// Google allows 60 reads a minute: a refused call (429) or a passing Google error on a read is tried again after a short wait, so an order or a page never fails for it
+async function api(path, opt, n = 0) {
   const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + BOOK + path, Object.assign({ headers: { authorization: 'Bearer ' + await token(), 'content-type': 'application/json' } }, opt));
-  const j = await r.json(); if (!r.ok) throw new Error('sheets ' + r.status + ' ' + ((j.error || {}).status || '')); return j;
+  const j = await r.json(); if (n < 4 && (r.status === 429 || (r.status >= 500 && !opt))) { await new Promise(ok => setTimeout(ok, module.exports.WAIT * 2 ** n + Math.random() * 400)); return api(path, opt, n + 1); }
+  if (!r.ok) throw new Error('sheets ' + r.status + ' ' + ((j.error || {}).status || '')); return j;
 }
 // a money cell as Ahmed may type it: 5000, «5,000», «٥٠٠٠ ج.م». Anything unreadable = 0, so the site never shows a payment that is not there
 const money = v => { const n = typeof v === 'number' ? v : parseFloat(west(v)); return n > 0 && isFinite(n) ? Math.round(n * 100) / 100 : 0; };
 async function rows(fresh) {
   if (!fresh && ROWS && Date.now() - ROWS_T < 15000) return ROWS;
-  const [v, w, g, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:C5000', 'O2:S5000', 'G2:G5000', 'X2:Y5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []); ROWS = {}; ROWS_T = Date.now();
+  const [v, w, g, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:C5000', 'O2:S5000', 'G2:G5000', 'X2:Z5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []); ROWS = {}; ROWS_T = Date.now();
   v.forEach((r, i) => { if (NO.test(r[0] || '')) ROWS[r[0]] = { st: String(r[2] || '').trim(), disc: Number((w[i] || [])[2]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String((w[i] || [])[3] || '')),
-    key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String((w[i] || [])[0] || '')) || [])[1] || '', total: money((g[i] || [])[0]), paid: money((w[i] || [])[4]), back: money(((b || [])[i] || [])[0]), backAt: String(((b || [])[i] || [])[1] || '') }; }); return ROWS;
+    key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String((w[i] || [])[0] || '')) || [])[1] || '', total: money((g[i] || [])[0]), paid: money((w[i] || [])[4]), back: money(((b || [])[i] || [])[0]), backAt: String(((b || [])[i] || [])[1] || ''), sent: money(((b || [])[i] || [])[2]) }; }); return ROWS;
 }
 // «الطلبات» = one thin line per order; «الأصناف» (DET) = one block per order, its products grouped by shop section. Newest first in both.
 // Everything a customer types goes in as plain text, so nothing can run as a formula; the only formula is the jump link, built from the checked order number.
@@ -301,4 +303,6 @@ async function replace(prev, no) {
   if (i < 1 || String(v[0][i][2] || '').trim() !== STATES[0] || !String((v[1][i] || [])[0] || '').endsWith('/' + prev.key)) return;
   await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: [{ range: TAB + '!C' + (i + 1), values: [[STATES[5]]] }, { range: TAB + '!M' + (i + 1), values: [['العميل عدّل الطلب، البديل ' + no]] }] }) }); ROWS = null;
 }
-module.exports = { PAUSE: 4000, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+// did Ahmed type a refund that nobody has announced yet: costs no read of its own
+async function fresh() { return Object.values(await rows()).some(r => r.sent && Math.abs(r.sent - r.back) >= 1); }
+module.exports = { WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715248"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715249"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5506,7 +5506,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715248', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715249', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -5685,11 +5685,12 @@ function ordCur() {
 // the invoice page rebuilds the invoice from this link; it carries product codes only: no name, phone or address
 function ordLink() { return 'https://www.solvitaengineering.com/#order/' + ordCur().no + '/' + CF.pay + '/' + Math.round(cartNet()) + '/' + cartItems().map(function (x) { return encodeURIComponent(x.p.id) + ':' + x.q; }).join(',') + '/' + ordCur().key; }
 // the short link in the WhatsApp message: /o/<no>-<key> opens the same page. It works only once the order is in the orders book (api/_orders.js)
-function ordShort() { return 'solvitaengineering.com/o/' + ordCur().key; }
-/* THE WhatsApp order message. One fixed layout that Ahmed approved: customer, products by section, total, one tiny link. Keep it as it is.
-   No emoji (they reach WhatsApp as broken signs). booked = the order is in the orders book, so the short link works; if not, the link is left out, never the long one. */
+function ordShort() { return 'https://www.solvitaengineering.com/o/' + ordCur().key; /* the full address: WhatsApp draws the picture card (img/invoice-card.jpg) from it */ }
+/* THE WhatsApp order message (Ahmed, 2026-12-26: no product list in the chat; the link's picture card opens the full invoice with photos). Keep it this short.
+   No emoji (they reach WhatsApp as broken signs). booked = the order is in the orders book, so the link works; if not, the full list is written, because the order would be lost otherwise. */
 function ordText(booked) {
-  var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [], bar = '──────────────', rl = ar ? '\u200f' : '', secs = [], by = {}, num = 0, max = booked ? 40 : 999;
+  var its = cartItems(), ar = LANG === 'ar', e = t('egp'), o = ordCur(), l = [], bar = '──────────────', rl = ar ? '\u200f' : '', secs = [], by = {}, num = 0, max = 999;
+  if (booked) return ['*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, rl + A2('الاسم: ', 'Name: ') + CF.name, '*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', '', '*' + rl + A2('افتح الفاتورة كاملة بالصور:', 'Open the full invoice with photos:') + '*', ordShort(), '', rl + A2('شكرًا لاختياركم سولفيتا', 'Thank you for choosing Solvita')].join('\n');
   l.push('*' + rl + A2('طلب جديد | سولفيتا الهندسية', 'New order | Solvita Engineering') + '*', rl + A2('رقم الطلب: ', 'Order no.: ') + o.no, bar);
   l.push(rl + A2('الاسم: ', 'Name: ') + CF.name, rl + A2('التليفون: ', 'Phone: ') + CF.phone);
   if (CF.addr) l.push(rl + A2('العنوان: ', 'Address: ') + CF.addr);
@@ -5707,7 +5708,6 @@ function ordText(booked) {
   l.pop(); l.push(bar);
   if (cartDisc()) l.push(rl + A2('خصم', 'Discount') + cpPct() + ' (' + CPN.code + '): - ' + fmt(cartDisc()) + ' ' + e);
   l.push('*' + rl + t('total') + ': ' + fmt(cartNet()) + ' ' + e + '*', rl + payLine());
-  if (booked) l.push('', '*' + rl + A2('الفاتورة ومتابعة الطلب:', 'Invoice and tracking:') + '*', ordShort(), rl + A2('شكرًا لاختياركم سولفيتا', 'Thank you for choosing Solvita'));
   return l.join('\n');
 }
 function updateOrder() {
@@ -6526,7 +6526,7 @@ function waChat(phone, text) { var p = normPhone(phone), n = p ? '2' + p : ''; r
 function ivSay(I, c, url, ch) {
   var n = function (x) { return String(Math.round(x * 100) / 100); }, pd = parseFloat(I.paid) || 0, l = ['أهلاً ' + I.cn.trim() + '، مع حضرتك سولفيتا الهندسية.', (ch ? 'عدّلنا فاتورتك، رقم ' : 'فاتورتك جاهزة، رقم ') + '\u200E' + I.no, '', (ch ? 'الإجمالي الجديد: ' : 'الإجمالي: ') + n(c.T) + ' ج.م'];
   if (pd > 0) { l.push('المدفوع: ' + n(pd + (+I.back || 0)) + ' ج.م'); if (I.back) l.push('تم استرداده: ' + n(I.back) + ' ج.م'); l.push(pd > c.T ? 'ليك عندنا: ' + n(pd - c.T) + ' ج.م' : pd < c.T ? 'الباقي: ' + n(c.T - pd) + ' ج.م' : 'الفاتورة مدفوعة بالكامل'); }
-  return l.concat(['', 'الفاتورة PDF، وتابع طلبك وصل لفين من هنا:', url, '', 'هنبلغك بكل خطوة. شكرًا لثقتك.']).join('\n');
+  return l.concat(['', '*افتح الفاتورة كاملة بالصور، وتابع طلبك:*', url, '', 'هنبلغك بكل خطوة. شكرًا لثقتك.']).join('\n');
 }
 function ivFocus(k, m) { ivMsg(m); var d = $('ivDock'); if (d) d.innerHTML = '<div class="ivd bad">' + ic('circle-alert') + '<p>' + esc(m) + '</p></div>'; var e = document.querySelector('#ivBox [data-ik="' + k + '"]'); if (e) { e.focus(); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
 function ivB64(blob) { return new Promise(function (ok, no) { var fr = new FileReader(); fr.onload = function () { ok(String(fr.result).split(',')[1]); }; fr.onerror = no; fr.readAsDataURL(blob); }); }

@@ -10,8 +10,9 @@ const LGID = 80, LTAB = 'مدفوعات أونلاين', SID = /^cs_(test|live)_
 const CLOSED = 'closed', OWNER = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com', 'future7company@gmail.com']; // who sees the trial: same list as payOn() in index.html (no admin rights come from it)
 module.exports = orders => {
   let K = null, K_T = 0;
-  async function key() {
-    if (K_T && Date.now() - K_T < 60000) return K;
+  let K_P = null; // questions asked together share one read
+  function key() { if (K_T && Date.now() - K_T < 60000) return Promise.resolve(K); return K_P || (K_P = readKey().finally(() => { K_P = null; })); }
+  async function readKey() {
     const v = String((((await orders.api('/values/' + encodeURIComponent('إعدادات خاصة!B6'))).values || [])[0] || [])[0] || '').trim();
     K = /^[sr]k_(test|live)_[\w-]{8,}$/.test(v) ? { k: v, live: v.slice(3, 7) === 'live' } : null; K_T = Date.now(); return K;
   }

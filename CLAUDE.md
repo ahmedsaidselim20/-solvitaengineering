@@ -174,6 +174,10 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - At most 500 items (`WAMAX`), a share per section in `WAQ`; pound prices and available products only. `/wa-photo/<code>.jpg` = the shop photo as JPG on white (Meta refuses webp).
 - Cover pictures for the profile are 2000x803; the profile picture covers the bottom middle (35-65% across, from 40% down).
 
+## Assistant and WhatsApp auto-reply (2026-12-27, i715253)
+- Ahmed wants WhatsApp to answer customers by itself and does NOT want to pay (no ads, no WhatsApp API). Free way: the greeting / away message of his WhatsApp Business app (he pastes it himself) carries `/ask` → `/#ask`, which opens the site's assistant (`api/ai.js`, Gemini) over the home page.
+- The assistant reads about 100 product lines, not the whole shop: `aiCatalog()` picks the ones that fit the customer's words (`aiAsked`, `AISYN` synonyms) and adds the list of all sections. Before this it saw only the first ~150 products and denied selling 3 mm wire and LED profiles. It must send refunds, invoices, complaints and special prices to Ahmed.
+
 ## Google Play app (started 2026-12-26)
 - The app is the live site in a Trusted Web Activity: package `com.solvitaengineering.app` (can never change after the first upload). Settings: `tools/android/twa-manifest.json`; the GitHub workflow `android-app` builds the UNSIGNED bundle and commits it as `tools/android/out/unsigned.aab` (the workspace cannot download workflow artifacts); it is signed (jarsigner, alias `solvita`) in the workspace with the upload key. The key and its password were given to Ahmed as a file: never in the repo or in chat.
 - Site changes reach the app at once; a new bundle is needed only for name, icon, colours or Android version (raise `appVersionCode`).

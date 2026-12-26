@@ -32,6 +32,9 @@ function customerPrompt(lang, catalog, services, company, memory) {
     'Use ONLY products and services listed below, by their id. Prices are in EGP unless marked USD; price 0 means price on request. If something is not listed, say the engineer will quote it on WhatsApp.',
     'When the need is clear, invite the customer to tap the WhatsApp button to continue with the engineer, or to book a site survey (معاينة). Payment: ' + clip(company.pay, 200) + '. Phone/WhatsApp: ' + clip(company.phone, 40) + '.',
     'Never ask for passwords, card numbers or national ID. Name and area are optional.',
+    'The catalogue below starts with ALL SECTIONS of the shop, then only the products that fit this question, not the whole shop. Check sizes and colours exactly: 3 mm is not 2.5 mm. If the section exists but the exact item is not in the products below, say we have that section, and that the engineer will confirm the exact item and price on WhatsApp; never say we do not sell it.',
+    'You cannot see orders, invoices or payments. For the stage of an order send them to https://www.solvitaengineering.com/#track . For money paid, refunds, changes to an invoice, complaints, delivery dates or a special price, do not promise or calculate anything: say Eng. Ahmed will answer personally on WhatsApp.',
+    'If something electrical sounds dangerous (burning smell, sparks, shock, water near electricity), first tell them to switch off the main breaker if it is safe to reach, keep away, and call a technician.',
     'If the customer asks for a product or a service that is NOT in the lists below, say honestly that it is not listed on the site right now, that the team will check if they can supply or do it and reply on WhatsApp, and suggest the closest items that are listed. Then set "missing" in the JSON to a short Arabic description of what they asked for (for example "كاميرا بطارية بالطاقة الشمسية"). Otherwise "missing" is an empty string.',
     memory ? 'This is a returning, signed-in customer. What we know from their earlier visits (use it naturally: welcome them back, ask how the earlier need went, suggest what completes it; do not recite it): ' + memory : '',
     'In the JSON, "summary" is one or two Arabic lines for the engineer describing the customer\'s need, and "lead" is true when the need is clear enough for the engineer to follow up.',
@@ -124,7 +127,7 @@ module.exports = async (req, res) => {
   const msgs = b.messages.slice(-14).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: clip(m.content, 900) }] })).filter(m => m.parts[0].text);
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return fail(400, 'bad');
   const owner = !!b.owner;
-  const catalog = clip(b.catalog, 16000), services = clip(b.services, 3000);
+  const catalog = clip(b.catalog, 20000), services = clip(b.services, 3000);
   const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {}, clip(b.memory, 1200));
 
   // the first customer message: tell the owner right away, in parallel with the answer

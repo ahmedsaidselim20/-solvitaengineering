@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715252"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715253"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5130,7 +5130,7 @@ function route(o) {
     html = vReviews(); tab = '';
     if (h !== 'reviews') after = function () { setTimeout(function () { var f = $('revForm') || document.querySelector('#revBox .rv-login'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 450); };
   }
-  else { html = vHome(); }
+  else { html = vHome(); if (h === 'ask') { h = 'home'; try { history.replaceState(history.state, '', '#home'); } catch (e) {} setTimeout(function () { if (!document.body.classList.contains('ai-on')) aiOpen(); }, 350); } } // /ask = the link in the WhatsApp greeting
   var key = shopArgs(h) ? 'shop' : (homeSecs.indexOf(h) >= 0 || !h || h === 'home' ? 'home' : h);
   var same = key === CUR && key === 'home';
   if (!same || o.force) { v.innerHTML = html; if (!o.quiet) { v.classList.remove('view-in'); void v.offsetWidth; v.classList.add('view-in'); } if (after) after(); }
@@ -5250,7 +5250,43 @@ function aiSwitch() {
   aiMemLoad();
   if (document.body.classList.contains('ai-on')) { var b = $('aiBox'); if (b) b.innerHTML = ''; aiRender(); }
 }
-function aiCatalog() { return CAT.products.map(function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : '') + (p.brand ? ' [' + p.brand + (bnd(p.brand) !== p.brand ? ' / ' + bnd(p.brand) : '') + ']' : ''), catName(catOf(p.cat)), (p.price || 0) + (p.usd ? ' USD' : ''), p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); }).join('\n'); }
+// The shop has thousands of products and the assistant can read about 150 lines: send it the ones that fit the question
+// (scored on the customer's words, the last message counts most) plus the list of all sections.
+var AIW = null, AISTOP = ' من في علي عن مع الي بكام بكم كام كم سعر اسعار عايز عاوز عايزه محتاج محتاجه ممكن عندكم عندك عندكو فيه هل انا اي ايه اللي دي ده دا لو سمحت شكرا او ولا مش كل حاجه حاجات انواع نوع مقاس لفه متر مم جنيه اطلب طلب the a of for and with price how much need want do you have is are ';
+var AISYN = { نجفه: 'نجف', ابليك: 'اباليك', سلوك: 'سلك', اسلاك: 'سلك', كابلات: 'كابل', مواسير: 'ماسوره', علب: 'علبه', لوحات: 'لوحه', قواطع: 'قاطع', مفاتيح: 'مفتاح', برايز: 'بريزه', فيش: 'بريزه', شرايط: 'شريط', خراطيم: 'خرطوم', اقفال: 'قفل', كوالين: 'قفل', كالون: 'قفل', سبوتات: 'سبوت', لمبات: 'لمبه', اضاءه: 'سبوت نجف شريط كشاف', اناره: 'سبوت نجف كشاف', مراقبه: 'كاميرا', تاسيس: 'سلك ماسوره علبه لوحه قاطع', ذكي: 'سمارت', سمارت: 'ذكي', wire: 'سلك', camera: 'كاميرا', cable: 'كابل', light: 'سبوت', lock: 'قفل' };
+function aiNorm(x) { return String(x || '').toLowerCase().replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/٫/g, '.').replace(/(\d)([^\d.\s])/g, '$1 $2').replace(/([^\d.\s])(\d)/g, '$1 $2').replace(/\.(?!\d)/g, ' ').replace(/[^\u0621-\u064Aa-z0-9.]+/g, ' ').trim(); }
+function aiStem(w) { if (/^[\d.]+$/.test(w)) return w; w = w.replace(/^(?:وال|بال|فال|كال|لل|ال)(?=.{3})/, ''); return w.length > 5 ? w.replace(/(?:ات|ين)$/, '') : w; }
+function aiWords(x) { return aiNorm(x).split(' ').filter(Boolean).map(aiStem); }
+function aiAsked(x) {
+  var out = {}, add = function (w, k) { if (w && AISTOP.indexOf(' ' + w + ' ') < 0 && (w.length > 1 || /\d/.test(w))) out[w] = Math.max(out[w] || 0, k); };
+  aiNorm(x).split(' ').forEach(function (r) {
+    if (AISTOP.indexOf(' ' + r + ' ') >= 0) return;
+    var w = aiStem(r); if (/^و.{3}/.test(w) && !AISYN[w] && !(AIW.df[w])) w = aiStem(w.slice(1));
+    add(w, 1); var b = r.replace(/^(?:وال|ال|و)(?=.{3})/, ''); (AISYN[r] || AISYN[b] || AISYN[w] || '').split(' ').forEach(function (y) { add(aiStem(y), .8); });
+  });
+  return out;
+}
+function aiCatalog() {
+  var line = function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : '') + (p.brand ? ' [' + p.brand + (bnd(p.brand) !== p.brand ? ' / ' + bnd(p.brand) : '') + ']' : ''), catName(catOf(p.cat)), (p.price || 0) + (p.usd ? ' USD' : ''), p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); };
+  if (!AIW || AIW.src !== CAT.products) {
+    AIW = { src: CAT.products, df: {}, rows: CAT.products.filter(function (p) { return !noPh(p); }).map(function (p) { var c = catOf(p.cat), n = {}, m = {}; aiWords(p.name.ar + ' ' + p.name.en).forEach(function (w) { n[w] = 1; }); aiWords((p.brand || '') + ' ' + bnd(p.brand) + ' ' + (c ? c.ar + ' ' + c.en : '') + ' ' + (p.type || '')).forEach(function (w) { if (!n[w]) m[w] = 1; }); return { p: p, n: n, m: m }; }) };
+    AIW.rows.forEach(function (r) { Object.keys(r.n).concat(Object.keys(r.m)).forEach(function (w) { AIW.df[w] = (AIW.df[w] || 0) + 1; }); });
+  }
+  var N = AIW.rows.length, said = AI.msgs.filter(function (m) { return m.role === 'user'; }).slice(-4).reverse(), want = {};
+  said.forEach(function (m, i) { var a = aiAsked(m.content), k = [1, .45, .25, .15][i]; Object.keys(a).forEach(function (w) { want[w] = Math.max(want[w] || 0, a[w] * k); }); });
+  var ws = Object.keys(want).filter(function (w) { return AIW.df[w]; }), hit = AIW.rows.map(function (r, i) {
+    var s = 0; ws.forEach(function (w) { var g = want[w] * Math.log(1 + N / AIW.df[w]) * (/^[\d.]+$/.test(w) ? .6 : 1); if (r.n[w]) s += g; else if (r.m[w] && !/^[\d.]+$/.test(w)) s += g * .6; });
+    return { r: r, s: s, i: i };
+  }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+  var out = [], seen = {}, len = 0, put = function (p, max) { if (seen[p.id]) return; var l = line(p); if (len + l.length > max) return; seen[p.id] = 1; out.push(l); len += l.length + 1; };
+  AI.msgs.slice(-6).forEach(function (m) { (m.products || []).forEach(function (id) { var p = prod(id); if (p) put(p, 1500); }); }); // what was already suggested
+  // every asked-for thing gets its share, so «wire and profile» does not come back as wires only
+  ws.slice().sort(function (a, b) { return want[b] - want[a]; }).slice(0, 8).forEach(function (w) { if (/^[\d.]+$/.test(w)) return; hit.filter(function (x) { return x.r.n[w] || x.r.m[w]; }).slice(0, 14).forEach(function (x) { put(x.r.p, 11000); }); });
+  hit.slice(0, 160).forEach(function (x) { put(x.r.p, 13000); });
+  var per = {}; AIW.rows.forEach(function (r) { var c = r.p.cat; per[c] = (per[c] || 0) + 1; if (per[c] <= 2) put(r.p, 15500); });
+  var secs = CAT.cats.filter(function (c) { return per[c.id]; }).map(function (c) { return catName(c) + ' (' + per[c.id] + ')'; }).join('، ');
+  return 'ALL SECTIONS OF THE SHOP (number of products): ' + secs + '\nPRODUCTS THAT FIT THE QUESTION (' + out.length + ' of ' + N + '):\n' + out.join('\n');
+}
 function aiServices() { return (CAT.services || []).map(function (x) { return [x.id, L(x.name), x.price || 0, L(x.unit)].join(' | '); }).join('\n'); }
 function aiText(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
 function aiMini(id) {
@@ -5506,7 +5542,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715252', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715253', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it

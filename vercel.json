@@ -161,6 +161,11 @@
       "permanent": true
     },
     {
+      "source": "/ask",
+      "destination": "/#ask",
+      "permanent": false
+    },
+    {
       "source": "/rate",
       "destination": "/#rate",
       "permanent": false

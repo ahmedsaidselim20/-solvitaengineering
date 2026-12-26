@@ -42,6 +42,8 @@ function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
   const ki = col(prod, 'الصورة'), vi = col(prod, 'يظهر');
   for (const r of prod.slice(1)) { if (vi >= 0 && /^(لا|no)$/i.test(String(r[vi] || '').trim())) continue; const v = String(r[ki] || '').trim(); if (v) links(v).forEach(u => want.add(u)); }
   for (const r of cats.slice(1)) { const v = String(r[4] || '').trim(); if (v) links(v).forEach(u => want.add(u)); }
+  /* links to make before their rows go into the sheet, so the photos can be looked at first */
+  try { JSON.parse(fs.readFileSync(path.join(__dirname, 'extra-links.json'), 'utf8')).forEach(u => { if (OK.test(u)) want.add(u); }); } catch (e) {}
   const todo = [...want].filter(u => { const h = ctx.cyrb(u); return !man.ok[h] && !man.no[h]; });
   console.log('links', want.size, 'to make', todo.length); if (arg('list')) todo.forEach(u => console.log(u));
   if (arg('dry')) return;

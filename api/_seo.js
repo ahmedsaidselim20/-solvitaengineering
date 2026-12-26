@@ -134,7 +134,9 @@ async function handler(req, res) {
   try {
     const d = await load(), xml = kind === 'sitemap';
     if (kind === 'wafeed') { res.setHeader('Content-Type', 'text/csv; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=1800'); return res.end(waFeed(d)); }
-    if (kind === 'waphoto') { const b = await waPhoto(d, id); if (!b) { res.statusCode = 404; return res.end(); } res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000'); return res.end(b); }
+    if (kind === 'waphoto') { const small = !!q.s; let b = await waPhoto(d, id).catch(e => { if (small) return null; throw e; }); if (small) { // for mails: 180px, never blank
+      const sh = require('sharp'); b = await (b ? sh(b) : sh(Buffer.from(await (await fetch(SITE + '/icon-512.png', { signal: AbortSignal.timeout(9000) })).arrayBuffer())).flatten({ background: '#ffffff' })).resize(180, 180).jpeg({ quality: 82 }).toBuffer(); }
+      if (!b) { res.statusCode = 404; return res.end(); } res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000'); return res.end(b); }
     const out = xml ? sitemap(d) : kind === 'product' ? product(d, id) : kind === 'category' ? category(d, id) : catalog(d);
     res.setHeader('Content-Type', (xml ? 'application/xml' : 'text/html') + '; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=604800');

@@ -6,6 +6,7 @@
 // GET answers {on:true|false} so the page knows whether to bother building the PDF.
 const orders = require('./_orders.js');
 const xpay = require('./_xpay.js')(orders);
+const bosta = require('./_bosta.js')(orders); // shipping
 const HITS = new Map();
 function tooMany(ip, max) {
   const now = Date.now(), h = (HITS.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
@@ -123,6 +124,48 @@ async function copyOwner(o, m) {
   const l = (await orders.owners()).filter(x => x.toLowerCase() !== o.email.toLowerCase()), sub = 'نسخة ليك: ' + m.subject;
   (await Promise.allSettled(l.map(x => send(x, sub, m.html.replace(/(<h1 )/, '<p style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#eef3fb;font-size:14px;line-height:1.8;color:' + INK + ';' + F + '">دي نسخة من الرسالة اللي بتتبعت للعميل ' + esc(o.name) + ' على <span dir="ltr">' + esc(o.email) + '</span></p>$1'), m.file || 'Solvita-' + o.no + '.pdf', m.pdf || receipt(['Order: ' + o.no, 'Total: ' + n2(o.total) + ' EGP', 'Paid: ' + n2(o.paid) + ' EGP', 'Copy of the message sent to the customer', 'www.solvitaengineering.com']), true)))).forEach(x => { if (x.reason) console.error('copy', x.reason.message); });
 }
+// ---- shipping with Bosta: what one shipment's news does to its order. «مع المندوب للعميل» → «خرج للتوصيل», all shipments delivered → «اتسلّم» (never backwards, never on an unpaid order);
+// the customer is mailed by the same call as the owner's buttons. Trouble, and cash Bosta collected, are mailed to the owner
+async function shipIn(tn) {
+  const r = await bosta.refresh(tn); if (!r || r.code === r.was) return r;
+  const o = await orders.row(r.no); if (!o) return r; let to = '';
+  if (!r.back && o.step >= 0 && o.step < 4) {
+    if (r.code === 45) { const l = (await bosta.of(r.no, 0)).filter(x => ![48, 49, 104].includes(x.code)); if (l.length && l.every(x => x.code === 45)) to = 'اتسلّم'; }
+    if (!to && o.step < 3 && (r.code === 41 || r.code === 45)) to = 'خرج للتوصيل';
+  }
+  if (to) await bossDo({ kind: 'stage', no: r.no, st: to }).catch(e => console.error('ship stage', e.message));
+  if (bosta.BAD.includes(r.code) || (r.code === 45 && r.cod > 0)) {
+    const good = r.code === 45, head = good ? 'بوسطة سلّمت الشحنة وحصّلت ' + n2(r.cod) + ' ج.م' : 'شحنة محتاجة منك متابعة';
+    for (const to2 of await orders.owners()) await send(to2, head + ' - ' + r.no, wrap(head, 'طلب ' + esc(o.name) + ': ' + esc(r.st) + '.' + (good ? ' لما بوسطة تحوّلك المبلغ، سجّله في «المدفوع».' : ' افتح لوحة بوسطة واعرف السبب.'), card(line('رقم الطلب', '<span dir="ltr">' + esc(r.no) + '</span>') + line('رقم التتبع', '<span dir="ltr">' + esc(tn) + '</span>')) + btn(good ? SITE_DESK : 'https://business.bosta.co/orders', good ? 'افتح طلبات العملاء' : 'افتح لوحة بوسطة', ...GOLD), 'بوسطة'), 'Solvita-' + r.no + '.pdf', receipt(['Order: ' + r.no, 'Bosta tracking number: ' + tn, 'www.solvitaengineering.com']), true).catch(e => console.error('ship mail', e.message));
+  }
+  return r;
+}
+const SITE_DESK = 'https://www.solvitaengineering.com/#desk', arn = v => String(v || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(^| )ال/g, '$1').trim();
+// the area of the address, when its name is written in it: the longest name wins; nothing found = he picks it
+function guessArea(l, addr) {
+  const a = ' ' + arn(addr) + ' ', hit = k => { let b = null, len = 2; for (const x of l) { const n = arn(x[k]); if (n.length > len && a.includes(' ' + n + ' ')) { b = x; len = n.length; } } return b; };
+  const n = hit('n'), z = n ? null : hit('z'); return { dist: n ? n.id : '', find: z ? z.z : '' }; // only the bigger zone is written: the list opens on it and he picks
+}
+async function bostaDo(b, no) {
+  if (b.do === 'news') { for (const tn of await bosta.stale()) await shipIn(tn).catch(e => console.error('ship news', e.message)); return { ok: true }; }
+  if (b.do === 'areas') return { areas: await bosta.districts(Number(b.gov)) };
+  if (b.do === 'awb') { if (!(await bosta.of(no)).some(x => x.tn === String(b.tn))) return { code: 404, err: 'none' }; try { return { pdf: await bosta.awb(String(b.tn), !!b.a6) }; } catch (e) { console.error('awb', e.message, e.say || ''); return { code: 502, err: 'awb' }; } }
+  const o = await orders.full(no); if (!o) return { code: 404, err: 'none' };
+  if (b.do === 'list') { const l = await bosta.of(no, 0); if (b.ask) for (const x of l) if (!x.end) await shipIn(x.tn).catch(e => console.error('ship ask', e.message)); return { ships: b.ask ? await bosta.of(no, 0) : l }; }
+  if (o.step === 5) return { code: 400, err: 'off' }; if (orders.needPay(o)) return { need: true, total: o.total };
+  if (b.do === 'form') {
+    const [d, ships, k] = await Promise.all([linesOf(o), bosta.of(no, 0), bosta.key()]); if (!k) return { nokey: true, ships };
+    const goods = (d ? d.items : []).filter(i => !/^الشحن - /.test(i.b) && !/^ship-/.test(i.id || '')), sum = goods.reduce((t, i) => t + i.q * i.p, 0), m = /[\/,]ship-(\d{1,2})-/.exec(o.link), at = orders.SGOV.findIndex(g => arn(o.addr).startsWith(arn(g))), gov = m && orders.SGOV[+m[1]] ? +m[1] : at;
+    let areas = []; if (gov >= 0) areas = await bosta.districts(gov).catch(e => { console.error('areas', e.message); return []; });
+    const by = {}; goods.forEach(i => { if (i.id) by[i.id] = 1; });
+    return { name: o.name, phone: o.phone, addr: o.addr, gov, areas, ...guessArea(areas, o.addr), cod: Math.max(0, Math.round(o.total - o.paid)), val: Math.max(1, Math.round(sum - (o.disc || 0))), n: Math.min(999, Math.max(1, Math.round(goods.reduce((t, i) => t + i.q, 0)))), desc: clip(goods.map(i => i.b).join('، '), 150), items: goods.map(i => ({ b: i.b, q: i.q, u: i.u || '' })), ships, seq: ships.length + 1 };
+  }
+  if (b.do === 'send') {
+    let r; try { r = await bosta.send(o, b.f || {}); } catch (e) { console.error('bosta send', e.message, e.code || '', e.say || ''); return e.message === 'nokey' ? { nokey: true } : { refused: e.status === 401 || e.status === 403 ? 'المفتاح مش مقبول عند بوسطة.' : e.say || '', maybe: !e.status || e.status >= 500 }; }
+    if (r.err) return { bad: r.err }; await orders.mark(no, 'اتسجلت في بوسطة ' + r.tn + ' ' + clock()).catch(() => {}); return { tn: r.tn, saved: r.saved, ships: await bosta.of(no, 0) };
+  }
+  return { code: 400, err: 'bad' };
+}
 // ---- the owner's invoice editor and the order page when he opens it. Who asks is checked with his Google sign-in (verified email), same two addresses as ADMINS in index.html
 const BOSS = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com'], MAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/;
 const clock = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
@@ -166,7 +209,8 @@ let MK_T = 0;
 async function marketTick() { if (Date.now() - MK_T < 300000) return; MK_T = Date.now(); try { await require('./_market.js').step(); } catch (e) { console.error('market', e.message); } }
 async function bossDo(b) {
   if (b.kind === 'prices') return { n: await require('./_market.js').apply() }; // the prices he ticked in «الأسعار والمكسب», now
-  if (b.kind === 'desk') return { list: await orders.all() };
+  if (b.kind === 'desk') { const [list, m] = await Promise.all([orders.all(), bosta.byOrder()]); list.forEach(o => { if (m[o.no]) o.ships = m[o.no]; }); return { list }; }
+  if (b.kind === 'bosta' && (b.do === 'news' || b.do === 'areas')) return bostaDo(b, '');
   const no = String(b.no || ''); if (!orders.NO.test(no)) return { code: 400, err: 'bad' };
   if (b.kind === 'inv') {
     const x = b.inv || {}, num = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0; }, items = (Array.isArray(x.items) ? x.items : []).slice(0, 200).map(i => ({ id: clip(i.id, 80), b: clip(i.b, 200).trim(), u: clip(i.u, 30), q: num(i.q), p: num(i.p), sec: clip(i.sec, 60) })).filter(i => i.b && i.q > 0);
@@ -183,6 +227,7 @@ async function bossDo(b) {
     await send(m.to, m.subject, m.html, m.file, m.pdf).catch(e => { ok = false; why = clip(e.message, 80); console.error('invmail', e.message); });
     if (ok) await copyOwner(o, m); await orders.mark(no, (ok ? 'الفاتورة اتبعتت للعميل ' : 'الإيميل فشل ') + clock()).catch(() => {}); return ok ? { sent: true } : { code: 502, err: why || 'mail' };
   }
+  if (b.kind === 'bosta') return bostaDo(b, no);
   if (b.kind === 'desklines') { const o = await orders.full(no), d = o && await linesOf(o); return { items: d ? d.items.map(i => ({ id: i.id, b: i.b, q: i.q, p: i.p })) : [] }; }
   // stage: the owner moves the order or writes what he received, from the order page. The customer is mailed, and the WhatsApp text comes back ready
   let o = await orders.row(no), what = 'st', prev = 0; if (!o) return { code: 404, err: 'none' };
@@ -214,6 +259,11 @@ module.exports = async (req, res) => {
     if (tooMany('hook' + ip0, 600)) return fail(429, 'busy');
     try { const e = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}, id = String(((e.data || {}).object || {}).id || ''); if (xpay.SID.test(id)) await paidIn(id); return res.end('{"ok":true}'); } catch (e) { console.error('hook', e.message); return fail(502, 'hook'); }
   }
+  if (req.method === 'POST' && (req.query || {}).hook === 'bosta') { // Bosta's notice: only the tracking number is read from it, then Bosta itself is asked
+    if (tooMany('bosta' + ip0, 600)) return fail(429, 'busy');
+    try { const e = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}, tn = String(e.trackingNumber || ''); if (bosta.TN.test(tn)) await shipIn(tn); return res.end('{"ok":true}'); } catch (e) { console.error('bosta hook', e.message); return fail(502, 'hook'); }
+  }
+  if (req.method === 'GET' && (req.query || {}).bosta) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await bosta.check())); } catch (e) { console.error('bosta', e.message); return fail(502, 'bosta'); } }
   if (req.method === 'GET' && (req.query || {}).market) { // called by the workflow `market`; answers counts only, never prices or costs
     res.setHeader('Cache-Control', 'no-store'); if (tooMany('market', 60)) return fail(429, 'busy');
     try { return res.end(JSON.stringify(await require('./_market.js').step())); } catch (e) { console.error('market', e.message); return fail(502, 'market'); }
@@ -226,7 +276,7 @@ module.exports = async (req, res) => {
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const ro = await orders.row(no, req.query.f ? 0 : 12000); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const ro = await orders.row(no, req.query.f ? 0 : 12000); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).inv) { // the lines of an invoice the owner made, for a page that knows its key
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');
@@ -299,7 +349,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ list: await orders.mine(b.token) })); } catch (e) { console.error('mine', e.message); return fail(502, 'mine'); }
   }
-  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices)$/.test(b.kind)) {
+  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }
   }

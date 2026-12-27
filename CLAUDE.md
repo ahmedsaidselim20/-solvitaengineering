@@ -210,4 +210,12 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - The delivery is one more line of the order: id `ship-<index in SGOV>-<price or x>` (`ordItems()`, `shipProd()`), so invoice, mails, orders book and order link show it by themselves; x = agreed on WhatsApp, price 0. SGOV is the same list in `index.html` and `api/_orders.js`: never reorder it.
 - The governorate must be chosen (not for orders of services only), is remembered on the device and is put before the address. Discount codes never cut the delivery (page and `add()`).
 - `payable()`: an order is paid online at once only with a delivery line at the sheet's price; «بالاتفاق» waits. Such orders carry a red note on `#desk`: he opens the invoice, «تعديل كفاتورة نهائية», types the price.
-- Next: a courier (Bosta) by API once he has a contract; its key goes in the private sheet, never in chat or repo.
+
+## Shipping with Bosta and inDrive (Ahmed, 2026-12-28, i715264)
+- `api/_bosta.js`, called from `api/invoice.js` (`kind:'bosta'`, owner only: form, areas, send, awb, list, news). Key: private sheet, «إعدادات خاصة» B9, Read/Write (cannot delete, so cancelling is done in Bosta's dashboard). Never in chat or repo. Docs: docs.bosta.co/api. Check: `GET /api/invoice?bosta=1` → key, place (a pickup address exists).
+- Nothing goes to Bosta by itself: he presses «ابعت لبوسطة» on `#desk`, checks the form, confirms. Real shipments cost money: never create one as a test. The pay-first rule holds. The unique reference `<order>-<n>` makes Bosta refuse a double press.
+- Log: private tab «شحنات بوسطة» (sheetId 85), one row per shipment (an order may have several). Hidden I, J = state code, last look.
+- News: Bosta calls `/api/invoice?hook=bosta` (address sent with every shipment); only the number is read, `refresh()` asks Bosta. State 41 → «خرج للتوصيل», all delivered (45) → «اتسلّم», through `kind:'stage'`; trouble and collected cash are mailed to him. Opening `#desk` also asks about shipments silent for two hours. «المدفوع» is never filled by itself.
+- Bosta: 20 kg and 10,000 EGP at most per shipment; his plan's Cairo/Giza prices before 14% VAT: 102 / 108 / 113 / 119 / 207 / 595 by size; paid out weekly on Wednesday; 1% on cash above 2,000.
+- inDrive has no API for Egypt that we know of: its button makes a text to paste in the app («الشحن» / Freight; its couriers take only 20 kg and 100 USD).
+- He has no warehouse: he buys from factories and suppliers after the order, then ships.

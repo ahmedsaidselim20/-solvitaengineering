@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715263"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715264"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2569,7 +2569,7 @@ input,select,textarea{font-size:16px}
 /* always-visible Back button on inner pages (phones) */
 #fabBack{display:none}
 /* computers: a back button on the pages without breadcrumbs (order, my orders, invoice) and the owner's orders screen; phones have the round one */
-.pg-back{display:none}
+.pg-back{display:none}.dsk>.pg-back{margin-top:16px}
 @media (min-width:761px){.pg-back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 12px;margin:0 0 14px;width:max-content}.pg-back .ico{width:18px;height:18px;color:var(--amber)}[dir="ltr"] .pg-back .ico{transform:scaleX(-1)}}
 @media (max-width:760px){
   html[data-rt="inner"] #fabBack{display:inline-flex;position:fixed;z-index:46;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(242,193,78,.55);background:rgba(10,18,34,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f2c14e;box-shadow:0 10px 24px -10px rgba(0,0,0,.8);cursor:pointer}
@@ -2703,6 +2703,8 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 
 .dsk-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dsk-s>div{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}.dsk-s small{display:block;color:var(--muted);font-size:.82rem}.dsk-s b{font-size:1.2rem}.dsk-s i{font-style:normal;font-weight:500;font-size:.8rem;color:var(--muted)}.dsk-h{margin:8px 0 14px;font-size:.82rem}
 .dsk-t{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px}.dsk-t::-webkit-scrollbar{display:none}.dsk-t button{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}.dsk-t .ico{width:17px;height:17px}.dsk-t span{min-width:22px;padding:0 6px;border-radius:999px;background:var(--amber-soft);text-align:center;font-size:.8rem}.dsk-t button[aria-pressed=true]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.dsk-g{display:flex;flex-direction:column;gap:8px}.dsk-x{display:flex;align-items:center;gap:8px;font-size:.88rem}.dsk-x .ico{width:18px;height:18px;flex:none}.dsk-x span{flex:1;min-width:0}.dsk-x a{text-decoration:underline}.dsk-x .linkb{text-decoration:underline;padding:8px 0;font:inherit}.bo{padding:14px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}.bo h4,.bo p{margin:0}.bo-w{display:flex;gap:8px;font-size:.86rem}.bo-w .ico{width:18px;height:18px;flex:none;margin-top:3px}.bo-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bo-g .w{grid-column:1/-1}.bo label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;min-width:0}.bo input,.bo select,.bo textarea{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:400}.bo pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.88rem}.sb{margin:12px 0;padding:6px 14px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}.sb p{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;padding:8px 0}.sb .ico{color:var(--amber);flex:none}.sb span{flex:1;min-width:150px}
+@media (max-width:480px){.bo-g{grid-template-columns:minmax(0,1fr)}}
 .dsk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;align-items:start}.dsk-c{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.dsk-a{display:flex;justify-content:space-between;gap:12px}.dsk-a>div{min-width:0}.dsk-a h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}.dsk-a small{color:var(--muted);font-size:.8rem}.dsk-p{text-align:end;flex:none}.dsk-p b{display:block;white-space:nowrap}.dsk-p em{font-style:normal;font-size:.82rem;font-weight:600;color:var(--muted)}.dsk-p em.ok{color:var(--ok)}.dsk .bad{color:var(--danger,#e0574b)}.dsk-w,.dsk-n{margin:0;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}.dsk-n{color:var(--ink)}
 .dsk-b,.dsk-pay,.dsk-r,.dsk-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dsk-b .btn,.dsk-pay .btn{min-height:42px}.dsk .btn[disabled]{opacity:.5}.dsk-pay{padding:12px;border-radius:12px;background:var(--surface-2)}.dsk-pay label{font-size:.88rem}.dsk-pay input{width:110px;min-height:42px;margin-inline-start:6px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}.dsk-r{margin:0;padding:10px 12px;border-radius:12px;background:var(--amber-soft);font-size:.9rem}.dsk-f{gap:4px 18px;padding-top:8px;border-top:1px solid var(--line);font-size:.86rem}.dsk-f a,.dsk-f button{padding:6px 0;font:inherit;text-decoration:underline}.dsk-i ul{list-style:none;margin:0;padding:0}.dsk-i li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.88rem}.dsk-i li b{white-space:nowrap}.dsk-m{display:flex;margin:16px auto 0}.dsk-e{margin:0 0 12px}
 .ivd,.owb{margin:0 0 16px;padding:16px 18px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface)}.ivd h3,.owb h3{margin:0 0 10px;font-size:1.05rem}.ivd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ivd li{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted)}.ivd li .ico{width:20px;height:20px;flex:none}.ivd li.ok{color:var(--ink)}.ivd li.ok .ico{color:var(--ok)}.ivd li.bad,.ivd.bad,.owb .bad{color:var(--danger,#e0574b)}
@@ -5572,7 +5574,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715263', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715264', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -6682,7 +6684,7 @@ document.addEventListener('click', function (e) {
   }).catch(function (x) { OWB = { no: o.no, html: '<p class="bad">' + (x.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : x.message === 'changed' ? 'الحالة اتغيرت من مكان تاني، راجعها.' : 'ماتحدّثش. جرّب تاني.') + '</p>' }; ordTrack(); });
 });
 /* ---------- the owner's orders screen (#desk, Ahmed 2026-12-27): all orders by stage, next step in one tap. Same calls as «إدارة الطلب», the sheet stays the book ---------- */
-var DSK = { list: null, err: '', tab: 'new', q: '', open: '', pay: '', amt: '', busy: '', msg: {}, items: {}, at: 0, t: 0, n: 40 };
+var DSK = { list: null, err: '', tab: 'new', q: '', open: '', pay: '', amt: '', busy: '', msg: {}, items: {}, at: 0, t: 0, n: 40, bo: '', bf: null, bs: '', id: '', news: 0 };
 var DTABS = [['new', 'جديد', 'clipboard-list'], ['pay', 'مستني الدفع', 'wallet'], ['prep', 'يتجهز', 'package'], ['road', 'في الطريق', 'car'], ['done', 'اتسلّم', 'house'], ['off', 'ملغي', 'x']];
 function dskTab(o) { return o.step === 5 ? 'off' : o.step === 4 ? 'done' : o.step === 3 ? 'road' : o.step === 2 ? 'prep' : o.step === 1 ? (o.need ? 'pay' : 'prep') : 'new'; }
 function dskLeft(o) { return Math.round(((o.step === 5 ? 0 : o.total) - o.paid) * 100) / 100; }
@@ -6695,11 +6697,11 @@ function vDesk() {
 }
 function dskLoad(quiet) {
   if (!isAdmin() || !$('dskList')) return; if (!quiet) DSK.err = '';
-  return ownApi({ kind: 'desk' }).then(function (j) { DSK.list = j.list || []; DSK.err = ''; DSK.at = Date.now(); }, function (e) { DSK.err = e.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : 'الطلبات ماحمّلتش. راجع النت ودوس تحديث.'; }).then(function () { dskDraw(); });
+  return ownApi({ kind: 'desk' }).then(function (j) { DSK.list = j.list || []; DSK.err = ''; DSK.at = Date.now(); bostaNews(); }, function (e) { DSK.err = e.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : 'الطلبات ماحمّلتش. راجع النت ودوس تحديث.'; }).then(function () { dskDraw(); });
 }
 function fillDesk() {
   if (!isAdmin()) return; dskDraw(); dskLoad(); clearInterval(DSK.t);
-  DSK.t = setInterval(function () { if (location.hash !== '#desk') { clearInterval(DSK.t); return; } var a = document.activeElement; if (!document.hidden && !DSK.busy && !(a && a.id === 'dskAmt')) dskLoad(1); }, 60000);
+  DSK.t = setInterval(function () { if (location.hash !== '#desk') { clearInterval(DSK.t); return; } var a = document.activeElement; if (!document.hidden && !DSK.busy && !DSK.bo && !(a && a.id === 'dskAmt')) dskLoad(1); }, 60000);
 }
 function dskDraw() {
   var L = $('dskList'); if (!L) return; if (!DSK.list) { if (DSK.err) L.innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>' + esc(DSK.err) + '</h3></div>'; return; }
@@ -6723,8 +6725,81 @@ function dskCard(o) {
     '<div class="dsk-b">' + next + second + (tel ? '<a class="btn line sm" href="tel:' + tel + '" aria-label="اتصل بـ ' + esc(o.name) + '">' + ic('phone') + 'اتصال</a><a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waChat(tel, 'أهلاً ' + o.name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم \u200E' + o.no + '.')) + '">' + ic('message-circle') + 'واتساب</a>' : '') + '</div>' +
     (DSK.pay === o.no ? '<div class="dsk-pay"><button type="button" class="btn amber sm" data-dskfull data-no="' + no + '"' + dis + '>' + ic('check') + (o.paid ? 'استلمت الباقي ' : 'دفع كله ') + '<bdi>' + ivNum(left) + '</bdi></button><label>أو استلمت دلوقتي <input id="dskAmt" type="text" inputmode="decimal" placeholder="0" value="' + esc(DSK.amt) + '"></label><button type="button" class="btn line sm" data-dskamt data-no="' + no + '"' + dis + '>سجّل المبلغ</button></div>' : '') +
     (DSK.busy === o.no ? '<p class="dsk-r">بنحدّث الطلب ونبلّغ العميل...</p>' : m ? '<div class="dsk-r' + (m.bad ? ' bad' : '') + '"><span>' + esc(m.t) + '</span>' + (m.wa ? '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(m.wa) + '">' + ic('message-circle') + 'بلّغه على واتساب</a>' : '') + '</div>' : '') +
+    dskGo(o) +
     '<div class="dsk-f"><button type="button" class="linkb" data-dskit data-no="' + no + '" aria-expanded="' + (DSK.open === o.no) + '">' + (DSK.open === o.no ? 'اخفي الأصناف' : 'الأصناف' + (/\d/.test(o.n) ? ' (' + esc(o.n) + ')' : '')) + '</button>' + (o.hash ? '<a href="' + esc(o.hash) + '">الفاتورة وكل الخيارات</a>' : '') + (k < 4 ? '<button type="button" class="linkb bad" data-dskst="اتلغى" data-no="' + no + '"' + dis + '>إلغاء الطلب</button>' : '') + '</div>' +
     (DSK.open === o.no ? '<div class="dsk-i">' + (!it ? '<p class="hint">' + t('loading') + '</p>' : it === 'bad' ? '<p class="bad">الأصناف ماحمّلتش. جرّب تاني.</p>' : it.length ? '<ul>' + it.map(function (i) { return '<li><span>' + esc(i.b) + '</span><b><bdi>' + ivNum(i.q) + '</bdi> × <bdi>' + ivNum(i.p) + '</bdi></b></li>'; }).join('') + '</ul>' : '<p class="hint">الأصناف مش مسجلة للطلب ده.</p>') + '</div>' : '') + '</article>';
+}
+/* shipping from the orders screen (Ahmed, 2026-12-28): Bosta by API, only when he presses and confirms; inDrive has no open API, so its text is made ready to paste */
+var BSZ = [['SMALL', 'صغير، لحد 35×40 سم'], ['MEDIUM', 'متوسط، لحد 35×40 سم'], ['LARGE', 'كبير (L)، لحد 45×50 سم'], ['Light Bulky', 'شحنة كبيرة، أكبر من 50×100 سم'], ['Heavy Bulky', 'شحنة ضخمة، أثاث وأجهزة']];
+var BBAD = { area: 'اختار المنطقة من القايمة.', phone: 'رقم التليفون لازم يبقى 11 رقم ويبدأ بـ 01.', name: 'اكتب اسم المستلم.', addr: 'اكتب العنوان بالتفصيل.', size: 'اختار الحجم.', cod: 'المبلغ المطلوب تحصيله لازم يبقى من 0 لـ 30,000.', val: 'اكتب قيمة البضاعة.', n: 'عدد القطع من 1 لـ 999.', again: 'الطلب ده اتسجلتله شحنة من مكان تاني. اقفل الشباك وافتحه تاني.', nonumber: 'بوسطة ماردتش برقم تتبع. راجع لوحة بوسطة قبل ما تجرّب تاني.' };
+function bostaUrl(tn) { return 'https://bosta.co/ar-eg/tracking-shipments?shipment-number=' + encodeURIComponent(tn); }
+function wireKg(items) { return items.reduce(function (s, i) { var w = /^(سلك|لفة سلك|متر سلك)/.test(i.b) && /(\d+(?:\.\d+)?)\s*مم/.exec(i.b); return s + (w ? +w[1] * 1.2 * i.q * (i.u === 'متر' || /بالمتر/.test(i.b) ? .01 : 1) : 0); }, 0); }
+function dskGo(o) {
+  var l = o.ships || [], no = esc(o.no), can = o.step >= 1 && o.step <= 3 && !o.need, dis = DSK.busy || DSK.bs ? ' disabled' : ''; if (!l.length && !can) return '';
+  return '<div class="dsk-g">' + l.map(function (x) { return '<div class="dsk-x' + (x.bad ? ' bad' : '') + '">' + ic('car') + '<span>بوسطة <a href="' + esc(bostaUrl(x.tn)) + '" target="_blank" rel="noopener"><bdi dir="ltr">' + esc(x.tn) + '</bdi></a>: ' + esc(x.st) + (x.cod ? '. التحصيل <bdi>' + ivNum(x.cod) + '</bdi> ج.م' : '') + '</span>' + (x.end ? '' : '<button type="button" class="linkb" data-boawb="' + esc(x.tn) + '" data-no="' + no + '"' + dis + '>البوليصة</button>') + '</div>'; }).join('') +
+    (can ? '<div class="dsk-b"><button type="button" class="btn line sm" data-bo data-no="' + no + '" aria-expanded="' + (DSK.bo === o.no) + '"' + dis + '>' + ic('package') + (l.length ? 'شحنة تانية ببوسطة' : 'ابعت لبوسطة') + '</button><button type="button" class="btn line sm" data-ind data-no="' + no + '" aria-expanded="' + (DSK.id === o.no) + '"' + dis + '>' + ic('car') + 'inDrive</button></div>' : '') + (DSK.bo === o.no ? bostaForm(o) : '') + (DSK.id === o.no ? indBox(o) : '') + '</div>';
+}
+function bostaForm(o) {
+  var f = DSK.bf, no = esc(o.no); if (!f) return '<div class="bo"><p class="hint">' + t('loading') + '</p></div>'; if (f.stop) return '<div class="bo"><p class="bad">' + esc(f.stop) + '</p></div>';
+  var kg = wireKg(f.items), nm = f.items.map(function (i) { return i.b; }).join(' '), W = [];
+  if (kg > 18) W.push('وزن السلك حوالي ' + Math.round(kg) + ' كيلو، وأقصى شحنة عند بوسطة 20 كيلو. قسّمه على كذا شحنة، أو استعمل عربية نقل.');
+  if (f.val > 10000) W.push('قيمة البضاعة فوق 10,000 ج.م، وده أقصى حد عند بوسطة للشحنة.');
+  if (/نجف|دلاي|أباليك|أبليك|زجاج/.test(nm)) W.push('فيه حاجات قابلة للكسر. غلّفها كويس، وبوسطة ممكن ترفضها.');
+  if (/ماسورة|مواسير|بروفيل|كابل تراي|ترنك/.test(nm)) W.push('فيه حاجات طويلة. لو أطول من متر اختار «شحنة كبيرة» أو استعمل عربية نقل.');
+  var inp = function (k, label, x) { return '<label>' + label + '<input data-bf="' + k + '" value="' + esc(f[k]) + '" ' + (x || '') + '></label>'; };
+  return '<div class="bo"><h4>شحنة بوسطة</h4>' + W.map(function (w) { return '<p class="bad bo-w">' + ic('circle-alert') + '<span>' + w + '</span></p>'; }).join('') + '<div class="bo-g">' + inp('name', 'اسم المستلم') + inp('phone', 'التليفون', 'type="tel" dir="ltr"') +
+    '<label>المحافظة<select data-bf="gov"><option value="">اختار</option>' + SGOV.map(function (g, i) { return '<option value="' + i + '"' + (String(f.gov) === String(i) ? ' selected' : '') + '>' + g[0] + '</option>'; }).join('') + '<option value="27"' + (String(f.gov) === '27' ? ' selected' : '') + '>الساحل الشمالي</option></select></label>' +
+    '<label>المنطقة<input data-bfind placeholder="' + (f.wait ? 'بنحمّل المناطق...' : 'اكتب جزء من اسمها') + '" value="' + esc(f.find || '') + '"><select data-bf="dist" id="boDist">' + bostaOpts(f) + '</select></label>' +
+    '<label class="w">العنوان بالتفصيل<textarea data-bf="addr" rows="2">' + esc(f.addr) + '</textarea></label>' +
+    '<label>الحجم بعد التغليف<select data-bf="size"><option value="">اختار</option>' + BSZ.map(function (z) { return '<option value="' + z[0] + '"' + (f.size === z[0] ? ' selected' : '') + '>' + z[1] + '</option>'; }).join('') + '</select></label>' + inp('n', 'عدد القطع', 'inputmode="numeric"') + inp('cod', 'المندوب يحصّل كام (ج.م)', 'inputmode="numeric"') + inp('val', 'قيمة البضاعة (ج.م)', 'inputmode="numeric"') +
+    '<label class="w">وصف المحتويات<input data-bf="desc" value="' + esc(f.desc) + '" maxlength="200"></label><label class="w">ملاحظة للمندوب<input data-bf="notes" value="' + esc(f.notes || '') + '" maxlength="200" placeholder="اختياري"></label></div>' +
+    (f.err ? '<p class="bad" role="alert">' + esc(f.err) + '</p>' : '') + '<div class="dsk-b"><button type="button" class="btn amber sm" data-bosend data-no="' + no + '"' + (DSK.bs || f.wait ? ' disabled' : '') + '>' + ic('check') + (DSK.bs ? 'بنسجّلها...' : 'سجّل الشحنة') + '</button><button type="button" class="btn line sm" data-bo data-no="' + no + '">إلغاء</button></div><p class="hint">بتتسجل على حسابك في بوسطة ومصاريفها عليك. لو عايز تلغيها بعد كده، الإلغاء من لوحة بوسطة.</p></div>';
+}
+function bostaOpts(f) {
+  var nz = function (v) { return String(v || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }, q = nz(f.find).trim(), l = (f.areas || []).filter(function (a) { return a.id === f.dist || !q || nz(a.n + ' ' + a.z).indexOf(q) >= 0; });
+  return '<option value="">' + (l.length ? 'اختار المنطقة (' + l.length + ')' : 'مفيش منطقة بالاسم ده') + '</option>' + l.map(function (a) { return '<option value="' + esc(a.id) + '"' + (a.id === f.dist ? ' selected' : '') + '>' + esc(a.z && a.z !== a.n ? a.z + ' - ' + a.n : a.n) + '</option>'; }).join('');
+}
+function indBox(o) {
+  var it = DSK.items[o.no]; if (!it) return '<div class="bo"><p class="hint">' + t('loading') + '</p></div>'; if (it === 'bad') return '<div class="bo"><p class="bad">الأصناف ماحمّلتش. جرّب تاني.</p></div>';
+  var g = it.filter(function (i) { return !/^الشحن - /.test(i.b); }), kg = Math.round(wireKg(g)), tx = 'الاستلام من: \nالتسليم في: ' + o.addr + '\nالمستلم: ' + o.name + ' - ' + (normPhone(o.phone) || o.phone) + '\nالبضاعة: ' + g.map(function (i) { return i.b + ' × ' + ivNum(i.q); }).join('، ') + (kg ? '\nوزن السلك تقريبًا: ' + kg + ' كيلو' : '') + '\nرقم الطلب: ' + o.no;
+  return '<div class="bo"><h4>طلب عربية inDrive</h4><pre>' + esc(tx) + '</pre><div class="dsk-b"><button type="button" class="btn amber sm" data-copy="' + esc(tx) + '">' + ic('copy') + 'انسخ البيانات</button></div><p class="hint">افتح تطبيق inDrive، ومن القايمة اختار «الشحن»، والزق البيانات واكتب مكان الاستلام. السعر بتتفق عليه مع السواق، ومفيش تحصيل من العميل، فخد الفلوس قبل ما العربية تتحرك.</p></div>';
+}
+function bostaNews() { if (Date.now() - DSK.news < 6e5) return; DSK.news = Date.now(); ownApi({ kind: 'bosta', do: 'news' }).catch(function () {}); }
+function bostaAreas(f) { f.areas = []; f.dist = ''; f.find = ''; if (f.gov === '') return dskDraw(); f.wait = 1; dskDraw(); var g = f.gov; ownApi({ kind: 'bosta', do: 'areas', gov: +g }).then(function (j) { if (f.gov === g) f.areas = j.areas || []; }, function () { if (f.gov === g) f.err = 'المناطق ماحمّلتش. اختار المحافظة تاني.'; }).then(function () { if (f.gov === g) { f.wait = 0; dskDraw(); } }); }
+function bostaPdf(x, tn) {
+  var s = atob(x), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); ivSave(new Blob([a], { type: 'application/pdf' }), 'Bosta-' + tn + '.pdf');
+}
+document.addEventListener('input', function (e) {
+  var f = DSK.bf, k = e.target.getAttribute && e.target.getAttribute('data-bf'); if (!f || f.stop) return;
+  if (e.target.hasAttribute('data-bfind')) { f.find = e.target.value; if ($('boDist')) $('boDist').innerHTML = bostaOpts(f); return; }
+  if (!k || e.target.tagName === 'SELECT') return; f[k] = /^(n|cod|val)$/.test(k) ? ivDig(e.target.value) : e.target.value;
+});
+document.addEventListener('change', function (e) { var f = DSK.bf, k = e.target.tagName === 'SELECT' && e.target.getAttribute('data-bf'); if (!f || !k) return; f[k] = e.target.value; if (k === 'gov') { f.err = ''; bostaAreas(f); } });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-bo],[data-ind],[data-bosend],[data-boawb]'); if (!b || b.disabled) return; var o = dskOf(b.getAttribute('data-no')); if (!o || DSK.busy || DSK.bs) return;
+  if (b.hasAttribute('data-ind')) { DSK.bo = ''; DSK.id = DSK.id === o.no ? '' : o.no; if (DSK.id && (!DSK.items[o.no] || DSK.items[o.no] === 'bad')) { delete DSK.items[o.no]; ownApi({ kind: 'desklines', no: o.no }).then(function (j) { DSK.items[o.no] = j.items || []; }, function () { DSK.items[o.no] = 'bad'; }).then(dskDraw); } return dskDraw(); }
+  if (b.hasAttribute('data-boawb')) { var tn = b.getAttribute('data-boawb'), tx = b.textContent; b.disabled = true; b.textContent = 'بنجهزها...'; return void ownApi({ kind: 'bosta', do: 'awb', no: o.no, tn: tn }).then(function (j) { bostaPdf(j.pdf, tn); }).catch(function () { toast('البوليصة ماجتش. جرّب تاني، أو اطبعها من لوحة بوسطة'); }).then(function () { b.disabled = false; b.textContent = tx; }); }
+  if (b.hasAttribute('data-bo')) {
+    DSK.id = ''; DSK.bf = null; if (DSK.bo === o.no) { DSK.bo = ''; return dskDraw(); } DSK.bo = o.no; dskDraw();
+    return void ownApi({ kind: 'bosta', do: 'form', no: o.no }).then(function (j) {
+      if (j.ships) o.ships = j.ships; return j.nokey ? { stop: 'مفتاح بوسطة مش موجود أو ناقص. راجع الخانة B9 في صفحة «إعدادات خاصة».' } : j.need ? { stop: 'الطلب ده لسه مادفعش. سجّل الدفع الأول، أو اكتب «آجل» في ملاحظاتك في الشيت.' } : Object.assign(j, { gov: j.gov >= 0 ? String(j.gov) : '', size: '', notes: '', find: j.find || '' });
+    }, function (x) { return { stop: x.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : 'البيانات ماحمّلتش. اقفل الشباك وجرّب تاني.' }; }).then(function (f) { if (DSK.bo === o.no) { DSK.bf = f; dskDraw(); } });
+  }
+  var f = DSK.bf; if (!f || f.stop) return; f.err = '';
+  var ph = normPhone(f.phone), bad = !String(f.name).trim() ? 'name' : !/^01/.test(ph) ? 'phone' : !f.dist ? 'area' : String(f.addr).trim().length <= 5 ? 'addr' : !f.size ? 'size' : !(+f.n >= 1) ? 'n' : f.cod === '' || !(+f.cod >= 0 && +f.cod <= 30000) ? 'cod' : !(+f.val > 0) ? 'val' : '';
+  if (bad) { f.err = BBAD[bad]; return dskDraw(); } var ar = f.areas.filter(function (a) { return a.id === f.dist; })[0] || {};
+  if (!confirm('تتسجل شحنة حقيقية على حسابك في بوسطة؟\n\n' + f.name + ' - ' + ph + '\n' + (ar.n || '') + '\nالمندوب يحصّل: ' + (+f.cod ? ivNum(+f.cod) + ' ج.م' : 'ولا حاجة، العميل دافع'))) return;
+  DSK.bs = o.no; dskDraw();
+  ownApi({ kind: 'bosta', do: 'send', no: o.no, f: { name: f.name, phone: ph, gov: +f.gov, dist: f.dist, addr: f.addr, size: f.size, n: +f.n, cod: +f.cod, val: +f.val, desc: f.desc, notes: f.notes, seq: f.seq } }).then(function (j) {
+    if (j.ships) o.ships = j.ships;
+    if (j.tn) { DSK.bo = ''; DSK.bf = null; DSK.msg[o.no] = { bad: j.saved === false, t: 'اتسجلت في بوسطة برقم ' + j.tn + '. اطبع «البوليصة» والزقها، واطلب المندوب من لوحة بوسطة («الاستلامات»).' + (j.saved === false ? ' بس ماتكتبتش في الشيت، احتفظ بالرقم.' : '') }; }
+    else f.err = j.bad ? BBAD[j.bad] || 'راجع البيانات.' : j.nokey ? 'مفتاح بوسطة مش موجود. راجع الخانة B9.' : j.need ? 'الطلب ده لسه مادفعش.' : j.maybe ? 'بوسطة ماردتش. ممكن تكون اتسجلت، فراجع لوحة بوسطة قبل ما تجرّب تاني.' : 'بوسطة رفضت الشحنة' + (j.refused ? ': ' + j.refused : '. راجع البيانات.');
+  }).catch(function () { f.err = 'النت قطع. راجع لوحة بوسطة قبل ما تجرّب تاني، ممكن تكون اتسجلت.'; }).then(function () { DSK.bs = ''; dskDraw(); });
+});
+/* the customer's order page: where his shipment is */
+function shipBox(j) {
+  var l = j.ship || []; if (!l.length || j.step < 0) return ''; var S = { 21: ['استلمها المندوب', 'Picked up'], 24: ['في مخزن بوسطة', 'At the Bosta hub'], 30: ['في الطريق', 'In transit'], 41: ['مع المندوب، جاي لك', 'Out for delivery'], 45: ['اتسلّمت', 'Delivered'] };
+  return '<div class="sb">' + l.map(function (x) { var s = S[x.code]; return '<p>' + ic('car') + '<span>' + A2('شحنتك مع بوسطة، رقم ', 'Your Bosta shipment ') + '<bdi dir="ltr">' + esc(x.tn) + '</bdi>' + (s ? ': <b>' + A2(s[0], s[1]) + '</b>' : '') + '</span><a class="btn line sm" target="_blank" rel="noopener" href="' + esc(bostaUrl(x.tn)) + '">' + A2('تتبّع الشحنة', 'Track') + '</a></p>'; }).join('') + '</div>';
 }
 function dskShip(o) { return o.step < 4 && o.step !== -1 && /[\/,]ship-\d+-x:1/.test(o.hash); }
 function dskOf(no) { return (DSK.list || []).filter(function (o) { return o.no === no; })[0]; }
@@ -6939,7 +7014,7 @@ function ordTrack() {
     var k = j.step; if (typeof k !== 'number' || !b.isConnected) return; ownBox(j); odKeep();
     if (o && ODP === o && o.inv) { if ((o.paid || 0) !== (j.paid || 0) || (o.back || 0) !== (j.back || 0) || !!o.off !== k < 0) { o.paid = j.paid || 0; o.back = j.back; o.backAt = j.backAt; o.off = k < 0; if ($('odPg').firstChild) drawOrder(); } } else
     if (o && ODP === o && (j.paid || j.back)) { o.paid = j.paid; o.back = j.back; o.backAt = j.backAt; o.off = k < 0; o.tot = j.total; o.notes = ''; if ($('odPg').firstChild) drawOrder(); if (j.paid >= j.total && !o.miss && Math.abs(Math.round(o.sum - (o.disc || 0)) - o.was) <= 1) $('odMsg').textContent = A2('فاتورة مدفوعة بالكامل. شكرًا لثقتك.', 'This invoice is paid in full. Thank you.'); }
-    b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + (k >= 0 ? '<p class="ot-n">' + (k > 3 ? A2('طلبك وصلك. شكرًا لثقتك.', 'Delivered. Thank you.') : A2(['باقي 4 خطوات لحد ما طلبك يوصلك', 'باقي 3 خطوات لحد ما طلبك يوصلك', 'باقي خطوتين لحد ما طلبك يوصلك', 'باقي خطوة واحدة، طلبك قرّب'][k], (4 - k) + (k === 3 ? ' step' : ' steps') + ' to go')) + '</p>' : '') + paidBox(j, k) + needBox(j) + payOnBox(j, o && o.no || b.getAttribute('data-no'), o && o.key) + sendTo(j);
+    b.innerHTML = (k < 0 ? '<p class="ot-x">' + ic('circle-alert') + A2('الطلب ده اتلغى. لو فيه مشكلة كلّمنا على واتساب.', 'This order was cancelled. Message us on WhatsApp if something is wrong.') + '</p>' : '<ol class="ot">' + STEPS_O.map(function (s, i) { return '<li class="' + (i < k ? 'dn' : i === k ? 'dn nw' : '') + '"' + (i === k ? ' aria-current="step"' : '') + '><span>' + ic(i < k ? 'check' : s[2]) + '</span><b>' + A2(s[0], s[1]) + '</b></li>'; }).join('') + '</ol>') + (k >= 0 ? '<p class="ot-n">' + (k > 3 ? A2('طلبك وصلك. شكرًا لثقتك.', 'Delivered. Thank you.') : A2(['باقي 4 خطوات لحد ما طلبك يوصلك', 'باقي 3 خطوات لحد ما طلبك يوصلك', 'باقي خطوتين لحد ما طلبك يوصلك', 'باقي خطوة واحدة، طلبك قرّب'][k], (4 - k) + (k === 3 ? ' step' : ' steps') + ' to go')) + '</p>' : '') + shipBox(j) + paidBox(j, k) + needBox(j) + payOnBox(j, o && o.no || b.getAttribute('data-no'), o && o.key) + sendTo(j);
   });
 }
 /* order again: every item still on sale goes back to the cart with the same quantity */

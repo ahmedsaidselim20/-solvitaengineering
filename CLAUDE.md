@@ -172,7 +172,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Ahmed's own number 01032330331 is on the WhatsApp Business app. Products reach its catalogue through Meta Commerce Manager, which reads `/whatsapp-catalog.csv` on a schedule
   (`waFeed` in `api/_seo.js`, from the live sheet). Then in the app: Tools > Catalog > More > Catalog settings > Connect catalog (needs his Facebook page linked).
 - CONNECTED 2026-12-27: in Ahmed's Meta business «Solvita Engineering» (1589749164211303, opened with his own Facebook login in the desktop app's built-in browser) the catalogue «Solvita Engineering Products» (1510700184512795) reads the feed every day at 20:39 Cairo, and is connected to 01032330331 in WhatsApp Manager > Catalog with the catalogue icon and cart ON. The app was already linked to that business, so nothing was needed on the phone. No card, no ads. The other business in his account («Al-Saeed Technology») is not for this shop.
-- At most 500 items (`WAMAX`), a share per section in `WAQ`; pound prices and available products only. `/wa-photo/<code>.jpg` = the shop photo as JPG on white (Meta refuses webp).
+- Only good-looking products (Ahmed, 2026-12-27: no terminals, boxes, plates or cables there): hand-picked list `api/_wa-pick.json`, best first (chandeliers, smart home, outdoor, track, cameras); WhatsApp itself decides which six show on the profile, so every item in the list must look good. At most 500 (`WAMAX`); pound prices and available products only. `/wa-photo/<code>.jpg` = the shop photo as JPG on white (Meta refuses webp).
 - Cover pictures for the profile are 2000x803; the profile picture covers the bottom middle (35-65% across, from 40% down).
 
 ## Assistant and WhatsApp auto-reply (2026-12-27, i715253)

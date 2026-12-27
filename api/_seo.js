@@ -105,19 +105,10 @@ function sitemap(d) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/catalog')].concat(d.cats.map(c => u(curl(c))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
 }
 // Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
-// The app's catalogue holds 500 items, so each section has a share (WAQ), spread over its product types. Pound prices and available products only
-// (dollar prices are agreed on WhatsApp first). Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
-const WAMAX = 500, WAQ = { cables: 40, breakers: 45, wiring: 35, x1: 35, smart: 60, cameras: 24, access: 21, track: 30, chandeliers: 40, outdoor: 35, led: 30, x5: 12, x6: 8, x7: 15, panels: 10, boxes: 20, terminals: 15, strips: 15, profile: 10 };
-function waPick(d) {
-  const out = [], seen = {};
-  Object.keys(WAQ).forEach(id => {
-    const c = d.cat[id]; if (!c) return;
-    const gs = c.groups.map(g => g.ids.map(x => d.by[x]).filter(p => p && p.price && !p.usd && p.stock && p.big && !seen[p.name])).filter(l => l.length);
-    let k = 0, i = 0, more = true;
-    while (k < WAQ[id] && more) { more = false; for (const l of gs) { if (i < l.length) { more = true; const p = l[i]; if (k < WAQ[id] && !seen[p.name]) { seen[p.name] = 1; out.push(p); k++; } } } i++; }
-  });
-  return out.slice(0, WAMAX);
-}
+// Ahmed (2026-12-27): only good-looking products, because WhatsApp shows any six of them on his profile. The list is hand-picked from the photos:
+// api/_wa-pick.json, best first. Pound prices, available and shown products only. Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
+const WAMAX = 500, WAPICK = require('./_wa-pick.json');
+const waPick = d => WAPICK.map(id => d.by[id]).filter(p => p && p.price && !p.usd && p.stock && p.big).slice(0, WAMAX);
 function waFeed(d) {
   const q = v => '"' + String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"';
   const rows = waPick(d).map(p => { const c = d.cat[p.cat];

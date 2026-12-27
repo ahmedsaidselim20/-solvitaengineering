@@ -1,0 +1,24 @@
+# Market prices for Ahmed's private price sheet: the site reads a few pages each call until today's round is over; later calls only look for prices he approved
+name: market
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+concurrency: market
+permissions:
+  actions: write
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - run: |
+          for i in $(seq 1 25); do
+            a=$(curl -sS --fail --max-time 70 "https://www.solvitaengineering.com/api/invoice?market=1") || { sleep 30; continue; }
+            echo "$a"; case "$a" in *'"done"'*) exit 0;; *'"wait"'*) sleep 30;; esac; sleep 3
+          done
+      # GitHub switches scheduled jobs of a quiet public repo off after 60 days; switching them on again by themselves keeps them running
+      - if: always() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for w in market.yml refunds.yml; do gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable" || true; done

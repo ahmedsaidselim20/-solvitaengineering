@@ -208,6 +208,10 @@ module.exports = async (req, res) => {
     if (tooMany('hook' + ip0, 600)) return fail(429, 'busy');
     try { const e = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}, id = String(((e.data || {}).object || {}).id || ''); if (xpay.SID.test(id)) await paidIn(id); return res.end('{"ok":true}'); } catch (e) { console.error('hook', e.message); return fail(502, 'hook'); }
   }
+  if (req.method === 'GET' && (req.query || {}).market) { // called by the workflow `market`; answers counts only, never prices or costs
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany('market', 60)) return fail(429, 'busy');
+    try { return res.end(JSON.stringify(await require('./_market.js').step())); } catch (e) { console.error('market', e.message); return fail(502, 'market'); }
+  }
   if (req.method === 'GET' && (req.query || {}).refunds) { // called by the formula in Y1 of the orders sheet; the answer becomes that hidden cell
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); if (tooMany('refunds', 120)) return fail(429, 'busy');
     try { await refundsIn(false, true); return res.end('آخر فحص ' + clock()); } catch (e) { console.error('refunds', e.message); return fail(502, 'refunds'); }

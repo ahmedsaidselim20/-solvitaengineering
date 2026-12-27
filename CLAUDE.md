@@ -188,3 +188,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Site changes reach the app at once; a new bundle is needed only for name, icon, colours or Android version (raise `appVersionCode`).
 - `.well-known/assetlinks.json` must hold the SHA-256 of Google's own signing key too (Play Console > App integrity) after the first upload, otherwise the app shows a browser bar.
 - Google asks for `privacy.html` and `delete-account.html` (static) and account deletion inside the app (`delAccount()`). Keep them true when the data we collect changes.
+
+- 2026-12-27: page album «المنتجات والأسعار» (set a.122095048527608039), 90 products, one picture each: beige background, name on top, price in a navy pill. That is the look he chose; he turned down the navy frame and pictures with several products. He uploads the files himself (the desktop app's browser cannot).
+
+## Visitors counter (Ahmed, 2026-12-27, i715257)
+- The number in the header is hidden from everybody but him until it reaches 1000 (`VIS_MIN`, and `SHOW` in `api/_visit.js`: the server itself sends 0 to anyone else, he is known by his Google sign-in). From 1000 it shows to all by itself.
+- The visits log (tab «زوار») is in his PRIVATE sheet; it used to be in the shop sheet, which anyone with the link can read. Never move it back.

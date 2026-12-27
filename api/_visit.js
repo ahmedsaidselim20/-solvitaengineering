@@ -1,10 +1,12 @@
 // Visitors: every visit (once per browser session) and every WhatsApp-button click is written as a row in the
-// shop sheet's «زوار» tab (time in Cairo, visitor id, new or returning, city / country from Vercel's headers,
+// PRIVATE sheet's «زوار» tab, never the shop sheet, which is public (time in Cairo, visitor id, new or returning, city / country from Vercel's headers,
 // device, where they came from, page). No IP address is stored.
 // A new visitor or a WhatsApp click also pings Ahmed on WhatsApp / Telegram when CALLMEBOT_* / TELEGRAM_* are set.
-// GET returns { count } = real number of visits, for the header counter.
+// GET returns { count } = real number of visits, for the header counter. Below SHOW visits only Ahmed gets the number
+// (his Google sign-in token in the Authorization header); everyone else gets 0 (Ahmed, 2026-12-27).
 const crypto = require('crypto');
-const SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk';
+const SHEET = '1NYqJ6bPDof_Fdfd0GU8FCJMIFMEEoHCvOBYs_pCKOpM', SHOW = 1000;
+const BOSS = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com'];
 const TAB = 'زوار';
 const HEAD = ['الوقت', 'الزائر', 'جديد؟', 'المدينة', 'الدولة', 'الجهاز', 'جاي منين', 'الصفحة', 'الحدث'];
 let TOK = null, TOK_T = 0, READY = false, CNT = null, CNT_T = 0;
@@ -70,6 +72,12 @@ function body(req) {
 }
 function safe(s) { try { return JSON.parse(s) || {}; } catch (e) { return {}; } }
 
+async function isBoss(req) {
+  const m = /^Bearer (\S+)$/.exec(req.headers.authorization || ''); if (!m) return false;
+  try { return BOSS.includes(await require('./_orders.js').whoIs(m[1])); } catch (e) { return false; }
+}
+const pub = n => JSON.stringify({ count: n >= SHOW ? n : 0 });
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store');
   const raw = process.env.GOOGLE_SA_JSON;
@@ -77,9 +85,9 @@ module.exports = async (req, res) => {
   try {
     const tok = await token(JSON.parse(raw));
     await ensureTab(tok);
-    if (req.method !== 'POST') return res.end(JSON.stringify({ count: await count(tok) }));
+    if (req.method !== 'POST') { const n = await count(tok); return res.end(n < SHOW && await isBoss(req) ? JSON.stringify({ count: n }) : pub(n)); }
     const b = await body(req), H = req.headers;
-    if (/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(H['user-agent'] || '')) return res.end(JSON.stringify({ count: await count(tok) }));
+    if (/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(H['user-agent'] || '')) return res.end(pub(await count(tok)));
     const host = String(H['x-forwarded-host'] || H.host || '').replace(/^www\./, '');
     const ev = b.ev === 'wa' ? 'ضغط واتساب' : 'زيارة';
     const city = dec(H['x-vercel-ip-city']), country = String(H['x-vercel-ip-country'] || '');
@@ -92,7 +100,7 @@ module.exports = async (req, res) => {
     const where = [city, country].filter(Boolean).join('، ') || 'مكان غير معروف';
     if (ev === 'ضغط واتساب') await notify('📲 حد ضغط على واتساب من موقع سولفيتا\n' + where + ' · ' + dev + '\nالصفحة: ' + page);
     else if (b.n) await notify('👀 زائر جديد على موقع سولفيتا\n' + where + ' · ' + dev + (src ? '\nجاي من: ' + src : '') + '\nالصفحة: ' + page);
-    res.end(JSON.stringify({ count: await count(tok) }));
+    res.end(pub(await count(tok)));
   } catch (e) {
     res.statusCode = 500; res.end(JSON.stringify({ error: String(e.message || e).slice(0, 200) }));
   }

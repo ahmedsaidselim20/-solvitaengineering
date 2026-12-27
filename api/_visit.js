@@ -94,7 +94,7 @@ module.exports = async (req, res) => {
     const time = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false }).replace(',', '');
     const vid = clip(b.vid, 12).replace(/[^a-z0-9]/gi, '') || '?';
     const isNew = b.n ? 'جديد' : 'راجع تاني';
-    const dev = device(H['user-agent']), src = from(b.ref, host), page = clip(b.page, 80) || '#home';
+    const dev = device(H['user-agent']), src = from(b.ref, host), page = clip(b.page, 80).replace(/^(#order\/[^\/]+).*/, '$1') || '#home'; // never the order's secret key
     await api(tok, '/values/' + rng('A:I') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: [[time, vid, isNew, city, country, dev, src, page, ev]] }) });
     if (ev === 'زيارة' && CNT != null) CNT++;
     const where = [city, country].filter(Boolean).join('، ') || 'مكان غير معروف';

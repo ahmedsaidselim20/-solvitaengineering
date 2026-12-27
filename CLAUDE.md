@@ -148,6 +148,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.
+- Visible back button on computers (`.pg-back`, Ahmed 2026-12-27, i715263): order page, my orders, invoice editor, `#desk` (pages without breadcrumbs), added by `appChrome()`; phones have the round `#fabBack`. With nothing behind the page: order → `#desk` for him, `#orders` for a customer, others → home.
 - An order changed after going back, before it was sent, gets a new number and closes the earlier row (`prev` → `replace()`: «اتلغى» + a note), so the orders book has no doubles.
 
 ## Pages for Google (added 2026-12-24)

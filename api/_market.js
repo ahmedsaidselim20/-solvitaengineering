@@ -7,7 +7,7 @@ const o = require('./_orders.js'), SHOP = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5A
 const MAIN = 'الأسعار والمكسب', RATES = 'نسب المكسب', RAW = 'سوق خام', UA = 'SolvitaPriceCheck/1.0 (+https://www.solvitaengineering.com)';
 const SRC = {
   hegazy: { name: 'حجازي جروب', url: 'https://hegazy-group.com', kind: 'shopify', cdn: '1/0893/6960/8513/', by: 'id' },
-  kandil: { name: 'قنديل', url: 'https://kandilegypt.com', kind: 'shopify', cdn: '1/0985/5238/1716/', by: 'sku', size: 30 },
+  kandil: { name: 'قنديل', url: 'https://kandilegypt.com', kind: 'shopify', cdn: '1/0985/5238/1716/', by: 'sku', slow: 1 },
   tawredaat: { name: 'توريدات', url: 'https://tawredaat.com', kind: 'shopify', cdn: '1/0813/6602/4410/', by: 'img', path: ['/collections/junction-boxes'] },
   wardany: { name: 'الورداني', url: 'https://elwardany.shop', kind: 'shopify', cdn: '1/0666/0636/6969/', by: 'img' },
   speed4: { name: 'سبيد فور', url: 'https://speed4tradingstore.com', kind: 'woo', q: 'DS-' },
@@ -19,6 +19,8 @@ const today = () => new Date(Date.now() + 72e5).toISOString().slice(0, 10);
 const pic = u => { const m = /cdn\.shopify\.com\/s\/files\/((?:\d+\/)+)(?:files|products)\/([^?#]+)/.exec(String(u || '')); if (!m) return null; let f = m[2]; try { f = decodeURIComponent(f); } catch (e) {} return { shop: m[1], file: f.toLowerCase().replace(/\.[a-z0-9]+$/, '') }; };
 const words = s => new Set(String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').split(/[^\p{L}\p{N}.]+/u).filter(w => w.length > 1 || /\d/.test(w)));
 const like = (a, b) => { const x = words(a), y = words(b); let n = 0; x.forEach(w => { if (y.has(w)) n += /\d/.test(w) ? 2 : 1; }); return n; };
+// a photo is often shared by several sizes: at least one number of our name must be in theirs (title, size or address)
+const sizes = (nm, x) => { const g = t => new Set((String(t).match(/\d+(?:\.\d+)?/g) || [])), a = g(nm), b = g([x.title, x.handle, ...x.vars.map(v => v.title)].join(' ')); return !a.size || [...a].some(d => b.has(d)); };
 // a Hikvision model as letters and digits only: the whole model must be equal, a longer or shorter one is another product
 const models = s => (String(s || '').toUpperCase().match(/\b(?:I?DS|DS)-[A-Z0-9]+(?:[-\/][A-Z0-9]+)*(?:\([A-Z0-9]+\))?/g) || []).map(m => m.replace(/[^A-Z0-9]/g, ''));
 
@@ -38,22 +40,22 @@ function matcher(S, ours) {
   return x => {
     const out = []; x.vars.forEach(v => { const p = sku[String(v.sku || '').trim().toUpperCase()]; if (p) out.push([p, v]); });
     (id[String(x.id).slice(-6)] || []).filter(p => { const d = /-(\d+)$/.exec(p.id)[1]; return String(x.id).endsWith(d) && (d.length > 9 || like(p.name + ' ' + p.en, x.title) > 0 || x.imgs.includes(pic(p.img).file)); }).forEach(p => { const v = one(p, x.vars); if (v) out.push([p, v]); });
-    if (!out.length && S.by !== 'sku') { const c = new Set(); x.imgs.forEach(f => (img[f] || []).forEach(p => c.add(p))); c.forEach(p => { if (S.by === 'id' && /-\d{6,}$/.test(p.id)) return; const n = like(p.name + ' ' + p.en, x.title); if (n > 1) { const v = one(p, x.vars); if (v) out.push([p, v, n]); } }); }
+    if (!out.length && S.by !== 'sku') { const c = new Set(); x.imgs.forEach(f => (img[f] || []).forEach(p => c.add(p))); c.forEach(p => { if (S.by === 'id' && /-\d{6,}$/.test(p.id)) return; const nm = p.name + ' ' + p.en, n = like(nm, x.title + ' ' + (S.by === 'id' ? '' : x.handle)); if (n > 1 && sizes(nm, x)) { const v = one(p, x.vars); if (v) out.push([p, v, n]); } }); }
     return out;
   };
 }
 async function get(u) { for (let n = 0; ; n++) { const r = await fetch(u, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(20000) }); if (r.ok) return r.json(); if (n > 1 || (r.status !== 429 && r.status < 500)) throw new Error('feed ' + r.status); await new Promise(k => setTimeout(k, 2000 * (n + 1))); } }
 function page(S, j, base) {
   if (S.kind === 'woo') return (Array.isArray(j) ? j : []).map(x => ({ id: x.id, sku: x.sku, title: x.name, url: x.permalink, imgs: [], vars: [{ sku: x.sku, title: '', price: num(x.prices && x.prices.price) / 10 ** ((x.prices || {}).currency_minor_unit || 0), cur: (x.prices || {}).currency_code }] }));
-  return (j.products || []).map(x => ({ id: x.id, title: x.title + ' ' + x.handle, url: base + '/products/' + x.handle, imgs: (x.images || []).map(i => (pic(i.src) || {}).file).filter(Boolean), vars: (x.variants || []).map(v => ({ sku: v.sku, title: v.title, price: num(v.price), cur: 'EGP' })) }));
+  return (j.products || []).map(x => ({ id: x.id, title: x.title, handle: x.handle, url: base + '/products/' + x.handle, imgs: (x.images || []).map(i => (pic(i.src) || {}).file).filter(Boolean), vars: (x.variants || []).map(v => ({ sku: v.sku, title: v.title, price: num(v.price), cur: 'EGP' })) }));
 }
 async function read(key, from) {
   const S = SRC[key]; if (!S) throw new Error('source'); const ours = await shop(), M = matcher(S, ours.filter(p => !p.twice)), t0 = Date.now(), rows = [], best = {}; let p = Math.max(1, from | 0 || 1), next = 0, seen = 0;
   const size = S.kind === 'woo' ? 100 : S.size || 250, url = n => S.kind === 'woo' ? S.url + '/wp-json/wc/store/v1/products?per_page=100&page=' + n + '&search=' + encodeURIComponent(S.q) + '&_fields=id,name,sku,permalink,prices' : S.url + ((S.path || [])[0] || '') + '/products.json?limit=' + size + '&page=' + n;
   for (;;) {
-    const list = await Promise.all([p, p + 1].map(n => get(url(n)).then(j => page(S, j, S.url)).catch(e => { if (S.kind === 'woo' && n > 1 && /feed 400/.test(e.message)) return []; throw e; })));
-    list.forEach(l => { seen += l.length; l.forEach(x => M(x).forEach(([q, v, n]) => { if (!v || !v.price || v.cur !== 'EGP') return; if (best[q.id] && (best[q.id].n || 99) >= (n || 99)) return; best[q.id] = { n, r: [q.id, key, Math.round(v.price * 100) / 100, x.url, today()] }; })); });
-    p += 2; if (list.some(l => !l.length) || p > 160) break; if (Date.now() - t0 > 32000) { next = p; break; }
+    const list = await Promise.all((S.slow ? [p] : [p, p + 1]).map(n => get(url(n)).then(j => page(S, j, S.url)).catch(e => { if (S.kind === 'woo' && n > 1 && /feed 400/.test(e.message)) return []; throw e; })));
+    list.forEach(l => { seen += l.length; l.forEach(x => M(x).forEach(([q, v, n]) => { if (!v || !v.price || v.cur !== 'EGP') return; if (best[q.id] && (best[q.id].n || 99) >= (n || 99)) return; best[q.id] = { n, r: [q.id, key, Math.round(v.price * 100) / 100, x.url, today(), String(x.title || '').replace(/&#?\w+;/g, ' ').slice(0, 90)] }; })); });
+    p += S.slow ? 1 : 2; if (S.slow) await new Promise(k => setTimeout(k, 1500)); if (list.some(l => !l.length) || p > 160) break; if (Date.now() - t0 > 32000) { next = p; break; }
   }
   Object.values(best).forEach(b => rows.push(b.r)); if (rows.length) await o.api('/values/' + encodeURIComponent(RAW + '!A1') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: rows }) });
   return { shop: key, seen, matched: rows.length, next };
@@ -70,20 +72,20 @@ const calc = n => [
   `=IF(AND(N(D${n})>0,N(F${n})>0),D${n}/F${n}-1,"")`];
 const state = n => `=IF(ISTEXT(D${n})*(D${n}<>""),"بالدولار",IF(AND(N(I${n})>0,N(D${n})>0,N(D${n})<=N(I${n})),"بتخسر",IF(N(F${n})=0,IF(N(D${n})=0,"من غير سعر","مفيش سعر سوق"),IF(N(D${n})=0,"حط له سعر",IF(ABS(M${n})>0.6,"راجع المقاس أو الوحدة",IF(M${n}>0.07,"إنت أغلى",IF(M${n}<-0.07,"إنت أرخص","زي السوق")))))))`;
 async function done(bad) {
-  const [ours, raw, main] = [await shop(), await vals(RAW + '!A2:E'), await vals(MAIN + '!A3:A')]; const old = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10), last = {};
+  const [ours, raw, main] = [await shop(), await vals(RAW + '!A2:F'), await vals(MAIN + '!A3:A')]; const old = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10), last = {};
   raw.forEach(r => { const k = r[0] + '|' + r[1]; if (SRC[r[1]] && r[4] >= old && num(r[2]) && (!last[k] || last[k][4] <= r[4])) last[k] = r; }); const L = Object.values(last), by = {}; L.forEach(r => { (by[r[0]] = by[r[0]] || []).push(r); });
   const live = ours.filter(p => !p.hide && !p.twice), at = {}; main.forEach((r, i) => { if (r[0]) at[r[0]] = i; }); const N = main.length, L0 = main.map(() => Array(7).fill(null)), T0 = main.map(() => [null, null, null]), F1 = [], F2 = [], has = new Set(live.map(p => p.id));
   live.forEach(p => {
     const m = (by[p.id] || []).slice().sort((a, b) => a[2] - b[2]), avg = m.length ? Math.round(m.reduce((s, r) => s + r[2], 0) / m.length * 100) / 100 : ''; let i = at[p.id];
     if (i == null) { i = L0.length; F1.push(calc(i + 3)); F2.push([state(i + 3)]); }
     L0[i] = [p.id, p.name, p.cat, /\$/.test(p.price) ? String(p.price) : num(p.price) || '', m.length ? m[0][2] : '', avg, m.length || ''];
-    T0[i] = [m.map(r => SRC[r[1]].name + ' ' + r[2]).join(' | '), m.length ? m[0][3] : '', m.length ? m.map(r => r[4]).sort().pop() : ''];
+    T0[i] = [m.map(r => SRC[r[1]].name + ' ' + r[2] + (r[5] ? ' (' + r[5] + ')' : '')).join(' | '), m.length ? m[0][3] : '', m.length ? m.map(r => r[4]).sort().pop() : ''];
   });
   Object.keys(at).forEach(id => { if (!has.has(id)) { L0[at[id]] = [null, null, null, '', '', '', '']; T0[at[id]] = ['مش ظاهر على الموقع', '', '']; } });
   await put('RAW', [{ range: MAIN + '!A3', values: L0 }, { range: MAIN + '!P3', values: T0 }]);
   if (F1.length) await put('USER_ENTERED', [{ range: MAIN + '!I' + (N + 3), values: F1 }, { range: MAIN + '!O' + (N + 3), values: F2 }]);
   const rate = new Set((await vals(RATES + '!A2:A80')).map(r => r[0])), add = [...new Set(live.map(p => p.cat))].filter(c => c && !rate.has(c)); if (add.length) await put('RAW', [{ range: RATES + '!A' + (rate.size + 2), values: add.map(c => [c]) }]);
-  if (L.length) { await put('RAW', [{ range: RAW + '!A2', values: L }]); await o.api('/values/' + encodeURIComponent(RAW + '!A' + (L.length + 2) + ':E') + ':clear', { method: 'POST', body: '{}' }); }
+  if (L.length) { await put('RAW', [{ range: RAW + '!A2', values: L }]); await o.api('/values/' + encodeURIComponent(RAW + '!A' + (L.length + 2) + ':F') + ':clear', { method: 'POST', body: '{}' }); }
   await put('RAW', [{ range: MAIN + '!A1', values: [['آخر تحديث لأسعار السوق: ' + new Date(Date.now() + 72e5).toISOString().slice(0, 16).replace('T', ' ') + (bad.length ? '  (ما ردّش النهارده: ' + bad.map(k => SRC[k].name).join('، ') + ')' : '')]] }]);
   return { products: live.length, priced: Object.keys(by).filter(k => has.has(k)).length, applied: await apply(true) };
 }
@@ -103,7 +105,7 @@ async function step() {
   if (s.k > keys.length) return { done: 1, applied: await apply() };
   const save = () => put('RAW', [{ range: RAW + '!G1', values: [[JSON.stringify(s)]] }]); s.busy = now; await save(); let out;
   if (s.k < keys.length) {
-    const k = keys[s.k]; try { out = await read(k, s.p); s.seen[k] = [(s.seen[k] || [0, 0])[0] + out.seen, (s.seen[k] || [0, 0])[1] + out.matched]; if (out.next) s.p = out.next; else { s.k++; s.p = 1; } } catch (e) { console.error('market', k, e.message); out = { shop: k, error: 1 }; s.bad.push(k); s.k++; s.p = 1; }
+    const k = keys[s.k]; try { out = await read(k, s.p); s.seen[k] = [(s.seen[k] || [0, 0])[0] + out.seen, (s.seen[k] || [0, 0])[1] + out.matched]; if (out.next) s.p = out.next; else { s.k++; s.p = 1; } } catch (e) { console.error('market', k, e.message); out = { shop: k, error: 1 }; s.bad.push(k); s.why = e.message.slice(0, 80); s.k++; s.p = 1; }
   } else try { out = await done(s.bad); s.k++; } catch (e) { s.busy = 0; await save(); throw e; }
   s.busy = 0; await save(); return out;
 }

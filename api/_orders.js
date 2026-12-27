@@ -119,9 +119,10 @@ async function add(o) {
   if ((await rows(true))[o.no] != null) return 'exists';
   // the discount is worked out here from the private tab, never taken from the page
   let cp = null, note = ''; o.disc = 0;
+  const ship = o.items.filter(i => i.ship).reduce((t, i) => t + i.qty * i.price, 0); // a discount code never cuts the delivery
   if (o.code) {
     try { cp = await coupon(o.code, true); } catch (e) { console.error('code', e.message); }
-    if (cp && !cp.why) { o.code = cp.code; o.disc = discOf(cp, o.total); o.pct = cp.pct ? +cp.val.toFixed(2) : 0; }
+    if (cp && !cp.why) { o.code = cp.code; o.disc = discOf(cp, o.total - ship); o.pct = cp.pct ? +cp.val.toFixed(2) : 0; }
     if (!o.disc) { note = 'العميل كتب كود «' + normCode(o.code) + '» وماتطبقش وقت تسجيل الطلب'; o.code = ''; cp = null; }
     o.total -= o.disc;
   }
@@ -304,12 +305,22 @@ async function goods(fresh) {
 // the product lines Ahmed sees for this order in «الأصناف»: name, quantity, price
 function parseLines(v, no) { const i = v.findIndex(r => r[4] === no), out = []; if (i < 0) return out; for (let k = i + 1; k < v.length && !(v[k] && v[k][4]); k++) { const r = v[k] || []; if (typeof r[1] === 'number' && typeof r[2] === 'number') out.push({ name: String(r[0] || ''), qty: r[1], price: r[2] }); } return out; }
 async function lines(no) { return parseLines((await api('/values/' + encodeURIComponent(DTAB + '!A1:E9000') + '?valueRenderOption=UNFORMATTED_VALUE')).values || [], no); }
+// delivery: the shop sheet's tab «الشحن», the price of each governorate. SGOV keeps the same order as in index.html
+const SGOV = ["القاهرة", "الجيزة", "الإسكندرية", "البحيرة", "القليوبية", "الشرقية", "الدقهلية", "الغربية", "المنوفية", "كفر الشيخ", "دمياط", "الإسماعيلية", "السويس", "بورسعيد", "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "مطروح", "الوادي الجديد", "شمال سيناء", "جنوب سيناء"], SHIPID = /^ship-(\d{1,2})-(\d{1,5}|x)$/; let SP = null, SP_T = 0;
+async function ships(fresh) {
+  if (!fresh && SP && Date.now() - SP_T < 60000) return SP;
+  const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + SHOP + '/values/' + encodeURIComponent('الشحن!A1:B60') + '?valueRenderOption=UNFORMATTED_VALUE', { headers: { authorization: 'Bearer ' + await token() } }), j = await r.json();
+  if (!r.ok) throw new Error('ship ' + r.status); const m = {}; (j.values || []).slice(1).forEach(x => { const v = west(x[1]); if (x[0] && v !== '' && isFinite(+v) && +v >= 0) m[String(x[0]).trim()] = Math.round(+v); }); SP = m; SP_T = Date.now(); return m;
+}
 async function payable(o, fresh) {
   const p = String(o.link || '').split('#order/')[1], a = p ? p.split('/') : []; if (a.length !== 5 || a[0] !== o.no || a[1] !== 'online') return false;
   const want = []; for (const x of a[3].split(',')) { const m = /^(.+):(\d{1,4})$/.exec(x); if (!m || !+m[2]) return false; want.push({ id: decodeURIComponent(m[1]), q: +m[2] }); }
   if (!want.length || new Set(want.map(x => x.id)).size !== want.length) return false;
-  const [g, l] = await Promise.all([module.exports.goods(fresh), module.exports.lines(o.no)]); if (l.length !== want.length) return false;
-  let sum = 0; for (const x of want) { const s = g.get(x.id); if (!s || !s.ok || !(s.price > 0)) return false; const i = l.findIndex(y => y.name.slice(0, 160) === s.name.slice(0, 160) && y.qty === x.q && Math.abs(y.price - s.price) <= 1); if (i < 0) return false; l.splice(i, 1); sum += s.price * x.q; }
+  // the delivery must be on the order at the sheet's price; «بالاتفاق» waits for Ahmed
+  const si = want.findIndex(x => SHIPID.test(x.id)); if (si < 0) return false; const sh = want.splice(si, 1)[0], sm = SHIPID.exec(sh.id), gv = SGOV[+sm[1]]; if (sm[2] === 'x' || sh.q !== 1 || !gv || !want.length) return false;
+  const [g, l, sp] = await Promise.all([module.exports.goods(fresh), module.exports.lines(o.no), module.exports.ships(fresh)]); if (l.length !== want.length + 1 || sp[gv] !== +sm[2]) return false;
+  const li = l.findIndex(y => y.name === 'الشحن - ' + gv && y.qty === 1 && y.price === sp[gv]); if (li < 0) return false; l.splice(li, 1);
+  let sum = sp[gv]; for (const x of want) { const s = g.get(x.id); if (!s || !s.ok || !(s.price > 0)) return false; const i = l.findIndex(y => y.name.slice(0, 160) === s.name.slice(0, 160) && y.qty === x.q && Math.abs(y.price - s.price) <= 1); if (i < 0) return false; l.splice(i, 1); sum += s.price * x.q; }
   return Math.abs(sum - (o.disc || 0) - o.total) <= 1;
 }
 async function mailed(no) { return !!((await rows())[no] || {}).mail; }
@@ -322,4 +333,4 @@ async function replace(prev, no) {
 }
 // did Ahmed type a refund that nobody has announced yet: costs no read of its own
 async function fresh() { return Object.values(await rows()).some(r => r && r.sent && Math.abs(r.sent - r.back) >= 1); }
-module.exports = { WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

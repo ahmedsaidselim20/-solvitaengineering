@@ -203,4 +203,10 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 ## Owner's orders screen (`#desk` «طلبات العملاء», Ahmed 2026-12-27, i715259)
 - All orders by stage with the next step in one tap, payments, call / WhatsApp, lines, and sums (today, month, still owed). Linked from his account page. `vDesk()`/`dskCard()`/`dskSend()`; server: `kind:'desk'` (list, `all()` in `_orders.js`) and `kind:'desklines'`, both only after his Google sign-in is checked (`BOSS`). Every change goes through the same `kind:'stage'` call as «إدارة الطلب», so mails and the pay-first rule are the same; the private sheet stays the book.
 - The amount typed there is what came in NOW (added to «المدفوع»); in the sheet and in «إدارة الطلب» the cell is the sum held.
-- Agreed next: shipping by governorate in the cart, then a courier (Bosta) once he has a contract.
+
+## Shipping by governorate (Ahmed, 2026-12-27, i715260)
+- Prices: shop sheet, tab «الشحن» (sheetId 84): A governorate, B price (empty = «بالاتفاق», 0 = free), D what always ships «بالاتفاق» (a section's name, or the first word of a product's name). Wire rolls above about 15 kg in all are «بالاتفاق» too (`shipBig`, `SHKG`). He approved 100 / 110 / 120 / 135 / 150 as a start, until a courier's written offer (Bosta: 20 kg limit) replaces them.
+- The delivery is one more line of the order: id `ship-<index in SGOV>-<price or x>` (`ordItems()`, `shipProd()`), so invoice, mails, orders book and order link show it by themselves; x = agreed on WhatsApp, price 0. SGOV is the same list in `index.html` and `api/_orders.js`: never reorder it.
+- The governorate must be chosen (not for orders of services only), is remembered on the device and is put before the address. Discount codes never cut the delivery (page and `add()`).
+- `payable()`: an order is paid online at once only with a delivery line at the sheet's price; «بالاتفاق» waits. Such orders carry a red note on `#desk`: he opens the invoice, «تعديل كفاتورة نهائية», types the price.
+- Next: a courier (Bosta) by API once he has a contract; its key goes in the private sheet, never in chat or repo.

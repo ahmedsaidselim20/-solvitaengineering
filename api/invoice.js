@@ -305,7 +305,7 @@ module.exports = async (req, res) => {
   if (!book && (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER')) return fail(400, 'bad');
   const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 200), pay = clip(b.pay, 120);
   const total = Number(b.total) || 0, email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
-  const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ name: clip(i.name, 160), sec: clip(i.sec, 60), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ name: clip(i.name, 160), sec: clip(i.sec, 60), ship: /^ship-\d{1,2}-(\d{1,5}|x)$/.test(String(i.id || '')), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
   const own = await orders.owners(), owner = own[0];
   const note = clip(b.note, 300), link = /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]{5,3000}$/.test(String(b.link || '')) ? b.link : '';
   const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = orders.phone(phone).replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';

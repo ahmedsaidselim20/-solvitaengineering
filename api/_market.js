@@ -19,6 +19,8 @@ const today = () => new Date(Date.now() + 72e5).toISOString().slice(0, 10);
 const pic = u => { const m = /cdn\.shopify\.com\/s\/files\/((?:\d+\/)+)(?:files|products)\/([^?#]+)/.exec(String(u || '')); if (!m) return null; let f = m[2]; try { f = decodeURIComponent(f); } catch (e) {} return { shop: m[1], file: f.toLowerCase().replace(/\.[a-z0-9]+$/, '') }; };
 const words = s => new Set(String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').split(/[^\p{L}\p{N}.]+/u).filter(w => w.length > 1 || /\d/.test(w)));
 const like = (a, b) => { const x = words(a), y = words(b); let n = 0; x.forEach(w => { if (y.has(w)) n += /\d/.test(w) ? 2 : 1; }); return n; };
+// a short number can end two products' ids: at least half the words of the shorter name must be the same
+const near = (a, b) => { const x = words(a), y = words(b); let n = 0; x.forEach(w => { if (y.has(w)) n++; }); return n >= Math.min(x.size, y.size) / 2; };
 // a photo is often shared by several sizes: at least one number of our name must be in theirs (title, size or address)
 const sizes = (nm, x) => { const g = t => new Set((String(t).match(/\d+(?:\.\d+)?/g) || [])), a = g(nm), b = g([x.title, x.handle, ...x.vars.map(v => v.title)].join(' ')); return !a.size || [...a].some(d => b.has(d)); };
 // a Hikvision model as letters and digits only: the whole model must be equal, a longer or shorter one is another product
@@ -39,7 +41,7 @@ function matcher(S, ours) {
   const one = (p, vars) => { if (vars.length < 2 || new Set(vars.map(v => v.price)).size === 1) return vars[0]; const s = vars.map(v => [like(p.name + ' ' + p.en, v.title), v]).sort((a, b) => b[0] - a[0]); return s[0][0] > s[1][0] ? s[0][1] : null; };
   return x => {
     const out = []; x.vars.forEach(v => { const p = sku[String(v.sku || '').trim().toUpperCase()]; if (p) out.push([p, v]); });
-    (id[String(x.id).slice(-6)] || []).filter(p => { const d = /-(\d+)$/.exec(p.id)[1]; return String(x.id).endsWith(d) && (d.length > 9 || like(p.name + ' ' + p.en, x.title) > 0 || x.imgs.includes(pic(p.img).file)); }).forEach(p => { const v = one(p, x.vars); if (v) out.push([p, v]); });
+    (id[String(x.id).slice(-6)] || []).filter(p => { const d = /-(\d+)$/.exec(p.id)[1]; return String(x.id).endsWith(d) && (d.length > 9 || near(p.name, x.title)); }).forEach(p => { const v = one(p, x.vars); if (v) out.push([p, v]); });
     if (!out.length && S.by !== 'sku') { const c = new Set(); x.imgs.forEach(f => (img[f] || []).forEach(p => c.add(p))); c.forEach(p => { if (S.by === 'id' && /-\d{6,}$/.test(p.id)) return; const nm = p.name + ' ' + p.en, n = like(nm, x.title + ' ' + (S.by === 'id' ? '' : x.handle)); if (n > 1 && sizes(nm, x)) { const v = one(p, x.vars); if (v) out.push([p, v, n]); } }); }
     return out;
   };

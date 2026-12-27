@@ -162,6 +162,7 @@ async function refundsIn(quick, twice) {
 // what the order's invoice holds: the owner's own invoice, or the lines of a shop order
 async function linesOf(o) { try { if (o.data) return o.data; const [l, g] = await Promise.all([orders.lines(o.no), orders.goods().catch(() => new Map())]), by = {}; g.forEach((v, id) => { if (!by[v.name.slice(0, 160)] || v.ok) by[v.name.slice(0, 160)] = id; }); return l.length ? { items: l.map(x => ({ id: by[x.name.slice(0, 160)] || '', b: x.name, u: '', q: x.qty, p: x.price })), disc: o.disc, dp: false, vat: false } : null; } catch (e) { return null; } }
 async function bossDo(b) {
+  if (b.kind === 'desk') return { list: await orders.all() };
   const no = String(b.no || ''); if (!orders.NO.test(no)) return { code: 400, err: 'bad' };
   if (b.kind === 'inv') {
     const x = b.inv || {}, num = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0; }, items = (Array.isArray(x.items) ? x.items : []).slice(0, 200).map(i => ({ id: clip(i.id, 80), b: clip(i.b, 200).trim(), u: clip(i.u, 30), q: num(i.q), p: num(i.p), sec: clip(i.sec, 60) })).filter(i => i.b && i.q > 0);
@@ -178,6 +179,7 @@ async function bossDo(b) {
     await send(m.to, m.subject, m.html, m.file, m.pdf).catch(e => { ok = false; why = clip(e.message, 80); console.error('invmail', e.message); });
     if (ok) await copyOwner(o, m); await orders.mark(no, (ok ? 'الفاتورة اتبعتت للعميل ' : 'الإيميل فشل ') + clock()).catch(() => {}); return ok ? { sent: true } : { code: 502, err: why || 'mail' };
   }
+  if (b.kind === 'desklines') { const o = await orders.full(no), d = o && await linesOf(o); return { items: d ? d.items.map(i => ({ id: i.id, b: i.b, q: i.q, p: i.p })) : [] }; }
   // stage: the owner moves the order or writes what he received, from the order page. The customer is mailed, and the WhatsApp text comes back ready
   let o = await orders.row(no), what = 'st', prev = 0; if (!o) return { code: 404, err: 'none' };
   if (b.st != null) {
@@ -293,7 +295,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ list: await orders.mine(b.token) })); } catch (e) { console.error('mine', e.message); return fail(502, 'mine'); }
   }
-  if (b && /^(inv|invget|invmail|stage)$/.test(b.kind)) {
+  if (b && /^(inv|invget|invmail|stage|desk|desklines)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }
   }

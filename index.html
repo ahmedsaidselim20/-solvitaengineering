@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715260"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715261"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5561,7 +5561,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715260', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715261', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -6680,7 +6680,7 @@ function vDesk() {
   if (!FB.cfg) return head + '</div><div class="empty">' + ic('user-round') + '<h3>' + t('accNA') + '</h3></div></div>';
   if (!FB.ready) return head + '</div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!isAdmin()) return head + '</div><div class="empty">' + ic('lock') + '<h3>الصفحة دي لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
-  return head + '</div><div id="dskSum"></div><div class="cus-bar"><input id="dskQ" type="search" placeholder="ابحث بالاسم أو التليفون أو رقم الطلب" aria-label="ابحث في الطلبات" value="' + esc(DSK.q) + '"><button class="btn line sm" type="button" data-dskre>' + ic('refresh-cw') + 'تحديث</button><a class="btn amber sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a></div><div id="dskTabs" class="dsk-t" role="group" aria-label="مراحل الطلب"></div><div id="dskList" aria-live="polite"><p class="hint">' + t('loading') + '</p></div></div>';
+  return head + '</div><div id="dskSum"></div><div class="cus-bar"><input id="dskQ" type="search" placeholder="ابحث بالاسم أو التليفون أو رقم الطلب" aria-label="ابحث في الطلبات" value="' + esc(DSK.q) + '"><button class="btn line sm" type="button" data-dskre>' + ic('refresh-cw') + 'تحديث</button><a class="btn amber sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a><button class="btn line sm" type="button" data-dskpr>' + ic('check') + 'طبّق الأسعار المعتمدة</button></div><div id="dskTabs" class="dsk-t" role="group" aria-label="مراحل الطلب"></div><div id="dskList" aria-live="polite"><p class="hint">' + t('loading') + '</p></div></div>';
 }
 function dskLoad(quiet) {
   if (!isAdmin() || !$('dskList')) return; if (!quiet) DSK.err = '';
@@ -6729,9 +6729,10 @@ function dskSend(o, body) {
 }
 document.addEventListener('input', function (e) { if (e.target.id === 'dskQ') { DSK.q = e.target.value; DSK.n = 40; dskDraw(); } else if (e.target.id === 'dskAmt') DSK.amt = e.target.value; });
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('[data-dskt],[data-dskre],[data-dskmore],[data-dskst],[data-dskpay],[data-dskfull],[data-dskamt],[data-dskit]'); if (!b || b.disabled) return;
+  var b = e.target.closest && e.target.closest('[data-dskt],[data-dskre],[data-dskpr],[data-dskmore],[data-dskst],[data-dskpay],[data-dskfull],[data-dskamt],[data-dskit]'); if (!b || b.disabled) return;
   if (b.hasAttribute('data-dskt')) { DSK.tab = b.getAttribute('data-dskt'); DSK.q = ''; DSK.n = 40; DSK.pay = ''; if ($('dskQ')) $('dskQ').value = ''; return dskDraw(); }
   if (b.hasAttribute('data-dskre')) { DSK.msg = {}; b.disabled = true; return void dskLoad().then(function () { b.disabled = false; }); }
+  if (b.hasAttribute('data-dskpr')) { b.disabled = true; return void ownApi({ kind: 'prices' }).then(function (j) { toast(j.n ? 'اتغيّر سعر ' + j.n + ' منتج على الموقع' : 'مفيش أسعار معتمدة مستنية'); }, function () { toast('ماتمش. راجع النت وجرّب تاني'); }).then(function () { b.disabled = false; }); }
   if (b.hasAttribute('data-dskmore')) { DSK.n += 40; return dskDraw(); }
   var o = dskOf(b.getAttribute('data-no')); if (!o) return;
   if (b.hasAttribute('data-dskit')) { DSK.open = DSK.open === o.no ? '' : o.no; if (DSK.open && (!DSK.items[o.no] || DSK.items[o.no] === 'bad')) { delete DSK.items[o.no]; ownApi({ kind: 'desklines', no: o.no }).then(function (j) { DSK.items[o.no] = j.items || []; }, function () { DSK.items[o.no] = 'bad'; }).then(dskDraw); } return dskDraw(); }

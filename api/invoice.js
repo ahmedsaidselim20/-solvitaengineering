@@ -161,7 +161,11 @@ async function refundsIn(quick, twice) {
 }
 // what the order's invoice holds: the owner's own invoice, or the lines of a shop order
 async function linesOf(o) { try { if (o.data) return o.data; const [l, g] = await Promise.all([orders.lines(o.no), orders.goods().catch(() => new Map())]), by = {}; g.forEach((v, id) => { if (!by[v.name.slice(0, 160)] || v.ok) by[v.name.slice(0, 160)] = id; }); return l.length ? { items: l.map(x => ({ id: by[x.name.slice(0, 160)] || '', b: x.name, u: '', q: x.qty, p: x.price })), disc: o.disc, dp: false, vat: false } : null; } catch (e) { return null; } }
+// GitHub runs its timers only every few hours, so visits to the shop move the price round on as well: one step, at most every 5 minutes
+let MK_T = 0;
+async function marketTick() { if (Date.now() - MK_T < 300000) return; MK_T = Date.now(); try { await require('./_market.js').step(); } catch (e) { console.error('market', e.message); } }
 async function bossDo(b) {
+  if (b.kind === 'prices') return { n: await require('./_market.js').apply() }; // the prices he ticked in «الأسعار والمكسب», now
   if (b.kind === 'desk') return { list: await orders.all() };
   const no = String(b.no || ''); if (!orders.NO.test(no)) return { code: 400, err: 'bad' };
   if (b.kind === 'inv') {
@@ -252,7 +256,7 @@ module.exports = async (req, res) => {
     if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#c', 15)) return fail(429, 'busy');
     try { const c = await orders.coupon(String(req.query.code)); return res.end(JSON.stringify(!c || c.why === 'off' ? { no: 'none' } : c.why ? { no: c.why } : { code: c.code, pct: c.pct, val: c.val, min: c.min, cap: c.cap })); } catch (e) { console.error('code', e.message); return fail(502, 'code'); }
   }
-  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); res.end(JSON.stringify({ on, codes: await orders.anyCode(), pay: await xpay.mode() })); return refundsIn(true).catch(e => console.error('refunds', e.message)); }
+  if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); res.end(JSON.stringify({ on, codes: await orders.anyCode(), pay: await xpay.mode() })); return refundsIn(true).catch(e => console.error('refunds', e.message)).then(marketTick); }
   if (req.method !== 'POST') return fail(405, 'method');
   if (/"?kind"?\s*:\s*"news"/.test(typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {}))) { // Ahmed's own sheet asks, with the password from its private tab
     res.setHeader('Cache-Control', 'no-store'); if (tooMany('news', 300)) return fail(429, 'busy');
@@ -295,7 +299,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ list: await orders.mine(b.token) })); } catch (e) { console.error('mine', e.message); return fail(502, 'mine'); }
   }
-  if (b && /^(inv|invget|invmail|stage|desk|desklines)$/.test(b.kind)) {
+  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }
   }

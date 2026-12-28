@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715334"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715335"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3960,7 +3960,8 @@ document.addEventListener('click', function (ev) { var b = ev.target.closest('[d
 // section tiles on the home page (phone, and desktop since i715217) have their own chosen photo, img/cat/m-<id>.webp; when Ahmed changes the section's photo in the sheet, his photo wins (MXI = end of the sheet's link it was chosen for)
 var MXI = {"boxes": "/bx-cover.webp", "track": "cat-track.webp", "chandeliers": "andeliers.webp", "pendants": "-pendants.webp", "sconces": "9_86_D8_B2.jpg", "outdoor": "161d24b28.webp", "led": "a6644b712.webp", "frames": "at-frames.webp", "strips": "/ls-cover.webp", "profile": "/lp-cover.webp", "cables": "x6mm100m_1.jpg", "breakers": "Image_1500.jpg", "panels": "at-panels.webp", "wiring": "TB426_IS_7.png", "earthing": "-earthing.webp", "osa": "t/cat-osa.webp", "control": "/huyu-exc3.jpg", "energy": "uyu-dts881.jpg", "fans": "ngFan6Inch.png", "plugs": "rStrip2m_2.jpg", "power": "00VA600W_3.jpg", "conduits": "-conduits.webp", "trays": "tg-cover2.webp", "fixings": "g_colour=white", "terminals": "/ac-cover.webp", "lcables": "cat6", "cameras": "3%E4%BE%A7.png", "alarm": "-Detector.webp", "access": "/DS-K1A802.png", "sound": "at-sound2.webp", "smart": "at-smart2.webp", "pvc": "/pv-cover.webp", "pvctrunk": "cover-pvc.webp"};
 var MX3 = ' access alarm boxes breakers cables cameras chandeliers conduits control earthing energy fans fixings frames lcables led osa outdoor panels plugs power profile pvc pvctrunk smart sound strips terminals track trays wiring '; // section pictures arranged by hand (Ahmed, 2026-12-28): cut-out products standing on one ground line, img/cat/m3-<id>.webp, 900x828, transparent
-function mxImg(c) { return MXI[c.id] && String(c.img || '').slice(-14) === MXI[c.id] ? 'img/cat/' + (MX3.indexOf(' ' + c.id + ' ') < 0 ? 'm-' : 'm3-') + c.id + ({ panels: '2', frames: '3', outdoor: '3', strips: '2' }[c.id] || '') + '.webp' : coverImg(c.img); }
+var MXN = { panels: '2', frames: '3', outdoor: '3', strips: '3', boxes: '2', pvc: '2', trays: '2', pvctrunk: '2', terminals: '2', fixings: '2', lcables: '2', conduits: '2' }; // newer picture of a section = a new file name
+function mxImg(c) { return MXI[c.id] && String(c.img || '').slice(-14) === MXI[c.id] ? 'img/cat/' + (MX3.indexOf(' ' + c.id + ' ') < 0 ? 'm-' : 'm3-') + c.id + (MXN[c.id] || '') + '.webp' : coverImg(c.img); }
 // the count in proper Arabic: منتج واحد، منتجان، 5 منتجات، 50 منتجًا، 100 منتج
 function nProd(n) { if (LANG !== 'ar') return n + ' ' + t('products'); var r = n % 100; return n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n + (r >= 3 && r <= 10 ? ' منتجات' : r >= 11 ? ' منتجًا' : ' منتج'); }
 function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></a>'; }
@@ -4642,8 +4643,8 @@ var MKK = {
     S: [['لوحات عداد', 'Meter boards', /عداد/, 3], ['إكسسوارات لوحات', 'Panel accessories', /^بارات|^مروحة|معلومات/, 4], ['صناديق وكبائن كنترول', 'Control boxes & enclosures', /spacial|thalassa|panelset|كنترول|بولي كربون|\d+ ?[*x×] ?\d+/i, 2], ['لوحات ضد المياه', 'Waterproof boards', /مياه|IP ?6\d|كيادرا/i, 1], ['لوحات توزيع', 'Distribution boards', /./, 0]] },
   conduits: { K: [['مصطفى محمود', 'Mostafa Mahmoud', 'cable', /مصطف[ىي] محمود|mou?stafa/i], ['بيت الهندسة', 'Engineering Home', 'cable', /بيت الهندسة/], ['الوسام', 'El Wesam', 'cable', /الوسام/], ['مواسير EMT ومعدن', 'EMT & metal', 'cylinder', /./]],
     S: [['جلاندات فليكسبل', 'Flexible glands', /^جلاند/, 4], ['خراطيم مقاومة للحريق', 'Fire-resistant hoses', /خرطوم.*مقاوم/, 1], ['خراطيم كهرباء', 'Electrical hoses', /خرطوم/, 0], ['فليكسبل حراري مقاوم للحريق', 'Fire-resistant flexible', /حراري/, 3], ['فليكسبل بلاستيك', 'Plastic flexible', /^(?!.*معدن).*فلي?كسبل/, 2], ['مواسير EMT وإكسسواراتها', 'EMT pipes & fittings', /./, 5]] },
-  wiring: { K: [['شنايدر', 'Schneider', 'plug', /schneider|شنايدر/i], ['باناسونيك', 'Panasonic', 'plug', /panasonic|باناسونيك/i], ['بلو السويدي', 'Blue by Elsewedy', 'plug', /blue by|بلو السويدي/i], ['بي تيشينو', 'BTicino', 'plug', /bticino/i], ['ماركات تانية', 'Other makers', 'package', /./]],
-    S: [['وشوش وفريمات', 'Plates & frames', /^(وش|شاسي|غطاء)/, 2], ['فيش', 'Plugs', /^فيشة/, 7], ['سدادات', 'Blanks', /سداد/, 6], ['أجراس', 'Bells', /جرس/, 5], ['ديمر وحساسات وطوارئ', 'Dimmers, sensors & emergency', /ديمر|حساس|طوار|تحكم|الإسم/, 4], ['نت وتليفون ودش', 'Data, phone & TV', /نت|تلي?فون|تيليفون|دش|تلي?فزيون|تيليفزيون|كمبيوتر|معلومات/, 3], ['برايز', 'Sockets', /بريز|يو أس بي|USB/i, 1], ['مفاتيح', 'Switches', /./, 0]] }
+  wiring: { K: [['شنايدر', 'Schneider', 'plug', /schneider|شنايدر/i], ['أوسا', 'OSA', 'plug', /\bosa\b|أوسا/i], ['باناسونيك', 'Panasonic', 'plug', /panasonic|باناسونيك/i], ['بلو السويدي', 'Blue by Elsewedy', 'plug', /blue by|بلو السويدي/i], ['بي تيشينو', 'BTicino', 'plug', /bticino/i], ['ماركات تانية', 'Other makers', 'package', /./]],
+    S: [['وشوش وفريمات', 'Plates & frames', /^(وش|شاسي|غطاء)/, 2], ['فيش', 'Plugs', /^فيشة/, 7], ['سدادات', 'Blanks', /سداد/, 6], ['أجراس', 'Bells', /جرس/, 5], ['ديمر وحساسات وطوارئ', 'Dimmers, sensors & emergency', /ديمر|حساس|طوار|تحكم|الإسم|فوليوم|وناسة/, 4], ['نت وتليفون ودش', 'Data, phone & TV', /نت|تلي?فون|تيليفون|دش|تلي?فزيون|تيليفزيون|كمبيوتر|معلومات/, 3], ['برايز', 'Sockets', /بريز|يو أس بي|USB/i, 1], ['مفاتيح', 'Switches', /./, 0]] }
 };
 var MKS = Object.keys(MKK).forEach(function (c) { MKK[c].R = MKK[c].S; MKK[c].S = MKK[c].S.slice().sort(function (a, b) { return a[3] - b[3]; }); });
 function mkt(p) {
@@ -4774,7 +4775,7 @@ function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
-  var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; if (catId === 'chandeliers' && LTGO) ST.ptype = LTGO; } LTGO = '';
+  var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
   if (ST.brand) list = list.filter(function (p) { return bnd(p.brand) === ST.brand; });
   list = wireOrder(sorted(list));
@@ -5504,6 +5505,7 @@ function baSlider(before, after) { return '<div class="ba" style="--p:50%"><img 
 
 function route(o) {
   if (location.hash === '#cat-pendants' || location.hash === '#cat-sconces') { LTGO = location.hash === '#cat-pendants' ? 'دلايات|' : 'أباليك|'; location.replace('#cat-chandeliers'); return; } // now inside the chandeliers section
+  if (location.hash === '#cat-osa') { LTGO = 'أوسا|'; location.replace('#cat-wiring'); return; } // OSA is a maker inside «مفاتيح وبرايز» (Ahmed, 2026-12-29)
   if (location.hash === '#cat-smart-knx') { location.replace('#cat-smart'); return; } // the section moved into Smart Home
   o = o || {};
   var h = decodeURIComponent(location.hash.slice(1)), v = $('view'), html = '', after = null, tab = 'home';
@@ -5959,7 +5961,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715334', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715335', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -2668,6 +2668,10 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
 .pt small{position:static;min-width:18px;height:18px;margin:0;font-size:.64rem!important;flex:none}
 
 /* the install banner is fully hidden (not just pushed up) until it is shown, so it never blurs/dims the top of the page */
+.acb-i{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#f6d27a,#c98f1e);color:#14213d}.acb-i .ico{width:24px;height:24px}html.is-app .inst.acb{display:flex!important}
+.inst .btn.sm{min-height:44px;padding-inline:16px}.inst-big{min-height:56px;font-size:1.1rem}
+/* not signed in: a small gold dot on the account button */
+.icon-btn.acct:not(.in){position:relative}.icon-btn.acct:not(.in)::after{content:"";position:absolute;top:-2px;inset-inline-end:-2px;width:10px;height:10px;border-radius:50%;background:#e9a820;border:2px solid var(--surface)}
 .inst:not(.on){visibility:hidden!important;pointer-events:none!important;transform:translateY(-300%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 
 /* phones: the header slides away while scrolling down and comes back on scroll up, so cards get the whole screen */
@@ -3257,15 +3261,20 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
 /* home sections on phones (mxHome) */
 .mx-all{display:none}
 @media (max-width:860px){#categories .depts{display:none}.mx-all{display:block}
-.mx{margin-top:34px}.mx:first-child{margin-top:4px}
+@property --mxa{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* each department on its own framed sheet: the name on a plate over the top edge, "view all" on the bottom edge, a light that runs round the gold frame */
+.mx{--pn:#0c1830;--pn2:#07101f;--gd:217,169,58;position:relative;margin:82px -8px 0;padding:42px 0 34px;border-radius:28px;background:radial-gradient(120% 70% at 50% 0,rgba(var(--gd),.16),transparent 62%),linear-gradient(var(--pn),var(--pn2));box-shadow:0 26px 44px -26px rgba(0,0,0,.8),0 0 34px -14px rgba(var(--gd),.45)}.mx:first-child{margin-top:46px}
+html[data-skin="lux"] .mx{--pn:#17140d;--pn2:#0b0a07}html[data-theme="light"] .mx{--pn:#fffdf8;--pn2:#f8efdc;box-shadow:0 22px 40px -26px rgba(90,60,10,.5)}
+.mx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--mxa),rgba(var(--gd),.55) 0 62%,#fff3cf 74%,#f3cf7a 80%,rgba(var(--gd),.55) 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:mxRun 8s linear infinite}@keyframes mxRun{to{--mxa:360deg}}
+.mx::after{content:"";position:absolute;inset:7px;border:1px solid rgba(var(--gd),.24);border-radius:22px;pointer-events:none}
 /* the department's name in the middle over its cards: gold with a light passing over it, a line and a diamond on each side; "view all" is a pill under the cards */
-.mx-h{margin:0 0 12px;text-align:center}.mx-h h3{--g1:#f3cf7a;--g2:#fffaf0;--gl:#d9a93a;display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-family:var(--nsk);font-size:1.85rem;font-weight:700;line-height:1.7;letter-spacing:0}html[data-theme="light"] .mx-h h3{--g1:#8a5a06;--g2:#d9a030;--gl:#b9811b}
+.mx-h{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:center;transform:translateY(-50%)}.mx-h h3{--g1:#f3cf7a;--g2:#fffaf0;--gl:#d9a93a;display:flex;align-items:center;justify-content:center;gap:11px;margin:0;padding:3px 20px 5px;border:1.5px solid rgba(var(--gd),.75);border-radius:16px;background:linear-gradient(var(--pn),var(--pn2));box-shadow:0 10px 20px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);font-family:var(--nsk);font-size:1.7rem;font-weight:700;line-height:1.7;letter-spacing:0}html[data-theme="light"] .mx-h h3{--g1:#8a5a06;--g2:#d9a030;--gl:#b9811b}
 .mx-h h3 span{padding:0 4px;background:linear-gradient(100deg,var(--g1) 38%,var(--g2) 50%,var(--g1) 62%) 100% 0/280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:mxShine 5.5s ease-in-out infinite}@keyframes mxShine{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
-.mx-h h3::before,.mx-h h3::after{content:"";flex:1;max-width:84px;height:9px;background:linear-gradient(to right,var(--gl),transparent);clip-path:polygon(0 50%,4.5px 0,9px 50%,9px 44%,100% 44%,100% 56%,9px 56%,9px 50%,4.5px 100%)}.mx-h h3::before{transform:scaleX(-1)}
-@media (prefers-reduced-motion:reduce){.mx-h h3 span{animation:none}}
+.mx-h h3::before,.mx-h h3::after{content:"";flex:none;width:7px;height:7px;background:var(--gl);transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.mx-h h3 span,.mx::before{animation:none}}
 .mx-all{--nsk:"Solvita Naskh","IBM Plex Sans Arabic",Tahoma,serif}#categories .sh h2,#categories .sh p,#categories .sh .more{font-family:"Solvita Naskh","IBM Plex Sans Arabic",Tahoma,serif;letter-spacing:0}#categories .sh>div{width:100%;text-align:center}#categories .sh h2{line-height:1.6}#categories .sh h2::after{margin-inline:auto}#categories .sh p{font-size:1.05rem;line-height:1.8}
-.mx-a{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-height:44px;margin:4px auto 0;padding:0 22px;border:1px solid rgba(217,169,58,.55);border-radius:99px;color:var(--amber-ink);font-family:var(--nsk);font-size:1.02rem;font-weight:600}.mx-a .ico{width:16px;height:16px}.mx-a:active{background:rgba(217,169,58,.14)}
-.mx-r{display:flex;gap:12px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 14px;scroll-padding-inline:16px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.mx-r::-webkit-scrollbar{display:none}
+.mx-a{position:absolute;z-index:2;bottom:0;left:50%;transform:translate(-50%,50%);display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-height:46px;padding:0 24px;border:1.5px solid rgba(var(--gd),.75);border-radius:99px;background:linear-gradient(var(--pn),var(--pn2));box-shadow:0 10px 20px -10px rgba(0,0,0,.7);color:var(--amber-ink);font-family:var(--nsk);font-size:1.02rem;font-weight:600}.mx-a .ico{width:16px;height:16px}.mx-a:active{filter:brightness(1.25)}.mx-all{padding-bottom:30px}
+.mx-r{display:flex;gap:11px;overflow-x:auto;margin-inline:8px;padding:4px 9px 16px;-webkit-mask:linear-gradient(to right,transparent,#000 9px calc(100% - 9px),transparent);mask:linear-gradient(to right,transparent,#000 9px calc(100% - 9px),transparent);scroll-padding-inline:9px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.mx-r::-webkit-scrollbar{display:none}
 /* one light card, photo and name on the same plate (the photos are on white, so white runs into ivory under them) */
 .mx-c{flex:0 0 clamp(118px,33vw,168px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0 0 11px;border-radius:20px;background:linear-gradient(#fff 0 52%,#fbf4e4 78%,#f3e6c8);box-shadow:inset 0 0 0 1px rgba(201,143,30,.38),0 8px 20px -12px rgba(0,0,0,.55);text-align:center;color:#14213d}
 .mx-i{display:block;position:relative;height:0;padding:0 0 100%}.mx-i img{position:absolute;inset:9% 9% 5%;display:block;width:82%;height:86%;object-fit:contain;background:none!important}
@@ -3636,16 +3645,21 @@ function payAll(j, no, key) {
 }
 function payLine() { var x = payOpts().filter(function (o) { return o[0] === CF.pay; })[0] || payOpts()[0]; return t('payH') + ': ' + x[1] + (x[2] ? ' (' + x[2] + ')' : ''); }
 function setupInstall() {
-  var ua = navigator.userAgent || '', standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var ua = navigator.userAgent || '', standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone, q = new URLSearchParams(location.search);
   if (standalone) { INSTALL.standalone = true; return; }
   INSTALL.ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   INSTALL.android = /android/i.test(ua);
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL.prompt = e; showInstall(); });
-  if (INSTALL.ios) showInstall();
-  if (/[?&](app|install)\b/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} setTimeout(instLanding, 1200); }
-  else INST_T = setTimeout(instBanner, 4000);
+  INSTALL.mac = !INSTALL.ios && /macintosh/i.test(ua) && /Version\/(1[7-9]|[2-9]\d)[\d.]* Safari/.test(ua);
+  try { if (localStorage.getItem('solvita-inst') && !INSTALL.ios) INSTALL.done = true; } catch (e) {} // installed from this browser before; a new "beforeinstallprompt" means it was removed since
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL.prompt = e; INSTALL.done = false; showInstall(); if (!instMobile()) { clearTimeout(INST_T); INST_T = setTimeout(instBanner, 2500); } });
+  try { if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (l) { if (l && l.length && !INSTALL.prompt) { INSTALL.done = true; instClose(false); document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = true; }); } }, function () {}); } catch (e) {}
+  if (instCan()) showInstall();
+  // /app (also ?app=1): the link that opens the install step at once; "go" = the page the customer was on inside Facebook, Instagram ...
+  if (q.has('app') || q.has('install')) { visSrc(); var go = q.get('go') || ''; try { history.replaceState(null, '', location.pathname + (/^[\w.-]{1,80}$/.test(go) ? '#' + go : location.hash)); } catch (e) {} setTimeout(function () { instLanding(q.get('app') === '2'); }, 900); }
+  else INST_T = setTimeout(instBanner, 1800);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 }
+function instCan() { return !INSTALL.done && !INSTALL.standalone && !!(INSTALL.prompt || INSTALL.ios || INSTALL.android || INSTALL.mac); }
 
 /* "remove the app" - browsers give no signal on uninstall, so the owner asks why on a button inside the installed app; the answer goes to WhatsApp (no server work) */
 document.addEventListener('click', function (ev) {
@@ -3873,7 +3887,7 @@ function fillShopH(h) { var a = shopArgs(h) || [null, null]; fillShop(a[0], a[1]
 function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? pcutApi(thumb(s)) : s; }
 // desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
 /* phones only (up to 860px): small tiles made for a phone, one swipeable row per department. Desktop keeps .depts as it is */
-function mxHome() { return '<div class="mx-all">' + (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); return cs.length ? '<div class="mx"><div class="mx-h"><h3><span>' + esc(catName(d)) + '</span></h3></div><div class="mx-r">' + cs.map(mxTile).join('') + '</div><a class="mx-a" href="#d-' + esc(d.id) + '">' + A2('عرض كل منتجات ', 'View all: ') + esc(catName(d)) + ic('arrow-right', 'fwd') + '</a></div>' : ''; }).join('') + (loneCats().length ? '<div class="mx"><div class="mx-r">' + loneCats().map(mxTile).join('') + '</div></div>' : '') + '</div>'; }
+function mxHome() { return '<div class="mx-all">' + (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); return cs.length ? '<div class="mx"><div class="mx-h"><h3><span>' + esc(catName(d)) + '</span></h3></div><div class="mx-r">' + cs.map(mxTile).join('') + '</div><a class="mx-a" href="#d-' + esc(d.id) + '">' + A2('عرض كل منتجات ', 'View all: ') + esc(catName(d)) + ic('arrow-right', 'fwd') + '</a></div>' : ''; }).join('') + (loneCats().length ? '<div class="mx" style="padding-top:18px"><div class="mx-r">' + loneCats().map(mxTile).join('') + '</div></div>' : '') + '</div>'; }
 // section tiles on the home page (phone, and desktop since i715217) have their own chosen photo, img/cat/m-<id>.webp; when Ahmed changes the section's photo in the sheet, his photo wins (MXI = end of the sheet's link it was chosen for)
 var MXI = {"boxes": "/bx-cover.webp", "track": "cat-track.webp", "chandeliers": "andeliers.webp", "pendants": "-pendants.webp", "sconces": "9_86_D8_B2.jpg", "outdoor": "161d24b28.webp", "led": "a6644b712.webp", "frames": "at-frames.webp", "strips": "/ls-cover.webp", "profile": "/lp-cover.webp", "cables": "x6mm100m_1.jpg", "breakers": "Image_1500.jpg", "panels": "at-panels.webp", "wiring": "TB426_IS_7.png", "earthing": "-earthing.webp", "osa": "t/cat-osa.webp", "control": "/huyu-exc3.jpg", "energy": "uyu-dts881.jpg", "fans": "ngFan6Inch.png", "plugs": "rStrip2m_2.jpg", "power": "00VA600W_3.jpg", "conduits": "-conduits.webp", "trays": "cat-trays.webp", "fixings": "g_colour=white", "terminals": "/ac-cover.webp", "lcables": "cat6", "cameras": "3%E4%BE%A7.png", "alarm": "-Detector.webp", "access": "/DS-K1A802.png", "sound": "at-sound2.webp", "smart": "at-smart2.webp", "pvc": "/pv-cover.webp", "pvctrunk": "cover-pvc.webp"};
 var MX2 = ' osa wiring led outdoor alarm energy power earthing conduits smart access cameras fans track '; // groups of our best products (2026-12-28), img/cat/m2-<id>.webp
@@ -3976,11 +3990,11 @@ function shell() {
     '<span class="sep"></span><a href="#labor" data-nav="labor">' + ic('hard-hat') + t('labor') + '</a>' + '<a href="#packages" data-nav="packages">' + ic('package') + t('bNav') + '</a>' + (projList().length ? '<a href="#projects" data-nav="projects">' + ic('images') + t('projects') + '</a>' : '') + '<a href="#services" data-nav="services">' + ic('wrench') + t('services') + '</a><a href="#policy-shipping" data-nav="policy">' + ic('car') + 'الشحن والمرتجعات</a><a href="#about" data-nav="about">' + ic('building-2') + t('aboutNav') + '</a><a class="hl m-only" href="#contact" data-nav="contact">' + ic('clipboard-list') + t('survey') + '</a>';
   app.innerHTML = SPRITE + offerBar() +
     '<div class="utility"><div class="wrap"><a href="tel:' + TEL + '">' + ic('phone') + '<span class="ltr">' + PHONE + '</span></a><a class="hide-sm" href="mailto:' + EMAIL + '">' + ic('mail') + '<span class="ltr">' + EMAIL + '</span></a>' +
-    '<span class="sp"></span><a class="hide-sm" href="#track">' + ic('package') + t('trackH') + '</a><a class="hide-sm" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><button class="langb" type="button" data-install aria-label="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="hide-sm">' + t('install') + '</span></button>' + skinSw() + langSw() + '</div></div>' +
+    '<span class="sp"></span><a class="hide-sm" href="#track">' + ic('package') + t('trackH') + '</a><a class="hide-sm" href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('wa') + '</a><button class="langb" type="button" data-install aria-label="' + esc(t('install')) + '"' + (instCan() ? '' : ' hidden') + '>' + ic('download') + '<span class="hide-sm">' + t('install') + '</span></button>' + skinSw() + langSw() + '</div></div>' +
     '<header class="hdr"><div class="wrap hdr-row"><a class="logo" href="#home" aria-label="' + esc(t('cardH')) + '">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a>' +
     '<label class="search"><span class="sr">' + t('search') + '</span>' + ic('search') + '<input id="q" type="search" autocomplete="off" placeholder="' + esc(t('search')) + '" value="' + esc(ST.q) + '"></label>' +
     '<div class="hdr-actions"><span class="m-tools">' + skinSw() + langSw() + visSw() + '</span><a class="btn line hdr-survey" href="#contact">' + ic('clipboard-list') + t('survey') + '</a>' + (ADMIN.on ? '<a class="icon-btn" href="#admin" aria-label="' + esc(t('admin')) + '" title="' + esc(t('admin')) + '">' + ic('settings') + '</a>' : '') +
-    '<button class="inst-h" type="button" data-install aria-label="' + esc(t('install')) + '" title="' + esc(t('install')) + '"' + (INSTALL.prompt || INSTALL.ios || INSTALL.android ? '' : ' hidden') + '>' + ic('download') + '<span class="lb">' + t('install') + '</span><span class="lbs">' + t('instGo') + '</span><span class="idot"></span></button>' +
+    '<button class="inst-h" type="button" data-install aria-label="' + esc(t('install')) + '" title="' + esc(t('install')) + '"' + (instCan() ? '' : ' hidden') + '>' + ic('download') + '<span class="lb">' + t('install') + '</span><span class="lbs">' + t('instGo') + '</span><span class="idot"></span></button>' +
     '<a class="hdr-ic fav-h" href="#fav" aria-label="' + esc(t('favs')) + '" title="' + esc(t('favs')) + '">' + ic('heart') + '<span class="cnt" id="favN" hidden>0</span></a>' +
     acctBtn() + '<button class="cart-btn" type="button" data-cart aria-label="' + esc(t('cart')) + '">' + ic('shopping-cart') + '<span class="lbl">' + t('cart') + '<small id="cartT"></small></span><span class="count" id="cartN">0</span></button></div></div></header>' +
     '<nav class="catnav" aria-label="' + esc(t('shopCats')) + '"><div class="wrap">' + nav + '</div></nav>' +
@@ -6368,7 +6382,7 @@ function openAuth(mode, note) {
   var btn = mode === 'up' ? ic('user-plus') + t('signUp') : mode === 'reset' ? ic('mail-check') + t('resetBtn') : ic('log-in') + t('signIn');
   $('layer').innerHTML = '<div class="layer" id="authPanel"><div class="scrim" data-x></div><div class="modal auth" role="dialog" aria-modal="true" aria-label="' + esc(t('signIn')) + '"><div class="dr-h"><h2>' + (mode === 'up' ? t('signUp') : mode === 'reset' ? t('resetH') : t('signIn')) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd">' +
     (mode !== 'reset' ? '<div class="seg"><button type="button" data-auth="in" class="' + (mode === 'in' ? 'on' : '') + '">' + t('signIn') + '</button><button type="button" data-auth="up" class="' + (mode === 'up' ? 'on' : '') + '">' + t('signUp') + '</button></div>' +
-      '<button class="btn line block" type="button" data-google>' + ic('circle-user-round') + t('withGoogle') + '</button><div class="or"><span>' + t('or') + '</span></div>' : '') +
+      (instInApp() ? '' : '<button class="btn line block" type="button" data-google>' + ic('circle-user-round') + t('withGoogle') + '</button><div class="or"><span>' + t('or') + '</span></div>') : '') + // Google refuses to sign in inside Facebook or Instagram
     '<form id="authForm" class="aform" data-mode="' + mode + '" novalidate>' + fields + '<p class="err" id="a-err"' + (note ? '' : ' hidden') + '>' + esc(note || '') + '</p><button class="btn primary block" type="submit">' + btn + '</button></form>' +
     (mode === 'in' ? '<button class="linkb" type="button" data-auth="reset">' + ic('key-round') + t('forgot') + '</button>' : mode === 'reset' ? '<button class="linkb" type="button" data-auth="in">' + t('backIn') + '</button>' : '<p class="hint">' + t('privacy') + '</p>') +
     '</div></div></div>';
@@ -6425,52 +6439,82 @@ function instMobile() { var ua = navigator.userAgent || ''; return /android|ipho
 function instInApp() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent || ''); }
 var INST_EVERY = 3 * 60 * 1000, INST_T = null;
 function instLast() { try { return +localStorage.getItem('solvita-inst3') || 0; } catch (e) { return 0; } }
-function instSeen() { return Date.now() - instLast() < INST_EVERY; }
+function instSeen() { return Date.now() - instLast() < instGap(); }
 function instMark() { try { localStorage.setItem('solvita-inst3', String(Date.now())); } catch (e) {} }
-function instNext() { clearTimeout(INST_T); if (INSTALL.done || INSTALL.standalone) return; INST_T = setTimeout(instBanner, Math.max(1500, INST_EVERY - (Date.now() - instLast()))); }
+function instGap() { return instMobile() ? INST_EVERY : 12 * 3600 * 1000; } // computers: twice a day at most
+function instNext() { clearTimeout(INST_T); if (INSTALL.done || INSTALL.standalone) return; INST_T = setTimeout(instBanner, Math.max(1500, instGap() - (Date.now() - instLast()))); }
 function instClose(mark) { var b = $('instBar'); if (b) { clearTimeout(b._t); b.classList.remove('on'); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 320); } if (mark) instMark(); instNext(); }
 function instBanner() {
-  if (INSTALL.done || INSTALL.standalone || $('instBar') || !instMobile()) return;
+  if (!instCan() || $('instBar')) return;
   if (instSeen()) { instNext(); return; }
-  if ($('cartPanel') || $('authPanel') || $('instPanel') || $('edPanel')) { INST_T = setTimeout(instBanner, 20000); return; }
+  if ($('cartPanel') || $('authPanel') || $('instPanel') || $('edPanel') || $('accBar')) { INST_T = setTimeout(instBanner, 20000); return; }
   instMark();
-  if (!INSTALL.ios && !INSTALL.prompt && !/android/i.test(navigator.userAgent || '')) return;
-  var d = document.createElement('div');
+  var d = document.createElement('div'), long = !INSTALL.shown; INSTALL.shown = true;
   d.className = 'inst'; d.id = 'instBar'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', t('instH'));
-  d.innerHTML = '<img src="icon-192.png" alt="" width="46" height="46"><div class="inst-t"><span class="inst-app-n">' + t('instApp') + '</span><b>' + t('instH') + '</b><small>' + t('instP') + '</small></div><button class="btn amber sm" type="button" data-instgo>' + ic('download') + t('instGo') + '</button><button class="inst-x" type="button" data-instx aria-label="' + esc(t('close')) + '">' + ic('x') + '</button>';
+  d.innerHTML = '<img src="icon-192.png" alt="" width="46" height="46"><div class="inst-t"><b>' + t('instH') + '</b><small>' + t(instMobile() ? 'instPm' : 'instPc') + '</small></div><button class="btn amber sm" type="button" data-instgo>' + ic('download') + t('instGo') + '</button><button class="inst-x" type="button" data-instx aria-label="' + esc(t('close')) + '">' + ic('x') + '</button>';
   document.body.appendChild(d);
   requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
-  d._t = setTimeout(function () { instClose(false); }, 9000);
+  d._t = setTimeout(function () { instClose(false); }, long ? 22000 : 9000); // the first one of a visit waits long enough to be read and tapped
 }
 
-function instLanding() {
+function instLanding(steps) {
+  if (INSTALL.done || INSTALL.standalone) return;
   instMark(); instNext();
-  if (INSTALL.done || INSTALL.standalone || !instMobile()) return;
-  if (INSTALL.ios) { instSteps(); return; }
+  if (instInApp() && !steps) { instOffer(); return; }
+  if (steps || INSTALL.ios || INSTALL.mac) { instSteps(); return; }
   var n = 0; (function wait() { if (INSTALL.prompt) return instOffer(); if (++n > 14) return instSteps(); setTimeout(wait, 250); })();
 }
-function instOffer() {
-  $('layer').innerHTML = '<div class="layer" id="instPanel"><div class="scrim" data-x></div><div class="modal inst-m" role="dialog" aria-modal="true" aria-label="' + esc(t('instSH')) + '"><div class="dr-h"><h2>' + t('instSH') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd">' +
-    '<div class="inst-app"><img src="icon-192.png" alt="" width="58" height="58"><div><b>' + t('cardH') + '</b><small>' + t('instNote') + '</small></div></div>' +
-    '<button class="btn amber block" type="button" data-instgo>' + ic('download') + t('instNow') + '</button><button class="btn line block" type="button" data-x>' + t('instLater') + '</button></div></div></div>';
+function instPanel(body) {
+  var h = t(instMobile() ? 'instSH' : 'instSHpc');
+  $('layer').innerHTML = '<div class="layer" id="instPanel"><div class="scrim" data-x></div><div class="modal inst-m" role="dialog" aria-modal="true" aria-label="' + esc(h) + '"><div class="dr-h"><h2>' + h + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd">' +
+    '<div class="inst-app"><img src="icon-192.png" alt="" width="58" height="58"><div><b>' + t('cardH') + '</b><small>' + t('instNote') + '</small></div></div>' + body + '</div></div></div>';
   document.body.style.overflow = 'hidden';
 }
+function instOffer() { instPanel('<button class="btn amber block inst-big" type="button" data-instgo>' + ic('download') + t('instNow') + '</button><button class="btn line block" type="button" data-x>' + t('instLater') + '</button>'); }
 function instSteps() {
-  var ios = INSTALL.ios, crios = /CriOS|EdgiOS|FxiOS/i.test(navigator.userAgent || ''), inapp = instInApp();
-  var st = ios ? [['share', crios ? 'instI1c' : 'instI1'], ['square-plus', 'instI2'], ['circle-check', 'instI3']] : [['ellipsis-vertical', 'instA1'], ['smartphone', 'instA2'], ['circle-check', 'instA3']];
-  $('layer').innerHTML = '<div class="layer" id="instPanel"><div class="scrim" data-x></div><div class="modal inst-m" role="dialog" aria-modal="true" aria-label="' + esc(t('instSH')) + '"><div class="dr-h"><h2>' + t('instSH') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd">' +
-    '<div class="inst-app"><img src="icon-192.png" alt="" width="58" height="58"><div><b>' + t('cardH') + '</b><small>' + t('instNote') + '</small></div></div>' +
-    (inapp ? '<p class="inst-warn">' + ic('compass') + '<span>' + t('instIn') + '</span></p>' : '') +
-    '<ol class="inst-steps">' + st.map(function (x, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="tx">' + t(x[1]) + '</span><span class="ico">' + ic(x[0]) + '</span></li>'; }).join('') + '</ol>' +
-    '<button class="btn primary block" type="button" data-x>' + t('instOkB') + '</button></div></div></div>';
-  document.body.style.overflow = 'hidden';
+  var ua = navigator.userAgent || '', ios = INSTALL.ios, inapp = instInApp(), v = +(/Version\/(\d+)/.exec(ua) || [])[1] || 0, copy = '';
+  var st = inapp ? [['ellipsis-vertical', 'instO1'], ['compass', ios ? 'instO2i' : 'instO2'], ['download', 'instO3']]
+    : ios ? [['share', /CriOS|EdgiOS|FxiOS/i.test(ua) ? 'instI1c' : v >= 26 ? 'instI1n' : 'instI1'], ['square-plus', 'instI2'], ['circle-check', 'instI3']]
+    : INSTALL.android ? [['ellipsis-vertical', 'instA1'], ['smartphone', 'instA2'], ['circle-check', 'instA3']]
+    : INSTALL.mac ? [['share', 'instM1'], ['square-plus', 'instM2'], ['circle-check', 'instM3']]
+    : /Chrome\//.test(ua) ? [['download', 'instC1'], ['circle-check', 'instC2']] : [['copy', 'instF1'], ['compass', 'instF2'], ['download', 'instF3']];
+  if (inapp || (!instMobile() && !INSTALL.mac && !/Chrome\//.test(ua))) copy = '<button class="btn amber block" type="button" data-copy="' + esc(location.origin + '/app') + '">' + ic('copy') + t('instCopy') + '</button>';
+  instPanel('<ol class="inst-steps">' + st.map(function (x, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="tx">' + t(x[1]) + '</span><span class="ico">' + ic(x[0]) + '</span></li>'; }).join('') + '</ol>' + copy + '<button class="btn ' + (copy ? 'line' : 'primary') + ' block" type="button" data-x>' + t('instOkB') + '</button>');
+}
+/* inside Facebook, Instagram ... nothing can be installed: hand the customer over to the real browser, on the install step. Android: Chrome. iPhone: Safari (iOS 17+, some apps refuse it). When nothing happens the steps come up */
+function instOut() {
+  var go = location.hash.slice(1), src = visSrc(), ua = navigator.userAgent || '', u = location.host + '/?app=1' + (src ? '&s=' + encodeURIComponent(src) : '') + (/^[\w.-]{1,80}$/.test(go) ? '&go=' + go : ''), os = +(/(?:FBSV\/|OS )(\d+)/.exec(ua) || [])[1] || 0;
+  if (INSTALL.ios && os < 17) return instSteps();
+  setTimeout(function () { if (!document.hidden) instSteps(); }, 1800);
+  location.href = INSTALL.ios ? 'x-safari-https://' + u : 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/?app=2') + ';end';
 }
 function instGo() {
   if (INSTALL.prompt) {
     var p = INSTALL.prompt; p.prompt(); if ($('instPanel')) closeLayer();
     p.userChoice.then(function (r) { INSTALL.prompt = null; if (r && r.outcome === 'accepted') { INSTALL.done = true; instClose(true); document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = true; }); } }, function () {});
-  } else { instClose(true); instSteps(); }
+    return;
+  }
+  instClose(true);
+  if (instInApp()) return instOut();
+  if (INSTALL.ios || INSTALL.mac || INSTALL.waited) return instSteps();
+  // Android and computers: the browser may need a moment more before it lets the site install
+  INSTALL.waited = true; var n = 0; (function wait() { if (INSTALL.prompt) return instGo(); if (++n > 10) return instSteps(); setTimeout(wait, 200); })();
 }
+/* ---------- "sign in" reminder: on the site and in the installed app, never over another panel, at most once in 3 hours ---------- */
+var ACB = 0, ACT0 = Date.now();
+function accTick() {
+  var last = 0; try { last = +localStorage.getItem('solvita-acb') || 0; } catch (e) {}
+  if (ACB || (FB.ready && FB.user) || Date.now() - last < 3 * 3600 * 1000) return;
+  if (!FB.ready || document.hidden || Date.now() - ACT0 < (INSTALL.standalone ? 5000 : 35000) || $('instBar') || $('layer').firstChild || document.body.classList.contains('ai-on') || document.documentElement.classList.contains('cats-on') || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') || /^#(account|order|receipt|invoice|admin)/.test(location.hash)) { setTimeout(accTick, 3000); return; }
+  ACB = 1; try { localStorage.setItem('solvita-acb', String(Date.now())); } catch (e) {}
+  var d = document.createElement('div'); d.className = 'inst acb'; d.id = 'accBar'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', t('signIn'));
+  d.innerHTML = '<span class="acb-i">' + ic('user-round') + '</span><div class="inst-t"><b>' + t('acbH') + '</b><small>' + t('acbP') + '</small></div><button class="btn amber sm rv-in" type="button" data-acct>' + t('acbGo') + '</button><button class="inst-x" type="button" data-acbx aria-label="' + esc(t('close')) + '">' + ic('x') + '</button>';
+  document.body.appendChild(d); requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
+  setTimeout(accClose, 15000);
+}
+function accClose() { var b = $('accBar'); if (!b) return; b.classList.remove('on'); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 350); }
+document.addEventListener('click', function (ev) { if (ev.target.closest('#accBar')) setTimeout(accClose, 0); });
+setTimeout(accTick, 5000);
 document.addEventListener('click', function (ev) {
   if (ev.target.closest('[data-instgo]')) { instGo(); return; }
   if (ev.target.closest('[data-instx]')) { instClose(true); return; }
@@ -7737,6 +7781,17 @@ document.addEventListener('click', function (e) {
   var h = a.getAttribute('href'); if (!h || h === location.hash) return;
   if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;
   e.preventDefault(); location.replace(h);
+});
+Object.assign(T, {
+  instGo: ['تثبيت', 'Install'], instPm: ['مجاني، ويفتح بلمسة واحدة من شاشة هاتفك.', 'Free, one tap away on your home screen.'], instPc: ['مجاني، ويفتح من سطح المكتب بضغطة واحدة.', 'Free, one click away on your desktop.'],
+  instSHpc: ['ثبّت التطبيق على جهازك', 'Install the app on your computer'],
+  instI1n: ['اضغط <b>•••</b> بجوار شريط العنوان ثم <b>«مشاركة»</b>. إن ظهر لك زر المشاركة <b>⬆︎</b> فاضغطه مباشرة.', 'Tap <b>•••</b> next to the address bar, then <b>"Share"</b>. If you see the Share button <b>⬆︎</b>, tap it directly.'],
+  instO1: ['اضغط <b>⋯</b> في أعلى الشاشة.', 'Tap <b>⋯</b> at the top of the screen.'], instO2: ['اختر <b>«فتح في كروم»</b> أو <b>«فتح في المتصفح الخارجي»</b>.', 'Choose <b>"Open in Chrome"</b> or <b>"Open in external browser"</b>.'], instO2i: ['اختر <b>«فتح في Safari»</b> أو <b>«فتح في المتصفح الخارجي»</b>.', 'Choose <b>"Open in Safari"</b> or <b>"Open in external browser"</b>.'], instO3: ['اضغط زر <b>«تثبيت»</b> هناك.', 'Tap <b>"Install"</b> there.'],
+  instM1: ['اضغط زر المشاركة <b>⬆︎</b> في أعلى Safari.', 'Click the Share button <b>⬆︎</b> at the top of Safari.'], instM2: ['اختر <b>«إضافة إلى Dock»</b>.', 'Choose <b>"Add to Dock"</b>.'], instM3: ['اضغط <b>«إضافة»</b> وستظهر أيقونة سولفيتا.', 'Click <b>"Add"</b>, and the Solvita icon appears.'],
+  instC1: ['اضغط أيقونة التثبيت في نهاية شريط العنوان، أو افتح قائمة المتصفح واختر <b>«تثبيت سولفيتا»</b>.', 'Click the install icon at the end of the address bar, or open the browser menu and choose <b>"Install Solvita"</b>.'], instC2: ['اضغط <b>«تثبيت»</b>، وستجد الأيقونة على سطح المكتب.', 'Click <b>"Install"</b>, and the icon appears on your desktop.'],
+  instF1: ['هذا المتصفح لا يثبّت التطبيقات. انسخ الرابط.', 'This browser cannot install apps. Copy the link.'], instF2: ['افتحه في <b>Chrome</b> أو <b>Edge</b>.', 'Open it in <b>Chrome</b> or <b>Edge</b>.'], instF3: ['اضغط <b>«ثبّت التطبيق الآن»</b>.', 'Click <b>"Install now"</b>.'],
+  instCopy: ['نسخ رابط التثبيت', 'Copy the install link'],
+  acbH: ['سجّل دخولك إلى سولفيتا', 'Sign in to Solvita'], acbP: ['طلباتك وفواتيرك وعنوانك محفوظة على كل أجهزتك.', 'Your orders, invoices and address, on every device.'], acbGo: ['دخول', 'Sign in']
 });
 applySettings(); loadCached(); setupInstall(); shell(); route({ init: true, quiet: true }); loadSheet(); loadPhotos(); initAccounts();
 try { if (sessionStorage.getItem('solvita-upd')) { sessionStorage.removeItem('solvita-upd'); setTimeout(function () { toast(t('updDone')); }, 600); } } catch (e) {}

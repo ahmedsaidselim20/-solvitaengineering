@@ -7,7 +7,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/pricing') || u.pathname.startsWith('/english') || u.pathname.endsWith('/version.json') || u.pathname.startsWith('/api/visit') || u.pathname.startsWith('/api/invoice') || u.pathname.endsWith('.mp4') || u.pathname === '/p/manifest.js' || /^\/(product|category|catalog|sitemap|o\/)/.test(u.pathname)) return;
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put('index.html', cp)); return r; }).catch(() => caches.match('index.html')));
+    e.respondWith(fetch(e.request).then(r => { if (r.ok && r.type === 'basic') { const cp = r.clone(); caches.open(V).then(c => c.put('index.html', cp)); } return r; }).catch(() => caches.match('index.html')));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => {

@@ -104,5 +104,12 @@
       "form_factor": "wide",
       "label": "سولفيتا الهندسية"
     }
-  ]
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://www.solvitaengineering.com/manifest.webmanifest"
+    }
+  ],
+  "prefer_related_applications": false
 }

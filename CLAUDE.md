@@ -132,6 +132,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - COMPUTERS have the phone's look too since i715290 (Ahmed sent the desktop tiles, 2026-12-28: «عايز شكل الأقسام يبقي أجمل»): no dark frames, one light card per section (white into ivory), Naskh, count between gold hairlines, department name in gold in the middle with the browse button at the end of the line. CSS block «desktop section cards» (`dpShine`); it stands last on purpose, above it are the older rules it covers.
 
+- Section pictures (phones and computers) since i715294: `img/cat/m3-<id>.webp`, list `MX3` (Ahmed, 2026-12-28: «من أفضل الصور وموضوعة بشكل جذاب ومنسق»): products cut out, 2-3 at most, one big in front, all on one ground line, transparent 900x828. They replace the older `m2-*` groups. `MXI` must hold the last 14 letters of the section's picture link in the sheet, otherwise the sheet's own picture shows.
 - Since i715279 (Ahmed approved, 2026-12-28): «منتجات مقترحة» = 8 products from his own list in the settings tab («منتجات الصفحة الرئيسية», one code per line), `homePicks()`; only photo + stock + pound price, gaps filled by itself up to 15,000 EGP. Products without a rating show no empty stars (`rtLine()`).
 - (Older rule, still true for the choice) «منتجات مقترحة» on the home page = 4 products, always a full row (2x2 on phones): pick only products whose card shows (`!noPh(p)`) BEFORE cutting the list, otherwise hidden cards leave a gap (Ahmed complained 2026-12-25).
 
@@ -144,6 +145,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Search engines (2026-12-28, i715292)
 - Titles, short texts, other names and questions of the section pages, and the service pages `/service/<code>` (from the `services` tab): `api/_seo-text.js`. Facts only, no prices there. New sections need a line in it.
+- `/about` = the company and its head (المدير التنفيذي المهندس أحمد سعيد), fields and works. No years of experience or certificates until he gives them.
 - Bing and its partners are told daily about new pages by the workflow `indexnow` (key file `<key>.txt` in the root, public by design). Google reads the sitemap (Search Console, Ahmed's Google login in the desktop app's browser). 28 Dec: 29 pages in Google of about 1,640, 123 impressions, 4 clicks.
 - The old Google Sites page (sites.google.com/view/solvitaengineerign) was turned into one page with a button to the shop and asked to stay out of search results.
 
@@ -165,6 +167,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## LED profiles, strips and hose (i715242, 2026-12-26)
 - Ahmed asked for «ليد بروفيل كل انواعه وليدات 24 و12 و220 وخرطوم ليد». Category `profile` «ليد بروفيل» (codes `lp-*`) and `strips` «شرايط وخراطيم ليد ومحولات» (codes `ls-*` + older `la-*`, `hz-*`). Kind = sheet column «النوع»; lists and order: `LL` in `ptype()`; short texts in `useFor`.
+- Since 2026-12-28 the 35 profile pictures are `img/cat/lq-*.webp`: realistic 3D renders (Blender Cycles), the WHOLE bar in view with its strip, cover and end cap (Ahmed: «مش مقصوصة وشكلها طبيعي»). No shop has real photos of these sizes; a real photo he sends replaces them. Older ones:
 - Profile drawings `img/cat/lp-*.webp` = our own renders with size and colour on top («الصورة رسم توضيحي للشكل»). Photos of the rest: `cdn.shopify.com/s/files/1/0666/0636/6969/` (webp files need an `accept: image/webp` header, else 404: `_pcutcore.js`).
 - `tools/extra-links.json` = photo links to make before their rows are in the sheet, to look at them first; empty it afterwards.
 - Priced: ready-made profiles, strips, hose, power supplies (Egyptian shop prices, Dec 2026). Large, plaster, suspended, floor and stair profiles are on request until Ahmed gives prices.
@@ -186,6 +189,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 ## Back = one step (Ahmed's rule, 2026-12-24)
 - Going back never throws the customer out of more than one step. Every panel over the page (cart, last order step, sign-in, project viewer, sections, assistant) adds one browser-history step (`LAY`, `layWatch`, the `popstate` handler): the phone's back button or swipe closes only that panel; from the last order step it returns to the cart, like the «رجوع» button there (`data-ordbk`). New panels put in `#layer` get this by themselves.
 - Visible back button on computers (`.pg-back`, Ahmed 2026-12-27, i715263): order page, my orders, invoice editor, `#desk` (pages without breadcrumbs), added by `appChrome()`; phones have the round `#fabBack`. With nothing behind the page: order → `#desk` for him, `#orders` for a customer, others → home.
+- Going back also lands exactly where he was (`PL`, Ahmed 2026-12-28): scroll place, chosen type, brand and number of open products of every history step. On computers `#fabBack` is a pill «رجوع» fixed bottom left on every inner page.
 - An order changed after going back, before it was sent, gets a new number and closes the earlier row (`prev` → `replace()`: «اتلغى» + a note), so the orders book has no doubles.
 
 ## Pages for Google (added 2026-12-24)

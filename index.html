@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715273"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715274"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2796,6 +2796,23 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .ip-sg{display:flex;gap:70px;margin-top:auto;padding:30px 0 16px}.ip-sg div{flex:1;border-top:1px dashed #aab4c6;text-align:center;font-size:12px;color:#6b768c;padding-top:6px}
 .ip-ft{flex:none;padding:13px 46px 15px;background:#f1f4f9;display:flex;justify-content:space-between;gap:20px;font-size:11px;line-height:1.75;color:#5b667d}.ip-ft b{color:#0b1b33;font-size:12px;font-weight:700}
 .ord-w{max-width:826px;margin:0 auto;padding:18px 16px 110px}.ord-w h1{font-size:1.25rem;margin:0 0 4px}.ord-w>p{margin:0 0 12px;color:var(--muted)}
+@font-face{font-family:"Solvita Naskh";font-weight:400;font-display:swap;src:url(/img/font/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Solvita Naskh";font-weight:500;font-display:swap;src:url(/img/font/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Solvita Naskh";font-weight:600;font-display:swap;src:url(/img/font/noto-naskh-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Solvita Naskh";font-weight:700;font-display:swap;src:url(/img/font/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+/* invoice text in Naskh (Ahmed, 2026-12-28); figures and Latin stay in IBM Plex Sans */
+.ip{font-family:"Solvita Naskh","IBM Plex Sans Arabic",Tahoma,serif;font-size:15px;line-height:1.65;color:#1b2740}.ip bdi,.ip .c0,.ip .c3,.ip .c4,.ip .c5{font-variant-numeric:tabular-nums}
+.ip-lg b{font-family:"Solvita Naskh",serif;font-size:29px;line-height:1.5}.ip-lg small{font-size:13px}.ip-no b{font-family:"Solvita Naskh",serif;line-height:1.35}.ip-no.s b{font-size:32px}
+.ip-mt{gap:20px;padding:24px 0 20px;align-items:stretch}.ip-k{font-size:13.5px;font-weight:700}.ip-to{padding-top:2px}.ip-to b{font-size:21px}.ip-to p{font-size:14.5px;color:#3c4861}
+.ip-kv{width:244px;padding-inline-start:20px}.ip-kv div{align-items:baseline;font-size:14.5px;padding:4px 0;border-bottom:1px solid #eef1f6}.ip-kv div:last-child{border:0}.ip-kv span{color:#5f6b82}.ip-kv b{font-size:13.5px;font-weight:700}
+.ip-du{width:216px;padding:12px 18px 14px;border:1px solid #ecd9a2;align-self:stretch}.ip-du.ok{border-color:#b9dfc7}.ip-du.no{border-color:#efc5bf}.ip-du b{font-size:24px;white-space:nowrap}.ip-du em{font-size:13px;font-weight:700;padding:0 13px}
+.ip-bk{font-size:14.5px}.ip-bk b{font-size:18px}
+.ip-th{height:48px;border-radius:12px;background:#0b1b33;color:#fff;font-size:15px;font-weight:700;line-height:1.45}.ip-th i{color:#d9b65c;font-size:7.5px}.ip-th .c0,.ip-th .c5{color:#fff}
+.ip-tr{min-height:62px}.ip-tr:nth-child(even){background:#f8f9fc}.ip-tr .c2{font-size:15.5px;font-weight:600;line-height:1.6}.ip-tr .c3,.ip-tr .c4{font-size:14px;color:#2f3b54}.ip-tr .c5{font-size:15px}.ip .c0{color:#76829a}.ip-ph{width:50px;height:50px}
+.ip-end{padding-top:22px}.ip-wd{font-size:13.5px;line-height:1.85;color:#3c4861}.ip-wd b{font-size:14.5px;font-weight:700}.ip-wd .w{font-size:15px;font-weight:700}
+.ip-sm>div{font-size:15px}.ip-sm .tt{font-size:18px;font-weight:700;padding:13px 20px}.ip-sm .tt span:last-child{font-size:25px}.ip-sm .lf{font-size:16.5px}
+.ip-tk{background:#fbfcfe}.ip-tk b{font-size:15.5px}.ip-tk span{font-size:13px;color:#55617a}.ip-sg div{font-size:14px;color:#55617a}.ip-ft{font-size:12.5px;line-height:1.75;color:#4a566e}.ip-ft b{font-size:14px}
+.ip.cz .ip-tr{min-height:41px}.ip.cz .ip-th{height:42px}.ip.cz .ip-mt{padding:15px 0 12px}.ip.cz .c2{font-size:14.5px;line-height:1.45}.ip.cz .ip-ph{width:35px;height:35px}.ip.cz .ip-end{padding-top:12px}.ip.cz .ip-wd{font-size:12.8px;line-height:1.65}.ip.cz .ip-ft{line-height:1.6}
 .ord-pg{overflow:hidden;border-radius:12px;margin-bottom:14px;box-shadow:0 18px 44px -26px rgba(0,0,0,.6)}.ord-pg .ip{transform-origin:top right}
 .od{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 20px}
 .od-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--on-amber,#1a1204)}.od-i .ico{width:32px;height:32px}
@@ -5645,7 +5662,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715273', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715274', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -6577,7 +6594,7 @@ function ivDraw(I, host, cz) {
   pages.forEach(function (p, i) { p.querySelector('.pn').textContent = 'صفحة ' + (i + 1) + ' من ' + pages.length; });
   return pages;
 }
-function ivFonts() { return document.fonts && document.fonts.load ? Promise.race([Promise.all(['500 13px "IBM Plex Sans Arabic"', '600 13px "IBM Plex Sans Arabic"', '700 13px "IBM Plex Sans Arabic"', '400 13px "IBM Plex Sans Arabic"', '700 30px "El Messiri"'].map(function (x) { return document.fonts.load(x, 'سولفيتا 0123').catch(function () {}); })), new Promise(function (ok) { setTimeout(ok, 2500); })]) : Promise.resolve(); }
+function ivFonts() { return document.fonts && document.fonts.load ? Promise.race([Promise.all(['500 13px "IBM Plex Sans Arabic"', '600 13px "IBM Plex Sans Arabic"', '700 13px "IBM Plex Sans Arabic"', '400 13px "IBM Plex Sans Arabic"', '400 13px "Solvita Naskh"', '500 13px "Solvita Naskh"', '600 13px "Solvita Naskh"', '700 13px "Solvita Naskh"'].map(function (x) { return document.fonts.load(x, 'سولفيتا 0123').catch(function () {}); })), new Promise(function (ok) { setTimeout(ok, 2500); })]) : Promise.resolve(); }
 function ivBlob(state) {
   var host = document.createElement('div'); host.className = 'iv-off'; document.body.appendChild(host); document.body.classList.add('iv-cap');
   var end = function () { host.remove(); if (!document.querySelector('.iv-off')) document.body.classList.remove('iv-cap'); };

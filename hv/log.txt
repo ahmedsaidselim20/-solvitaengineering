@@ -1,0 +1,25 @@
+https://speed4tradingstore.com robots /wp-admin/ /wp-includes/ /xmlrpc.php 
+/*?social_auth=* /*?action=* /*?product_cat=* /*?*add-to-cart= /*?*filter_category= /*?*per_row= /*?*per_page= /*?*shop_view= /*?*stock_status= /*?*orderby= /*?*min_price= /*?*max_price= /*?*rating_filter= /*?*remove_item= /*?s= /cart/ /checkout/ /my-account/ /ar/cart/ /ar/checkout/ /ar/my-account/
+speed4 not allowed
+https://alfathtechnology.com robots /wp-admin/ /wp-content/uploads/wc-logs/ /wp-content/uploads/woocommerce_transient_files/ /wp-content/uploads/woocommerce_uploads/ /*?add-to-cart= /*?*add-to-cart=
+alfath not allowed
+https://elmotaheda-group.com robots /storage/wc-logs/ /storage/woocommerce_transient_files/ /storage/woocommerce_uploads/ /*?add-to-cart= /*?*add-to-cart= /storage/wpo-plugins-tables-list.json Sitemap:
+motaheda not allowed
+https://mts-makka.com robots 
+/wp-content/uploads/wc-logs/ 
+/wp-content/uploads/woocommerce_transient_files/ 
+/wp-content/uploads/woocommerce_uploads/ 
+/wp-admin/ 
+/*?add-to-cart= 
+/*?*add-to-cart= 
+/cart/ 
+/checkout/ 
+/my-account/ 
+/?s= 
+/*?s= 
+/*&s=
+makka search=dahua 1 403 https://mts-makka.com/wp-json/wc/store/v1/products?per_page=100&page=1&search=dahua
+makka search=hikvision 1 403 https://mts-makka.com/wp-json/wc/store/v1/products?per_page=100&page=1&search=hikvision
+makka total 0
+https://dolinkegypt.com robots /web/ /my/ /odoo/ /profile/ /*?order= /*?attrib= /*?page= /*?search= /*?pricelist= /*&search= /*&order= /website/lang/ /*wholesale-whatsapp/ /*product-price-whatsapp/ /*contactus? /*customers/industry/ /*customers/country/
+dolink not allowed

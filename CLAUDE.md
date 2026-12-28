@@ -214,7 +214,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - The older smart products (MOES, Tuya, Philips, …) stay until Ahmed says to delete them.
 - 159 products from Domotec's integrator price list (16 Dec 2026). Shop price = list price + 14% VAT + 100 EGP per piece (Ahmed's rule).
   The list prices are his cost: never put them in the sheet, the repo or on the site.
-- KNX items stay in dollars: write the price in the sheet as `133 $`. Dollar products are ordered on WhatsApp, not through the EGP cart.
+- KNX items are in EGYPTIAN POUNDS since 2026-12-28 (Ahmed: no dollars at all; XPay asks for pounds). Converted at 53.93 (bank selling rate that day), rounded up to 10; fixed numbers in the sheet, they do not follow the dollar. New KNX rows go in pounds too. Never write a `$` price in the sheet.
 - Codes: `av-zb-`/`av-wf-` Avatto Zigbee/Wi-Fi, `tb-<code>` Theben, `in-` Intesis, `dx-` Drapex, `sl-` Synclock, `oh-` 1Home. Grouping rules: `SKX` in `index.html`.
 - Products without a good photo are in the sheet with «يظهر» = لا. Theben photos: `og:image` of `https://www.theben.de/product/<code>`.
 - Photo sources: `cdn.webshopapp.com/shops/285094/files/<image_id>/image.jpg` (knxwarehouse.com, list with ids: `/en/brands/theben/page1.ajax?limit=100`), Avatto Zigbee modules/sensors from berrybase.de. These cut-out photos get a white margin in `_pcutcore.js`.

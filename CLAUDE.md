@@ -125,6 +125,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - Smart home card on phones (Ahmed, 2026-12-28, i715279: it must pull the customer in): `smtCard()` (`.smt`), the demo's own flat in four states (`img/smart/`, pictures of the real demo `shSvg`), three scene buttons that work right there, plays by itself while on screen until he taps, gold button opens the demo. Title in a thin gold line ABOVE the picture, nothing written over it (Ahmed, i715281). The resident is `shHero()` (natural proportions, shaded, drawn 3x; he asked for a man who looks real; `shMan()` is the function that walks him), a little nearer in the card's pictures (`off2|on2|movie2|day2.webp`). If the demo's drawing changes, take the four pictures again. New pictures = new file names. Computers keep the wide `.sht-l` card.
 
+## «جهّز شقتك» and the CCTV builder (i715282, 2026-12-28)
+- `#calc`: the old wiring calculator pointed at product codes that no longer exist and showed almost nothing; rebuilt (`calcCompute()`, `kitCfg()`), four groups with their own tick, linked from the home page (`kitBand()`). Quantities, wire sizes and codes: settings tab, row «حاسبة جهّز شقتك», `name = value` per line. The numbers are market habits, Ahmed has not given his own yet. Breaker follows wire size: keep that.
+- `#cams` (`camsCompute()`) had the same dead codes; now Hikvision products from the shop. No hard disk or BNC plugs in the shop: said on the page.
+- When a product code used in either tool leaves the sheet, its line vanishes silently: check both after big catalogue changes.
+
 ## PVC conduit section (added 2026-12-25)
 - Category `pvc` «مواسير PVC وإكسسواراتها» (before `conduits`, which keeps hoses, flexible and EMT). 79 Engineering Home products: codes `pvc-*` plus the 13 older `hz-m-*` fittings moved in. Groups and size order: `PV` in `ptype()` and `groupedRows()`.
 - Photos `img/cat/pv-<kind>-<size>.webp`: one real photo per kind, size written on top (grey pipes = the white photo darkened, «الصورة توضيحية»), ready files in `p/`.

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715281"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715282"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1038,6 +1038,8 @@ html{-webkit-tap-highlight-color:transparent}
 @keyframes skpop{0%{transform:rotate(-90deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
 .skbtn .ico{animation:skpop .45s cubic-bezier(.3,1.6,.5,1)}
 /* ===== growth features ===== */
+.akit{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;border:1.5px solid var(--amber);background:linear-gradient(110deg,var(--amber-soft),var(--surface));color:var(--ink);text-decoration:none}.akit:hover{box-shadow:0 14px 34px -18px var(--amber)}.akit-i{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#f9dc7c,#dfab2b);color:#241a02}.akit-i .ico{width:28px;height:28px}.akit-t{flex:1;min-width:0}.akit-t b{display:block;font-size:1.15rem;line-height:1.6}.akit-t small{color:var(--muted);font-size:.9rem;line-height:1.7}.akit .btn{flex:none}@media(max-width:560px){.akit{flex-wrap:wrap;padding:16px}.akit .btn{width:100%;justify-content:center}.akit-t{flex:1 1 60%}}
+.kg{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);opacity:.68}.kg.on{opacity:1;border-color:var(--line-2)}.kg-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.kg-h label{display:flex;align-items:center;gap:9px;min-height:36px;font-weight:700;cursor:pointer}.kg-h input{flex:none;width:21px;height:21px;accent-color:#dfab2b}.kg-h .ico{flex:none;width:19px;height:19px;color:var(--amber)}.kg-h b{white-space:nowrap}.kg-m{min-height:36px;padding:0;border:0;background:none;color:var(--amber-ink,var(--amber));font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.kg .tl-l{max-height:none}
 .tool-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;margin-bottom:28px}
 .tool-f,.tool-r{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}
 .tool-r{position:sticky;top:90px;background:linear-gradient(165deg,var(--surface),var(--surface-2))}
@@ -3312,7 +3314,7 @@ function sheetProducts(rows, cats) {
   out.extra = extra;
   return out;
 }
-var SMAP = { 'رقم الطوارئ': 'emergency', 'رقم المهندس للطوارئ': 'emergency', 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'لينك إنستاباي': 'instaLink', 'لينك فودافون كاش': 'vfLink', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo', 'عرض الأسبوع': 'offer', 'العرض': 'offer', 'رابط العرض': 'offerLink', 'ينتهي العرض': 'offerEnd', 'نهاية العرض': 'offerEnd', 'سنين الخبرة': 'years', 'سنوات الخبرة': 'years', 'عدد العملاء': 'clients', 'أعمالنا': 'works', 'منتجات الصفحة الرئيسية': 'homeP', 'المناطق': 'areas', 'مناطق الخدمة': 'areas', 'صورة خلفية الواجهة': 'heroBg', 'صورة المدير': 'ceoPhoto', 'صورة مربع الإضاءة': 'hLight', 'صورة مربع الكهرباء': 'hPower', 'صورة مربع التأسيس': 'hRough', 'صورة مربع التيار الخفيف': 'hLow' };
+var SMAP = { 'رقم الطوارئ': 'emergency', 'رقم المهندس للطوارئ': 'emergency', 'رقم الهاتف': 'phone', 'رقم واتساب': 'whatsapp', 'البريد الإلكتروني': 'email', 'إنستاباي': 'instapay', 'فودافون كاش': 'wallet', 'لينك إنستاباي': 'instaLink', 'لينك فودافون كاش': 'vfLink', 'الدفع عند الاستلام': 'cod', 'إصدار الشيت': 'ver', 'اللون الأساسي': 'cNavy', 'لون التمييز': 'cAmber', 'لون الأزرار': 'cPrimary', 'رابط الرمز': 'logo', 'عرض الأسبوع': 'offer', 'العرض': 'offer', 'رابط العرض': 'offerLink', 'ينتهي العرض': 'offerEnd', 'نهاية العرض': 'offerEnd', 'سنين الخبرة': 'years', 'سنوات الخبرة': 'years', 'عدد العملاء': 'clients', 'أعمالنا': 'works', 'منتجات الصفحة الرئيسية': 'homeP', 'حاسبة جهّز شقتك': 'calc', 'المناطق': 'areas', 'مناطق الخدمة': 'areas', 'صورة خلفية الواجهة': 'heroBg', 'صورة المدير': 'ceoPhoto', 'صورة مربع الإضاءة': 'hLight', 'صورة مربع الكهرباء': 'hPower', 'صورة مربع التأسيس': 'hRough', 'صورة مربع التيار الخفيف': 'hLow' };
 function sheetSettings(rows) { var o = {}; rows.slice(1).forEach(function (r) { var k = SMAP[String(r[0] || '').trim()]; if (k) o[k] = String(r[1] || '').trim(); }); return o; }
 var PRODUCTS_GID = '717566397';
 function sheetExport(gid) { return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.sheetId) + '/export?format=csv&gid=' + gid; }
@@ -4038,7 +4040,7 @@ function pkgOpen(sys) {
   $('layer').innerHTML = '<div class="layer" id="pkgPanel"><div class="scrim" data-x></div><div class="modal pkg-m" role="dialog" aria-modal="true" aria-label="' + esc(t('bH')) + '"><div class="dr-h"><h2>' + t('bH') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="bd" data-pkgbox="1">' + pkgBody(sys, true) + '</div></div></div>';
   document.body.style.overflow = 'hidden';
 }
-function vPackages() { var s0 = pkgList(PKG.sel).length ? PKG.sel : 'cctv'; return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('bH') + '</span></nav><h1>' + t('bH') + '</h1><p>' + t('bP') + '</p></div><div class="pkg-pg" data-pkgbox="1">' + pkgBody(s0, false) + '</div>' + ctaBand() + '</div>'; }
+function vPackages() { var s0 = pkgList(PKG.sel).length ? PKG.sel : 'cctv'; return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + t('bH') + '</span></nav><h1>' + t('bH') + '</h1><p>' + t('bP') + '</p></div><a class="akit" style="margin-bottom:22px" href="#cams"><span class="akit-i">' + ic('cctv') + '</span><span class="akit-t"><b>' + A2('صمّم نظام كاميراتك في دقيقة', 'Build your CCTV system in a minute') + '</b><small>' + A2('اختار عدد الكاميرات والجودة، وتطلعلك الأجهزة بالسعر', 'Pick the number of cameras and quality; get the kit with prices') + '</small></span><span class="btn amber sm">' + A2('ابدأ', 'Start') + '</span></a><div class="pkg-pg" data-pkgbox="1">' + pkgBody(s0, false) + '</div>' + ctaBand() + '</div>'; }
 document.addEventListener('click', function (e) {
   var el = e.target.closest && e.target.closest('[data-pkg],[data-pkgt]'); if (!el) return;
   if (el.hasAttribute('data-pkg')) { pkgOpen(el.getAttribute('data-pkg')); return; }
@@ -4261,7 +4263,7 @@ function vHome() {
     (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs, d) + '</div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
     '</div></div></section>' +
-    '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + dxBand() +
+    '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + kitBand() + dxBand() +
     ((CAT.services || []).length ? '<section class="sec tight" id="labor-home"><div class="wrap"><div class="sh"><div><h2>' + t('laborH') + '</h2><p>' + t('laborP') + '</p></div><a class="more" href="#labor">' + t('browseL') + '</a></div><div class="shelf">' + CAT.services.map(svcTile).join('') + '</div></div></section>' : '') +
     '<section class="sec tight"><div class="wrap promos">' +
     '<a class="promo a" href="#cctv"><div><span class="k">' + t('p1k') + '</span><h3>' + t('p1h') + '</h3><p>' + t('p1p') + '</p><span class="btn primary sm">' + t('explore') + ic('arrow-right', 'fwd') + '</span></div><img class="ph-real" src="' + esc(realPh('hik-ds-2ce16d0t-lpts', 'cameras', 'lib:bullet')) + '" data-fb="' + esc(img('lib:bullet')) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"></a>' +
@@ -4682,59 +4684,75 @@ function linesTable(ls) {
 function addLines(ls, extra) { ls.forEach(function (x) { CART[x.p.id] = (CART[x.p.id] || 0) + x.q; }); if (extra) extra(); cartChanged(); toast(A2('اتضافت للسلة', 'Added to cart'), true); }
 function linesMsg(head, ls, tail) { return head + '\n' + ls.map(function (x) { return '• ' + x.q + ' × ' + L(x.p.name); }).join('\n') + (tail ? '\n' + tail : ''); }
 
-/* ---------- 1) apartment wiring calculator ---------- */
-var CALC = { type: 'flat', area: 150, bed: 3, bath: 2, liv: 1, kit: 1, ac: 4 };
+/* ---------- 1) «جهّز شقتك» (#calc): rooms in, a ready cart out. Ahmed approved it on 2026-12-28 ----------
+   Counts, metres, wire sizes and product codes are his to change: settings tab, row «حاسبة جهّز شقتك», one «name = value» per line (KIT0 = the values without it).
+   Three wires (phase, neutral, earth) for every circuit; the breaker always follows the wire, and sizes below the safe minimum are refused (kitMm) */
+var CALC = { type: 'flat', area: 150, bed: 3, bath: 2, liv: 1, kit: 1, ac: 4, look: 'eco', off: { spot: 1 }, open: {} };
 var CALC_LIM = { area: [40, 600], bed: [0, 8], bath: [1, 6], liv: [1, 4], kit: [0, 2], ac: [0, 12] };
+var KIT0 = { 'إنارة أوضة النوم': 2, 'إنارة الصالة': 4, 'إنارة المطبخ': 2, 'إنارة الحمام': 2, 'برايز أوضة النوم': 4, 'برايز الصالة': 6, 'برايز المطبخ': 6, 'برايز الحمام': 1, 'متر لنقطة الإنارة': 8, 'متر للبريزة': 9, 'متر للتكييف': 14, 'سلك الإنارة': 2, 'سلك البرايز': 3, 'سلك التكييف': 4,
+  'ماسورة': 'pvc-w2-20', 'جلبة': 'hz-m-395969', 'كوع': 'pvc-bend-20', 'بواط': 'bx-mm-4w-20', 'علبة': 'bx-mm-mg-w', 'مفتاح': 'osa-sh1001', 'بريزة': 'osa-sh1017', 'سدادة': 'osa-sh1011', 'مفتاح سخان': 'osa-sh1033', 'مفتاح تكييف': 'osa-sh1010', 'بريزة دش': 'osa-sh1022', 'بريزة نت': 'osa-sh1020n', 'شاسيه': 'osa-sh1040',
+  'وش اقتصادي': 'osa-sh1041', 'وش أسود': 'osa-sh5352hk', 'وش كريستال': 'osa-sh1040g-gold', 'سبوت': 'hz-ph-682497', 'قاطع 10': 'hz-b-047745', 'قاطع 16': 'hz-b-054337', 'قاطع 20': 'hz-b-525441', 'قاطع 25': 'hz-b-803393', 'قاطع عمومي': 'hz-b-335809', 'ايرث ليكدج': 'hz-b-037377', 'لوحة 13': 'hz-p-305793', 'لوحة 24': 'hz-p-984833', 'لوحة 36': 'hz-p-952065' };
+function kitCfg() { var o = Object.assign({}, KIT0); String(SET.calc || '').split(/\n+/).forEach(function (l) { var m = l.split('='), k = (m[0] || '').trim(), v = (m[1] || '').trim(); if (!v || !(k in KIT0)) return; if (typeof KIT0[k] === 'number') { v = parseFloat(v.replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace('٫', '.')); if (v >= 0 && v <= 100) o[k] = v; } else if (prod(v)) o[k] = v; }); return o; }
+function kitMm(v, min) { return [1.5, 2, 2.5, 3, 4, 6].filter(function (x) { return x >= min && x >= v; })[0] || 6; }
+function kitWire(mm, c) { return mm === 1.5 && c === 'bk' ? 'wire-1-5-black' : 'ecol-t-' + String(mm).replace('.', '-') + '-' + c; }
 function calcCompute(s) {
-  var corr = Math.ceil(s.area / 45);
-  var lights = s.bed * 2 + s.liv * 4 + s.kit * 2 + s.bath * 2 + corr + (s.type === 'villa' ? 6 : 0);
-  var sockets = s.bed * 4 + s.liv * 6 + s.kit * 6 + s.bath + (s.type === 'villa' ? 4 : 0) + (s.type === 'shop' ? 6 : 0);
-  var tv = s.liv + s.bed, data = s.liv + s.bed + (s.type === 'shop' ? 2 : 0), ac = s.ac;
-  var sw1 = s.bed + s.bath + s.kit + corr, sw2 = s.liv * 2;
-  var pts = lights + sockets + ac + tv + data;
-  var circ = Math.ceil(lights / 10) + Math.ceil(sockets / 8), ways = circ + ac + 3;
-  var db = ways <= 8 ? 'db-8' : ways <= 12 ? 'db-12' : ways <= 18 ? 'db-18' : ways <= 24 ? 'db-24' : 'db-36';
-  var roll = function (m) { return Math.max(1, Math.ceil(m / 100)); };
-  var ls = [pq('wire-1-5', roll(lights * 8)), pq('wire-2-5', roll(sockets * 9)), pq('wire-4', ac ? roll(ac * 14) : 0), pq('wire-earth-2-5', roll(sockets * 9)),
-    pq('pvc-20', Math.ceil(pts * 5 / 3)), pq('back-box', sockets + sw1 + sw2 + ac + tv + data), pq('round-box', lights),
-    pq('switch-1g', sw1), pq('switch-2g', sw2), pq('socket-16', sockets), pq('socket-ac-20', ac), pq('tv-outlet', tv), pq('data-tel', data),
-    pq('mcb-16', circ), pq('mcb-25', ac), pq('rccb-40', 1), pq(db, 1)].filter(Boolean);
-  return { lights: lights, sockets: sockets, ac: ac, tv: tv, data: data, pts: pts, ls: ls };
+  var K = kitCfg(), corr = Math.ceil(s.area / 45), n = function (k) { return Math.round(K[k]); };
+  var lights = s.bed * n('إنارة أوضة النوم') + s.liv * n('إنارة الصالة') + s.kit * n('إنارة المطبخ') + s.bath * n('إنارة الحمام') + corr + (s.type === 'villa' ? 6 : 0);
+  var sockets = s.bed * n('برايز أوضة النوم') + s.liv * n('برايز الصالة') + s.kit * n('برايز المطبخ') + s.bath * n('برايز الحمام') + (s.type === 'villa' ? 4 : 0) + (s.type === 'shop' ? 6 : 0);
+  var tv = s.liv + s.bed, ac = s.ac, heat = s.type === 'shop' ? 0 : s.bath, pts = lights + sockets + ac + heat + tv * 2;
+  var gangs = s.bed * 2 + s.liv * 4 + s.kit + s.bath + corr, swB = s.bed + s.liv * 2 + s.kit + s.bath + corr, boxes = swB + sockets + tv + ac + heat;
+  var mL = kitMm(K['سلك الإنارة'], 1.5), mS = kitMm(K['سلك البرايز'], 2.5), mA = kitMm(K['سلك التكييف'], 3), roll = function (m) { return m > 0 ? Math.ceil(m / 100) : 0; };
+  var cL = Math.ceil(lights / 10), cS = Math.ceil(sockets / 8), W = {}, wire = function (mm, c, m) { var id = kitWire(mm, c); W[id] = (W[id] || 0) + m; };
+  var lm = lights * K['متر لنقطة الإنارة'], sm = (sockets + heat * 1.5) * K['متر للبريزة'], am = ac * K['متر للتكييف'];
+  [['r', 1.5], ['bk', 1], ['e', 1]].forEach(function (x) { wire(mL, x[0], lm * x[1]); }); ['r', 'bk', 'e'].forEach(function (c) { wire(mS, c, sm); wire(mA, c, am); });
+  var acB = mA >= 4 ? 'قاطع 25' : 'قاطع 20', ways = cL + cS + heat + ac + 4, db = ways <= 13 ? 'لوحة 13' : ways <= 24 ? 'لوحة 24' : 'لوحة 36', pipes = Math.ceil((lm + sm + am) / 3);
+  var B = {}, brk = function (k, q) { B[k] = (B[k] || 0) + q; }; brk('قاطع 10', cL); brk('قاطع 16', cS); brk('قاطع 20', heat); brk(acB, ac);
+  var g = [['rough', 'التأسيس: سلك ومواسير وعلب', 'First fix: wire, conduit, boxes', 'brick-wall', Object.keys(W).map(function (id) { return pq(id, roll(W[id])); }).concat([pq(K['ماسورة'], pipes), pq(K['جلبة'], pipes), pq(K['كوع'], boxes), pq(K['بواط'], lights), pq(K['علبة'], boxes)])],
+    ['panel', 'لوحة الكهرباء والقواطع', 'Panel and breakers', 'zap', [pq(K[db], ways > 36 ? 2 : 1), pq(K['قاطع عمومي'], 1), pq(K['ايرث ليكدج'], 1)].concat(['قاطع 10', 'قاطع 16', 'قاطع 20', 'قاطع 25'].map(function (k) { return pq(K[k], B[k] || 0); }))],
+    ['acc', 'المفاتيح والبرايز', 'Switches and sockets', 'plug', [pq(K['مفتاح'], gangs), pq(K['بريزة'], sockets), pq(K['مفتاح تكييف'], ac), pq(K['مفتاح سخان'], heat), pq(K['بريزة دش'], tv), pq(K['بريزة نت'], tv), pq(K['شاسيه'], boxes), pq(K[{ eco: 'وش اقتصادي', black: 'وش أسود', gold: 'وش كريستال' }[s.look]], boxes), pq(K['سدادة'], swB * 3 - gangs + sockets + tv)]],
+    ['spot', 'إضاءة سبوت LED', 'LED spotlights', 'lightbulb', [pq(K['سبوت'], lights)]]].map(function (x) { return { k: x[0], ar: x[1], en: x[2], ic: x[3], ls: x[4].filter(Boolean) }; });
+  var ls = [].concat.apply([], g.filter(function (x) { return !s.off[x.k]; }).map(function (x) { return x.ls; }));
+  return { lights: lights, sockets: sockets, ac: ac, heat: heat, tv: tv, pts: pts, g: g, ls: ls };
 }
 function vCalc() {
-  return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + A2('حاسبة التأسيس', 'Wiring calculator') + '</span></nav><h1>' + A2('احسب تكلفة تأسيس الكهرباء', 'Estimate your electrical first fix') + '</h1><p>' + A2('اكتب مساحة المكان وعدد الأوض، وهنطلعلك عدد النقط والخامات وتكلفتها من أسعارنا الحالية.', 'Enter the area and rooms; we list the points and materials with our current prices.') + '</p></div><div class="tool" id="calcBox"></div>' + ctaBand() + '</div>';
+  return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>' + A2('جهّز شقتك', 'Kit out your flat') + '</span></nav><h1>' + A2('جهّز شقتك كهربا في دقيقة', 'Your flat\'s electrics in a minute') + '</h1><p>' + A2('اختار المساحة وعدد الأوض، وتطلعلك كل الخامات بالكميات والأسعار، وتضيفها للسلة بضغطة.', 'Choose the area and rooms: you get every material with quantities and prices, ready for the cart.') + '</p></div><div class="tool" id="calcBox"></div>' + ctaBand() + '</div>';
 }
+function kitBand() { return '<section class="sec tight"><div class="wrap"><a class="akit" href="#calc"><span class="akit-i">' + ic('house') + '</span><span class="akit-t"><b>' + A2('جهّز شقتك كهربا في دقيقة', 'Your flat\'s electrics in a minute') + '</b><small>' + A2('اختار عدد الأوض، ونحسبلك السلك والمواسير والقواطع والمفاتيح بالكمية والسعر', 'Tell us the rooms; we work out wire, conduit, breakers and switches with prices') + '</small></span><span class="btn amber sm">' + A2('ابدأ', 'Start') + '</span></a></div></section>'; }
 function calcRun() {
   var box = $('calcBox'); if (!box) return;
   var s = CALC, r = calcCompute(s), tot = linesTotal(r.ls), wsv = svcById('wiring');
-  var types = [['flat', 'house', 'شقة', 'Apartment'], ['villa', 'building-2', 'فيلا', 'Villa'], ['shop', 'store', 'محل / مكتب', 'Shop / office']];
+  var types = [['flat', 'house', 'شقة', 'Apartment'], ['villa', 'building-2', 'فيلا', 'Villa'], ['shop', 'store', 'محل / مكتب', 'Shop / office']], looks = [['eco', 'أبيض اقتصادي', 'White basic'], ['black', 'أسود مودرن', 'Modern black'], ['gold', 'كريستال ذهبي', 'Gold crystal']];
   var row = function (k, ar, en, icn) { return '<div class="tf"><span>' + ic(icn) + A2(ar, en) + '</span>' + stepper(k, s[k], CALC_LIM[k][0], CALC_LIM[k][1], 'calc') + '</div>'; };
   box.innerHTML = '<div class="tool-in"><div class="tool-f">' +
     '<div class="tf-h">' + A2('نوع المكان', 'Type') + '</div><div class="seg">' + types.map(function (x) { return '<button type="button" data-ctype="' + x[0] + '" class="' + (s.type === x[0] ? 'on' : '') + '">' + ic(x[1]) + A2(x[2], x[3]) + '</button>'; }).join('') + '</div>' +
-    '<div class="tf-h">' + A2('المساحة', 'Area') + ' <b class="tf-v" id="calcAreaV">' + s.area + ' ' + A2('م²', 'm²') + '</b></div><input class="rng" type="range" min="40" max="600" step="10" value="' + s.area + '" data-carea aria-label="area">' +
+    '<div class="tf-h">' + A2('المساحة', 'Area') + ' <b class="tf-v" id="calcAreaV">' + s.area + ' ' + A2('م²', 'm²') + '</b></div><input class="rng" type="range" min="40" max="600" step="10" value="' + s.area + '" data-carea aria-label="' + A2('المساحة', 'Area') + '">' +
     row('bed', 'غرف نوم', 'Bedrooms', 'house') + row('liv', 'ريسبشن / صالة', 'Living rooms', 'layout-grid') + row('kit', 'مطبخ', 'Kitchen', 'flame') + row('bath', 'حمامات', 'Bathrooms', 'dot') + row('ac', 'تكييفات', 'AC units', 'thermometer') +
+    '<div class="tf-h">' + A2('شكل المفاتيح', 'Switch style') + '</div><div class="seg">' + looks.map(function (x) { return '<button type="button" data-klook="' + x[0] + '" class="' + (s.look === x[0] ? 'on' : '') + '">' + A2(x[1], x[2]) + '</button>'; }).join('') + '</div>' +
     '</div><div class="tool-r">' +
-    '<div class="kpis">' + [[r.lights, 'نقطة إنارة', 'light points', 'lightbulb'], [r.sockets, 'بريزة', 'sockets', 'plug'], [r.ac, 'بريزة تكييف', 'AC points', 'thermometer'], [r.tv + r.data, 'نت ودش', 'data & TV', 'network']].map(function (k) { return '<div class="kpi">' + ic(k[3]) + '<b data-count="' + k[0] + '">' + k[0] + '</b><small>' + A2(k[1], k[2]) + '</small></div>'; }).join('') + '</div>' +
-    '<div class="kpi-all">' + A2('إجمالي النقط', 'Total points') + ' <b>' + r.pts + '</b></div>' +
-    '<h3 class="tl-h">' + A2('الخامات المطلوبة تقريباً', 'Approximate materials') + '</h3>' + linesTable(r.ls) +
-    '<div class="tl-t"><span>' + A2('تكلفة الخامات', 'Materials') + (tot.miss ? ' <small>(' + A2('من غير ' + tot.miss + ' بند سعره بيتحدد', 'excluding ' + tot.miss + ' items on request') + ')</small>' : '') + '</span><b class="price">' + fmt(tot.sum) + ' ' + t('egp') + '</b></div>' +
-    '<div class="tl-t sub"><span>' + A2('مصنعية التأسيس', 'Labour') + '</span><b>' + (wsv && wsv.price ? fmt(wsv.price * r.pts) + ' ' + t('egp') + ' <small>(' + r.pts + ' × ' + fmt(wsv.price) + ')</small>' : t('afterSurvey')) + '</b></div>' +
-    '<p class="tl-n">' + ic('circle-alert') + A2('ده تقدير مبدئي بالأسعار الحالية. الحسبة النهائية بتتعمل بعد المعاينة حسب الرسومات.', 'An early estimate at current prices; the final quote follows a site survey.') + '</p>' +
-    '<div class="tl-b"><button class="btn amber" type="button" data-calcadd>' + ic('shopping-cart') + A2('أضف الخامات للسلة', 'Add materials to cart') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(linesMsg(A2('السلام عليكم، عملت حسبة تأسيس على الموقع:', 'Hello, my wiring estimate from the website:') + '\n' + A2('المساحة ', 'Area ') + s.area + ' م² · ' + s.bed + ' ' + A2('غرف', 'bedrooms') + ' · ' + s.bath + ' ' + A2('حمام', 'baths') + ' · ' + r.pts + ' ' + A2('نقطة', 'points'), r.ls, A2('عايز عرض سعر ومعاينة.', 'I would like a quote and a survey.'))) + '">' + ic('message-circle') + A2('ابعت الحسبة على واتساب', 'Send on WhatsApp') + '</a></div>' +
+    '<div class="kpis">' + [[r.lights, 'نقطة إنارة', 'light points', 'lightbulb'], [r.sockets, 'بريزة', 'sockets', 'plug'], [r.ac, 'تكييف', 'AC points', 'thermometer'], [r.tv, 'نت ودش', 'data & TV', 'network']].map(function (k) { return '<div class="kpi">' + ic(k[3]) + '<b>' + k[0] + '</b><small>' + A2(k[1], k[2]) + '</small></div>'; }).join('') + '</div>' +
+    r.g.map(function (g) { var on = !s.off[g.k], op = !!s.open[g.k]; return '<div class="kg' + (on ? ' on' : '') + '"><div class="kg-h"><label><input type="checkbox" data-koff="' + g.k + '"' + (on ? ' checked' : '') + '>' + ic(g.ic) + '<span>' + A2(g.ar, g.en) + '</span></label><b>' + fmt(linesTotal(g.ls).sum) + ' ' + t('egp') + '</b></div><button type="button" class="kg-m" data-kopen="' + g.k + '" aria-expanded="' + op + '">' + (op ? A2('إخفاء التفاصيل', 'Hide details') : A2('شوف التفاصيل', 'See details') + ' (' + g.ls.length + ')') + '</button>' + (op ? linesTable(g.ls) : '') + '</div>'; }).join('') +
+    '<div class="tl-t"><span>' + A2('إجمالي الخامات', 'Materials') + (tot.miss ? ' <small>(' + A2('من غير ' + tot.miss + ' بند سعره بيتحدد', 'excluding ' + tot.miss + ' items on request') + ')</small>' : '') + '</span><b class="price">' + fmt(tot.sum) + ' ' + t('egp') + '</b></div>' +
+    '<div class="tl-t sub"><span>' + A2('لو عايز مصنعية التأسيس', 'First-fix labour, if you want it') + '</span><b>' + (wsv && wsv.price ? fmt(wsv.price * r.pts) + ' ' + t('egp') + ' <small>(' + r.pts + ' × ' + fmt(wsv.price) + ')</small>' : t('afterSurvey')) + '</b></div>' +
+    '<p class="tl-n">' + ic('circle-alert') + A2('كميات تقريبية بتتراجع مع المهندس قبل التنفيذ. من غير كابل العداد والشحن.', 'Approximate quantities, to be checked by the engineer before work starts. Main feeder cable and delivery not included.') + '</p>' +
+    (s.type === 'villa' || s.ac > 6 ? '<p class="tl-n">' + ic('circle-alert') + A2('المكان ده غالبًا محتاج 3 فاز. القاطع العمومي والإيرث ليكدج المهندس هو اللي يحددهم.', 'This place probably needs three-phase supply: the engineer decides the main breaker and RCD.') + '</p>' : '') +
+    '<div class="tl-b"><button class="btn amber" type="button" data-calcadd' + (r.ls.length ? '' : ' disabled') + '>' + ic('shopping-cart') + A2('ضيف الكل للسلة', 'Add all to cart') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(linesMsg(A2('السلام عليكم، جهّزت شقتي على الموقع:', 'Hello, I made my flat kit on the website:') + '\n' + A2('المساحة ', 'Area ') + s.area + ' م² · ' + s.bed + ' ' + A2('غرف', 'bedrooms') + ' · ' + s.bath + ' ' + A2('حمام', 'baths') + ' · ' + r.pts + ' ' + A2('نقطة', 'points'), r.ls, A2('عايز مهندس يراجع الكميات.', 'Please have an engineer check the quantities.'))) + '">' + ic('message-circle') + A2('راجعها مع المهندس', 'Check with the engineer') + '</a></div>' +
     '</div></div>';
 }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-klook],[data-kopen]'); if (!b) return; var k = b.getAttribute('data-kopen');
+  if (k) CALC.open[k] = !CALC.open[k]; else CALC.look = b.getAttribute('data-klook'); calcRun(); var f = document.querySelector(k ? '[data-kopen="' + k + '"]' : '[data-klook="' + CALC.look + '"]'); if (f) f.focus({ preventScroll: true });
+});
+document.addEventListener('change', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-koff'); if (!k) return; if (e.target.checked) delete CALC.off[k]; else CALC.off[k] = 1; calcRun(); var f = document.querySelector('[data-koff="' + k + '"]'); if (f) f.focus({ preventScroll: true }); });
 
 /* ---------- 2) build your CCTV system ---------- */
 var CAMS = { place: 'villa', out: 4, inn: 2, q: '2', days: 15, inst: true };
 var CAM_PLACES = [['flat', 'house', 'شقة', 'Apartment', 1, 2], ['villa', 'building-2', 'فيلا', 'Villa', 4, 2], ['shop', 'store', 'محل', 'Shop', 1, 3], ['co', 'landmark', 'شركة / مخزن', 'Office / warehouse', 4, 8]];
 function camsCompute(s) {
-  var n = s.out + s.inn, hi = s.q === '5';
-  var gb = (hi ? 25 : 12) * n * s.days / 1000, hdd = gb <= 0.9 ? ['hdd-1tb', 1] : gb <= 1.8 ? ['hdd-2tb', 1] : gb <= 3.6 ? ['hdd-4tb', 1] : ['hdd-4tb', Math.ceil(gb / 3.6)];
-  var dvr = n <= 4 ? ['dvr-4', 1] : n <= 8 ? ['dvr-8', 1] : ['dvr-16', Math.ceil(n / 16)];
-  var ls = [pq(hi ? 'cam-bullet-5mp' : 'cam-bullet-2mp', s.out), pq(hi ? 'cam-turret-5mp' : 'cam-turret-2mp', s.inn), pq(dvr[0], dvr[1]), pq(hdd[0], hdd[1]),
-    pq('coax-rg59', Math.max(1, Math.ceil(n * 25 / 100))), pq('cam-psu', Math.ceil(n / 8)), pq('bnc-set', Math.ceil(n * 2 / 10))].filter(Boolean);
-  var cap = { 'hdd-1tb': 1, 'hdd-2tb': 2, 'hdd-4tb': 4 }[hdd[0]] * hdd[1];
-  return { n: n, ls: ls, days: Math.floor(cap * 1000 / ((hi ? 25 : 12) * Math.max(1, n))) };
+  var n = s.out + s.inn, hi = s.q === '5', gb = (hi ? 40 : 12) * Math.max(1, n) * s.days / 1000, big = n > 16 && !hi;
+  var dvr = big ? ['hik-ds-7232hghi-m2-t-2k', 1] : n <= 4 ? [hi ? 'hik-ds-7204huhi-s1-xt' : 'hik-ds-7104hghi-m1-t-2k', 1] : n <= 8 ? [hi ? 'hik-ds-7208huhi-s1-xt' : 'hik-ds-7108hghi-m1-t-2k', 1] : [hi ? 'hik-ds-7216huhi-s2-xt' : 'hik-ds-7116hghi-m1-t-2k', Math.ceil(n / 16)];
+  var same = !hi, ls = [pq(hi ? 'hik-ds-2ce16u1t-itpf' : 'hik-ds-2ce16d0t-lpts', same ? n : s.out), pq('hik-ds-2ce72uf3t-e', same ? 0 : s.inn), pq(dvr[0], n ? dvr[1] : 0),
+    pq('coax-rg59', n ? Math.max(1, Math.ceil(n * 25 / 100)) : 0), pq('ls-psil-100', Math.ceil(n / 8))].filter(Boolean);
+  return { n: n, ls: ls, days: s.days, tb: [1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 64].filter(function (x) { return x * 0.9 >= gb; })[0] || Math.ceil(gb) };
 }
 function vCams() {
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><a href="#packages">' + t('bH') + '</a><span class="s">/</span><span>' + A2('صمّم نظامك', 'Build your system') + '</span></nav><h1>' + A2('صمّم نظام كاميراتك في دقيقة', 'Build your CCTV system in a minute') + '</h1><p>' + A2('اختار المكان وعدد الكاميرات وجودة الصورة، وهنقترح عليك الأجهزة المناسبة بالسعر.', 'Pick the place, number of cameras and quality; we suggest the right kit with prices.') + '</p></div><div class="tool" id="camsBox"></div>' + ctaBand() + '</div>';
@@ -4746,12 +4764,13 @@ function camsRun() {
   box.innerHTML = '<div class="tool-in"><div class="tool-f">' +
     '<div class="tf-h"><i class="tn">1</i>' + A2('المكان', 'Place') + '</div><div class="seg">' + CAM_PLACES.map(function (x) { return '<button type="button" data-cplace="' + x[0] + '" class="' + (s.place === x[0] ? 'on' : '') + '">' + ic(x[1]) + A2(x[2], x[3]) + '</button>'; }).join('') + '</div>' +
     '<div class="tf-h"><i class="tn">2</i>' + A2('عدد الكاميرات', 'Cameras') + '</div>' + row('out', 'خارجية (مداخل، جراج، سور)', 'Outdoor (gates, garage, fence)', 'cctv') + row('inn', 'داخلية (صالة، محل، مكاتب)', 'Indoor (halls, shop, offices)', 'scan-eye') +
-    '<div class="tf-h"><i class="tn">3</i>' + A2('جودة الصورة', 'Quality') + '</div><div class="seg">' + [['2', '2 ميجا · Full HD', '2MP · Full HD'], ['5', '5 ميجا · أوضح', '5MP · sharper']].map(function (x) { return '<button type="button" data-cq="' + x[0] + '" class="' + (s.q === x[0] ? 'on' : '') + '">' + A2(x[1], x[2]) + '</button>'; }).join('') + '</div>' +
+    '<div class="tf-h"><i class="tn">3</i>' + A2('جودة الصورة', 'Quality') + '</div><div class="seg">' + [['2', '2 ميجا · Full HD', '2MP · Full HD'], ['5', '4K · 8 ميجا · أوضح', '4K · 8MP · sharper']].map(function (x) { return '<button type="button" data-cq="' + x[0] + '" class="' + (s.q === x[0] ? 'on' : '') + '">' + A2(x[1], x[2]) + '</button>'; }).join('') + '</div>' +
     '<div class="tf-h"><i class="tn">4</i>' + A2('مدة التسجيل', 'Recording') + '</div><div class="seg">' + [7, 15, 30].map(function (d) { return '<button type="button" data-cdays="' + d + '" class="' + (s.days === d ? 'on' : '') + '">' + d + ' ' + A2('يوم', 'days') + '</button>'; }).join('') + '</div>' +
     (sv ? '<label class="bnd-inst"><input type="checkbox" data-cinst' + (s.inst ? ' checked' : '') + '><span><b>' + t('bInst') + '</b><small>' + esc(L(sv.name)) + ' · ' + (sv.price ? fmt(sv.price) + ' ' + t('egp') + ' × ' + r.n : t('afterSurvey')) + '</small></span></label>' : '') +
-    '</div><div class="tool-r">' + (r.n ? '<div class="kpis three"><div class="kpi">' + ic('cctv') + '<b>' + r.n + '</b><small>' + A2('كاميرا', 'cameras') + '</small></div><div class="kpi">' + ic('hard-drive') + '<b>~' + r.days + '</b><small>' + A2('يوم تسجيل', 'days recording') + '</small></div><div class="kpi">' + ic('smartphone') + '<b>24/7</b><small>' + A2('مشاهدة من الموبايل', 'phone viewing') + '</small></div></div>' +
+    '</div><div class="tool-r">' + (r.n ? '<div class="kpis three"><div class="kpi">' + ic('cctv') + '<b>' + r.n + '</b><small>' + A2('كاميرا', 'cameras') + '</small></div><div class="kpi">' + ic('hard-drive') + '<b>~' + r.tb + ' TB</b><small>' + A2('هارد لـ ' + r.days + ' يوم', 'disk for ' + r.days + ' days') + '</small></div><div class="kpi">' + ic('smartphone') + '<b>24/7</b><small>' + A2('مشاهدة من الموبايل', 'phone viewing') + '</small></div></div>' +
     '<h3 class="tl-h">' + A2('النظام المقترح', 'Suggested system') + '</h3>' + linesTable(r.ls) +
     '<div class="tl-t"><span>' + A2('الإجمالي', 'Total') + (tot.miss ? ' <small>(' + A2('من غير ' + tot.miss + ' بند سعره بيتحدد', 'excluding ' + tot.miss + ' items on request') + ')</small>' : '') + '</span><b class="price">' + fmt(tot.sum + inst) + ' ' + t('egp') + '</b></div>' +
+    '<p class="tl-n">' + ic('circle-alert') + A2('الهارد وفيش BNC مش في السعر، بنأكدهم معاك على واتساب.', 'The hard disk and BNC plugs are not included; we confirm them with you on WhatsApp.') + '</p>' +
     (s.inst && sv ? '<div class="tl-t sub"><span>' + A2('منها التركيب', 'incl. installation') + '</span><b>' + (inst ? fmt(inst) + ' ' + t('egp') : t('afterSurvey')) + '</b></div>' : '') +
     '<div class="tl-b"><button class="btn amber" type="button" data-camsadd>' + ic('shopping-cart') + A2('أضف النظام للسلة', 'Add system to cart') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(linesMsg(A2('السلام عليكم، صممت نظام كاميرات على الموقع (' + r.n + ' كاميرا، تسجيل ' + s.days + ' يوم):', 'Hello, I built a CCTV system on the website (' + r.n + ' cameras, ' + s.days + ' days):'), r.ls, s.inst ? A2('مع التركيب.', 'With installation.') : '')) + '">' + ic('message-circle') + A2('ابعته على واتساب', 'Send on WhatsApp') + '</a></div>'
     : '<div class="empty">' + ic('cctv') + '<h3>' + A2('زوّد كاميرا واحدة على الأقل', 'Add at least one camera') + '</h3></div>') + '</div></div>';
@@ -5314,6 +5333,8 @@ function route(o) {
   else if (sysById(h)) { html = vSystem(sysById(h)); }
   else if (h === 'labor') { html = vLabor(); tab = ''; }
   else if (h === 'projects') { html = vProjects(); tab = ''; }
+  else if (h === 'calc') { html = vCalc(); after = calcRun; tab = ''; }
+  else if (h === 'cams') { html = vCams(); after = camsRun; tab = ''; }
   else if (h === 'packages') { html = vPackages(); tab = ''; }
   else if (h === 'customers') { html = vCustomers(); after = fillCustomers; tab = ''; }
   else if (h.indexOf('policy-') === 0) { html = vPolicy(h.slice(7)); tab = ''; }
@@ -5385,7 +5406,7 @@ function openCats() {
   var ds = csDepts(); if (!ds.length) return;
   if (CS.d < 0 || CS.d >= ds.length) { var h = location.hash.slice(1), cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : null, dd = h.indexOf('d-') === 0 ? h.slice(2) : cc && cc.dept; CS.d = Math.max(0, ds.findIndex(function (o) { return o.x.id === dd; })); }
   var lone = loneCats(), more = [['#shop', 'store', t('all')]].concat(lone.map(function (y) { return ['#cat-' + y.id, y.icon || 'package', catName(y)]; }))
-    .concat([['#track', 'package', t('trackH')], ['#packages', 'package', t('bNav')], ['#labor', 'hard-hat', t('labor')], projList().length ? ['#projects', 'images', t('projects')] : null, ['#services', 'wrench', t('services')], ['#calc', 'zap', A2('حاسبة التأسيس', 'Wiring calculator')], ['#policy-shipping', 'car', A2('الشحن والمرتجعات', 'Shipping & returns')], ['#about', 'building-2', t('aboutNav')], ['#contact', 'clipboard-list', t('survey')]]).filter(Boolean);
+    .concat([['#track', 'package', t('trackH')], ['#packages', 'package', t('bNav')], ['#labor', 'hard-hat', t('labor')], projList().length ? ['#projects', 'images', t('projects')] : null, ['#services', 'wrench', t('services')], ['#calc', 'zap', A2('جهّز شقتك', 'Kit out your flat')], ['#policy-shipping', 'car', A2('الشحن والمرتجعات', 'Shipping & returns')], ['#about', 'building-2', t('aboutNav')], ['#contact', 'clipboard-list', t('survey')]]).filter(Boolean);
   var el = document.createElement('div'); el.id = 'catSheet'; el.className = 'cs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', LANG === 'ar' ? 'الأقسام' : 'Categories');
   el.innerHTML = '<div class="cs-top"><div><b>' + (LANG === 'ar' ? 'تسوّق بالقسم' : 'Shop by category') + '</b><small>' + CAT.products.length + ' ' + t('products') + ' · ' + (LANG === 'ar' ? 'توريد وتركيب' : 'supply & install') + '</small></div><button type="button" class="cs-x" data-cats aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
     '<div class="cs-tabs" role="tablist">' + ds.map(function (o, i) { return '<button type="button" role="tab" data-csd="' + i + '" class="' + (i === CS.d ? 'on' : '') + '" style="--dc:' + o.c + '">' + ic(o.x.icon || 'package') + '<span>' + esc(catName(o.x)) + '</span></button>'; }).join('') + '</div>' +
@@ -5754,7 +5775,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715281', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715282', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it

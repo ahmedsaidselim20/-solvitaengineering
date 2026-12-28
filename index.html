@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715272"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715273"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5645,7 +5645,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715272', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715273', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -6470,7 +6470,14 @@ function ivG(n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : n 
 function ivInt(n) { if (n === 0) return 'صفر'; var m = Math.floor(n / 1e6), k = Math.floor(n % 1e6 / 1e3), r = n % 1e3, a = []; if (m) a.push(ivG(m, 'مليون', 'مليونان', 'ملايين', 'مليونًا')); if (k) a.push(ivG(k, 'ألف', 'ألفان', 'آلاف', 'ألفًا')); if (r) a.push(ivB(r)); return a.join(' و'); }
 function ivWords(x) { var g = Math.floor(x + 1e-9), q = Math.round((x - g) * 100), s = 'فقط ' + ivInt(g) + ' جنيهًا مصريًا'; if (q) s += ' و' + ivInt(q) + ' قرشًا'; return s + ' لا غير'; }
 // photo of an invoice line: by the product's code, otherwise by its exact name (older saved orders, or a name typed by hand)
+// the delivery line shows the governorate's own emblem (Ahmed, 2026-12-28): img/gov/<index in SGOV>.png, by the line's id or its name
+function govPic(id, n) {
+  var m = /^ship-(\d{1,2})-/.exec(id || ''), i = m ? +m[1] : -1;
+  if (!m && /^(الشحن|Shipping) - /.test(n || '')) { var g = String(n).replace(/^(الشحن|Shipping) - /, '').replace(/\s*\(.*$/, '').trim(); SGOV.forEach(function (x, k) { if (x[0] === g || x[1] === g) i = k; }); }
+  return SGOV[i] ? 'img/gov/' + i + '.png' : '';
+}
 function ivImg(r) {
+  var gv = govPic(r.id, String(r.b || '').trim()); if (gv) return gv;
   if (r.img) return r.img; var n = String(r.b || '').trim(); if (!n) return ''; var p = r.id ? prod(r.id) : null;
   if (!p || (L(p.name) !== n && p.name.ar !== n && p.name.en !== n)) { var l = CAT.products.concat(CAT.services || []), f = l.filter(function (x) { return x.name && (x.name.ar === n || x.name.en === n); }); p = f.filter(function (x) { return !x.svc && !noPh(x); })[0] || f[0]; }
   return p ? ivPic(p) : 'icon-192.png';
@@ -6599,6 +6606,7 @@ function ivPdf(mode) {
 }
 // photo of an ordered product: never blank. A photo the shop hides (/p/no-…) is shown here as it is; one still being prepared has the original under it; no photo at all = the shop's logo
 function ivPic(p) {
+  if (p.ship) return govPic(p.id) || 'icon-192.png';
   var im = img(p.img); if (!im) return 'icon-192.png'; var raw = thumb(im), u = String(pcut(raw)), r = /^https:/.test(raw) ? '/api/img?u=' + encodeURIComponent(raw) : raw;
   return u.indexOf('/p/no-') === 0 ? r : /^\/api\/pcut/.test(u) ? [u, r] : u;
 }

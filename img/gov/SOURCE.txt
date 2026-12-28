@@ -1,0 +1,1 @@
+Emblems of Egypt's governorates, cut from the flag files in https://github.com/amckenna41/iso3166-flags (MIT License, Copyright the iso3166-flags author).

@@ -1,0 +1,33 @@
+# The site checks itself like a customer, repairs known faults and mails Ahmed about the rest (tools/guard.js). Free, works without Claude.
+name: guard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 * * * *'
+concurrency:
+  group: guard
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache@v4
+        with:
+          path: .guard/state.json
+          key: guard-${{ github.run_id }}
+          restore-keys: guard-
+      - run: npm install --no-save --no-package-lock playwright-core@1.49.1
+      - run: node tools/guard.js
+        env:
+          GH_TOKEN: ${{ github.token }}

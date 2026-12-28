@@ -215,6 +215,7 @@ let MK_T = 0;
 async function marketTick() { if (Date.now() - MK_T < 300000) return; MK_T = Date.now(); try { await require('./_market.js').step(); } catch (e) { console.error('market', e.message); } }
 async function bossDo(b) {
   if (b.kind === 'prices') return { n: await require('./_market.js').apply() }; // the prices he ticked in «الأسعار والمكسب», now
+  if (b.kind === 'boq') return require('./_boq.js').run(b); // estimates: his costs and profits, private sheet only
   if (b.kind === 'desk') { const [list, m] = await Promise.all([orders.all(), bosta.byOrder()]); list.forEach(o => { if (m[o.no]) o.ships = m[o.no]; }); return { list }; }
   if (b.kind === 'bosta' && (b.do === 'news' || b.do === 'areas')) return bostaDo(b, '');
   const no = String(b.no || ''); if (!orders.NO.test(no)) return { code: 400, err: 'bad' };
@@ -386,7 +387,16 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ list: await orders.mine(b.token) })); } catch (e) { console.error('mine', e.message); return fail(502, 'mine'); }
   }
-  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta)$/.test(b.kind)) {
+  if (b && b.kind === 'guard') { // the site's own check has something to tell the owner
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#g', 6)) return fail(429, 'busy');
+    try {
+      if (!await require('./_guard.js').ok(b.token)) return fail(403, 'guard'); const l = x => (Array.isArray(x) ? x : []).slice(0, 30).map(v => clip(v, 300)).filter(Boolean), ul = (t, x, c) => x.length ? '<p style="margin:16px 0 6px;font-size:16px;font-weight:bold;color:' + c + ';' + F + '">' + t + '</p>' + x.map(v => '<p style="margin:0 0 8px;font-size:15px;line-height:1.8;color:' + INK + ';' + F + '">• ' + esc(v) + '</p>').join('') : '', fixed = l(b.fixed), bad = l(b.bad), good = l(b.good);
+      const sub = bad.length ? 'مراجعة الموقع: محتاج تبص على ' + (bad.length === 1 ? 'حاجة' : bad.length + ' حاجات') : fixed.length ? 'مراجعة الموقع: مشكلة واتصلحت لوحدها' : 'مراجعة الموقع: كله سليم';
+      const html = '<div dir="rtl" style="max-width:560px;margin:0 auto;padding:20px">' + '<h1 style="margin:0;font-size:21px;color:' + INK + ';' + F + '">' + sub + '</h1>' + ul('محتاج منك', bad, '#a5341f') + ul('اتصلح لوحده', fixed, '#1f6e40') + ul('سليم', good, '#1f6e40') + '<p style="margin:18px 0 0;font-size:13px;color:' + DIM + ';' + F + '">دي مراجعة أوتوماتيك بتشتغل من GitHub، من غير اشتراك.</p></div>';
+      const r = await Promise.allSettled((await orders.owners()).map(x => send(x, sub, html))); return r.some(x => x.status === 'fulfilled') ? res.end('{"sent":true}') : fail(502, 'mail');
+    } catch (e) { console.error('guard', e.message); return fail(502, 'guard'); }
+  }
+  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta|boq)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }
   }

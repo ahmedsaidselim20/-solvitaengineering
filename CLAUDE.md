@@ -123,6 +123,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Since i715279 (Ahmed approved, 2026-12-28): «منتجات مقترحة» = 8 products from his own list in the settings tab («منتجات الصفحة الرئيسية», one code per line), `homePicks()`; only photo + stock + pound price, gaps filled by itself up to 15,000 EGP. Products without a rating show no empty stars (`rtLine()`).
 - (Older rule, still true for the choice) «منتجات مقترحة» on the home page = 4 products, always a full row (2x2 on phones): pick only products whose card shows (`!noPh(p)`) BEFORE cutting the list, otherwise hidden cards leave a gap (Ahmed complained 2026-12-25).
 
+- Smart home card on phones (Ahmed, 2026-12-28, i715279: it must pull the customer in): `smtCard()` (`.smt`), the demo's own flat in four states (`img/smart/off|on|movie|day.webp`, pictures of the real demo `shSvg`), three scene buttons that work right there, plays by itself while on screen until he taps, gold button opens the demo. If the demo's drawing changes, take the four pictures again. Computers keep the wide `.sht-l` card.
+
 ## PVC conduit section (added 2026-12-25)
 - Category `pvc` «مواسير PVC وإكسسواراتها» (before `conduits`, which keeps hoses, flexible and EMT). 79 Engineering Home products: codes `pvc-*` plus the 13 older `hz-m-*` fittings moved in. Groups and size order: `PV` in `ptype()` and `groupedRows()`.
 - Photos `img/cat/pv-<kind>-<size>.webp`: one real photo per kind, size written on top (grey pipes = the white photo darkened, «الصورة توضيحية»), ready files in `p/`.

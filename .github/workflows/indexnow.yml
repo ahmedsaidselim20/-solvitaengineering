@@ -20,6 +20,8 @@ jobs:
           touch sent.txt
           curl -sS --fail --retry 3 --max-time 60 "https://www.solvitaengineering.com/sitemap.xml?n=$GITHUB_RUN_ID" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | sort -u > now.txt
           comm -23 now.txt <(sort -u sent.txt) > new.txt
+          # the home page changes all the time: tell them again on Mondays and when started by hand
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(date +%u)" = 1 ]; then echo https://www.solvitaengineering.com/ >> new.txt; sort -u -o new.txt new.txt; fi
           echo "pages: $(wc -l < now.txt), new: $(wc -l < new.txt)"
           [ -s new.txt ] || exit 0
           jq -Rn '{host:"www.solvitaengineering.com",key:"83e4b94a6802ff387ab2bdc0042ad0c0",keyLocation:"https://www.solvitaengineering.com/83e4b94a6802ff387ab2bdc0042ad0c0.txt",urlList:[inputs]}' < new.txt > body.json

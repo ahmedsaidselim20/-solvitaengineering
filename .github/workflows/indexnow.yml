@@ -23,6 +23,9 @@ jobs:
           echo "pages: $(wc -l < now.txt), new: $(wc -l < new.txt)"
           [ -s new.txt ] || exit 0
           jq -Rn '{host:"www.solvitaengineering.com",key:"83e4b94a6802ff387ab2bdc0042ad0c0",keyLocation:"https://www.solvitaengineering.com/83e4b94a6802ff387ab2bdc0042ad0c0.txt",urlList:[inputs]}' < new.txt > body.json
-          code=$(curl -sS -o out.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
-          echo "answer $code"; cat out.txt
-          case "$code" in 200|202) cp now.txt sent.txt;; *) exit 1;; esac
+          for i in 1 2 3 4 5; do
+            code=$(curl -sS -o out.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+            echo "answer $code"; cat out.txt; echo
+            case "$code" in 200|202) cp now.txt sent.txt; exit 0;; 403) sleep 90;; *) exit 1;; esac # 403 = the key is still being checked
+          done
+          exit 1

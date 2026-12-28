@@ -51,7 +51,7 @@ module.exports = orders => {
   const now = () => new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false }).replace(',', '').slice(0, 16);
   // → {tn} or {err, say}. The same press twice carries the same unique reference, so Bosta itself refuses the second one
   async function send(o, f) {
-    const c = CITY[f.gov], dist = c && (await districts(f.gov)).find(x => x.id === f.dist), phone = orders.phone(clean(f.phone, 30)), name = clean(f.name, 80), line = clean(f.addr, 200), cod = Math.round(Number(f.cod)), val = Math.round(Number(f.val)), n = Math.round(Number(f.n));
+    const c = CITY[f.gov], dist = c && (await districts(f.gov)).find(x => x.id === f.dist), phone = orders.phone(clean(f.phone, 30)), name = clean(f.name, 80), line = clean(f.addr, 300), cod = Math.round(Number(f.cod)), val = Math.round(Number(f.val)), n = Math.round(Number(f.n));
     if (!c || !dist) return { err: 'area' }; if (!/^01\d{9}$/.test(phone)) return { err: 'phone' }; if (!name) return { err: 'name' }; if (line.length <= 5) return { err: 'addr' };
     if (!Object.prototype.hasOwnProperty.call(SIZES, f.size)) return { err: 'size' }; if (!(cod >= 0) || cod > 30000) return { err: 'cod' }; if (!(val > 0) || val > 1e6) return { err: 'val' }; if (!(n >= 1 && n <= 999)) return { err: 'n' };
     const pl = f.place ? (await places()).find(x => x.id === String(f.place)) : null; if (f.place && !pl) return { err: 'place' };

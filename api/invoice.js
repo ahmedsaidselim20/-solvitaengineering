@@ -143,6 +143,7 @@ async function shipIn(tn) {
 const SITE_DESK = 'https://www.solvitaengineering.com/#desk', arn = v => String(v || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/(^| )ال/g, '$1').trim();
 // the area of the address, when its name is written in it: the longest name wins; nothing found = he picks it
 function guessArea(l, addr) {
+  const seg = String(addr || '').split('،').map(x => x.trim()), ex = l.find(x => seg.includes(x.z && x.z !== x.n ? x.z + ' - ' + x.n : x.n)); if (ex) return { dist: ex.id, find: '' }; // picked by the customer in the cart
   const a = ' ' + arn(addr) + ' ', hit = k => { let b = null, len = 2; for (const x of l) { const n = arn(x[k]); if (n.length > len && a.includes(' ' + n + ' ')) { b = x; len = n.length; } } return b; };
   const n = hit('n'), z = n ? null : hit('z'); return { dist: n ? n.id : '', find: z ? z.z : '' }; // only the bigger zone is written: the list opens on it and he picks
 }
@@ -216,7 +217,7 @@ async function bossDo(b) {
     const x = b.inv || {}, num = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0; }, items = (Array.isArray(x.items) ? x.items : []).slice(0, 200).map(i => ({ id: clip(i.id, 80), b: clip(i.b, 200).trim(), u: clip(i.u, 30), q: num(i.q), p: num(i.p), sec: clip(i.sec, 60) })).filter(i => i.b && i.q > 0);
     const name = clip(b.name, 80).trim(), phone = clip(b.phone, 30).trim(), email = clip(b.email, 120).trim(); if (!name || !phone || !items.length || (email && !MAIL.test(email))) return { code: 400, err: 'bad' };
     const wa = orders.phone(phone).replace(/\D/g, ''), data = { items, disc: num(x.disc), dp: !!x.dp, vat: !!x.vat, date: clip(x.date, 20), notes: clip(x.notes, 1500) };
-    const r = await orders.saveInv({ no, key: String(b.key || ''), name, phone, addr: clip(b.addr, 200), email, pay: clip(b.pay, 120), paid: num(b.paid), paid0: num(b.paid0), data, wa: /^01\d{9}$/.test(wa) ? 'https://wa.me/2' + wa + '?text=' + encodeURIComponent('أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' });
+    const r = await orders.saveInv({ no, key: String(b.key || ''), name, phone, addr: clip(b.addr, 320), email, pay: clip(b.pay, 120), paid: num(b.paid), paid0: num(b.paid0), data, wa: /^01\d{9}$/.test(wa) ? 'https://wa.me/2' + wa + '?text=' + encodeURIComponent('أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' });
     return r.clash ? { code: 409, err: 'clash' } : r;
   }
   if (b.kind === 'invget') { const o = await orders.full(no); return o ? { name: o.name, phone: o.phone, addr: o.addr, email: o.email, pay: o.by, paid: o.paid, back: o.back, backAt: o.backAt, st: o.st, key: o.key, data: o.data } : { code: 404, err: 'none' }; }
@@ -262,6 +263,10 @@ module.exports = async (req, res) => {
   if (req.method === 'POST' && (req.query || {}).hook === 'bosta') { // Bosta's notice: only the tracking number is read from it, then Bosta itself is asked
     if (tooMany('bosta' + ip0, 600)) return fail(429, 'busy');
     try { const e = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}, tn = String(e.trackingNumber || ''); if (bosta.TN.test(tn)) await shipIn(tn); return res.end('{"ok":true}'); } catch (e) { console.error('bosta hook', e.message); return fail(502, 'hook'); }
+  }
+  if (req.method === 'GET' && (req.query || {}).areas) { // the areas of a governorate as Bosta names them, for the address in the cart; kept a day at Vercel
+    if (tooMany(ip0 + '#a', 60)) return fail(429, 'busy'); const i = /^\d{1,2}$/.test(String(req.query.areas)) ? +req.query.areas - 1 : -1; if (i < 0 || i > 26) return fail(400, 'bad');
+    try { const l = await bosta.districts(i); res.setHeader('Cache-Control', l.length ? 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800' : 'no-store'); return res.end(JSON.stringify({ l: l.map(x => [x.z, x.n]) })); } catch (e) { console.error('areas', e.message); return fail(502, 'areas'); }
   }
   if (req.method === 'GET' && (req.query || {}).bosta) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await bosta.check())); } catch (e) { console.error('bosta', e.message); return fail(502, 'bosta'); } }
   if (req.method === 'GET' && (req.query || {}).market) { // called by the workflow `market`; answers counts only, never prices or costs
@@ -357,7 +362,7 @@ module.exports = async (req, res) => {
   if (tooMany(ip + (book ? '#o' : ''), 15)) return fail(429, 'busy');
   if (!book && !on) return fail(503, 'not_configured');
   if (!book && (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER')) return fail(400, 'bad');
-  const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 200), pay = clip(b.pay, 120);
+  const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 320), pay = clip(b.pay, 120);
   const total = Number(b.total) || 0, email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
   const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ name: clip(i.name, 160), sec: clip(i.sec, 60), ship: /^ship-\d{1,2}-(\d{1,5}|x)$/.test(String(i.id || '')), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
   const own = await orders.owners(), owner = own[0];

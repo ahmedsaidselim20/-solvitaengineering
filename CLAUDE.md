@@ -155,7 +155,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Bing and its partners are told daily about new pages by the workflow `indexnow` (key file `<key>.txt` in the root, public by design). Google reads the sitemap (Search Console, Ahmed's Google login in the desktop app's browser). 28 Dec: 29 pages in Google of about 1,640, 123 impressions, 4 clicks.
 - Logo beside the name in Bing (Ahmed, 2026-12-28): `favicon.ico` is a classic bitmap .ico (16/32/48) since i715300 and `indexnow` announces the home page again on Mondays; Bing showed the globe on 28 Dec and takes days to weeks. A scheduled task looks every three days.
 - A visitor from a search gets the real shop at once (Ahmed, 2026-12-28): `OPEN` in `api/_seo.js` draws `/` over the light page (`/catalog` → `#shop`, `/category/x` → `#cat-x`, `/product/x` → `#p-x`, `/service/x` → `#labor`; `/about` stays) and keeps that page's title, canonical and product data. Never turn it into a redirect: search engines would drop these pages.
-- Second address (Ahmed, 2026-12-28): عمارة 34 ب، المجاورة 3، الحي الحادي عشر، الشيخ زايد، الجيزة (`addr2`, `MAPS2`), in the footer, contact, company data, invoices, mails, `/about` and the structured data. The map link opens a search for the neighbourhood, he has not sent a map pin.
+- Second address (Ahmed, 2026-12-28): سنتر اللؤلؤة، الحي الأول، الشيخ زايد، الجيزة (`addr2`, `MAPS2`), in the footer, contact, company data, invoices, mails, `/about` and the structured data. The map link opens a search for the centre, he has not sent a map pin.
 - The old Google Sites page (sites.google.com/view/solvitaengineerign) was turned into one page with a button to the shop and asked to stay out of search results.
 
 ## PVC conduit section (added 2026-12-25)

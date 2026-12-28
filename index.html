@@ -3769,7 +3769,7 @@ var T = {
   addrFull: ['مكتب A1 شقة 5، الدور السابع، عقار رقم 4، عمارات العبور – صلاح سالم، بجوار دار الحرس الجمهوري، مصر الجديدة، القاهرة', 'Office A1, Apt. 5, 7th floor, Building 4, El Obour Buildings, Salah Salem St., next to the Republican Guard House, Heliopolis, Cairo'],
   addrShort: ['عمارات العبور – صلاح سالم، مصر الجديدة، القاهرة', 'El Obour Buildings, Salah Salem, Heliopolis, Cairo'],
   mapGo: ['افتح الاتجاهات على خرائط جوجل', 'Get directions on Google Maps'], mapT: ['مول اللؤلؤة، الشيخ زايد', 'El Loaloaa Mall, Sheikh Zayed'],
-  visit1: ['كلّمنا على واتساب قبل ما تيجي.', 'Message us on WhatsApp before you come.'], rBr: ['الشيخ زايد', 'Sheikh Zayed'], addr2: ['مدينة 6 أكتوبر، الشيخ زايد، الحي الأول، مول اللؤلؤة', 'El Loaloaa Mall, 1st District, Sheikh Zayed, 6th of October City'],
+  rBr: ['الشيخ زايد', 'Sheikh Zayed'], addr2: ['مدينة 6 أكتوبر، الشيخ زايد، الحي الأول، مول اللؤلؤة', 'El Loaloaa Mall, 1st District, Sheikh Zayed, 6th of October City'],
   rLaw: ['تأسست الشركة وفقاً لأحكام القانون رقم 159 لسنة 1981.', 'Incorporated under Egyptian Law No. 159 of 1981.'],
   legal: ['سولفيتا الهندسية للمقاولات العامة (ش.ذ.م.م) · سجل تجاري رقم 315821 · بطاقة ضريبية رقم 100-908-233 · استثمار القاهرة', 'Solvita Engineering for General Contracting LLC · C.R. No. 315821 · Tax ID 100-908-233 · Cairo Investment'],
   contact: ['تواصل معنا', 'Contact'], shopCats: ['الأقسام', 'Categories'],
@@ -4455,7 +4455,7 @@ function vContact() {
     '<label class="fld">' + t('fSector') + '<select id="s-sec"><option value="">' + t('choose') + '</option>' + SECTORS.map(function (s, i) { return '<option value="' + i + '">' + (LANG === 'ar' ? s[1] : s[2]) + '</option>'; }).join('') + '<option value="other">' + t('other') + '</option></select></label></div>' +
     '<label class="fld">' + t('fMsg') + '<textarea id="s-msg"></textarea></label><p class="err" id="s-err" hidden></p>' +
     '<a class="btn wa" id="s-send" href="' + waLink(t('msgSurvey')) + '" target="_blank" rel="noopener">' + ic('send') + t('sendWa') + '</a><p class="hint">' + t('waHint') + '</p></form></div>' +
-    '<div class="c-map"><h3>' + t('mapT') + '</h3><p>' + t('addr2') + '<br>' + t('visit1') + '</p><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + esc(t('mapT')) + '" src="https://maps.google.com/maps?q=30.0439955,31.0090302&z=16&output=embed&hl=' + LANG + '"></iframe><a class="btn amber" href="' + MAPS2 + '" target="_blank" rel="noopener">' + ic('map-pin') + t('mapGo') + '</a></div></div></section>';
+    '<div class="c-map"><h3>' + t('mapT') + '</h3><p>' + t('addr2') + '</p><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + esc(t('mapT')) + '" src="https://maps.google.com/maps?q=30.0439955,31.0090302&z=16&output=embed&hl=' + LANG + '"></iframe><a class="btn amber" href="' + MAPS2 + '" target="_blank" rel="noopener">' + ic('map-pin') + t('mapGo') + '</a></div></div></section>';
 }
 function sorted(list) {
   var l = list.slice();

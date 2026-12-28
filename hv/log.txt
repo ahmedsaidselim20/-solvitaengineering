@@ -1,10 +1,170 @@
+https://dolinkegypt.com robots /web/ /my/ /odoo/ /profile/ /*?order= /*?attrib= /*?page= /*?search= /*?pricelist= /*&search= /*&order= /website/lang/ /*wholesale-whatsapp/ /*product-price-whatsapp/ /*contactus? /*customers/industry/ /*customers/country/
+dolink cats {"/en/shop/category/end-of-year-offers-658":"End of Year Offers","/en/shop/category/hikvision-security-products-egypt-11":"","/en/shop/category/uniview-security-products-egypt-1":"","/en/shop/category/hilook-security-products-egypt-6":"","/en/shop/category/dahua-security-products-egypt-82":"","/en/shop/category/tp-link-security-products-egypt-24":"","/en/shop/category/ruijie-reyee-security-products-egypt-201":"","/en/shop/category/tenda-security-products-egypt-75":"","/en/shop/category/cisco-security-products-egypt-156":"","/en/shop/category/commax-security-products-egypt-19":"","/en/shop/category/zkteco-security-products-egypt-16":"","/en/shop/category/dsppa-security-products-egypt-53":"","/en/shop/category/master-team-security-products-egypt-108":"","/en/shop/category/inter-sound-security-products-egypt-147":"Inter Sound","/en/shop/category/fonestar-security-products-egypt-253":"","/en/shop/category/grandstream-security-products-egypt-213":"","/en/shop/category/yeastar-security-products-egypt-228":"","/en/shop/category/ezviz-security-products-egypt-44":"","/en/shop/category/tapo-security-products-egypt-25":"","/en/shop/category/cordless-security-products-egypt-151":"","/en/shop/category/hd-cameras-security-products-egypt-107":"1","/en/shop/category/hd-cameras-security-products-egypt-107/page/2":""}
+/en/shop/category/hikvision-security-products-egypt-11 1 20
+/en/shop/category/hikvision-security-products-egypt-11 2 20
+/en/shop/category/hikvision-security-products-egypt-11 3 20
+/en/shop/category/hikvision-security-products-egypt-11 4 20
+/en/shop/category/hikvision-security-products-egypt-11 5 20
+/en/shop/category/hikvision-security-products-egypt-11 6 20
+/en/shop/category/hikvision-security-products-egypt-11 7 20
+/en/shop/category/hikvision-security-products-egypt-11 8 20
+/en/shop/category/hikvision-security-products-egypt-11 9 20
+/en/shop/category/hikvision-security-products-egypt-11 10 20
+/en/shop/category/hikvision-security-products-egypt-11 11 20
+/en/shop/category/hikvision-security-products-egypt-11 12 20
+/en/shop/category/hikvision-security-products-egypt-11 13 20
+/en/shop/category/hikvision-security-products-egypt-11 14 20
+/en/shop/category/uniview-security-products-egypt-1 1 20
+/en/shop/category/uniview-security-products-egypt-1 2 20
+/en/shop/category/uniview-security-products-egypt-1 3 20
+/en/shop/category/uniview-security-products-egypt-1 4 20
+/en/shop/category/uniview-security-products-egypt-1 5 20
+/en/shop/category/uniview-security-products-egypt-1 6 20
+/en/shop/category/uniview-security-products-egypt-1 7 20
+/en/shop/category/uniview-security-products-egypt-1 8 20
+/en/shop/category/uniview-security-products-egypt-1 9 20
+/en/shop/category/uniview-security-products-egypt-1 10 20
+/en/shop/category/uniview-security-products-egypt-1 11 20
+/en/shop/category/uniview-security-products-egypt-1 12 20
+/en/shop/category/uniview-security-products-egypt-1 13 5
+/en/shop/category/hilook-security-products-egypt-6 1 20
+/en/shop/category/hilook-security-products-egypt-6 2 20
+/en/shop/category/hilook-security-products-egypt-6 3 20
+/en/shop/category/hilook-security-products-egypt-6 4 8
+/en/shop/category/dahua-security-products-egypt-82 1 20
+/en/shop/category/dahua-security-products-egypt-82 2 20
+/en/shop/category/dahua-security-products-egypt-82 3 20
+/en/shop/category/dahua-security-products-egypt-82 4 20
+/en/shop/category/dahua-security-products-egypt-82 5 20
+/en/shop/category/dahua-security-products-egypt-82 6 20
+/en/shop/category/dahua-security-products-egypt-82 7 20
+/en/shop/category/dahua-security-products-egypt-82 8 20
+/en/shop/category/dahua-security-products-egypt-82 9 12
+/en/shop/category/tp-link-security-products-egypt-24 1 20
+/en/shop/category/tp-link-security-products-egypt-24 2 20
+/en/shop/category/tp-link-security-products-egypt-24 3 20
+/en/shop/category/tp-link-security-products-egypt-24 4 20
+/en/shop/category/tp-link-security-products-egypt-24 5 20
+/en/shop/category/tp-link-security-products-egypt-24 6 20
+/en/shop/category/tp-link-security-products-egypt-24 7 20
+/en/shop/category/tp-link-security-products-egypt-24 8 20
+/en/shop/category/tp-link-security-products-egypt-24 9 20
+/en/shop/category/tp-link-security-products-egypt-24 10 20
+/en/shop/category/tp-link-security-products-egypt-24 11 14
+/en/shop/category/ruijie-reyee-security-products-egypt-201 1 20
+/en/shop/category/ruijie-reyee-security-products-egypt-201 2 20
+/en/shop/category/ruijie-reyee-security-products-egypt-201 3 19
+/en/shop/category/tenda-security-products-egypt-75 1 20
+/en/shop/category/tenda-security-products-egypt-75 2 7
+/en/shop/category/cisco-security-products-egypt-156 1 20
+/en/shop/category/cisco-security-products-egypt-156 2 20
+/en/shop/category/cisco-security-products-egypt-156 3 20
+/en/shop/category/cisco-security-products-egypt-156 4 20
+/en/shop/category/cisco-security-products-egypt-156 5 20
+/en/shop/category/cisco-security-products-egypt-156 6 20
+/en/shop/category/cisco-security-products-egypt-156 7 20
+/en/shop/category/cisco-security-products-egypt-156 8 12
+/en/shop/category/commax-security-products-egypt-19 1 20
+/en/shop/category/commax-security-products-egypt-19 2 20
+/en/shop/category/commax-security-products-egypt-19 3 11
+/en/shop/category/zkteco-security-products-egypt-16 1 20
+/en/shop/category/zkteco-security-products-egypt-16 2 20
+/en/shop/category/zkteco-security-products-egypt-16 3 20
+/en/shop/category/zkteco-security-products-egypt-16 4 20
+/en/shop/category/zkteco-security-products-egypt-16 5 20
+/en/shop/category/zkteco-security-products-egypt-16 6 20
+/en/shop/category/zkteco-security-products-egypt-16 7 20
+/en/shop/category/zkteco-security-products-egypt-16 8 20
+/en/shop/category/dsppa-security-products-egypt-53 1 20
+/en/shop/category/dsppa-security-products-egypt-53 2 20
+/en/shop/category/dsppa-security-products-egypt-53 3 20
+/en/shop/category/dsppa-security-products-egypt-53 4 6
+/en/shop/category/master-team-security-products-egypt-108 1 20
+/en/shop/category/master-team-security-products-egypt-108 2 20
+/en/shop/category/master-team-security-products-egypt-108 3 20
+/en/shop/category/master-team-security-products-egypt-108 4 20
+/en/shop/category/master-team-security-products-egypt-108 5 20
+/en/shop/category/master-team-security-products-egypt-108 6 19
+/en/shop/category/inter-sound-security-products-egypt-147 1 17
+/en/shop/category/fonestar-security-products-egypt-253 1 9
+/en/shop/category/grandstream-security-products-egypt-213 1 20
+/en/shop/category/grandstream-security-products-egypt-213 2 20
+/en/shop/category/grandstream-security-products-egypt-213 3 20
+/en/shop/category/grandstream-security-products-egypt-213 4 20
+/en/shop/category/grandstream-security-products-egypt-213 5 20
+/en/shop/category/grandstream-security-products-egypt-213 6 20
+/en/shop/category/grandstream-security-products-egypt-213 7 20
+/en/shop/category/grandstream-security-products-egypt-213 8 3
+/en/shop/category/yeastar-security-products-egypt-228 1 15
+/en/shop/category/ezviz-security-products-egypt-44 1 20
+/en/shop/category/ezviz-security-products-egypt-44 2 20
+/en/shop/category/ezviz-security-products-egypt-44 3 6
+/en/shop/category/tapo-security-products-egypt-25 1 20
+/en/shop/category/tapo-security-products-egypt-25 2 20
+/en/shop/category/tapo-security-products-egypt-25 3 2
+/en/shop/category/cordless-security-products-egypt-151 1 20
+/en/shop/category/cordless-security-products-egypt-151 2 20
+/en/shop/category/cordless-security-products-egypt-151 3 20
+/en/shop/category/cordless-security-products-egypt-151 4 18
+/en/shop/category/hd-cameras-security-products-egypt-107 1 20
+/en/shop/category/hd-cameras-security-products-egypt-107 2 10
+/en/shop/category/hd-cameras-security-products-egypt-107/page/2 1 10
+/en/shop/category/hd-cameras-security-products-egypt-107/page/2 2 404 https://dolinkegypt.com/en/shop/category/hd-cameras-security-products-egypt-107/page/2/page/2
+dolink total 2003
 https://speed4tradingstore.com robots /wp-admin/ /wp-includes/ /xmlrpc.php 
 /*?social_auth=* /*?action=* /*?product_cat=* /*?*add-to-cart= /*?*filter_category= /*?*per_row= /*?*per_page= /*?*shop_view= /*?*stock_status= /*?*orderby= /*?*min_price= /*?*max_price= /*?*rating_filter= /*?*remove_item= /*?s= /cart/ /checkout/ /my-account/ /ar/cart/ /ar/checkout/ /ar/my-account/
-speed4 not allowed
+speed4 page size 10
+speed4 search=Hikvision 1 10
+speed4 search=Hikvision 2 10
+speed4 search=Hikvision 3 10
+speed4 search=Hikvision 4 10
+speed4 search=Hikvision 5 10
+speed4 search=Hikvision 6 10
+speed4 search=Hikvision 7 10
+speed4 search=Hikvision 8 10
+speed4 search=Hikvision 9 10
+speed4 search=Hikvision 10 10
+speed4 search=Hikvision 11 10
+speed4 search=Hikvision 12 10
+speed4 search=Hikvision 13 10
+speed4 search=Hikvision 14 10
+speed4 search=Hikvision 15 10
+speed4 search=Hikvision 16 10
+speed4 search=Hikvision 17 10
+speed4 search=Hikvision 18 10
+speed4 search=Hikvision 19 10
+speed4 search=Hikvision 20 10
+speed4 search=Hikvision 21 10
+speed4 search=Hikvision 22 10
+speed4 search=Hikvision 23 10
+speed4 search=Hikvision 24 10
+speed4 search=Hikvision 25 10
+speed4 search=Hikvision 26 10
+speed4 search=Hikvision 27 10
+speed4 search=Hikvision 28 10
+speed4 search=Hikvision 29 10
+speed4 search=Hikvision 30 10
+speed4 search=Hikvision 31 10
+speed4 search=Hikvision 32 10
+speed4 search=Hikvision 33 8
+speed4 search=Dahua 1 0
+speed4 total 328
 https://alfathtechnology.com robots /wp-admin/ /wp-content/uploads/wc-logs/ /wp-content/uploads/woocommerce_transient_files/ /wp-content/uploads/woocommerce_uploads/ /*?add-to-cart= /*?*add-to-cart=
-alfath not allowed
+alfath page size 100
+alfath search=Hikvision 1 100
+alfath search=Hikvision 2 100
+alfath search=Hikvision 3 37
+alfath search=Dahua 1 52
+alfath search=surveillance 1 2
+alfath total 291
 https://elmotaheda-group.com robots /storage/wc-logs/ /storage/woocommerce_transient_files/ /storage/woocommerce_uploads/ /*?add-to-cart= /*?*add-to-cart= /storage/wpo-plugins-tables-list.json Sitemap:
-motaheda not allowed
+motaheda page size 100
+motaheda search=dahua 1 36
+motaheda search=hikvision 1 90
+motaheda search=surveillance 1 0
+motaheda search=camera 1 100
+motaheda search=camera 2 17
+motaheda total 212
 https://mts-makka.com robots 
 /wp-content/uploads/wc-logs/ 
 /wp-content/uploads/woocommerce_transient_files/ 
@@ -18,8 +178,7 @@ https://mts-makka.com robots
 /?s= 
 /*?s= 
 /*&s=
+makka page size 100
 makka search=dahua 1 403 https://mts-makka.com/wp-json/wc/store/v1/products?per_page=100&page=1&search=dahua
 makka search=hikvision 1 403 https://mts-makka.com/wp-json/wc/store/v1/products?per_page=100&page=1&search=hikvision
 makka total 0
-https://dolinkegypt.com robots /web/ /my/ /odoo/ /profile/ /*?order= /*?attrib= /*?page= /*?search= /*?pricelist= /*&search= /*&order= /website/lang/ /*wholesale-whatsapp/ /*product-price-whatsapp/ /*contactus? /*customers/industry/ /*customers/country/
-dolink not allowed

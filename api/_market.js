@@ -15,8 +15,11 @@ const SRC = {
   tawredaat5: { name: 'توريدات', url: 'https://tawredaat.com', kind: 'shopify', by: 'ref', path: ['/collections/switches-sockets'] },
   wardany: { name: 'الورداني', url: 'https://elwardany.shop', kind: 'shopify', cdn: '1/0666/0636/6969/', by: 'img' },
   sewedy: { name: 'السويدي شوب', url: 'https://www.elsewedyshop.com', kind: 'shopify', by: 'wire' },
-  speed4: { name: 'سبيد فور', url: 'https://speed4tradingstore.com', kind: 'woo', q: 'DS-' },
+  speed4: { name: 'سبيد فور', url: 'https://speed4tradingstore.com', kind: 'woo', q: 'DS-', n: 10 }, // its robots.txt does not want per_page: ten at a time
   alfath: { name: 'الفتح', url: 'https://alfathtechnology.com', kind: 'woo', q: 'Hikvision' },
+  alfath2: { name: 'الفتح', url: 'https://alfathtechnology.com', kind: 'woo', q: 'Dahua' },
+  motaheda: { name: 'المتحدة جروب', url: 'https://elmotaheda-group.com', kind: 'woo', q: 'hikvision' },
+  motaheda2: { name: 'المتحدة جروب', url: 'https://elmotaheda-group.com', kind: 'woo', q: 'dahua' },
 };
 // the official El Sewedy shop: their wire codes are our sizes (t = stranded, f = flexible), all rolls of 100 m; 25 mm is sold by the metre here
 const WIRE = { 105002: 't-1', 105003: 't-1-5', 105004: 't-2', 105005: 't-2-5', 105006: 't-3', 105007: 't-4', 105008: 't-6', 105009: 't-10', 105010: 't-16', 105011: 't-25', 105040: 'f-1', 105041: 'f-1-5', 105042: 'f-2', 105043: 'f-2-5', 105044: 'f-3', 105045: 'f-4', 105046: 'f-6', 105047: 'f-10', 105048: 'f-16' }, WCOL = { black: 'bk', blue: 'bl', earth: 'e', green: 'g', red: 'r', yellow: 'y' };
@@ -32,6 +35,8 @@ const near = (a, b) => { const x = words(a), y = words(b); let n = 0; x.forEach(
 const sizes = (nm, x) => { const g = t => new Set((String(t).match(/\d+(?:\.\d+)?/g) || [])), a = g(nm), b = g([x.title, x.handle, ...x.vars.map(v => v.title)].join(' ')); return !a.size || [...a].some(d => b.has(d)); };
 // a Hikvision model as letters and digits only: the whole model must be equal, a longer or shorter one is another product
 const models = s => (String(s || '').toUpperCase().match(/\b(?:I?DS|DS)-[A-Z0-9]+(?:[-\/][A-Z0-9]+)*(?:\([A-Z0-9]+\))?/g) || []).map(m => m.replace(/[^A-Z0-9]/g, ''));
+// Dahua: the same, without the DH- / DHI- in front that shops write or leave out
+const dahua = s => (String(s || '').toUpperCase().match(/\b(?:DHI?-)?(?:IPC|HAC|XVR|NVR|SDT?|PFS|S3|PFM)-?[A-Z0-9]*\d[A-Z0-9]*(?:[-\/][A-Z0-9]+)*/g) || []).map(x => 'D' + x.replace(/^DHI?-/, '').replace(/[^A-Z0-9]/g, '')).filter(x => x.length > 7);
 
 async function shop() {
   const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + SHOP + '/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges=products!A1:Q6000&ranges=categories!A1:C200', { headers: { authorization: 'Bearer ' + await o.token() } }), j = await r.json();
@@ -42,7 +47,7 @@ async function shop() {
 }
 // the shop's products that belong to our product, exact ones only; null when it is not clear
 function matcher(S, ours) {
-  if (S.kind === 'woo') { const m = {}; ours.forEach(p => { if (/^hik-/.test(p.id)) [...models(p.en), p.id.slice(4).toUpperCase().replace(/[^A-Z0-9]/g, '')].forEach(x => { m[x] = m[x] || p; }); }); return x => { const hit = [...new Set([...models(x.sku), ...models(x.title)].map(k => m[k]).filter(Boolean))]; return hit.length === 1 ? hit.map(p => [p, x.vars[0]]) : []; }; }
+  if (S.kind === 'woo') { const m = {}; ours.forEach(p => { if (/^hik-/.test(p.id)) [...models(p.en), p.id.slice(4).toUpperCase().replace(/[^A-Z0-9]/g, '')].forEach(x => { m[x] = m[x] || p; }); else if (/^dah-/.test(p.id)) dahua(p.en).slice(0, 1).forEach(x => { m[x] = m[x] || p; }); }); return x => { const hit = [...new Set([...models(x.sku), ...models(x.title), ...dahua(x.sku), ...dahua(x.title)].map(k => m[k]).filter(Boolean))]; return hit.length === 1 ? hit.map(p => [p, x.vars[0]]) : []; }; }
   // the maker's own reference (Schneider R9F32163, Hager MY140…): our se-<reference>, or the reference written in our product's name; the whole reference must be equal
   if (S.by === 'ref') { const m = {}, put = (k, p) => { k = String(k).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (k.length < 5 || !/[A-Z]/.test(k) || !/\d{2}/.test(k)) return; m[k] = m[k] && m[k] !== p ? 0 : p; };
     ours.forEach(p => { const ks = new Set((p.name + ' ' + p.en).match(/[A-Za-z0-9][A-Za-z0-9-]{4,}/g) || []); if (/^se-[a-z0-9]+$/.test(p.id)) ks.add(p.id.slice(3)); new Set([...ks].map(k => k.toUpperCase().replace(/[^A-Z0-9]/g, ''))).forEach(k => put(k, p)); });
@@ -66,7 +71,7 @@ function page(S, j, base) {
 }
 async function read(key, from) {
   const S = SRC[key]; if (!S) throw new Error('source'); const ours = await shop(), M = matcher(S, ours.filter(p => !p.twice)), t0 = Date.now(), rows = [], best = {}; let p = Math.max(1, from | 0 || 1), next = 0, seen = 0;
-  const size = S.kind === 'woo' ? 100 : S.size || 250, url = n => S.kind === 'woo' ? S.url + '/wp-json/wc/store/v1/products?per_page=100&page=' + n + '&search=' + encodeURIComponent(S.q) + '&_fields=id,name,sku,permalink,prices' : S.url + ((S.path || [])[0] || '') + '/products.json?limit=' + size + '&page=' + n;
+  const size = S.kind === 'woo' ? 100 : S.size || 250, url = n => S.kind === 'woo' ? S.url + '/wp-json/wc/store/v1/products?' + (S.n ? '' : 'per_page=100&') + 'page=' + n + '&search=' + encodeURIComponent(S.q) + '&_fields=id,name,sku,permalink,prices' : S.url + ((S.path || [])[0] || '') + '/products.json?limit=' + size + '&page=' + n;
   for (;;) {
     const list = await Promise.all((S.slow ? [p] : [p, p + 1]).map(n => get(url(n)).then(j => page(S, j, S.url)).catch(e => { if (S.kind === 'woo' && n > 1 && /feed 400/.test(e.message)) return []; throw e; })));
     list.forEach(l => { seen += l.length; l.forEach(x => M(x).forEach(([q, v, n]) => { if (!v || !v.price || v.cur !== 'EGP') return; if (best[q.id] && (best[q.id].n || 99) >= (n || 99)) return; best[q.id] = { n, r: [q.id, key, Math.round(v.price * 100) / 100, x.url, today(), String(x.title || '').replace(/&#?\w+;/g, ' ').slice(0, 90)] }; })); });

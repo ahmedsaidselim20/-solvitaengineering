@@ -5472,6 +5472,7 @@ function route(o) {
   else if (h === 'orders' || h === 'track') { html = vOrders(); after = function () { ordList($('myOrd'), myOrders()); ordSync(); }; tab = ''; }
   else if (h === 'invoice') { html = vInvoice(); after = fillInvoice; tab = ''; }
   else if (h === 'desk') { html = vDesk(); after = fillDesk; tab = ''; }
+  else if (h === 'boq') { html = vBoq(); after = fillBoq; tab = ''; }
   else if (h === 'visitors') { html = vVis(); after = fillVis; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
@@ -5507,7 +5508,7 @@ function appChrome(key) {
   document.documentElement.setAttribute('data-rt', key === 'home' ? 'home' : 'inner');
   var ph = document.querySelector('#view .phead');
   if (ph && key !== 'home' && !ph.querySelector('.m-back')) ph.insertAdjacentHTML('afterbegin', '<button type="button" class="m-back" data-back aria-label="' + (LANG === 'ar' ? 'رجوع' : 'Back') + '">' + ic('arrow-right') + '<span>' + (LANG === 'ar' ? 'رجوع' : 'Back') + '</span></button>');
-  var pw = document.querySelector('#view .ord-w, #view .iv-wrap, #view .dsk');
+  var pw = document.querySelector('#view .ord-w, #view .iv-wrap, #view .dsk, #view .bq');
   if (pw && !pw.querySelector('.pg-back')) pw.insertAdjacentHTML('afterbegin', '<button type="button" class="btn line sm pg-back" data-back>' + ic('arrow-right') + '<span>' + (LANG === 'ar' ? 'رجوع' : 'Back') + '</span></button>');
   if (!document.getElementById('fabBack')) document.body.insertAdjacentHTML('beforeend', '<button type="button" id="fabBack" data-back aria-label="' + (LANG === 'ar' ? 'رجوع' : 'Back') + '">' + ic('arrow-right') + '<span>' + (LANG === 'ar' ? 'رجوع' : 'Back') + '</span></button>');
   closeCats();
@@ -5908,7 +5909,7 @@ Object.assign(T, {
 var BUILD = 'i715314', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-  return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
+  return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()); // an open invoice lives only in this page: a reload would lose it
 }
 /* A phone can keep the site open for hours, and then it sends orders with an old version (Ahmed saw the old message come back that way).
    So an order never leaves from an old version: the page updates first, then the cart opens again as it was. */
@@ -6397,7 +6398,7 @@ function acctBtn() {
 function refreshAcct() {
   document.querySelectorAll('[data-acct]:not(.rv-in)').forEach(function (b) { b.outerHTML = acctBtn(); });
   paintRatings();
-  if (location.hash === '#account' || location.hash === '#customers' || location.hash === '#visitors' || location.hash === '#desk') route({ keep: true, quiet: true, force: true });
+  if (location.hash === '#account' || location.hash === '#customers' || location.hash === '#visitors' || location.hash === '#desk' || location.hash === '#boq') route({ keep: true, quiet: true, force: true });
 }
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 function initAccounts() {
@@ -6924,7 +6925,7 @@ function ivBlob(state) {
   var host = document.createElement('div'); host.className = 'iv-off'; document.body.appendChild(host); document.body.classList.add('iv-cap');
   var end = function () { host.remove(); if (!document.querySelector('.iv-off')) document.body.classList.remove('iv-cap'); };
   return Promise.all([ivLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'), ivLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'), ivFonts(), ivQrOn()]).then(function () {
-    var pages = ivPages(state, host), J = window.jspdf.jsPDF, pdf = new J({ orientation: 'p', unit: 'mm', format: 'a4', compress: true }), q = pages.length > 6 ? .72 : .88;
+    var pages = (state.draw || ivPages)(state, host), J = window.jspdf.jsPDF, pdf = new J({ orientation: 'p', unit: 'mm', format: 'a4', compress: true }), q = pages.length > 6 ? .72 : .88;
     pdf.setProperties({ title: 'Solvita ' + state.no, author: 'Solvita Engineering' });
     return pages.reduce(function (pr, p, i) {
       return pr.then(function () { return html2canvas(p, { scale: pages.length > 6 ? 1.6 : 2, backgroundColor: '#ffffff', useCORS: true, imageTimeout: 7000, logging: false, ignoreElements: function (e) { return e.id === 'app' || e.id === 'layer' || (e !== host && e.classList && e.classList.contains('iv-off')); } }); })
@@ -7177,6 +7178,23 @@ document.addEventListener('click', function (e) {
     try { sessionStorage.setItem('solvita-fresh', '1'); } catch (x) {} OBS = {}; ordTrack();
   }).catch(function (x) { OWB = { no: o.no, html: '<p class="bad">' + (x.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : x.message === 'changed' ? 'الحالة اتغيرت من مكان تاني، راجعها.' : 'ماتحدّثش. جرّب تاني.') + '</p>' }; ordTrack(); });
 });
+/* ---------- «المقايسات» (#boq, Ahmed 2026-12-28): the owner's estimating program. All of it is in boq.js, loaded only when he opens it ---------- */
+var BOQ = null;
+function vBoq() {
+  var head = '<div class="wrap bq"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>المقايسات</span></nav><h1>المقايسات</h1></div>';
+  if (!FB.cfg) return head + '<div class="empty">' + ic('user-round') + '<h3>' + t('accNA') + '</h3></div></div>';
+  if (!FB.ready) return head + '<div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
+  if (!isAdmin()) return head + '<div class="empty">' + ic('lock') + '<h3>الصفحة دي لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
+  return head + '<div id="bqBox"><p class="hint">' + t('loading') + '</p></div></div>';
+}
+function fillBoq() {
+  if (!isAdmin() || !$('bqBox')) return; if (BOQ) return BOQ.show();
+  ivLoad('/boq.js?b=' + BUILD).then(function () {
+    BOQ = BOQ || window.SolvitaBoq({ esc: esc, ic: ic, dig: ivDig, num: ivNum, words: ivWords, hx: IPHX, toast: toast, api: ownApi, close: closeLayer, blob: ivBlob, save: ivSave, chat: waChat, isProd: function (id) { return !!id && !!prod(id); },
+      products: function () { return CAT.products.map(function (p) { return { id: p.id, name: L(p.name), unit: L(p.unit) || '', price: p.usd ? 0 : +p.price || 0, bg: ivBg(ivPic(p)) }; }); },
+      invoice: function (p) { INVP = p; INV = null; location.hash = 'invoice'; } }); BOQ.show();
+  }, function () { var b = $('bqBox'); if (b) b.innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>الصفحة ماحمّلتش. راجع النت وافتحها تاني.</h3></div>'; });
+}
 /* ---------- the owner's orders screen (#desk, Ahmed 2026-12-27): all orders by stage, next step in one tap. Same calls as «إدارة الطلب», the sheet stays the book ---------- */
 var DSK = { list: null, err: '', tab: 'new', q: '', open: '', pay: '', amt: '', busy: '', msg: {}, items: {}, at: 0, t: 0, n: 40, bo: '', bf: null, bs: '', id: '', news: 0 };
 var DTABS = [['new', 'جديد', 'clipboard-list'], ['pay', 'مستني الدفع', 'wallet'], ['prep', 'يتجهز', 'package'], ['road', 'في الطريق', 'car'], ['done', 'اتسلّم', 'house'], ['off', 'ملغي', 'x']];
@@ -7187,7 +7205,7 @@ function vDesk() {
   if (!FB.cfg) return head + '</div><div class="empty">' + ic('user-round') + '<h3>' + t('accNA') + '</h3></div></div>';
   if (!FB.ready) return head + '</div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!isAdmin()) return head + '</div><div class="empty">' + ic('lock') + '<h3>الصفحة دي لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
-  return head + '</div><div id="dskSum"></div><div class="cus-bar"><input id="dskQ" type="search" placeholder="ابحث بالاسم أو التليفون أو رقم الطلب" aria-label="ابحث في الطلبات" value="' + esc(DSK.q) + '"><button class="btn line sm" type="button" data-dskre>' + ic('refresh-cw') + 'تحديث</button><a class="btn amber sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a><button class="btn line sm" type="button" data-dskpr>' + ic('check') + 'طبّق الأسعار المعتمدة</button></div><div id="dskTabs" class="dsk-t" role="group" aria-label="مراحل الطلب"></div><div id="dskList" aria-live="polite"><p class="hint">' + t('loading') + '</p></div></div>';
+  return head + '</div><div id="dskSum"></div><div class="cus-bar"><input id="dskQ" type="search" placeholder="ابحث بالاسم أو التليفون أو رقم الطلب" aria-label="ابحث في الطلبات" value="' + esc(DSK.q) + '"><button class="btn line sm" type="button" data-dskre>' + ic('refresh-cw') + 'تحديث</button><a class="btn amber sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a><a class="btn line sm" href="#boq">' + ic('hard-hat') + 'المقايسات</a><button class="btn line sm" type="button" data-dskpr>' + ic('check') + 'طبّق الأسعار المعتمدة</button></div><div id="dskTabs" class="dsk-t" role="group" aria-label="مراحل الطلب"></div><div id="dskList" aria-live="polite"><p class="hint">' + t('loading') + '</p></div></div>';
 }
 function dskLoad(quiet) {
   if (!isAdmin() || !$('dskList')) return; if (!quiet) DSK.err = '';
@@ -7516,7 +7534,7 @@ function vAccount() {
   if (!FB.ready) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!FB.user) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('user-round') + '<h3>' + t('needSign') + '</h3><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button><button class="btn line sm" type="button" data-auth="up">' + ic('user-plus') + t('signUp') + '</button></div></div></div>';
   var p = FB.prof || {};
-  return head + '<div class="me">' + avHtml(myPhoto(), firstName(), 'lg') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p></div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
+  return head + '<div class="me">' + avHtml(myPhoto(), firstName(), 'lg') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p></div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn amber sm" href="#boq">' + ic('hard-hat') + 'المقايسات</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
     '<div class="acct-grid"><form class="form" id="profForm" novalidate><h3>' + t('profH') + '</h3><div class="row2"><label class="fld">' + t('fName') + '<input id="p-name" autocomplete="name" value="' + esc(p.name || '') + '"></label><label class="fld">' + t('fPhone') + '<input id="p-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(p.phone || '') + '"></label></div>' +
     '<label class="fld">' + t('fAddr') + '<input id="p-addr" autocomplete="street-address" value="' + esc(p.address || '') + '"></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">' + ic('save') + t('saveProf') + '</button><button class="btn line" type="button" data-logout>' + ic('log-out') + t('signOut') + '</button></div></form>' +
     '<div class="form"><h3>' + t('ordersH') + '</h3><div id="ordList"><p class="hint">' + t('loading') + '</p></div></div></div>' + (isAdmin() ? '' : '<p class="acct-del"><button class="linkb" type="button" data-delacc>' + ic('trash-2') + A2('امسح حسابي', 'Delete my account') + '</button></p>') + '<div style="height:40px"></div></div>';

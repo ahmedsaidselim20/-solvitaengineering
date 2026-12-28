@@ -284,3 +284,18 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Bosta: 20 kg and 10,000 EGP at most per shipment; his plan's Cairo/Giza prices before 14% VAT: 102 / 108 / 113 / 119 / 207 / 595 by size; paid out weekly on Wednesday; 1% on cash above 2,000.
 - inDrive has no API for Egypt that we know of: its button makes a text to paste in the app («الشحن» / Freight; its couriers take only 20 kg and 100 USD).
 - He ships from several places (warehouses, downtown, October, suppliers; Ahmed, 2026-12-28, i715265): every shipment has «المندوب يستلم من أنهي مخزن», read live from his pickup places at Bosta (`places()`, sent as `businessLocationId`, written in column K of the log). He adds or changes places in Bosta's dashboard, not on the site.
+
+## Estimates «المقايسات» (`#boq`, Ahmed 2026-12-28)
+- Owner only, linked from his account page and `#desk`. All of it is in `boq.js` (loaded only when he opens it, through `fillBoq()`), server `api/_boq.js` (`kind:'boq'`, behind the `BOSS` check). `boq.js` is PUBLIC: never write a cost, wage or percentage in it.
+- Private sheet: «بنود المقايسات» (sheetId 86: what each line costs him, output of a crew per day), «إعدادات المقايسات» (88: wages, percentages, terms), «المقايسات» (87: one row per estimate, hidden P:V = the program's data in pieces of 45,000 letters). The first material prices are market estimates of December 2026 from his older program, NOT his real purchase prices; profit and overhead percentages are starting numbers, he sets his own.
+- Sums: cost = materials + crew days + tools and supervision + special expenses + reserve + overhead; price is built on the cost (three offers), or he types the final price. «أقل سعر» = cost + his lowest profit. Quantities: `gen()` by kind of place; a tender list is pasted from Excel (`doPaste()`, matches are marked until he checks them). Lines without a price block the PDF.
+- The customer's PDF (`pages()`, through `ivBlob` with `state.draw`) must never show cost or profit. «حوّلها فاتورة» opens `#invoice` with the same lines.
+- The older hidden program `/pricing/` still works and is separate (its data is in Firestore).
+
+## The site checks itself (Ahmed, 2026-12-28)
+- Workflow `guard` (about hourly, free, no Claude): `tools/guard.js` visits the live shop with Chrome (phone: all sections and photos, cart; computer: a few), reads his sheet for price slips, cables under copper value, one photo on several lamps. Repairs: rolls a broken version back to the last good one (only when the new one also fails on the runner and the good one passes), re-bakes photos, switches timers on. The rest is mailed to him once a day per subject, through `kind:'guard'` in `api/invoice.js`, proved by GitHub's own signed token (`api/_guard.js`), no secret. State in the actions cache.
+- PHOTOS MUST BE OF THE PRODUCT ITSELF (Ahmed, 2026-12-28: a customer is afraid to buy): 7 Kandil chandeliers had general photos from Drive, replaced by the maker's own photo by code. `maglock-280` is hidden until there is a real photo.
+- El Sewedy's official shop elsewedyshop.com is a market source for his wires (`WIRE` in `_market.js`). Thermo cables 4x6, 4x16, 4x35 have no price since 2026-12-28 (they stood below copper value); he brings the right ones.
+
+## Google Business Profile (2026-12-28)
+- Name «سولفيتا الهندسية» is the company, activity is electrical ENGINEERING: he refused «مقاولات عامة» as a category. Primary «Electrical engineer» (the only one Google has for it), plus design engineer, electrical equipment supplier, electrical installation, security systems, home automation. Hours daily 8:00-24:00, closed Friday. Not visible until he verifies it (address he can film + video).

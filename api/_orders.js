@@ -348,4 +348,4 @@ async function replace(prev, no) {
 }
 // did Ahmed type a refund that nobody has announced yet: costs no read of its own
 async function fresh() { return Object.values(await rows()).some(r => r && r.sent && Math.abs(r.sent - r.back) >= 1); }
-module.exports = { say, seen, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { west, say, seen, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

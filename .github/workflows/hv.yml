@@ -14,6 +14,7 @@ jobs:
         with: { ref: harvest-cctv }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - run: npm install --no-save sharp@0.33.5
       - run: node hv/run.js 2>&1 | tee hv/log.txt
       - run: |
           git config user.name "solvita-photos"

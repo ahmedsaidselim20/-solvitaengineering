@@ -30,8 +30,8 @@ async function snap(max) {
   if (SN && Date.now() - SN_T < max) return SN; if (max && SN_P) return SN_P;
   const g = SN_G, p = (async () => {
     try {
-      const [v, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:S5000', 'X2:Z5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'), undefined, max && SN ? 4 : 0)).valueRanges.map(x => x.values || []), m = {};
-      v.forEach((r, i) => { if (!NO.test(r[0] || '')) return; const k = (b || [])[i] || []; m[r[0]] = { r, st: String(r[2] || '').trim(), disc: Number(r[16]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String(r[17] || '')), key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || '')) || [])[1] || '', total: money(r[6]), paid: money(r[18]), back: money(k[0]), backAt: String(k[1] || ''), sent: money(k[2]) }; });
+      const [v, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:S5000', 'X2:AA5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'), undefined, max && SN ? 4 : 0)).valueRanges.map(x => x.values || []), m = {};
+      v.forEach((r, i) => { if (!NO.test(r[0] || '')) return; const k = (b || [])[i] || []; m[r[0]] = { r, st: String(r[2] || '').trim(), disc: Number(r[16]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String(r[17] || '')), key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || '')) || [])[1] || '', total: money(r[6]), paid: money(r[18]), back: money(k[0]), backAt: String(k[1] || ''), sent: money(k[2]), last: String(k[3] || '') }; });
       const at = Date.now(); if (g === SN_G) { SN = m; SN_T = at; SN.at = at; } return m;
     } catch (e) { if (max && SN && Date.now() - SN.at < 9e5) { console.error('snap', e.message); return SN; } throw e; } finally { if (SN_P === p) SN_P = null; }
   })(); if (max) SN_P = p; return p;
@@ -147,7 +147,7 @@ async function open(id) {
   const look = m => old ? (m['SOL-' + old[1]] || {}).key === key ? 'SOL-' + old[1] : '' : Object.keys(m).find(n => m[n].key === key) || '';
   let m = await snap(12000), no = look(m); if (!no) { m = await snap(0); no = look(m); } if (!no) return null; // a new order may be a second old
   const link = String(m[no].r[14] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link)) return null;
-  return { no, total: m[no].total, inv: link.split('/')[5] === 'inv', n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
+  return { no, key, paid: m[no].paid + m[no].back, total: m[no].total, inv: link.split('/')[5] === 'inv', n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
 // the tracking page: order number + the phone in the order. Both must match, and only the order's page address comes back (no name, phone or address)
 async function find(no, ph) {
@@ -179,7 +179,8 @@ async function mark(no, text) {
 }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
 // column S «المدفوع»: what Ahmed received. Only for a page that knows the order's secret key, an order number alone shows nothing about money
-async function paid(no, key) { const r = (await rows())[no]; return r && (r.paid || r.back) && r.key && r.key === key ? Object.assign({ paid: r.paid, total: r.total }, r.back ? { back: r.back, backAt: r.backAt } : {}) : {}; }
+const lastOf = v => { const m = /^(\d{4}\/\d\d\/\d\d \d\d:\d\d)\|(\d+(?:\.\d+)?)$/.exec(v || ''); return m ? { payAt: m[1], payAmt: +m[2] } : {}; };
+async function paid(no, key) { const r = (await rows())[no]; return r && (r.paid || r.back) && r.key && r.key === key ? Object.assign({ paid: r.paid, total: r.total }, lastOf(r.last), r.back ? { back: r.back, backAt: r.backAt } : {}) : {}; }
 // one order line for the status and payment mails, read fresh (Ahmed changed it a moment ago)
 async function row(no, max) { // max = how old it may be; without it, read now
   if (!NO.test(no)) return null;
@@ -257,7 +258,9 @@ async function full(no) {
 // hidden column W: the amount the customer was last told we received. A balance that arrives, or money given back, is the difference from it
 async function told(no, amt) {
   const v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', 'W1:W5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === no); if (i < 1) return null;
-  const was = (v[1][i] || [])[0]; if (amt != null) await api('/values/' + encodeURIComponent(TAB + '!W' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[r2(amt)]] }) }); return typeof was === 'number' ? was : null;
+  const was = (v[1][i] || [])[0];
+  // hidden column AA = the last money that came in, for the receipt: «2026/12/28 03:10|5000»
+  if (amt != null) { const more = r2(amt - (typeof was === 'number' ? was : 0)), data = [{ range: TAB + '!W' + (i + 1), values: [[r2(amt)]] }]; if (more > 0) data.push({ range: TAB + '!AA' + (i + 1), values: [[day() + ' ' + new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }) + '|' + more]] }); await api('/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data }) }); drop(); } return typeof was === 'number' ? was : null;
 }
 // money given back is kept beside «المدفوع» (which is what we hold now): hidden column X = the sum of what went back, Y = the day; Z «استرداد للعميل» = the cell Ahmed types in
 const day = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }).replace(/-/g, '/');

@@ -145,7 +145,7 @@ function catalog(d) {
 }
 function sitemap(d) {
   const u = (p, im) => '<url><loc>' + esc(SITE + p) + '</loc>' + (im ? '<image:image><image:loc>' + esc(abs(im)) + '</image:loc></image:image>' : '') + '</url>';
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/about'), u('/catalog')].concat(d.cats.map(c => u(curl(c))), (d.svcs || []).map(v => u(surl(v))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/about'), u('/catalog'), u('/refund-policy.html'), u('/terms.html'), u('/privacy.html')].concat(d.cats.map(c => u(curl(c))), (d.svcs || []).map(v => u(surl(v))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
 }
 // Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
 // Ahmed (2026-12-27): only good-looking products, because WhatsApp shows any six of them on his profile. The list is hand-picked from the photos:

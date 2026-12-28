@@ -292,6 +292,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Log: private tab «شحنات بوسطة» (sheetId 85), one row per shipment (an order may have several). Hidden I, J = state code, last look.
 - News: Bosta calls `/api/invoice?hook=bosta` (address sent with every shipment); only the number is read, `refresh()` asks Bosta. State 41 → «خرج للتوصيل», all delivered (45) → «اتسلّم», through `kind:'stage'`; trouble and collected cash are mailed to him. Opening `#desk` also asks about shipments silent for two hours. «المدفوع» is never filled by itself.
 - Bosta: 20 kg and 10,000 EGP at most per shipment; his plan's Cairo/Giza prices before 14% VAT: 102 / 108 / 113 / 119 / 207 / 595 by size; paid out weekly on Wednesday; 1% on cash above 2,000.
+- 2026-12-29: Bosta refused his first real shipment, «Active bundle subscription required to create orders»: his account needs an active package, which only he can buy in Bosta's dashboard. The form says so in Arabic since i715337.
 - inDrive has no API for Egypt that we know of: its button makes a text to paste in the app («الشحن» / Freight; its couriers take only 20 kg and 100 USD).
 - He ships from several places (warehouses, downtown, October, suppliers; Ahmed, 2026-12-28, i715265): every shipment has «المندوب يستلم من أنهي مخزن», read live from his pickup places at Bosta (`places()`, sent as `businessLocationId`, written in column K of the log). He adds or changes places in Bosta's dashboard, not on the site.
 

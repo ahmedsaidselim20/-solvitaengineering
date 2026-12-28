@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715268"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715269"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2802,6 +2802,33 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .acct-del{text-align:center;margin:26px 0 0}.acct-del .linkb{color:var(--danger);display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .pdx.pdn{background:#fdf1d3;color:#5a3d00}.pdx.pdn svg{color:#b27a00}.pot .btn{color:#14213a;border-color:#c9d2e3}
 .pon{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e3c06a;color:#14213a}.pon>div{flex:1 1 240px}.pon b{display:block;font-size:1.05rem}.pon b i{font-style:normal;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#fde7c8;color:#7a3d00}.pon div span{font-size:.9rem;line-height:1.7}.pon p{flex-basis:100%;margin:0;font-size:.9rem}.pon p:empty{display:none}@media(max-width:560px){.pon .btn{width:100%}}
+/* paying on phones: one slim row per method (badge, name, small button), like the big shops (Ahmed, 2026-12-28); computers keep their cards */
+.pg-i,.pg-m{display:none}
+@media (max-width:860px){
+.pg-l,.pg-1 .pg-w,.pg-1 header strong{display:none!important}
+.pg .pg-i,.pon1 .pg-i{display:block;flex:none;width:42px;height:28px;padding:0;border-radius:6px;background:none;box-shadow:none}
+.pg-m{display:inline}
+.pon{padding:14px;border-color:#e4e7ee;gap:10px}
+.pon b,.pg header b,.pon.pot .pg header b{font-size:.95rem;line-height:1.45}
+.pon div span{font-size:.8rem;line-height:1.6;color:#56627c}
+.pg,.pon1{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px 11px}
+.pg{padding:14px;border:1px solid #e4e7ee;border-radius:14px;background:#fff}
+.pg:not(.pg-1) header{grid-column:1/-1}
+.pg-1 header,.pon1>div{display:contents}
+.pg header small{display:block;font-size:.76rem;line-height:1.4}
+.pg header strong{font-size:1rem;color:#14213a}
+.pon1 b i{display:block;width:fit-content;font-size:.7rem;padding:1px 8px}
+.pon1>div span,.pon1>p,.pg>p,.pg-q,.pg-d,.pg-n{grid-column:1/-1}
+.pon1>div span,.pon1>p{order:1}
+.pg>p{font-size:.78rem;line-height:1.6;color:#56627c;order:1}
+.pg-b,.pon1 .btn{width:auto;min-height:44px;margin:0;padding:0 15px;border:0!important;border-radius:11px;background:#14213a!important;color:#fff!important;font-size:.88rem;font-weight:700;white-space:nowrap;box-shadow:none!important}
+@media (max-width:359px){.pg-b,.pon1 .btn{padding:0 10px;font-size:.82rem}.pg header b,.pon.pot .pg header b{font-size:.88rem;white-space:nowrap}}
+.pon1 .btn .ico{display:none}.pon1 .btn span{color:inherit;font-size:inherit}
+.pg-n{order:2;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:#f4f6fa;font-size:.88rem}
+.pg-n span,.pg-n i{font-size:.78rem}.pg-n i{color:#14213a}.pg-n .ico{width:15px;height:15px}
+.pon.pot{display:block;padding:14px 14px 4px}
+.pon.pot .pg{margin:12px 0 0;padding:12px 0 10px;border:0;border-top:1px solid #e9ecf2;border-radius:0}
+}
 .pdx{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:13px 16px;border-radius:14px;background:#e3f3e6;color:#134d2c}.pdx svg{width:26px;height:26px;flex:none;color:#1c7a45}.pdx b{display:block;font-size:1rem}.pdx span{font-size:.92rem;font-weight:500}.pdx bdi{font-weight:700}.ord-pd{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:999px;background:#e3f3e6;color:#134d2c;font-size:.8rem;font-weight:700}.ord-pd svg{width:14px;height:14px}
 .tk-b{display:flex;align-items:center;gap:10px;margin:14px 0 12px;padding:11px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;font-size:.92rem}.tk-b>svg:first-child{width:20px;height:20px;color:var(--amber);flex:none}.tk-b span{color:var(--muted);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tk-b .chev{width:16px;height:16px;margin-inline-start:auto;flex:none;color:var(--muted)}html[dir=rtl] .tk-b .chev{transform:scaleX(-1)}.tk-b .tk-s{padding:3px 12px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);font-weight:700}.tk-b b{white-space:nowrap}
 .tk .btn{margin-top:4px}.tk .btn[disabled]{opacity:.6}.tk .hint a{color:var(--primary-ink,var(--amber));text-decoration:underline}.tk-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px 16px;border:1px solid var(--line-2);border-radius:14px}.tk-in svg{width:20px;height:20px;color:var(--amber);flex:none}.tk-in span{flex:1 1 180px;font-size:.92rem}.tk-d{margin:14px 0}.tk-d>summary{cursor:pointer;padding:10px 4px;color:var(--primary-ink,var(--amber));font-weight:600}.tk-d[open]>summary{margin-bottom:6px}
@@ -3448,6 +3475,13 @@ var PAYPOP = false, PAYPIC = {
   online: '<g class="pi-m"><rect x="16" y="4" width="40" height="26" rx="4" fill="#d9a531"/><rect x="16" y="9" width="40" height="5" fill="#8a6210"/></g><rect x="7" y="14" width="44" height="29" rx="4.5" fill="#1d4f9c"/><path d="M7 33c14 2 30-4 44-15v20.500a4.500 4.500 0 0 1-4.500 4.500h-35A4.500 4.500 0 0 1 7 38.500z" fill="#2f6dc8"/><rect x="12" y="20" width="9" height="7" rx="1.600" fill="#f2c14e"/><path d="M12 23.500h9M16.500 20v7" stroke="#a8741a" stroke-width=".9"/><path d="M12 33.500h6m3 0h6m3 0h6" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><path d="M12 38.500h13" stroke="#bcd3f5" stroke-width="1.600" stroke-linecap="round"/>',
   cod: '<path d="M6 12h30v23H6z" fill="#c98b3c"/><path d="M17 12h8v9h-8z" fill="#f1d9b0"/><path d="M36 19h10l8 9v7H36z" fill="#2f6dc8"/><path d="M40 22.500h5l4.500 5.500H40z" fill="#d6e6fb"/><circle cx="17" cy="37" r="4.500" fill="#1c2433" stroke="#cfd6e2" stroke-width="1.600"/><circle cx="45" cy="37" r="4.500" fill="#1c2433" stroke="#cfd6e2" stroke-width="1.600"/>'
 };
+// phones, order page and last order step: small flat badges, one shape for all (Ahmed, 2026-12-28); our own signs, no company logos
+var PAYBDG = {
+  instapay: '<rect width="48" height="32" rx="7" fill="#5b2ca0"/><path d="M15 12.500h17m-4.500-4.500 4.500 4.500-4.500 4.500" stroke="#fff"/><path d="M33 20.500H16m4.500-4.500L16 20.500l4.500 4.500" stroke="#ffb14a"/>',
+  wallet: '<rect width="48" height="32" rx="7" fill="#d3202f"/><path d="M31.500 11V9.500a1.500 1.500 0 0 0-1.900-1.450L16.500 11A2 2 0 0 0 15 13v9.500a2 2 0 0 0 2 2h14.500a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2H17" stroke="#fff"/><path d="M33.500 15.500h-4.250a2.250 2.250 0 0 0 0 4.500h4.250" stroke="#fff"/>',
+  online: '<rect width="48" height="32" rx="7" fill="#1c4f9f"/><rect x="13" y="8" width="22" height="16" rx="2.500" stroke="#fff"/><path d="M13 13.500h22" stroke="#fff" stroke-width="3"/><path d="M17 19.500h4" stroke="#ffd27a"/>'
+};
+function payBdg(k) { return '<svg class="pg-i" viewBox="0 0 48 32" fill="none" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PAYBDG[k] + '</svg>'; }
 function payTile(x) {
   var k = x[0], on = k === CF.pay, nm = k === 'online' ? A2('كارت بنكي', 'Bank card') : x[1], sm = { instapay: A2('تحويل فوري', 'Instant transfer'), wallet: A2('محفظة موبايل', 'Mobile wallet'), online: A2('أو فوري أو ValU', 'or Fawry or ValU'), cod: A2('كاش', 'Cash') }[k] || '';
   if (k === 'cod') nm = A2('عند الاستلام', 'On delivery');
@@ -3485,10 +3519,10 @@ function onPhone() { var u = navigator.userAgent || ''; return /android|iphone|i
 function pgQr() { ivQrOn().then(function () { [].forEach.call(document.querySelectorAll('.pg-qr[data-qr]'), function (q) { var h = window.qrcode && ivQr(q.getAttribute('data-qr')); q.removeAttribute('data-qr'); if (h) q.innerHTML = h; else q.remove(); }); }); }
 function payGo(k, amt) {
   amt = Math.ceil(amt); var insta = k === 'instapay', num = insta ? SET.instapay : SET.wallet, x = payUrl(k, amt), nm = t(insta ? 'payInsta' : 'payWallet'), ph = onPhone(), n = String(num || '').replace(/\D/g, ''), mid = ''; if (!num && !x) return '';
-  if (x && ph) mid = '<a class="pg-b" data-pgo="' + esc(x.c || '') + '" href="' + esc(x.u) + '"' + (x.self ? '' : ' target="_blank" rel="noopener"') + '>' + A2('ادفع ب', 'Pay with ') + nm + '</a><p>' + x.h + '</p>';
+  if (x && ph) mid = '<a class="pg-b" data-pgo="' + esc(x.c || '') + '" href="' + esc(x.u) + '"' + (x.self ? '' : ' target="_blank" rel="noopener"') + '><span class="pg-w">' + A2('ادفع ب', 'Pay with ') + nm + '</span><span class="pg-m">' + A2('ادفع', 'Pay') + (amt > 0 ? ' <bdi>' + ivNum(amt) + '</bdi> ' + t('egp') : '') + '</span></a><p>' + x.h + '</p>';
   else if (x && insta) { mid = '<div class="pg-q"><span class="pg-qr" data-qr="' + esc(x.u) + '"></span><p>' + A2('امسح الكود بكاميرا موبايلك، وتطبيق إنستاباي يفتح على التحويل لسولفيتا. اكتب المبلغ وأكّد.', 'Scan the code with your phone camera. InstaPay opens on a transfer to Solvita. Type the amount and confirm.') + '</p></div>'; setTimeout(pgQr, 60); }
   else if (/^01\d{9}$/.test(n) && !insta && amt > 0) mid = '<div class="pg-d"><span>' + A2('اطلب الكود ده من خط فودافون بتاعك', 'Dial this code from your Vodafone line') + '</span><bdi dir="ltr">*9*7*' + n + '*' + amt + '#</bdi></div><p>' + A2('أو افتح تطبيق أنا فودافون على موبايلك، واختار تحويل أموال للرقم اللي تحت.', 'Or open the Ana Vodafone app on your phone and send money to the number below.') + '</p>';
-  return '<section class="pg pg-' + k + '"' + (x ? ' data-pay1' : '') + '><header><svg viewBox="0 0 64 48" aria-hidden="true">' + PAYPIC[k] + '</svg><div><b>' + nm + '</b><small>' + (insta ? A2('تحويل فوري', 'Instant transfer') : A2('محفظة موبايل', 'Mobile wallet')) + '</small></div>' + (amt > 0 ? '<strong><bdi>' + ivNum(amt) + '</bdi> ' + t('egp') + '</strong>' : '') + '</header>' + mid +
+  return '<section class="pg pg-' + k + (x && ph ? ' pg-1' : '') + '"' + (x ? ' data-pay1' : '') + '><header>' + payBdg(k) + '<svg class="pg-l" viewBox="0 0 64 48" aria-hidden="true">' + PAYPIC[k] + '</svg><div><b>' + nm + '</b><small>' + (insta ? A2('تحويل فوري', 'Instant transfer') : A2('محفظة موبايل', 'Mobile wallet')) + '</small></div>' + (amt > 0 ? '<strong><bdi>' + ivNum(amt) + '</bdi> ' + t('egp') + '</strong>' : '') + '</header>' + mid +
     (num ? '<button class="pg-n" type="button" data-copy="' + esc(num) + '" aria-label="' + A2('انسخ الرقم', 'Copy the number') + '"><span>' + A2('رقم التحويل', 'Number') + '</span><bdi dir="ltr">' + esc(num) + '</bdi><i>' + ic('copy') + A2('نسخ', 'Copy') + '</i></button>' : '') + '</section>';
 }
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pgo]'), v = b && b.getAttribute('data-pgo'); if (v) try { navigator.clipboard.writeText(v).then(function () { toast(t('copied')); }, function () {}); } catch (x) {} });
@@ -5601,7 +5635,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715268', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715269', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it
@@ -7065,7 +7099,7 @@ function sendTo(j) {
 function payOnBox(j, no, key) {
   if (j.payWait) return '<div class="pon"><div><b>' + A2('الدفع أونلاين بعد التأكيد', 'Pay online after confirmation') + '</b><span>' + A2('فيه صنف في طلبك محتاج نأكد توفره أو سعره الأول، وأول ما نأكد طلبك هيظهرلك زرار الدفع هنا في نفس الصفحة.', 'We check stock and prices first. Once your order is confirmed, the pay button appears here on this page.') + '</span></div></div>';
   if (!j.pay) return ''; var d = j.left, m = '<bdi>' + ivNum(d) + '</bdi> ' + t('egp');
-  return '<div class="pon"><div><b>' + A2('ادفع أونلاين', 'Pay online') + (j.pay === 'test' ? ' <i>' + A2('وضع التجربة', 'Test mode') + '</i>' : '') + '</b><span>' + A2('بالكارت أو الطرق المتاحة على صفحة XPay الآمنة. بيانات الكارت مابتعديش على موقعنا.', 'By card or the other methods on the secure XPay page. Card details never pass through our site.') + '</span></div><button class="btn amber" type="button" data-payon data-no="' + esc(no) + '" data-key="' + esc(key || '') + '">' + ic('credit-card') + '<span>' + A2('ادفع ', 'Pay ') + m + '</span></button><p aria-live="polite"></p></div>';
+  return '<div class="pon pon1">' + payBdg('online') + '<div><b>' + A2('ادفع أونلاين', 'Pay online') + (j.pay === 'test' ? ' <i>' + A2('وضع التجربة', 'Test mode') + '</i>' : '') + '</b><span>' + A2('بالكارت أو الطرق المتاحة على صفحة XPay الآمنة. بيانات الكارت مابتعديش على موقعنا.', 'By card or the other methods on the secure XPay page. Card details never pass through our site.') + '</span></div><button class="btn amber" type="button" data-payon data-no="' + esc(no) + '" data-key="' + esc(key || '') + '">' + ic('credit-card') + '<span>' + A2('ادفع ', 'Pay ') + m + '</span></button><p aria-live="polite"></p></div>';
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-payon]'); if (!b || b.disabled) return; var pn = !!b.closest('#ordPanel'); b.disabled = true; var p = b.parentNode.querySelector('p'); p.textContent = A2('بنفتح صفحة الدفع...', 'Opening the payment page...');

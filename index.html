@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>سولفيتا الهندسية | كاميرات مراقبة، منزل ذكي، إنذار، كهرباء ومواد تأسيس</title>
-<meta name="description" content="سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التصميم والتركيب. مصر الجديدة، القاهرة، ومول اللؤلؤة، الشيخ زايد. تصميم الإضاءة بـ DIALux evo. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. المدير التنفيذي المهندس أحمد سعيد. اطلب على واتساب وادفع بإنستاباي.">
+<meta name="description" content="سولفيتا الهندسية: كل مستلزمات الكهرباء والإضاءة والتيار الخفيف مع التصميم والتركيب. مصر الجديدة، القاهرة، ومول اللؤلؤة، الشيخ زايد، 6 أكتوبر. تصميم الإضاءة بـ DIALux evo. تراك ماجنتك ونجف وLED وإضاءة خارجية، أسلاك وكابلات ولوحات وقواطع، مواسير PVC وEMT وتريهات، كاميرات مراقبة وإنذار وحريق ومنزل ذكي. المدير التنفيذي المهندس أحمد سعيد. اطلب على واتساب وادفع بإنستاباي.">
 <meta name="keywords" content="سولفيتا, سولفيتا الهندسية, Solvita Engineering, تصميم إضاءة, DIALux evo, تراك ماجنتك, سبوت ماجنتك, نجف, إضاءة LED, إضاءة خارجية, تريهات كابلات, مواسير EMT, فلكسبل, أرضي, مانعة صواعق, كابل فايبر, كاميرات مراقبة, منزل ذكي, سمارت هوم, إنذار حريق, بصمة, إنتركم, سماعات, أسلاك كهرباء, مواسير كهرباء, قواطع, لوحات كهرباء, مصر">
 <meta name="theme-color" content="#060d1a">
 <script>(function(){var d=document.documentElement,s="navy";try{s=localStorage.getItem("solvita-skin")||"navy"}catch(e){}if(!/^(navy|sand|lux|intl|blue)$/.test(s))s="navy";var k=/^(navy|lux)$/.test(s);d.setAttribute("data-skin",s);d.setAttribute("data-theme",k?"dark":"light");if(s!=="blue")d.setAttribute("data-fam",k?"dk":"lt")})()</script>
@@ -3766,7 +3766,7 @@ var T = {
   rHq: ['المقر الرئيسي', 'Head office'], addrL: ['العنوان', 'Address'],
   addrFull: ['مكتب A1 شقة 5، الدور السابع، عقار رقم 4، عمارات العبور – صلاح سالم، بجوار دار الحرس الجمهوري، مصر الجديدة، القاهرة', 'Office A1, Apt. 5, 7th floor, Building 4, El Obour Buildings, Salah Salem St., next to the Republican Guard House, Heliopolis, Cairo'],
   addrShort: ['عمارات العبور – صلاح سالم، مصر الجديدة، القاهرة', 'El Obour Buildings, Salah Salem, Heliopolis, Cairo'],
-  rBr: ['العنوان الثاني', 'Second address'], addr2: ['مول اللؤلؤة، الحي الأول، الشيخ زايد، الجيزة', 'El Loaloaa Mall, 1st District, Sheikh Zayed, Giza'],
+  rBr: ['العنوان الثاني', 'Second address'], addr2: ['مدينة 6 أكتوبر، الشيخ زايد، الحي الأول، مول اللؤلؤة', 'El Loaloaa Mall, 1st District, Sheikh Zayed, 6th of October City'],
   rLaw: ['تأسست الشركة وفقاً لأحكام القانون رقم 159 لسنة 1981.', 'Incorporated under Egyptian Law No. 159 of 1981.'],
   legal: ['سولفيتا الهندسية للمقاولات العامة (ش.ذ.م.م) · سجل تجاري رقم 315821 · بطاقة ضريبية رقم 100-908-233 · استثمار القاهرة', 'Solvita Engineering for General Contracting LLC · C.R. No. 315821 · Tax ID 100-908-233 · Cairo Investment'],
   contact: ['تواصل معنا', 'Contact'], shopCats: ['الأقسام', 'Categories'],
@@ -6845,7 +6845,7 @@ function ivPaper(ed) {
     '<div class="iv-g"><span>الإجمالي المستحق</span><span id="ivT">' + invF(c.T) + ' ج.م</span></div>' + (ed ? '<div class="iv-l"><span>المدفوع</span><input class="iv-i iv-n" type="text" inputmode="decimal" data-ik="paid" value="' + esc(I.paid || '') + '"></div>' + (I.back ? '<div class="iv-l"><span>رجّعتله قبل كده</span><span>' + invF(I.back) + '</span></div>' : '') + '<div class="iv-l"><span id="ivRl">' + (ivOver(c, I.paid) > 0 ? 'زيادة للعميل' : 'الباقي') + '</span><span id="ivR">' + invF(Math.abs(ivOver(c, I.paid))) + '</span></div>' : '') + '</div></div>') +
     '<div class="iv-notes"><b>الشروط والملاحظات</b>' + (ed ? '<textarea class="iv-i" data-ik="notes" rows="4">' + esc(I.notes) + '</textarea>' : '<div style="white-space:pre-line">' + esc(I.notes) + '</div>') + '</div>' +
     '<div class="iv-sig"><div>توقيع العميل</div><div>ختم وتوقيع الشركة</div></div></div>' +
-    '<div class="iv-ft"><b>سولفيتا الهندسية</b> · عمارات العبور - صلاح سالم، عقار 4، الدور السابع، مكتب A1 شقة 5، مصر الجديدة، القاهرة<br>مول اللؤلؤة، الحي الأول، الشيخ زايد، الجيزة<br>01032330331 · solvitaengineering@gmail.com · www.solvitaengineering.com</div></div>';
+    '<div class="iv-ft"><b>سولفيتا الهندسية</b> · عمارات العبور - صلاح سالم، عقار 4، الدور السابع، مكتب A1 شقة 5، مصر الجديدة، القاهرة<br>مدينة 6 أكتوبر، الشيخ زايد، الحي الأول، مول اللؤلؤة<br>01032330331 · solvitaengineering@gmail.com · www.solvitaengineering.com</div></div>';
 }
 function vInvoice() {
   var head = '<div class="wrap iv-wrap">';
@@ -6892,7 +6892,7 @@ function ivDraw(I, host, cz) {
   var add = function (head) {
     var p = document.createElement('div'); p.className = 'ip' + (cz || '');
     p.innerHTML = '<div class="ip-hd">' + IPHX + '<div class="ip-lg"><img src="icon-192.png" alt=""><div><b>سولفيتا الهندسية</b><i>SOLVITA ENGINEERING</i><small>كهرباء · إضاءة · تيار خفيف · ' + SCO[ivScope(I)] + '</small></div></div><div class="ip-no' + (tag === 'فاتورة' ? '' : ' s') + '"><b>' + tag + '</b><i>' + en + '</i>' + (pages.length ? '<small class="ip-ct"><bdi dir="ltr">' + esc(I.no) + '</bdi>' + (I.cn ? ' · ' + esc(I.cn) : '') + '</small>' : '') + '</div></div><div class="ip-mn"></div>' +
-      '<div class="ip-ft"><div><b>سولفيتا الهندسية للمقاولات العامة</b><br>عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br>مول اللؤلؤة، الحي الأول، الشيخ زايد، الجيزة<br>سجل تجاري 315821 · بطاقة ضريبية 100-908-233</div><div style="text-align:left"><b class="pn"></b><br><bdi dir="ltr">01032330331 · solvitaengineering@gmail.com</bdi><br>www.solvitaengineering.com</div></div>';
+      '<div class="ip-ft"><div><b>سولفيتا الهندسية للمقاولات العامة</b><br>عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br>مدينة 6 أكتوبر، الشيخ زايد، الحي الأول، مول اللؤلؤة<br>سجل تجاري 315821 · بطاقة ضريبية 100-908-233</div><div style="text-align:left"><b class="pn"></b><br><bdi dir="ltr">01032330331 · solvitaengineering@gmail.com</bdi><br>www.solvitaengineering.com</div></div>';
     host.appendChild(p); pages.push(p); var m = p.querySelector('.ip-mn'); if (head) m.innerHTML = th; return m;
   };
   var over = function (m) { return m.scrollHeight > m.clientHeight + 1; };

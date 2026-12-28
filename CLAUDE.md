@@ -120,7 +120,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - 2026-12-25 evening: Ahmed sent a DESKTOP screenshot of the section tiles («ظبطلي الشكل دا»), so they were tidied (i715217, block «home section tiles on desktop», `min-width:861px`): still dark cards, same chosen photos as the phone (`mxImg`), plain gold count with no pill, all tiles one size; a department whose last row misses one tile gets «كل منتجات …» (`shelfFill(cs, d)`). New sections need `img/cat/m-<id>.webp` + a line in `MXI`.
 
-- «منتجات مقترحة» on the home page = 4 products, always a full row (2x2 on phones): pick only products whose card shows (`!noPh(p)`) BEFORE cutting the list, otherwise hidden cards leave a gap (Ahmed complained 2026-12-25).
+- Since i715279 (Ahmed approved, 2026-12-28): «منتجات مقترحة» = 8 products from his own list in the settings tab («منتجات الصفحة الرئيسية», one code per line), `homePicks()`; only photo + stock + pound price, gaps filled by itself up to 15,000 EGP. Products without a rating show no empty stars (`rtLine()`).
+- (Older rule, still true for the choice) «منتجات مقترحة» on the home page = 4 products, always a full row (2x2 on phones): pick only products whose card shows (`!noPh(p)`) BEFORE cutting the list, otherwise hidden cards leave a gap (Ahmed complained 2026-12-25).
 
 ## PVC conduit section (added 2026-12-25)
 - Category `pvc` «مواسير PVC وإكسسواراتها» (before `conduits`, which keeps hoses, flexible and EMT). 79 Engineering Home products: codes `pvc-*` plus the 13 older `hz-m-*` fittings moved in. Groups and size order: `PV` in `ptype()` and `groupedRows()`.

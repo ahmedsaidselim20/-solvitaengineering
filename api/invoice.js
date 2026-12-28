@@ -154,11 +154,11 @@ async function bostaDo(b, no) {
   if (b.do === 'list') { const l = await bosta.of(no, 0); if (b.ask) for (const x of l) if (!x.end) await shipIn(x.tn).catch(e => console.error('ship ask', e.message)); return { ships: b.ask ? await bosta.of(no, 0) : l }; }
   if (o.step === 5) return { code: 400, err: 'off' }; if (orders.needPay(o)) return { need: true, total: o.total };
   if (b.do === 'form') {
-    const [d, ships, k] = await Promise.all([linesOf(o), bosta.of(no, 0), bosta.key()]); if (!k) return { nokey: true, ships };
+    const [d, ships, k, places] = await Promise.all([linesOf(o), bosta.of(no, 0), bosta.key(), bosta.places().catch(e => { console.error('places', e.message); return []; })]); if (!k) return { nokey: true, ships };
     const goods = (d ? d.items : []).filter(i => !/^الشحن - /.test(i.b) && !/^ship-/.test(i.id || '')), sum = goods.reduce((t, i) => t + i.q * i.p, 0), m = /[\/,]ship-(\d{1,2})-/.exec(o.link), at = orders.SGOV.findIndex(g => arn(o.addr).startsWith(arn(g))), gov = m && orders.SGOV[+m[1]] ? +m[1] : at;
     let areas = []; if (gov >= 0) areas = await bosta.districts(gov).catch(e => { console.error('areas', e.message); return []; });
     const by = {}; goods.forEach(i => { if (i.id) by[i.id] = 1; });
-    return { name: o.name, phone: o.phone, addr: o.addr, gov, areas, ...guessArea(areas, o.addr), cod: Math.max(0, Math.round(o.total - o.paid)), val: Math.max(1, Math.round(sum - (o.disc || 0))), n: Math.min(999, Math.max(1, Math.round(goods.reduce((t, i) => t + i.q, 0)))), desc: clip(goods.map(i => i.b).join('، '), 150), items: goods.map(i => ({ b: i.b, q: i.q, u: i.u || '' })), ships, seq: ships.length + 1 };
+    return { name: o.name, phone: o.phone, addr: o.addr, gov, areas, ...guessArea(areas, o.addr), cod: Math.max(0, Math.round(o.total - o.paid)), val: Math.max(1, Math.round(sum - (o.disc || 0))), n: Math.min(999, Math.max(1, Math.round(goods.reduce((t, i) => t + i.q, 0)))), desc: clip(goods.map(i => i.b).join('، '), 150), items: goods.map(i => ({ b: i.b, q: i.q, u: i.u || '' })), ships, seq: ships.length + 1, places, place: (places.find(x => x.def) || places[0] || {}).id || '' };
   }
   if (b.do === 'send') {
     let r; try { r = await bosta.send(o, b.f || {}); } catch (e) { console.error('bosta send', e.message, e.code || '', e.say || ''); return e.message === 'nokey' ? { nokey: true } : { refused: e.status === 401 || e.status === 403 ? 'المفتاح مش مقبول عند بوسطة.' : e.say || '', maybe: !e.status || e.status >= 500 }; }

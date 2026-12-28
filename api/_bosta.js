@@ -29,16 +29,21 @@ module.exports = orders => {
     const l = a.filter(x => x && x.districtId && x.dropOffAvailability !== false).map(x => ({ id: String(x.districtId), n: clean(x.districtOtherName || x.districtName, 80), z: clean(x.zoneOtherName || x.zoneName, 80) }));
     if (l.length) D[i] = { t: Date.now(), l }; return l;
   }
+  // his pickup places (warehouses), as they are written at Bosta: he adds or changes them in Bosta's dashboard
+  async function places() {
+    const j = await call('GET', '/pickup-locations'), l = Array.isArray(j.data) ? j.data : (j.data || {}).list || [];
+    return l.filter(x => x && x._id).map(x => { const a = x.address || {}, c = x.contactPerson || {}; return { id: String(x._id), n: clean(x.locationName, 60) || 'عنوان', a: clean([(a.city || {}).name, (a.district || {}).name || a.district || a.districtName, a.firstLine].filter(v => typeof v === 'string' && v).join('، '), 160), who: clean(c.name, 60), tel: clean(c.phone, 30), def: !!x.isDefault }; });
+  }
   // ---- the log, one shared read
   let LG = null, LG_T = 0, LG_P = null;
   function log(max) {
     if (LG && Date.now() - LG_T < max) return Promise.resolve(LG); if (max && LG_P) return LG_P;
-    const p = orders.api('/values/' + encodeURIComponent(TAB + '!A2:J3000') + '?valueRenderOption=UNFORMATTED_VALUE').then(j => {
-      LG = (j.values || []).map((r, i) => ({ row: i + 2, at: String(r[0] || ''), no: String(r[1] || ''), tn: String(r[2] || ''), st: String(r[3] || ''), cod: Number(r[4]) || 0, size: String(r[5] || ''), code: Number(r[8]) || 0, seen: Number(r[9]) || 0 })).filter(x => TN.test(x.tn)); LG_T = Date.now(); return LG;
+    const p = orders.api('/values/' + encodeURIComponent(TAB + '!A2:K3000') + '?valueRenderOption=UNFORMATTED_VALUE').then(j => {
+      LG = (j.values || []).map((r, i) => ({ row: i + 2, at: String(r[0] || ''), no: String(r[1] || ''), tn: String(r[2] || ''), st: String(r[3] || ''), cod: Number(r[4]) || 0, size: String(r[5] || ''), code: Number(r[8]) || 0, seen: Number(r[9]) || 0, place: String(r[10] || '') })).filter(x => TN.test(x.tn)); LG_T = Date.now(); return LG;
     }).finally(() => { if (LG_P === p) LG_P = null; }); if (max) LG_P = p; return p;
   }
   const drop = () => { LG_T = 0; LG_P = null; };
-  const show = x => ({ tn: x.tn, st: SAY[x.code] || x.st, code: x.code, cod: x.cod, size: x.size, at: x.at, end: END.includes(x.code), bad: BAD.includes(x.code) });
+  const show = x => ({ tn: x.tn, st: SAY[x.code] || x.st, code: x.code, cod: x.cod, size: x.size, place: x.place, at: x.at, end: END.includes(x.code), bad: BAD.includes(x.code) });
   async function of(no, max) { return (await log(max == null ? 60000 : max)).filter(x => x.no === no).map(show); }
   async function byOrder() { const m = {}; try { (await log(60000)).forEach(x => (m[x.no] = m[x.no] || []).push(show(x))); } catch (e) { console.error('bosta list', e.message); } return m; }
   // what the customer may see: number and stage, never the amount
@@ -49,17 +54,19 @@ module.exports = orders => {
     const c = CITY[f.gov], dist = c && (await districts(f.gov)).find(x => x.id === f.dist), phone = orders.phone(clean(f.phone, 30)), name = clean(f.name, 80), line = clean(f.addr, 200), cod = Math.round(Number(f.cod)), val = Math.round(Number(f.val)), n = Math.round(Number(f.n));
     if (!c || !dist) return { err: 'area' }; if (!/^01\d{9}$/.test(phone)) return { err: 'phone' }; if (!name) return { err: 'name' }; if (line.length <= 5) return { err: 'addr' };
     if (!Object.prototype.hasOwnProperty.call(SIZES, f.size)) return { err: 'size' }; if (!(cod >= 0) || cod > 30000) return { err: 'cod' }; if (!(val > 0) || val > 1e6) return { err: 'val' }; if (!(n >= 1 && n <= 999)) return { err: 'n' };
+    const pl = f.place ? (await places()).find(x => x.id === String(f.place)) : null; if (f.place && !pl) return { err: 'place' };
     const old = (await log(0)).filter(x => x.no === o.no), seq = old.length + 1; if (Number(f.seq) !== seq) return { err: 'again' };
     const bulky = / Bulky$/.test(f.size), ref = o.no + '-' + seq, sp = name.indexOf(' ');
-    const j = await call('POST', '/deliveries?apiVersion=1', {
+    const body = {
       type: 10, specs: { size: f.size, packageType: bulky ? f.size : 'Parcel', packageDetails: { itemsCount: n, description: clean(f.desc, 200) || 'أدوات كهربائية' } }, goodsInfo: { amount: val }, cod, notes: clean(f.notes, 200),
       dropOffAddress: { city: c[1], cityId: c[0], districtId: dist.id, firstLine: line }, allowToOpenPackage: false, businessReference: o.no, uniqueBusinessReference: ref,
-      receiver: { firstName: sp > 0 ? name.slice(0, sp) : name, lastName: sp > 0 ? name.slice(sp + 1) : '-', fullName: name, phone }, webhookUrl: HOOK });
+      receiver: { firstName: sp > 0 ? name.slice(0, sp) : name, lastName: sp > 0 ? name.slice(sp + 1) : '-', fullName: name, phone }, webhookUrl: HOOK };
+    if (pl) body.businessLocationId = pl.id; const j = await call('POST', '/deliveries?apiVersion=1', body);
     const d = j.data || {}, tn = String(d.trackingNumber || ''); if (!TN.test(tn)) { console.error('bosta no number', ref); return { err: 'nonumber' }; }
     const code = Number((d.state || {}).code) || 10; let saved = true;
     const V = v => ({ userEnteredValue: typeof v === 'number' ? { numberValue: v } : { stringValue: String(v) } });
     // the tracking number and the order number go in as text
-    try { await orders.api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ appendCells: { sheetId: GID, rows: [{ values: [V(now()), V(o.no), V(tn), V(SAY[code] || ''), V(cod), V(SIZES[f.size]), V(dist.n), V(now()), V(code), V(Date.now())] }], fields: 'userEnteredValue' } }] }) }); } catch (e) { saved = false; console.error('bosta log', tn, e.message); }
+    try { await orders.api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ appendCells: { sheetId: GID, rows: [{ values: [V(now()), V(o.no), V(tn), V(SAY[code] || ''), V(cod), V(SIZES[f.size]), V(dist.n), V(now()), V(code), V(Date.now()), V(pl ? pl.n : '')] }], fields: 'userEnteredValue' } }] }) }); } catch (e) { saved = false; console.error('bosta log', tn, e.message); }
     drop(); return { tn, saved };
   }
   // the waybill as a PDF in base64
@@ -83,5 +90,5 @@ module.exports = orders => {
     try { const j = await call('GET', '/pickup-locations'), l = (j.data || {}).list || j.data || []; out.key = true; out.place = Array.isArray(l) && l.some(x => x && x.isDefault) || (Array.isArray(l) && l.length > 0); } catch (e) { out.err = e.message; }
     return out;
   }
-  return { CITY, SIZES, END, BAD, key, districts, of, byOrder, track, send, awb, refresh, stale, check, TN };
+  return { CITY, SIZES, END, BAD, key, districts, places, of, byOrder, track, send, awb, refresh, stale, check, TN };
 };

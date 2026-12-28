@@ -38,13 +38,6 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store');
   const raw = process.env.GOOGLE_SA_JSON;
   if (!raw) { res.statusCode = 503; return res.end('{"error":"not_configured"}'); }
-  // TEMPORARY (2026-12-28): adds the rows of _new-rows.json that are not in the products tab yet; remove after the import
-  if (/[?&]rows=1/.test(req.url || '')) { try {
-    const tok = await token(JSON.parse(raw)), want = require('./_new-rows.json'), got = await api(tok, '/values/' + encodeURIComponent(TAB + '!A1:Q6000')), all = got.values || [], has = new Set(all.map(r => norm(r[0]))), h = (all[0] || []).map(norm);
-    if (h[0] !== 'الكود' || h[4] !== 'السعر' || h[16] !== 'النوع') throw new Error('headers'); const add = want.filter(r => r.length === 17 && !has.has(r[0]));
-    if (add.length) await api(tok, '/values/' + encodeURIComponent(TAB + '!A' + (all.length + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: add }) });
-    return res.end(JSON.stringify({ added: add.length, had: want.length - add.length, from: all.length + 1 }));
-  } catch (e) { res.statusCode = 500; return res.end(JSON.stringify({ error: String(e.message).slice(0, 120) })); } }
   if (Date.now() - LAST < 60000) return res.end('{"skipped":"recent"}');
   LAST = Date.now();
   try {

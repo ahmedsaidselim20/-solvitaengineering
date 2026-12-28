@@ -299,3 +299,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Google Business Profile (2026-12-28)
 - Name «سولفيتا الهندسية» is the company, activity is electrical ENGINEERING: he refused «مقاولات عامة» as a category. Primary «Electrical engineer» (the only one Google has for it), plus design engineer, electrical equipment supplier, electrical installation, security systems, home automation. Hours daily 8:00-24:00, closed Friday. Not visible until he verifies it (address he can film + video).
+
+## Schneider, El Sewedy shop, and sections by maker (Ahmed, 2026-12-28, i715317-i715321)
+- Breakers, panels, hoses (`conduits`) and switches (`wiring`) are divided by MAKER first (Schneider, Siemens, Mostafa Mahmoud, Panasonic...), then by kind: `MKK`, `mkt()`, `mkz()` in `index.html` (same two rows of buttons as the boxes section, `lxOf()`). A new maker needs a line in `MKK`. Kind = sheet column «النوع», or worked out from the name.
+- Schneider rows `se-<reference>`: every size of Resi9, iK60N, iC60N, iC60H, C120N/H, earth leakage, GoPact MCCB and the Acti9 boards. Prices come from Schneider Egypt's public list (February 2026, before VAT) lowered to the level of the older Schneider prices in the shop (0.79 to 0.95 of the list). Not his purchase prices.
+- El Sewedy official shop (elsewedyshop.com) rows `sws-<their SKU>`: Siemens, Himel, Mostafa Mahmoud hoses, Panasonic, Blue, Luma, Egylux and others, their price that day. `_market.js` matches them by SKU every day. Not taken: hand tools, chargers, their decorative indoor lamps, sale bundles.
+- Photos: Schneider's own photo per reference (`<ref>_Image`); download.se.com answers only our honest name in the user agent (`_pcutcore.js`). Photos with four white corners get a margin first. 28 rows are hidden («لا») for lack of a clear photo (neon strips on black, some wall lights).

@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715331"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715332"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5930,7 +5930,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715331', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715332', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -6412,7 +6412,10 @@ function avHtml(photo, name, cls) {
   var ini = esc((String(name || '?').trim().charAt(0) || '?').toUpperCase());
   return '<span class="uav' + (cls ? ' ' + cls : '') + '"><span class="uav-i">' + ini + '</span>' + (photo && /^https:\/\//.test(photo) ? '<img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' : '') + '</span>';
 }
-function myPhoto() { var u = FB.user; return (u && u.photoURL) || (FB.prof && FB.prof.photo) || ''; }
+/* the company's own account wears the logo, whatever its Google picture is (Ahmed, 2026-12-29) */
+var COMAIL = 'solvitaengineering@gmail.com', COLOGO = 'https://www.solvitaengineering.com/icon-512.png';
+function isCo(e) { return String(e || '').trim().toLowerCase() === COMAIL; }
+function myPhoto() { var u = FB.user; if (u && isCo(u.email)) return COLOGO; return (u && u.photoURL) || (FB.prof && FB.prof.photo) || ''; }
 function acctBtn() {
   if (!FB.cfg) return '';
   var u = FB.user, lab = u ? t('acc') : t('signIn');
@@ -6699,7 +6702,7 @@ function drawCus() {
   var st = $('cusStats'); if (st) st.textContent = CUS.list.length + ' ' + t('cusN');
   box.innerHTML = list.length ? '<div class="cus-list">' + list.map(function (x) {
     var ph = String(x.phone || '').trim(), np = normPhone(ph), wa = np ? 'https://wa.me/20' + np.slice(1) : '';
-    return '<div class="cus"><div class="cus-h">' + avHtml(x.photo, x.name || x.email) + '<div><b>' + esc(x.name || '—') + '</b><small>' + esc(x.email || '') + '</small></div><span class="cus-d">' + esc(cusDate(x.createdAt)) + '</span></div>' +
+    return '<div class="cus"><div class="cus-h">' + avHtml(isCo(x.email) ? COLOGO : x.photo, x.name || x.email) + '<div><b>' + esc(x.name || '—') + '</b><small>' + esc(x.email || '') + '</small></div><span class="cus-d">' + esc(cusDate(x.createdAt)) + '</span></div>' +
       '<div class="cus-i">' + (ph ? '<a href="tel:' + esc(np || ph) + '" dir="ltr">' + esc(np || ph) + '</a>' + (wa ? '<a href="' + esc(wa) + '" target="_blank" rel="noopener">' + t('wa') + '</a>' : '') : '') + (x.address ? '<span>' + esc(x.address) + '</span>' : '') + '</div>' +
       '<div><button class="btn line sm" type="button" data-cusord="' + esc(x.uid) + '">' + ic('receipt-text') + t('cusOrders') + '</button></div><div class="cus-o" id="co-' + esc(x.uid) + '"></div></div>';
   }).join('') + '</div>' : '<div class="empty">' + ic('users') + '<h3>' + t(CUS.list.length ? 'noRes' : 'cusNone') + '</h3></div>';
@@ -7533,9 +7536,16 @@ function cusOrders(uid) {
   var box = $('co-' + uid); if (!box) return;
   if (box.innerHTML) { box.innerHTML = ''; return; }
   box.innerHTML = '<p class="hint">' + t('loading') + '</p>';
-  FB.db.collection('users').doc(uid).collection('orders').orderBy('createdAt', 'desc').limit(50).get().then(function (qs) {
-    var o = []; qs.forEach(function (d) { o.push(d.data()); }); CUS.orders[uid] = o;
-    box.innerHTML = o.length ? o.map(function (x, oi) { return '<div class="ord"><div class="ord-h"><b>' + esc(cusDate(x.createdAt)) + '</b><span><span class="price">' + fmt(x.total) + '</span> ' + t('egp') + '</span></div><p>' + (x.items || []).map(function (i) { return esc(i.name) + ' × ' + esc(i.qty); }).join('، ') + '</p>' + (x.pay ? '<p class="hint">' + esc(x.pay) + '</p>' : '') + '<button class="btn amber sm" type="button" data-invord="' + esc(uid) + ':' + oi + '">' + ic('receipt-text') + 'فاتورة</button></div>'; }).join('') : '<p class="hint">' + t('cusNoOrders') + '</p>';
+  // the orders book (what he edited, sent and was paid for) comes first; the copies kept when the customer ordered stand under it (Ahmed, 2026-12-29)
+  var who = (CUS.list || []).filter(function (x) { return x.uid === uid; })[0] || {}, em = String(who.email || '').trim().toLowerCase(), ph = normPhone(who.phone), miss = false;
+  Promise.all([
+    FB.db.collection('users').doc(uid).collection('orders').orderBy('createdAt', 'desc').limit(50).get().then(function (qs) { var o = []; qs.forEach(function (d) { o.push(d.data()); }); return o; }),
+    ownApi({ kind: 'desk' }).then(function (j) { return (j.list || []).filter(function (x) { var e = String(x.email || '').trim().toLowerCase(); return e ? e === em : ph && normPhone(x.phone) === ph; }); }, function () { miss = true; return []; })
+  ]).then(function (r) {
+    var o = CUS.orders[uid] = r[0], bk = r[1], have = {}; bk.forEach(function (x) { have[x.no] = 1; });
+    var old = o.map(function (x, oi) { return x.no && have[x.no] ? '' : '<div class="ord"><div class="ord-h"><b>' + esc(cusDate(x.createdAt)) + '</b><span><span class="price">' + fmt(x.total) + '</span> ' + t('egp') + '</span></div><p>' + (x.items || []).map(function (i) { return esc(i.name) + ' × ' + esc(i.qty); }).join('، ') + '</p>' + (x.pay ? '<p class="hint">' + esc(x.pay) + '</p>' : '') + '<button class="btn amber sm" type="button" data-invord="' + esc(uid) + ':' + oi + '">' + ic('receipt-text') + 'فاتورة</button></div>'; }).join('');
+    var now = bk.map(function (x) { return '<div class="ord"><div class="ord-h"><b><span class="ltr">' + esc(x.no) + '</span> · ' + esc(x.st) + '</b><span><span class="price">' + fmt(x.total) + '</span> ' + t('egp') + '</span></div><p class="hint">' + esc(x.day) + ' · ' + (x.paid > 0 ? 'مدفوع ' + fmt(x.paid) + ' ' + t('egp') : 'لسه ما اتدفعش') + (x.back > 0 ? ' · رجّعتله ' + fmt(x.back) + ' ' + t('egp') : '') + '</p>' + (x.hash ? '<a class="btn amber sm" href="' + esc(x.hash) + '">' + ic('receipt-text') + 'افتح الفاتورة الحالية</a>' : '') + '</div>'; }).join('');
+    box.innerHTML = (miss ? '<p class="hint">دفتر الطلبات ماحمّلش. اقفل وافتح «الطلبات» تاني.</p>' : '') + now + (old ? (now ? '<details><summary class="hint" style="cursor:pointer;padding:12px 0">نسخ قديمة من وقت ما العميل طلب (قبل التعديل)</summary>' + old + '</details>' : old) : '') || '<p class="hint">' + t('cusNoOrders') + '</p>';
   }, function () { box.innerHTML = '<p class="hint">' + t('cusErr') + '</p>'; });
 }
 function cusCsv() {
@@ -7580,8 +7590,10 @@ function fillAccount() {
   var box = $('ordList'); if (!box || !FB.user || !FB.db) return;
   var draw = function () {
     var o = FB.orders || [];
-    var have = {}, list = o.map(function (x) { if (x.no) have[x.no] = 1; return { no: x.no, link: x.link, total: x.total, items: x.items || [], d: x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : null }; });
-    ordList(box, list.concat(myOrders().filter(function (x) { return !have[x.no]; })).sort(function (a, b) { return (b.d || 0) - (a.d || 0); }));
+    // the orders book first: an invoice Ahmed changed afterwards replaces the copy kept when the customer ordered (2026-12-29)
+    var bk = myOrders(), have = {}; bk.forEach(function (x) { have[x.no] = 1; });
+    var list = o.filter(function (x) { return !(x.no && have[x.no]); }).map(function (x) { return { no: x.no, link: x.link, total: x.total, items: x.items || [], d: x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : null }; });
+    ordList(box, list.concat(bk).sort(function (a, b) { return (b.d || 0) - (a.d || 0); }));
   };
   if (FB.orders) return draw();
   userDoc().collection('orders').orderBy('createdAt', 'desc').limit(20).get().then(function (qs) { FB.orders = []; qs.forEach(function (d) { FB.orders.push(d.data()); }); draw(); }, function () { FB.orders = []; draw(); });

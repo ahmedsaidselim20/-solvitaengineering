@@ -1,0 +1,28 @@
+# Tells Bing (and the engines that share with it: Copilot, ChatGPT search, Yandex…) about new pages, once a day. Google does not use it: it reads the sitemap.
+name: indexnow
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 4 * * *'
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/cache@v4
+        with:
+          path: sent.txt
+          key: sent-${{ github.run_id }}
+          restore-keys: sent-
+      - run: |
+          touch sent.txt
+          curl -sS --fail --retry 3 --max-time 60 "https://www.solvitaengineering.com/sitemap.xml?n=$GITHUB_RUN_ID" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | sort -u > now.txt
+          comm -23 now.txt <(sort -u sent.txt) > new.txt
+          echo "pages: $(wc -l < now.txt), new: $(wc -l < new.txt)"
+          [ -s new.txt ] || exit 0
+          jq -Rn '{host:"www.solvitaengineering.com",key:"83e4b94a6802ff387ab2bdc0042ad0c0",keyLocation:"https://www.solvitaengineering.com/83e4b94a6802ff387ab2bdc0042ad0c0.txt",urlList:[inputs]}' < new.txt > body.json
+          code=$(curl -sS -o out.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+          echo "answer $code"; cat out.txt
+          case "$code" in 200|202) cp now.txt sent.txt;; *) exit 1;; esac

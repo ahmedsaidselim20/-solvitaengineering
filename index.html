@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715291"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715292"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2385,6 +2385,7 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
  .depts .dept .shelf .ctile,html[data-theme] .depts .dept .shelf .ctile{border:0;border-radius:22px;background:linear-gradient(#fff 0 50%,#fcf6e8 74%,#f1e2be);box-shadow:inset 0 0 0 1px rgba(201,143,30,.42),0 18px 34px -22px rgba(0,0,0,.75)}
  .depts .dept .shelf .ctile .im,.depts .dept .shelf .ctile.all .im{margin:0;padding:8% 8% 2%;border-radius:0;aspect-ratio:1/.92;background:none!important}
  .depts .dept .shelf .ctile .im img{background:none!important;mix-blend-mode:multiply}
+ .depts .dept .shelf .ctile .im::after,.depts .dept .shelf .ctile .im::before{display:none!important}
  .depts .dept .shelf .ctile .tx{gap:7px;min-height:0;padding:8px 12px 18px}
  .depts .dept .shelf .ctile h4,.depts .dept .shelf .ctile:hover h4,.depts .dept .shelf .ctile:active h4{flex:1;min-height:3em;font-family:var(--nsk);font-size:clamp(1.02rem,1.16vw,1.3rem);font-weight:700;line-height:1.5;background:none;color:#14213d;-webkit-text-fill-color:#14213d;letter-spacing:0}
  .depts .dept .shelf .ctile small,.depts .dept .shelf .ctile:hover small,.depts .dept .shelf .ctile:active small{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-family:var(--nsk);font-size:1.02rem;font-weight:600;line-height:1.5;color:#8a5a06;background:none;white-space:nowrap}
@@ -2395,6 +2396,7 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 }
 @media (prefers-reduced-motion:reduce){.depts .dept-h h3 span{animation:none}}
 
+.ft-all summary{cursor:pointer;min-height:32px}.ft-all a{display:block;padding:5px 12px;font-size:.92em;opacity:.85}
 /* need picker */
 .need{position:relative;background:var(--surface);border:1px solid rgba(224,172,43,.28);border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(10,35,72,.10);overflow:hidden}
 .need::before{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,212,106,.22),transparent);pointer-events:none}
@@ -4007,7 +4009,7 @@ function shell() {
 }
 function footer() {
   return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><p>' + t('footP') + '</p></div>' +
-    '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#track">' + t('trackH') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
+    '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#track">' + t('trackH') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><details class="ft-all"><summary>' + A2('كل الأقسام والخدمات', 'All sections and services') + '</summary>' + (CAT.cats || []).filter(function (c) { return nIn(function (p) { return p.cat === c.id; }); }).map(function (c) { return '<a href="/category/' + esc(c.id) + '">' + esc(catName(c)) + '</a>'; }).concat((CAT.services || []).map(function (x) { return '<a href="/service/' + esc(String(x.id).replace(/^svc-/, '')) + '">' + esc(L(x.name)) + '</a>'; })).join('') + '</details></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
     '<div><h4>' + t('services') + '</h4><ul>' + SYS.map(function (s) { return '<li><a href="#' + s.id + '">' + A(s.t) + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li>' + (EMERG && EMERG !== TEL.replace('+2', '') ? '<li class="emerg">' + t('emerg') + ': <a href="tel:+2' + EMERG + '" class="ltr">' + EMERG.slice(0, 4) + ' ' + EMERG.slice(4, 7) + ' ' + EMERG.slice(7) + '</a></li>' : '') + '<li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="#reviews">' + t('coRevTitle') + '</a></li><li><a href="#rate">' + t('rateUs') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
     '<div class="wrap cr"><span>' + t('rights') + '</span><span>' + t('legal') + '</span><button type="button" class="rmapp" data-rmapp>' + A2('إزالة التطبيق', 'Remove the app') + '</button></div></footer>';
@@ -4890,7 +4892,7 @@ function statsBand() {
   return '<section class="sec tight"><div class="wrap"><div class="stats">' + it.slice(0, 4).map(function (x) { var n = parseInt(String(x[0]).replace(/[^\d]/g, ''), 10) || 0; return '<div class="stat">' + ic(x[3]) + '<b><span data-count="' + n + '">' + n + '</span>' + x[4] + '</b><small>' + A2(x[1], x[2]) + '</small></div>'; }).join('') + '</div></div></section>';
 }
 var CNT_IO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; CNT_IO.unobserve(en.target); countUp(en.target); }); }, { threshold: 0.4 }) : null;
-function countUp(el) { var n = +el.getAttribute('data-count') || 0, t0 = performance.now(), d = 1300; (function f(tm) { var k = Math.min(1, (tm - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(n * e)); if (k < 1) requestAnimationFrame(f); })(t0); }
+function countUp(el) { var n = +el.getAttribute('data-count') || 0, t0 = performance.now(), d = 1300; (function f(tm) { var k = Math.max(0, Math.min(1, (tm - t0) / d)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(n * e)); if (k < 1) requestAnimationFrame(f); })(t0); }
 function watchCounts() { if (!CNT_IO) return; document.querySelectorAll('.stats [data-count]:not([data-cw])').forEach(function (el) { el.setAttribute('data-cw', '1'); el.textContent = '0'; CNT_IO.observe(el); }); }
 
 /* ---------- 4) smart-home demo: a slim launcher that opens a live, luxurious flat ---------- */
@@ -5861,7 +5863,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715291', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715292', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it

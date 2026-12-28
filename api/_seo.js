@@ -4,6 +4,7 @@
 // The rules (what is shown, prices, photos, groups) are not copied here: the functions are read out of index.html itself,
 // so the two can never disagree. If one of the names below is renamed in index.html, rename it here (tools/seo-test.js checks).
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const { CATS: TX, SVCS } = require('./_seo-text.js');
 const SITE = 'https://www.solvitaengineering.com', SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk', GID = '717566397';
 const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'BXK', 'btype', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
 let CODE = null;
@@ -26,30 +27,36 @@ function code() {
     ' products: CAT.products.map(function (p) { return { id: p.id, cat: p.cat, name: p.name.ar, en: p.name.en, price: p.price, usd: p.usd, old: p.old, unit: p.unit.ar, stock: p.stock, brand: bnd(p.brand), desc: p.desc.ar, specs: p.specs, im: pcut(thumb(img(p.img))), big: pcut(img(p.img)) }; }) }); };';
   return CODE;
 }
-function build(pcsv, ccsv) {
+// services tab: code, name, English, price, unit, …, description (column I), shown (K)
+function services(t) {
+  const rows = []; let row = [], v = '', q = false; t = String(t || '') + '\n';
+  for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { v += c; i++; } else q = false; } else v += c; } else if (c === '"') q = true; else if (c === ',') { row.push(v); v = ''; } else if (c === '\n') { row.push(v); rows.push(row); row = []; v = ''; } else if (c !== '\r') v += c; }
+  return rows.slice(1).filter(r => SVCS[r[0]] && r[1] && String(r[10] || '').trim() !== 'لا').map(r => ({ id: r[0], ar: r[1].trim(), price: Number(String(r[3]).replace(/[^\d.]/g, '')) || 0, unit: r[4] || '', desc: r[8] || '' }));
+}
+function build(pcsv, ccsv, scsv) {
   const box = vm.createContext({}); vm.runInContext(code(), box, { timeout: 8000 });
-  const d = JSON.parse(box.build(pcsv, ccsv)); d.by = {}; d.products.forEach(p => { d.by[p.id] = p; }); d.cat = {}; d.cats = d.cats.filter(c => c.n); d.cats.forEach(c => { d.cat[c.id] = c; }); return d;
+  const d = JSON.parse(box.build(pcsv, ccsv)); d.by = {}; d.products.forEach(p => { d.by[p.id] = p; }); d.cat = {}; d.cats = d.cats.filter(c => c.n); d.cats.forEach(c => { d.cat[c.id] = c; }); d.svcs = services(scsv); return d;
 }
 let DATA = null, AT = 0, BUSY = null;
 async function csv(u) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } }); const t = r.ok ? await r.text() : ''; if (t.length < 50 || /<(html|!doctype)/i.test(t.slice(0, 300))) throw new Error('sheet ' + r.status); return t; }
 function load() {
   if (DATA && Date.now() - AT < 600000) return Promise.resolve(DATA);
   const base = 'https://docs.google.com/spreadsheets/d/' + SHEET;
-  BUSY = BUSY || Promise.all([csv(base + '/export?format=csv&gid=' + GID), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=categories')]).then(r => { const d = build(r[0], r[1]); if (d.products.length < 50) throw new Error('few products'); DATA = d; AT = Date.now(); BUSY = null; return d; }).catch(e => { BUSY = null; if (DATA) return DATA; throw e; });
+  BUSY = BUSY || Promise.all([csv(base + '/export?format=csv&gid=' + GID), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=categories'), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=services').catch(() => '')]).then(r => { const d = build(r[0], r[1], r[2]); if (d.products.length < 50) throw new Error('few products'); DATA = d; AT = Date.now(); BUSY = null; return d; }).catch(e => { BUSY = null; if (DATA) return DATA; throw e; });
   return BUSY;
 }
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const abs = u => !u ? SITE + '/og-image.jpg' : /^https?:/.test(u) ? u : SITE + '/' + String(u).replace(/^\//, '');
 const n = x => Number(x).toLocaleString('en-US'), money = p => p.usd ? n(p.price) + ' $' : n(p.price) + ' ج.م';
-const purl = p => '/product/' + encodeURIComponent(p.id), curl = c => '/category/' + encodeURIComponent(c.id);
+const purl = p => '/product/' + encodeURIComponent(p.id), curl = c => '/category/' + encodeURIComponent(c.id), surl = v => '/service/' + v.id;
 const clip = (s, k) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= k ? s : s.slice(0, k).replace(/\s\S*$/, '') + '…'; };
 const wa = m => 'https://wa.me/201032330331?text=' + encodeURIComponent(m);
 const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 const CSS = '*{box-sizing:border-box}body{margin:0;background:#060d1a;color:#e9eef7;font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.8}a{color:inherit;text-decoration:none}img{max-width:100%}.w{max-width:1160px;margin:0 auto;padding:0 18px}' +
   'header{border-bottom:1px solid #1d2b45;background:#081222}header .w{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}.lg{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.08rem}.lg img{width:42px;height:42px;border-radius:10px}' +
   '.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;background:#f2c14e;color:#1a1204}.bt.g{background:#22b35b;color:#fff}.bt.l{background:none;border:1px solid #3a4c6e;color:#e9eef7}header .bt{min-height:42px;padding:0 16px;font-size:.92rem}.bt:hover{filter:brightness(1.08)}a:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}' +
-  '.cr{padding:18px 0 4px;font-size:.88rem;color:#9fb0cc}.cr a:hover{color:#f2c14e}h1{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.5;margin:6px 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:38px 0 14px}.in{color:#b4c1d8;margin:0 0 8px;max-width:70ch}' +
+  '.cr{padding:18px 0 4px;font-size:.88rem;color:#9fb0cc}.cr a:hover{color:#f2c14e}h1{font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.5;margin:6px 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:38px 0 14px}h3{font-size:1.02rem;margin:18px 0 4px}.in{color:#b4c1d8;margin:0 0 8px;max-width:70ch}' +
   '.pd{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start;padding:14px 0 6px}.ph{background:#fff;border-radius:18px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}.pr{font-size:1.9rem;font-weight:700;color:#f7cf5f}.pr small{font-size:.92rem;color:#9fb0cc;font-weight:500}.pr s{font-size:1rem;color:#8b9bb8;margin-inline-start:10px}' +
   '.mt{margin:4px 0 14px;color:#b4c1d8}.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.sp{list-style:none;margin:0;padding:0;border-top:1px solid #1d2b45}.sp li{padding:8px 0;border-bottom:1px solid #1d2b45}' +
   '.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;list-style:none;margin:0;padding:0}.gr a{display:block;height:100%;background:#0d1a30;border:1px solid #1d2b45;border-radius:14px;overflow:hidden}.gr a:hover{border-color:#f2c14e}.gr .ph{border-radius:0}.gr .t{padding:11px 13px 14px}.gr b{display:block;font-size:.93rem;font-weight:600;line-height:1.65}.gr span{color:#f7cf5f;font-weight:700}' +
@@ -62,11 +69,26 @@ function page(d, o) {
     '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&display=swap"><style>' + CSS + '</style>' + (o.ld || []).map(ld).join('') + '</head><body>' +
     '<script>try{var q=new URLSearchParams(location.search),r=document.referrer,s=q.get("s")||q.get("utm_source")||(q.get("fbclid")?"fb":q.get("gclid")?"google":"")||(/google\\./.test(r)?"google":/facebook|fb\\./.test(r)?"fb":/instagram/.test(r)?"ig":/tiktok/.test(r)?"tt":"");if(s)sessionStorage.setItem("solvita-src",s.slice(0,20))}catch(e){}</script>' + // where he came from is kept for the shop page (visits log)
     '<header><div class="w"><a class="lg" href="/"><img src="/icon-192.png" alt="" width="42" height="42">سولفيتا الهندسية</a><a class="bt" href="/#shop">افتح المتجر</a></div></header><main class="w">' + o.body + '</main>' +
-    '<footer><div class="w"><nav aria-label="أقسام المتجر"><a href="/catalog">كل الأقسام</a>' + (d ? d.cats.map(c => '<a href="' + curl(c) + '">' + esc(c.ar) + '</a>').join('') : '') + '</nav>سولفيتا الهندسية للمقاولات العامة · عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br><a href="tel:+201032330331" dir="ltr">0103 233 0331</a> · <a href="mailto:solvitaengineering@gmail.com">solvitaengineering@gmail.com</a></div></footer></body></html>';
+    '<footer><div class="w"><nav aria-label="أقسام المتجر"><a href="/catalog">كل الأقسام</a>' + (d ? d.cats.map(c => '<a href="' + curl(c) + '">' + esc(c.ar) + '</a>').join('') + (d.svcs || []).map(v => '<a href="' + surl(v) + '">' + esc(v.ar) + '</a>').join('') : '') + '</nav>سولفيتا الهندسية للمقاولات العامة · عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br><a href="tel:+201032330331" dir="ltr">0103 233 0331</a> · <a href="mailto:solvitaengineering@gmail.com">solvitaengineering@gmail.com</a></div></footer></body></html>';
 }
 const crumbs = l => '<nav class="cr" aria-label="مسار الصفحة">' + l.map((x, i) => x[1] && i < l.length - 1 ? '<a href="' + x[1] + '">' + esc(x[0]) + '</a> / ' : '<span>' + esc(x[0]) + '</span>').join('') + '</nav>';
 const crumbLd = l => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: l.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) });
 const grid = l => '<ul class="gr">' + l.map(p => '<li><a href="' + purl(p) + '"><div class="ph"><img src="' + esc(abs(p.im)) + '" alt="' + esc(p.name) + '" loading="lazy" width="360" height="360"></div><div class="t"><b>' + esc(p.name) + '</b><span>' + (p.price ? money(p) : 'السعر عند الطلب') + '</span></div></a></li>').join('') + '</ul>';
+
+// questions people ask: shown on the page, and the same words for search engines
+const faq = q => q && q.length ? '<h2>أسئلة بتتسأل كتير</h2>' + q.map(x => '<h3>' + esc(x[0]) + '</h3><p class="in">' + esc(x[1]) + '</p>').join('') : '';
+const faqLd = q => q && q.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.map(x => ({ '@type': 'Question', name: x[0], acceptedAnswer: { '@type': 'Answer', text: x[1] } })) }] : [];
+const svcOf = (d, cid) => (d.svcs || []).filter(v => SVCS[v.id].c.indexOf(cid) >= 0);
+const svcLinks = l => l.length ? '<h2>عايزنا نركّب؟</h2><ul class="ct">' + l.map(v => '<li><a href="' + surl(v) + '"><b>' + esc(v.ar) + '</b><small>' + (v.price ? 'من ' + n(v.price) + ' ج.م / ' + esc(v.unit) : 'بعد المعاينة') + '</small></a></li>').join('') + '</ul>' : '';
+function service(d, id) {
+  const v = (d.svcs || []).filter(x => x.id === id)[0], x = SVCS[id]; if (!v || !x) return null;
+  const tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog'], [v.ar, surl(v)]], pr = v.price ? n(v.price) + ' ج.م / ' + v.unit : 'بعد المعاينة', cats = x.c.map(c => d.cat[c]).filter(Boolean);
+  const L = { '@context': 'https://schema.org', '@type': 'Service', name: x.h, serviceType: v.ar, description: v.desc, url: SITE + surl(v), areaServed: { '@type': 'Country', name: 'Egypt' }, provider: { '@type': 'Electrician', name: 'سولفيتا الهندسية', telephone: '+201032330331', url: SITE + '/', image: SITE + '/og-image.jpg', address: { '@type': 'PostalAddress', streetAddress: 'عمارات العبور، صلاح سالم', addressLocality: 'مصر الجديدة', addressRegion: 'القاهرة', addressCountry: 'EG' } } };
+  if (v.price) L.offers = { '@type': 'Offer', price: v.price, priceCurrency: 'EGP', description: 'السعر لكل ' + v.unit };
+  return page(d, { path: surl(v), title: x.h + ' - ' + x.s + ' | سولفيتا الهندسية', desc: clip(x.h + '. ' + v.desc + ' ' + x.s + ': ' + pr + '. اطلب معاينة من سولفيتا الهندسية.', 158), ld: [L, crumbLd(tr)].concat(faqLd(x.q)),
+    body: crumbs(tr) + '<h1>' + esc(x.h) + '</h1><p class="in">' + esc(v.desc) + '</p><div class="pr"><small>' + esc(x.s) + ': </small>' + esc(pr) + '</div><p class="in">السعر للمصنعية، والسعر النهائي بعد المعاينة.</p><div class="cta"><a class="bt g" href="' + esc(wa('السلام عليكم، عايز معاينة: ' + v.ar)) + '" rel="nofollow">اطلب معاينة على واتساب</a><a class="bt l" href="/#labor">كل خدمات التركيب</a></div>' + faq(x.q) +
+      (cats.length ? '<h2>الخامات اللي هتحتاجها</h2><ul class="ct">' + cats.map(c => '<li><a href="' + curl(c) + '"><b>' + esc(c.ar) + '</b><small>' + c.n + ' منتج</small></a></li>').join('') + '</ul>' : '') });
+}
 
 function product(d, id) {
   const p = d.by[id]; if (!p) return null;
@@ -93,17 +115,18 @@ function category(d, id) {
   const all = [].concat.apply([], c.groups.map(g => g.ids)).map(x => d.by[x]), pr = all.filter(p => p.price && !p.usd).map(p => p.price), min = pr.length ? Math.min.apply(null, pr) : 0;
   const brands = Object.keys(all.reduce((o, p) => { if (p.brand) o[p.brand] = (o[p.brand] || 0) + 1; return o; }, {})).slice(0, 6), dep = d.depts.filter(x => x.id === c.dept)[0], tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog'], [c.ar, curl(c)]];
   const intro = 'أسعار ' + c.ar + ' في مصر: ' + all.length + ' منتج' + (min ? '، والأسعار من ' + n(min) + ' ج.م' : '') + (brands.length ? '. الماركات: ' + brands.join('، ') : '') + '. توريد وتركيب من سولفيتا الهندسية.';
-  return page(d, { path: curl(c), title: 'أسعار ' + c.ar + ' في مصر | سولفيتا الهندسية', desc: clip(intro, 158), image: SHARE[c.id] ? '/img/fb/' + c.id + '.jpg?v=1' : all[0] && all[0].big, ld: [crumbLd(tr), { '@context': 'https://schema.org', '@type': 'ItemList', name: c.ar, numberOfItems: all.length, itemListElement: all.slice(0, 60).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + purl(p) })) }],
-    body: crumbs(tr) + '<h1>' + esc(c.ar) + '</h1><p class="in">' + esc(intro) + '</p><div class="cta"><a class="bt" href="/#cat-' + esc(c.id) + '">افتح القسم في المتجر</a></div>' + (c.groups.length > 1 ? c.groups.map(g => '<h2>' + esc(g.t) + ' (' + g.ids.length + ')</h2>' + grid(g.ids.map(x => d.by[x]))).join('') : grid(all)) });
+  const x = TX[c.id] || { h: c.ar, a: '', p: '', q: [] };
+  return page(d, { path: curl(c), title: x.h + ' - الأسعار في مصر | سولفيتا', desc: clip(x.h + ' في مصر: ' + all.length + ' منتج' + (min ? ' من ' + n(min) + ' ج.م' : '') + '. ' + (x.p || intro), 158), image: SHARE[c.id] ? '/img/fb/' + c.id + '.jpg?v=1' : all[0] && all[0].big, ld: faqLd(x.q).concat([crumbLd(tr), { '@context': 'https://schema.org', '@type': 'ItemList', name: c.ar, numberOfItems: all.length, itemListElement: all.slice(0, 60).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + purl(p) })) }]),
+    body: crumbs(tr) + '<h1>' + esc(x.h) + '</h1>' + (x.p ? '<p class="in">' + esc(x.p) + '</p>' : '') + '<p class="in">' + esc(intro) + '</p><div class="cta"><a class="bt" href="/#cat-' + esc(c.id) + '">افتح القسم في المتجر</a></div>' + (c.groups.length > 1 ? c.groups.map(g => '<h2>' + esc(g.t) + ' (' + g.ids.length + ')</h2>' + grid(g.ids.map(x => d.by[x]))).join('') : grid(all)) + faq(x.q) + svcLinks(svcOf(d, c.id)) + (x.a ? '<h2>بتدوّر عليه باسم تاني؟</h2><p class="in">' + esc(x.a) + '</p>' : '') });
 }
 function catalog(d) {
   const tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog']], ds = d.depts.concat([{ id: '', ar: 'أقسام أخرى' }]);
   return page(d, { path: '/catalog', title: 'كل أقسام المتجر: كهرباء وإضاءة وتيار خفيف | سولفيتا الهندسية', desc: 'أسعار ' + d.products.length + ' منتج كهرباء وإضاءة وتأسيس وكاميرات ومنزل ذكي في مصر، مع التوريد والتركيب من سولفيتا الهندسية.', ld: [crumbLd(tr)],
-    body: crumbs(tr) + '<h1>كل أقسام المتجر</h1><p class="in">' + d.products.length + ' منتج بأسعار محدّثة، مع التوريد والتركيب.</p>' + ds.map(x => { const l = d.cats.filter(c => (d.depts.some(y => y.id === c.dept) ? c.dept : '') === x.id); return l.length ? '<h2>' + esc(x.ar) + '</h2><ul class="ct">' + l.map(c => '<li><a href="' + curl(c) + '"><b>' + esc(c.ar) + '</b><small>' + c.n + ' منتج</small></a></li>').join('') + '</ul>' : ''; }).join('') });
+    body: crumbs(tr) + '<h1>كل أقسام المتجر</h1><p class="in">' + d.products.length + ' منتج بأسعار محدّثة، مع التوريد والتركيب.</p>' + ds.map(x => { const l = d.cats.filter(c => (d.depts.some(y => y.id === c.dept) ? c.dept : '') === x.id); return l.length ? '<h2>' + esc(x.ar) + '</h2><ul class="ct">' + l.map(c => '<li><a href="' + curl(c) + '"><b>' + esc(c.ar) + '</b><small>' + c.n + ' منتج</small></a></li>').join('') + '</ul>' : ''; }).join('') + ((d.svcs || []).length ? svcLinks(d.svcs).replace('عايزنا نركّب؟', 'خدمات التركيب والصيانة') : '') });
 }
 function sitemap(d) {
   const u = (p, im) => '<url><loc>' + esc(SITE + p) + '</loc>' + (im ? '<image:image><image:loc>' + esc(abs(im)) + '</image:loc></image:image>' : '') + '</url>';
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/catalog')].concat(d.cats.map(c => u(curl(c))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + [u('/'), u('/catalog')].concat(d.cats.map(c => u(curl(c))), (d.svcs || []).map(v => u(surl(v))), d.products.map(p => u(purl(p), p.big))).join('\n') + '\n</urlset>';
 }
 // Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
 // Ahmed (2026-12-27): only good-looking products, because WhatsApp shows any six of them on his profile. The list is hand-picked from the photos:
@@ -131,11 +154,11 @@ async function handler(req, res) {
     if (kind === 'waphoto') { const small = !!q.s; let b = await waPhoto(d, id).catch(e => { if (small) return null; throw e; }); if (small) { // for mails: 180px, never blank
       const sh = require('sharp'); b = await (b ? sh(b) : sh(Buffer.from(await (await fetch(SITE + '/icon-512.png', { signal: AbortSignal.timeout(9000) })).arrayBuffer())).flatten({ background: '#ffffff' })).resize(180, 180).jpeg({ quality: 82 }).toBuffer(); }
       if (!b) { res.statusCode = 404; return res.end(); } res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000'); return res.end(b); }
-    const out = xml ? sitemap(d) : kind === 'product' ? product(d, id) : kind === 'category' ? category(d, id) : catalog(d);
+    const out = xml ? sitemap(d) : kind === 'product' ? product(d, id) : kind === 'category' ? category(d, id) : kind === 'service' ? service(d, id) : catalog(d);
     res.setHeader('Content-Type', (xml ? 'application/xml' : 'text/html') + '; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=604800');
     if (!out) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300'); return res.end(page(d, { path: '/catalog', noindex: true, title: 'الصفحة مش موجودة | سولفيتا الهندسية', desc: 'المنتج ده مش متاح حاليًا.', body: '<h1 style="margin-top:44px">المنتج ده مش متاح حاليًا</h1><p class="in">ممكن يكون اتشال أو اسمه اتغيّر. شوف الأقسام أو اسألنا على واتساب.</p><div class="cta"><a class="bt" href="/catalog">كل الأقسام</a><a class="bt g" href="' + esc(wa('السلام عليكم، بدوّر على منتج')) + '">اسأل على واتساب</a></div>' })); }
     res.end(out);
   } catch (e) { console.error('seo', e && e.message); res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('الموقع مشغول، جرّب بعد دقايق. ' + SITE); }
 }
-module.exports = { handler, waPick, waFeed, toJpg, build, product, category, catalog, sitemap };
+module.exports = { handler, waPick, waFeed, toJpg, build, product, category, service, catalog, sitemap };

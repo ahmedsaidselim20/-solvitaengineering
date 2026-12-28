@@ -148,6 +148,10 @@
       "destination": "/api/folder?seo=category&id=:id"
     },
     {
+      "source": "/service/:id",
+      "destination": "/api/folder?seo=service&id=:id"
+    },
+    {
       "source": "/product/:id",
       "destination": "/api/folder?seo=product&id=:id"
     }

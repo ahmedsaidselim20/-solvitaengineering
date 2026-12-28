@@ -150,6 +150,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - Phones: the last card «كل منتجات …» is a light card like the others with a group picture (`m3-all-<dept>.webp`, wide `m3-allw-<dept>.webp`); no dark empty card (Ahmed, 2026-12-28).
 
+- Kinds bar inside every section (`.ptiles`, `.chips.lsty`; Ahmed, 2026-12-29, i715333): computers show ALL kinds on as many rows as needed (one line used to hide two thirds of them), phones have two rows that slide sideways, 44px high; quiet plates, gold only on the chosen one. CSS block «kinds bar inside every section», last in the file.
+
 ## «جهّز شقتك» and the CCTV builder (i715282, 2026-12-28)
 - `#calc`: the old wiring calculator pointed at product codes that no longer exist and showed almost nothing; rebuilt (`calcCompute()`, `kitCfg()`), four groups with their own tick, linked from the home page (`kitBand()`). Quantities, wire sizes and codes: settings tab, row «حاسبة جهّز شقتك», `name = value` per line. The numbers are market habits, Ahmed has not given his own yet. Breaker follows wire size: keep that.
 - `#cams` (`camsCompute()`) had the same dead codes; now Hikvision products from the shop. No hard disk or BNC plugs in the shop: said on the page.

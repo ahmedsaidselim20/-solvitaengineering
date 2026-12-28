@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715332"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715333"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3300,6 +3300,35 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
 /* narrow phones: a five-digit price must not go under the cart button */
 @media (max-width:411px){html body .pgrid .pc-pr .price,html body .pgrid.three .pc-pr .price{font-size:.98rem!important;letter-spacing:0!important}}
 @media (max-width:379px){html body .pgrid .pc-pr .price,html body .pgrid.three .pc-pr .price{font-size:.86rem!important}}
+/* kinds bar inside every section (Ahmed, 2026-12-29: clear, professional, right size on the phone). COMPUTERS: every kind in sight, on as many rows as it takes
+   (it was one line with two thirds of it hidden). PHONES: two rows that slide sideways, 44px to touch. Quiet plates, one gold = the chosen kind. Stands last on purpose. */
+html body #view .ptiles{--nsk:"Solvita Naskh",var(--f-body),system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:2px 0 14px;margin:0;scroll-snap-type:none}
+html body #view .ptiles .pt,html body #view .ptiles .pt:hover,html body #view .ptiles .pt.on{flex:0 0 auto;height:44px;min-width:0;max-width:none;padding:0 14px;gap:9px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);box-shadow:none;transform:none;animation:none;transition:border-color .18s,background .18s}
+html body #view .ptiles .pt::after,html body #view .ptiles .pt::before{display:none}
+html body #view .ptiles .pt .pt-ic,html body #view .ptiles .pt:hover .pt-ic{width:20px;height:20px;border:0;border-radius:0;background:none!important;color:var(--amber);box-shadow:none!important;transform:none!important;animation:none!important}
+html body #view .ptiles .pt .pt-ic .ico{width:19px;height:19px}
+html body #view .ptiles .pt b{font:600 1rem/1.5 var(--nsk);white-space:nowrap;color:inherit}
+html[lang="en"] body #view .ptiles .pt b{font:600 .9rem/1.4 var(--f-body,inherit)}
+html body #view .ptiles .pt small{position:static;min-width:0;height:auto;margin:0;padding:0 0 0 0;padding-inline-start:9px;border-radius:0;border-inline-start:1px solid var(--line-2);background:none;color:var(--muted);font-size:.8rem!important;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+html body #view .ptiles .pt:hover{border-color:rgba(242,193,78,.7)}
+html body #view .ptiles .pt.on{background:linear-gradient(180deg,#f7d680,#e5ae3a)!important;border-color:#f3cd6c!important;color:#1b1405}
+html body #view .ptiles .pt.on .pt-ic,html body #view .ptiles .pt.on small{color:#1b1405}
+html body #view .ptiles .pt.on small{border-color:rgba(27,20,5,.28)}
+html body #view .chips.lsty{gap:4px 6px;flex-wrap:wrap;overflow:visible;padding:0 0 12px!important;margin:0;-webkit-mask-image:none;mask-image:none}
+html body #view .chips.lsty button{height:36px!important;padding:0 13px!important;border:1px solid transparent;border-radius:10px!important;background:none;box-shadow:none!important;color:var(--ink-2);font:600 .92rem/1.4 "Solvita Naskh",var(--f-body),system-ui,sans-serif!important;display:inline-flex;align-items:center;gap:6px}
+html body #view .chips.lsty button:hover{color:var(--ink);border-color:var(--line-2)}
+html body #view .chips.lsty button.on{color:var(--amber);border-color:rgba(242,193,78,.55);background:rgba(242,193,78,.1)}
+html[data-theme="light"] body #view .chips.lsty button.on{color:#7a5208}
+html body #view .chips.lsty small{margin:0;font-size:.78rem}
+@media (max-width:760px){
+ html body #view .ptiles{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:44px;justify-content:start;gap:8px;overflow-x:auto;overflow-y:hidden;margin:0 -12px;padding:2px 12px 12px;scroll-padding:0 12px;overscroll-behavior-x:contain}
+ html body #view .ptiles:has(.pt:nth-child(6)){grid-template-rows:44px 44px}
+ html body #view .ptiles .pt,html body #view .ptiles .pt:hover,html body #view .ptiles .pt.on{width:100%;justify-content:flex-start;padding:0 12px;gap:8px}
+ html body #view .ptiles .pt small{margin-inline-start:auto}
+ html body #view .ptiles .pt b{font-size:.95rem}
+ html body #view .chips.lsty{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -12px;padding:0 12px 10px!important}
+ html body #view .chips.lsty button{height:38px!important}
+}
 </style>
 </head>
 <body>
@@ -5930,7 +5959,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715332', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715333', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()); // an open invoice lives only in this page: a reload would lose it

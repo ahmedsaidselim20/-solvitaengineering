@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715283"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715284"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1130,18 +1130,29 @@ html{-webkit-tap-highlight-color:transparent}
 .smt button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .smt-p{display:none}
 @media (hover:hover){.smt-b button:hover{border-color:#f6c453;background:rgba(246,196,83,.12)}.smt-b button[aria-pressed=true]:hover{background:linear-gradient(135deg,#f8cf6a,#e6a11c)}.smt-go:hover{filter:brightness(1.07)}}
+/* computers: headline in the middle on top, the flat as a wide stage, the buttons on a glass bar over its lower edge; the light around it follows the scene */
+.smt-hc,.smt-e{display:none}
 @media (min-width:861px){
-.smt{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:34px;padding:14px;padding-inline-end:34px;border-radius:28px}
-.smt-v{grid-column:1;grid-row:1/-1;align-self:center;border-radius:20px}
-.smt-h,.smt-p,.smt-b,.smt-go{grid-column:2}
-.smt-h{grid-row:2;display:block;margin:0 0 10px;font-size:2rem;line-height:1.55;white-space:normal}.smt-h::before{display:block;width:72px;height:2px;margin-bottom:14px;background:linear-gradient(270deg,#e0ab2c,transparent)}.smt-h::after{display:none}
-.smt-p{grid-row:3;display:block;margin:0 0 20px;font-size:1rem;line-height:1.85;color:#cfc7b4}
-.smt-b{grid-row:4;gap:10px;margin:0 0 14px}.smt-b button{min-height:84px;gap:8px;font-size:.92rem;border-radius:16px}.smt-b .ico{width:26px;height:26px}
-.smt-go{grid-row:5;min-height:58px;border-radius:16px}.smt button.smt-go{font-size:1.12rem}
-.smt-l{top:16px;inset-inline-start:16px;font-size:.86rem;padding:6px 14px}
+.smt{--g:246,196,83;--ga:.2;display:grid;grid-template-columns:auto minmax(230px,1fr);column-gap:12px;padding:26px max(26px,calc((100% - 1130px)/2)) 24px;border-radius:32px;overflow:hidden;isolation:isolate;text-align:center;background:radial-gradient(70% 46% at 50% 0,rgba(var(--g),var(--ga)),transparent 72%),linear-gradient(180deg,#15130e,#0a0a0c 62%);border-color:rgba(246,196,83,.34);box-shadow:0 34px 80px -34px rgba(var(--g),.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.smt[data-k=off]{--g:120,140,190;--ga:.14}.smt[data-k=movie]{--g:150,108,240;--ga:.26}.smt[data-k=day]{--g:255,214,138;--ga:.3}.smt[data-k=on]{--ga:.28}
+.smt-h,.smt-p,.smt-v,.smt-e{grid-column:1/-1}
+.smt-e{display:inline-flex;justify-self:center;align-items:center;gap:9px;margin:0 0 6px;padding:5px 17px;border:1px solid rgba(246,196,83,.38);border-radius:99px;background:rgba(246,196,83,.08);color:#f3dca0;font-size:.92rem;font-weight:600}
+.smt-e i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:smtDot 1.6s ease-out infinite}
+.smt-h{display:block;margin:0;font:700 clamp(2.4rem,4.2vw,3.7rem)/1.4 "El Messiri","IBM Plex Sans Arabic",sans-serif;white-space:normal}.smt-h::before,.smt-h::after{display:none}
+.smt-h .smt-hp{display:none}.smt-h .smt-hc{display:inline-block;padding:0 .1em .06em;background-image:linear-gradient(100deg,#f0bd4a 0,#f9dc94 32%,#fff 50%,#f9dc94 68%,#f0bd4a 100%)}
+.smt-p{display:block;margin:0 auto 18px;font-size:1.06rem;line-height:1.8;text-wrap:balance;color:#d6cfbf}
+.smt-v{aspect-ratio:2.04;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 26px 70px -22px rgba(var(--g),.55);transition:box-shadow .8s}
+.smt-v img{object-position:50% 48%;transform:scale(1.001);transition:opacity .8s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.smt-v::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(8,8,11,.55))}
+.smt-l{display:none}
+.smt-b,.smt-go{position:relative;z-index:3;margin:-56px 0 0}
+.smt-b{grid-column:1;display:flex;gap:10px;margin-inline-start:26px;padding:11px;border:1px solid rgba(255,255,255,.17);border-radius:22px;background:rgba(17,16,20,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 44px -18px #000}
+.smt-b button{flex-direction:row;gap:10px;min-height:66px;padding:0 22px;border-radius:15px;font-size:1.02rem;white-space:nowrap}.smt-b .ico{width:25px;height:25px}
+.smt-go{grid-column:2;align-self:stretch;width:auto;margin-inline-end:26px;gap:12px;border-radius:22px;box-shadow:0 18px 44px -12px rgba(246,196,83,.72);transition:transform .2s,filter .2s}
+.smt button.smt-go{font-size:1.24rem}.smt-go .ico{width:23px;height:23px}
 }
-@media (min-width:861px) and (max-width:1100px){.smt{column-gap:22px;padding-inline-end:22px}.smt-h{font-size:1.55rem}.smt-p{font-size:.92rem;margin-bottom:14px}}
-[dir=ltr] .smt-h::before{background:linear-gradient(90deg,#e0ab2c,transparent)}
+@media (min-width:861px) and (hover:hover){.smt-v:hover img{transform:scale(1.025)}.smt-go:hover{transform:translateY(-3px)}}
+@media (min-width:861px) and (max-width:1100px){.smt-b{margin-inline-start:14px;gap:7px;padding:8px}.smt-b button{padding:0 13px;font-size:.92rem}.smt-go{margin-inline-end:14px}.smt button.smt-go{font-size:1.05rem}}
 @keyframes smtText{from{background-position:120% 0}to{background-position:-60% 0}}
 @keyframes smtDot{0%{box-shadow:0 0 0 0 rgba(61,220,132,.65)}100%{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
 @keyframes smtTap{0%{transform:scale(1);opacity:1}100%{transform:scale(1.16);opacity:0}}
@@ -4799,11 +4810,11 @@ var SH_SAY = [['يا سولفيتا، شغّلي وضع السهرة', 'Hey Solv
 var SH_RES = { skin: '#d9a07a', skinD: '#c48a66', hair: '#231a15', top: '#1f2d4a', topD: '#121b2f', inner: '#eef1f5', pants: '#cdb48e', pantsD: '#b89d76', shoe: '#f3f2ee', beard: 1 };
 var SH_COUR = { skin: '#c68b62', skinD: '#ad7752', hair: '#1b1410', top: '#e8762d', topD: '#b9541a', pants: '#2a2f3a', pantsD: '#20242d', shoe: '#141820', cap: '#e8762d' };
 /* phones: the demo's own flat, alive inside the card (Ahmed, 2026-12-28: it must pull the customer in). Four pictures of the real demo (img/smart); it plays by itself while on screen
-   until he taps a scene, then it is his. Computers: the flat on one side, the words and buttons beside it */
+   until he taps a scene, then it is his. Computers: headline in the middle, the flat as a wide stage under it */
 var SMT = { k: 'off', mine: false, t: 0 }, SMTS = ['on', 'movie', 'day'];
 function smtCard() {
   var b = function (k, icn, ar, en) { return '<button type="button" data-smt="' + k + '" aria-pressed="' + (SMT.k === k) + '">' + ic(icn) + '<span>' + A2(ar, en) + '</span></button>'; };
-  return '<div class="smt" data-k="' + SMT.k + '"><h3 class="smt-h"><span>' + A2('البيت تحت أمرك، ادخل اتحكم بنفسك', 'The home is yours. Step in and take control') + '</span></h3><p class="smt-p">' + A2('نجفة وإضاءة مخفية، ستاير، تكييف، جرس بكاميرا، وأوامر بصوتك. دوس على أي زرار وشوف البيت بيتغير قدامك.', 'Chandelier and hidden lights, curtains, AC, video doorbell and voice control. Press a button and watch the home change.') + '</p><button type="button" class="smt-v" data-shopen aria-label="' + esc(A2('ادخل تجربة البيت الذكي', 'Open the smart home demo')) + '">' + ['off', 'on', 'movie', 'day'].map(function (k) { return '<img class="k-' + k + '" src="/img/smart/' + k + '2.webp" srcset="/img/smart/' + k + '2.webp 840w, /img/smart/' + k + '2w.webp 1410w" sizes="(max-width:860px) 92vw, 720px" width="840" height="560" alt="" loading="lazy" decoding="async">'; }).join('') +
+  return '<div class="smt" data-k="' + SMT.k + '"><div class="smt-e"><i></i>' + A2('تجربة حية للبيت الذكي', 'Live smart home demo') + '</div><h3 class="smt-h"><span class="smt-hp">' + A2('البيت تحت أمرك، ادخل اتحكم بنفسك', 'The home is yours. Step in and take control') + '</span><span class="smt-hc">' + A2('ادخل جرّب بنفسك دلوقتي', 'Step in and try it yourself') + '</span></h3><p class="smt-p">' + A2('البيت كله تحت أمرك: نور وستاير وتكييف وجرس بكاميرا، وبصوتك كمان. دوس على أي زرار وشوفه بيتغير قدامك.', 'Chandelier and hidden lights, curtains, AC, video doorbell and voice control. Press a button and watch the home change.') + '</p><button type="button" class="smt-v" data-shopen aria-label="' + esc(A2('ادخل تجربة البيت الذكي', 'Open the smart home demo')) + '">' + ['off', 'on', 'movie', 'day'].map(function (k) { return '<img class="k-' + k + '" src="/img/smart/' + k + '2.webp" srcset="/img/smart/' + k + '2.webp 840w, /img/smart/' + k + '2w.webp 1410w" sizes="(max-width:860px) 92vw, 1200px" width="840" height="560" alt="" loading="lazy" decoding="async">'; }).join('') +
     '<span class="smt-l"><i></i>' + A2('تجربة حية', 'Live demo') + '</span></button>' +
     '<div class="smt-b" role="group" aria-label="' + esc(A2('جرّب من هنا', 'Try it here')) + '">' + b('on', 'lamp-ceiling', 'نوّر البيت', 'Lights on') + b('movie', 'clapperboard', 'وضع السهرة', 'Movie night') + b('day', 'sun', 'صباح الخير', 'Good morning') + '</div>' +
     '<button type="button" class="smt-go" data-shopen>' + ic('play') + '<span>' + A2('ادخل اتحكم في البيت كله', 'Step in and control it all') + '</span></button></div>';
@@ -5757,7 +5768,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715283', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715284', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it

@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { CATS: TX, SVCS } = require('./_seo-text.js');
 const SITE = 'https://www.solvitaengineering.com', SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk', GID = '717566397';
-const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'BXK', 'btype', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
+const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'BXK', 'btype', 'MKK', 'MKS', 'mkt', 'mkz', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
 let CODE = null;
 function code() {
   if (CODE) return CODE;

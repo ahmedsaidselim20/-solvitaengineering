@@ -303,7 +303,7 @@ module.exports = async (req, res) => {
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const r0 = await orders.row(no, req.query.f ? 0 : 12000), ro = orders.shown(r0); return res.end(JSON.stringify(Object.assign({ step: orders.held(r0) ? 1 : await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const r0 = await orders.row(no, req.query.f ? 0 : 12000), ro = orders.shown(r0); return res.end(JSON.stringify(Object.assign({ step: orders.held(r0) ? 1 : await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), seen: await orders.seen(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).inv) { // the lines of an invoice the owner made, for a page that knows its key
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');
@@ -377,6 +377,10 @@ module.exports = async (req, res) => {
   if (b && b.kind === 'pay') { // «ادفع أونلاين» on the order page → the address of XPay's page
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#p', 15)) return fail(429, 'busy');
     try { const no = String(b.no); if (!await orders.knows(no, String(b.key || '')) || !b.key) return fail(403, 'key'); return res.end(JSON.stringify(await xpay.start(no))); } catch (e) { console.error('pay', e.message); return fail(502, 'pay'); }
+  }
+  if (b && b.kind === 'say') { // the customer checked his invoice, or says he paid: written for Ahmed in the orders sheet, needs the order's secret key
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#s', 20)) return fail(429, 'busy');
+    try { const no = String(b.no); if (!b.key || !await orders.knows(no, String(b.key))) return fail(403, 'key'); return res.end(JSON.stringify({ ok: await orders.say(no, b.what === 'paid' ? 'paid' : 'seen', String(b.by || '')) })); } catch (e) { console.error('say', e.message); return fail(502, 'say'); }
   }
   if (b && b.kind === 'mine') {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#m', 30)) return fail(429, 'busy');

@@ -30,8 +30,8 @@ async function snap(max) {
   if (SN && Date.now() - SN_T < max) return SN; if (max && SN_P) return SN_P;
   const g = SN_G, p = (async () => {
     try {
-      const [v, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:S5000', 'X2:AA5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'), undefined, max && SN ? 4 : 0)).valueRanges.map(x => x.values || []), m = {};
-      v.forEach((r, i) => { if (!NO.test(r[0] || '')) return; const k = (b || [])[i] || []; m[r[0]] = { r, st: String(r[2] || '').trim(), disc: Number(r[16]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String(r[17] || '')), key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || '')) || [])[1] || '', total: money(r[6]), paid: money(r[18]), back: money(k[0]), backAt: String(k[1] || ''), sent: money(k[2]), last: String(k[3] || '') }; });
+      const [v, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:S5000', 'X2:AC5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'), undefined, max && SN ? 4 : 0)).valueRanges.map(x => x.values || []), m = {};
+      v.forEach((r, i) => { if (!NO.test(r[0] || '')) return; const k = (b || [])[i] || []; m[r[0]] = { r, st: String(r[2] || '').trim(), disc: Number(r[16]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String(r[17] || '')), key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || '')) || [])[1] || '', total: money(r[6]), paid: money(r[18]), back: money(k[0]), backAt: String(k[1] || ''), sent: money(k[2]), last: String(k[3] || ''), seen: String(k[4] || ''), said: String(k[5] || '') }; });
       const at = Date.now(); if (g === SN_G) { SN = m; SN_T = at; SN.at = at; } return m;
     } catch (e) { if (max && SN && Date.now() - SN.at < 9e5) { console.error('snap', e.message); return SN; } throw e; } finally { if (SN_P === p) SN_P = null; }
   })(); if (max) SN_P = p; return p;
@@ -177,6 +177,15 @@ async function mark(no, text) {
   if (!NO.test(no)) return; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:A5000'))).values || [], i = v.findIndex(r => r[0] === no); if (i < 1) return;
   await api('/values/' + encodeURIComponent(TAB + '!R' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[text]] }) });
 }
+// what the customer himself says, on his page (Ahmed, 2026-12-28): AB = he checked the invoice, AC = he says he paid. Only words for Ahmed: they never touch «الحالة» or «المدفوع».
+// Written once; an invoice changed afterwards clears them (saveInv), so he checks the new one
+async function say(no, what, by) {
+  if (!NO.test(no)) return false; const c = what === 'paid' ? 'AC' : 'AB', v = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A1:A5000', c + '1:' + c + '5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'))).valueRanges.map(x => x.values || []), i = v[0].findIndex(r => r[0] === no); if (i < 1) return false;
+  if (String((v[1][i] || [])[0] || '')) return true;
+  const t = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+  await api('/values/' + encodeURIComponent(TAB + '!' + c + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[(what === 'paid' ? 'بيقول إنه دفع' + ({ instapay: ' بإنستاباي', wallet: ' بفودافون كاش' }[by] || '') : 'اتحقق من الفاتورة') + ' ' + t]] }) }); drop(); return true;
+}
+async function seen(no) { return !!((await rows())[no] || {}).seen; }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
 // column S «المدفوع»: what Ahmed received. Only for a page that knows the order's secret key, an order number alone shows nothing about money
 const lastOf = v => { const m = /^(\d{4}\/\d\d\/\d\d \d\d:\d\d)\|(\d+(?:\.\d+)?)$/.exec(v || ''); return m ? { payAt: m[1], payAmt: +m[2] } : {}; };
@@ -193,7 +202,7 @@ async function all() {
   const q = await snap(5000), out = [];
   for (const no in q) {
     if (!NO.test(no)) continue; const o = shown(await row(no, 6e5)), r = q[no].r, l = o.link, k = /^SOL-(\d\d)(\d\d)(\d\d)-/.exec(no), tm = /\b(\d{1,2}:\d{2})\b/.exec(String(r[1] || '')), t = typeof r[1] === 'number' ? new Date(Math.round((r[1] % 1) * 864e5)).toISOString().slice(11, 16) : tm ? tm[1] : '';
-    out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, email: o.email, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
+    out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, email: o.email, seen: q[no].seen, said: q[no].said, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
   }
   return out.sort((a, b) => a.no < b.no ? 1 : -1);
 }
@@ -242,7 +251,7 @@ async function saveInv(o) {
   const when = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
   const line = last => (i > 0 ? [] : [{ insertDimension: { range: { sheetId: GID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, inheritFromBefore: false } }, one(0, [S(o.no), S(when)]), one(12, [S('فاتورة منك')]),
     { setDataValidation: { range: { sheetId: GID, startRowIndex: 1, endRowIndex: 2, startColumnIndex: 2, endColumnIndex: 3 }, rule: { condition: { type: 'ONE_OF_LIST', values: STATES.map(x => ({ userEnteredValue: x })) }, strict: true, showCustomUi: true } } }])
-    .concat([one(2, [S(st), S(o.name), S(phone(o.phone)), S(o.addr), N(o.total)]), one(8, [S(o.pay)]), one(13, [S(o.email)]), one(15, [S(''), o.disc ? N(o.disc) : S('')]), one(18, [paid ? N(paid) : S('')]), one(21, [S(json), N(paid)])], place(row, o, last));
+    .concat([one(2, [S(st), S(o.name), S(phone(o.phone)), S(o.addr), N(o.total)]), one(8, [S(o.pay)]), one(13, [S(o.email)]), one(15, [S(''), o.disc ? N(o.disc) : S('')]), one(18, [paid ? N(paid) : S('')]), one(21, [S(json), N(paid)])], i > 0 && money((v[4][i] || [])[0]) === m.total ? [] : [one(27, [S(''), S('')])], place(row, o, last));
   const send = requests => api(':batchUpdate', { method: 'POST', body: JSON.stringify({ requests }) }), d = detail(o); let old = [];
   if (i > 0) { const t = (await api('/values/' + encodeURIComponent(DTAB + '!E1:E9000'))).values || [], a = t.findIndex(r => r[0] === o.no); if (a > 0) { let b = a + 1; while (b < t.length && !(t[b] && t[b][0])) b++; if (b >= t.length) { const u = (await api('/values/' + encodeURIComponent(DTAB + '!A1:A9000'))).values || []; b = Math.max(a + 1, u.length); } old = [{ deleteDimension: { range: { sheetId: DET, dimension: 'ROWS', startIndex: a, endIndex: b } } }]; } }
   try { await send(old.concat(d.q, line(d.last))); } catch (e) { console.error('inv detail', e.message); await send(line(0)); }
@@ -339,4 +348,4 @@ async function replace(prev, no) {
 }
 // did Ahmed type a refund that nobody has announced yet: costs no read of its own
 async function fresh() { return Object.values(await rows()).some(r => r && r.sent && Math.abs(r.sent - r.back) >= 1); }
-module.exports = { WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { say, seen, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

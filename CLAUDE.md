@@ -5,7 +5,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Deploy
 - Every deploy: bump `BUILD` in `index.html` (two places: `var BUILD` and `&b=` on the `/p/manifest.js` line, so new photos show at once), `version.json` and `solvita-<BUILD>` in `sw.js`.
-- `git pull --rebase` before every push (another chat also edits this repo; on conflict take upstream and re-apply).
+- `git pull --rebase` before every push (another chat also edits this repo; on conflict take upstream and re-apply). If the pull brought commits with the SAME build number as yours, raise it once more, or phones keep the older copy.
 - The workspace shell cannot reach vercel.app / google.com; check the live site through the built-in browser.
 
 ## CSS class names

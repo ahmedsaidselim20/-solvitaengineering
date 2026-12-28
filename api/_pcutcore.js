@@ -36,8 +36,8 @@ async function make(u, BT, BF) {
       const md = await sharp(src).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.25);
       src = await sharp(src).flatten({ background: '#ffffff' }).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer();
     }
-    // El Sewedy shop: cover plates fill their photo to the edge; with four white corners they get a white margin first (dark photos do not)
-    if (/^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0704\/4972\/5740\//.test(u)) {
+    // El Sewedy shop and Schneider: many products fill their photo to the edge; with four white corners they get a white margin first (dark photos do not)
+    if (/^https:\/\/(download\.se\.com\/|cdn\.shopify\.com\/s\/files\/1\/0704\/4972\/5740\/)/.test(u)) {
       const { data: d0, info: i0 } = await sharp(src).rotate().flatten({ background: '#ffffff' }).resize(64, 64, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true }), k = i0.channels;
       const white = [0, 63, 63 * 64, 64 * 64 - 1].every(i => Math.min(d0[i * k], d0[i * k + 1], d0[i * k + 2]) > 238);
       if (white) { const b0 = await sharp(src).rotate().flatten({ background: '#ffffff' }).png().toBuffer(), md = await sharp(b0).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.2); src = await sharp(b0).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer(); }

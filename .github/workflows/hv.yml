@@ -1,0 +1,21 @@
+name: harvest-cctv
+on:
+  push:
+    branches: [harvest-cctv]
+    paths: ['hv/run.js']
+permissions:
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: harvest-cctv }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node hv/run.js 2>&1 | tee hv/log.txt
+      - run: |
+          git config user.name "solvita-photos"
+          git config user.email "photos@users.noreply.github.com"
+          git add hv && git commit -m "Public camera lists" && git push || true

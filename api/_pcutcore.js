@@ -27,7 +27,7 @@ async function make(u, BT, BF) {
       if (!got.buf) return { code: 502, why: 'maker photo not available' };
       src = got.buf;
     } else {
-      const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', accept: 'image/webp,image/png,image/jpeg,image/*;q=0.8' }, signal: AbortSignal.timeout(25000) });
+      const r = await fetch(u, { headers: { 'user-agent': /^https:\/\/download\.se\.com\//.test(u) ? 'Mozilla/5.0 (Solvita shop images)' : 'Mozilla/5.0', accept: 'image/webp,image/png,image/jpeg,image/*;q=0.8' }, signal: AbortSignal.timeout(25000) });
       if (!r.ok) return { code: r.status === 404 || r.status === 403 || r.status === 410 ? 404 : 502, why: 'fetch ' + r.status };
       src = Buffer.from(await r.arrayBuffer());
     }
@@ -35,6 +35,12 @@ async function make(u, BT, BF) {
     if (/^https:\/\/(www\.theben\.de|cdn\.webshopapp\.com|www\.berrybase\.de)\//.test(u)) {
       const md = await sharp(src).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.25);
       src = await sharp(src).flatten({ background: '#ffffff' }).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer();
+    }
+    // El Sewedy shop: cover plates fill their photo to the edge; with four white corners they get a white margin first (dark photos do not)
+    if (/^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0704\/4972\/5740\//.test(u)) {
+      const { data: d0, info: i0 } = await sharp(src).rotate().flatten({ background: '#ffffff' }).resize(64, 64, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true }), k = i0.channels;
+      const white = [0, 63, 63 * 64, 64 * 64 - 1].every(i => Math.min(d0[i * k], d0[i * k + 1], d0[i * k + 2]) > 238);
+      if (white) { const b0 = await sharp(src).rotate().flatten({ background: '#ffffff' }).png().toBuffer(), md = await sharp(b0).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.2); src = await sharp(b0).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer(); }
     }
     const { data, info } = await sharp(src).rotate().flatten({ background: '#ffffff' }).resize(900, 900, { fit: 'inside', withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
     const W = info.width, H = info.height, C = info.channels, N = W * H;

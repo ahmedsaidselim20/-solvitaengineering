@@ -8,7 +8,9 @@ const crypto = require('crypto');
 const SHEET = '1NYqJ6bPDof_Fdfd0GU8FCJMIFMEEoHCvOBYs_pCKOpM', SHOW = 1000;
 const BOSS = ['ahmedsaid2022selimhassouna@gmail.com', 'solvitaengineering@gmail.com'];
 const TAB = 'زوار';
-const HEAD = ['الوقت', 'الزائر', 'جديد؟', 'المدينة', 'الدولة', 'الجهاز', 'جاي منين', 'الصفحة', 'الحدث'];
+const HEAD = ['الوقت', 'الزائر', 'جديد؟', 'المدينة', 'الدولة', 'الجهاز', 'جاي منين', 'الصفحة', 'الحدث', 'التفاصيل', 'ثواني', 'فتح من', 'لمس الصفحة'];
+// what the page may report. acc / own / forget need the Google sign-in token: nobody can put another person's mail here
+const EV = { visit: 'زيارة', wa: 'ضغط واتساب', trail: 'تصفّح', inst: 'تنزيل التطبيق', ord: 'طلب', acc: 'حساب', own: 'المالك' };
 let TOK = null, TOK_T = 0, READY = false, CNT = null, CNT_T = 0;
 
 async function token(sa) {
@@ -30,7 +32,7 @@ async function ensureTab(tok) {
   const meta = await api(tok, '?fields=sheets.properties.title');
   if (!(meta.sheets || []).some(x => x.properties.title === TAB)) {
     await api(tok, ':batchUpdate', { method: 'POST', body: JSON.stringify({ requests: [{ addSheet: { properties: { title: TAB, gridProperties: { frozenRowCount: 1 } } } }] }) });
-    await api(tok, '/values/' + rng('A1:I1') + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [HEAD] }) });
+    await api(tok, '/values/' + rng('A1:M1') + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [HEAD] }) });
   }
   READY = true;
 }
@@ -47,9 +49,12 @@ function device(ua) {
   const br = /FBAN|FBAV|FB_IAB/.test(ua) ? 'فيسبوك' : /Instagram/.test(ua) ? 'إنستجرام' : /WhatsApp/.test(ua) ? 'واتساب' : /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Firefox/.test(ua) ? 'Firefox' : '';
   return os + (br ? ' · ' + br : '');
 }
-function from(ref, host) {
-  if (!ref) return 'مباشر';
-  try { const h = new URL(ref).hostname.replace(/^www\./, ''); if (h === host || h.endsWith('.vercel.app')) return '';
+// q = the mark in the address (?s=wa, utm_source, or the one Facebook, Google, Instagram and TikTok add themselves); in = opened inside their app
+function from(ref, host, q, ua, page) {
+  const m = { wa: 'واتساب', whatsapp: 'واتساب', fb: 'فيسبوك', facebook: 'فيسبوك', ig: 'إنستجرام', instagram: 'إنستجرام', tt: 'تيك توك', tiktok: 'تيك توك', google: 'جوجل', mail: 'إيميل', card: 'كارت أو QR' }[String(q || '').toLowerCase()]; if (m) return m;
+  if (/^android-app:\/\//.test(ref || '')) return /solvita/.test(ref) ? 'Google Play' : 'تطبيق'; const u = String(ua || ''), app = /FBAN|FBAV|FB_IAB/.test(u) ? 'فيسبوك' : /Instagram/.test(u) ? 'إنستجرام' : /WhatsApp/.test(u) ? 'واتساب' : /TikTok|musical_ly/.test(u) ? 'تيك توك' : ''; if (app) return app;
+  if (!ref) return /^#(order|receipt)\//.test(page || '') ? 'لينك فاتورة' : /^#ask/.test(page || '') ? 'واتساب' : 'مباشر';
+  try { const h = new URL(ref).hostname.replace(/^www\./, ''); if (h === host || h.endsWith('.vercel.app')) return /^#(order|receipt)\//.test(page || '') ? 'لينك فاتورة' : '';
     return /google\./.test(h) ? 'جوجل' : /facebook|fb\./.test(h) ? 'فيسبوك' : /instagram/.test(h) ? 'إنستجرام' : /whatsapp|wa\.me/.test(h) ? 'واتساب' : /tiktok/.test(h) ? 'تيك توك' : h; } catch (e) { return ''; }
 }
 const dec = s => { try { return decodeURIComponent(String(s || '')); } catch (e) { return String(s || ''); } };
@@ -76,6 +81,18 @@ async function isBoss(req) {
   const m = /^Bearer (\S+)$/.exec(req.headers.authorization || ''); if (!m) return false;
   try { return BOSS.includes(await require('./_orders.js').whoIs(m[1])); } catch (e) { return false; }
 }
+const mailOf = async t => { try { return await require('./_orders.js').whoIs(String(t || '')); } catch (e) { return null; } };
+// the owner's screen: only after his sign-in is checked
+async function who(tok, req, res) {
+  if (!await isBoss(req)) { res.statusCode = 403; return res.end('{"error":"owner"}'); }
+  const d = +((/[?&]d=(\d{1,3})/.exec(req.url) || [])[1] || 0), [v, o] = await Promise.all([api(tok, '/values/' + rng('A2:M200000')), require('./_orders.js').all().catch(() => [])]);
+  return res.end(JSON.stringify(require('./_visits.js').stats((v.values || []).slice(-12000), o, d)));
+}
+// an account was deleted: its mail leaves the visits log too
+async function forget(tok, em) {
+  const v = (await api(tok, '/values/' + rng('I2:J200000'))).values || [], data = []; v.forEach((r, i) => { if (r[0] === EV.acc && String(r[1] || '').toLowerCase() === em) data.push({ range: TAB + '!J' + (i + 2), values: [['']] }); });
+  if (data.length) await api(tok, '/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data }) });
+}
 const pub = n => JSON.stringify({ count: n >= SHOW ? n : 0 });
 
 module.exports = async (req, res) => {
@@ -84,22 +101,30 @@ module.exports = async (req, res) => {
   if (!raw) { res.statusCode = 503; return res.end('{"error":"not_configured"}'); }
   try {
     const tok = await token(JSON.parse(raw));
+    if (req.method !== 'POST' && /[?&]who=1/.test(req.url || '')) return await who(tok, req, res);
     await ensureTab(tok);
     if (req.method !== 'POST') { const n = await count(tok); return res.end(n < SHOW && await isBoss(req) ? JSON.stringify({ count: n }) : pub(n)); }
     const b = await body(req), H = req.headers;
     if (/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(H['user-agent'] || '')) return res.end(pub(await count(tok)));
     const host = String(H['x-forwarded-host'] || H.host || '').replace(/^www\./, '');
-    const ev = b.ev === 'wa' ? 'ضغط واتساب' : 'زيارة';
+    if (b.ev === 'forget') { const em = await mailOf(b.token); if (em) await forget(tok, em); return res.end('{"ok":true}'); }
+    const ev = EV[Object.prototype.hasOwnProperty.call(EV, b.ev) ? b.ev : 'visit']; let info = '';
+    if (b.ev === 'acc' || b.ev === 'own') { const em = await mailOf(b.token); if (!em || BOSS.includes(em) !== (b.ev === 'own')) return res.end('{}'); if (b.ev === 'acc') info = em; }
+    else if (b.ev === 'trail') { info = String(b.d || '').split(' ').filter(x => /^(#[^\s:]{1,120}:\d{1,5}|\+[^\s]{1,80})$/.test(x)).slice(0, 40).map(x => x.replace(/^(#order%2F[^%:]+)[^:]*/i, '$1').replace(/^(#(?:order|receipt)\/[^\/:]+)[^:]*/, '$1')).join(' ').slice(0, 1800); if (!info) return res.end('{}'); }
+    else if (b.ev === 'ord') { if (!/^SOL-\d{6}-\d{6}$/.test(b.d || '')) return res.end('{}'); info = b.d; }
+    else if (b.ev === 'inst') info = /^android-app:\/\//.test(b.ref || '') ? 'Google Play' : 'من الموقع';
+    const secs = b.ev === 'trail' ? Math.max(0, Math.min(7200, Math.round(Number(b.s) || 0))) : '';
     const city = dec(H['x-vercel-ip-city']), country = String(H['x-vercel-ip-country'] || '');
     const time = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false }).replace(',', '');
     const vid = clip(b.vid, 12).replace(/[^a-z0-9]/gi, '') || '?';
-    const isNew = b.n ? 'جديد' : 'راجع تاني';
-    const dev = device(H['user-agent']), src = from(b.ref, host), page = clip(b.page, 80).replace(/^(#order\/[^\/]+).*/, '$1') || '#home'; // never the order's secret key
-    await api(tok, '/values/' + rng('A:I') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: [[time, vid, isNew, city, country, dev, src, page, ev]] }) });
+    const isNew = ev !== 'زيارة' ? '' : b.n ? 'جديد' : 'راجع تاني';
+    const dev = device(H['user-agent']), page = clip(b.page, 80).replace(/^(#(?:order|receipt)\/[^\/]+).*/, '$1') || '#home', src = b.ev === 'visit' || !b.ev ? from(b.ref, host, b.q, H['user-agent'], page) : ''; // never the order's secret key
+    await api(tok, '/values/' + rng('A:M') + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS', { method: 'POST', body: JSON.stringify({ values: [[time, vid, isNew, city, country, dev, src, page, ev, info, secs, b.app ? 'التطبيق' : 'المتصفح', b.h ? 'نعم' : '']] }) });
     if (ev === 'زيارة' && CNT != null) CNT++;
     const where = [city, country].filter(Boolean).join('، ') || 'مكان غير معروف';
+    if (b.ev === 'inst') await notify('📥 حد نزّل تطبيق سولفيتا\n' + where + ' · ' + dev + '\n' + info);
     if (ev === 'ضغط واتساب') await notify('📲 حد ضغط على واتساب من موقع سولفيتا\n' + where + ' · ' + dev + '\nالصفحة: ' + page);
-    else if (b.n) await notify('👀 زائر جديد على موقع سولفيتا\n' + where + ' · ' + dev + (src ? '\nجاي من: ' + src : '') + '\nالصفحة: ' + page);
+    else if (b.n && ev === 'زيارة') await notify('👀 زائر جديد على موقع سولفيتا\n' + where + ' · ' + dev + (src ? '\nجاي من: ' + src : '') + '\nالصفحة: ' + page);
     res.end(pub(await count(tok)));
   } catch (e) {
     res.statusCode = 500; res.end(JSON.stringify({ error: String(e.message || e).slice(0, 200) }));

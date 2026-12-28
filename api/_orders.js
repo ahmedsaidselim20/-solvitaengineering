@@ -193,7 +193,7 @@ async function all() {
   const q = await snap(5000), out = [];
   for (const no in q) {
     if (!NO.test(no)) continue; const o = shown(await row(no, 6e5)), r = q[no].r, l = o.link, k = /^SOL-(\d\d)(\d\d)(\d\d)-/.exec(no), tm = /\b(\d{1,2}:\d{2})\b/.exec(String(r[1] || '')), t = typeof r[1] === 'number' ? new Date(Math.round((r[1] % 1) * 864e5)).toISOString().slice(11, 16) : tm ? tm[1] : '';
-    out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
+    out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, email: o.email, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
   }
   return out.sort((a, b) => a.no < b.no ? 1 : -1);
 }

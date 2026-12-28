@@ -2750,6 +2750,19 @@ html[data-fam="dk"] .pgrid .pc-pr .price{background:linear-gradient(135deg,#fff3
 @media (max-width:760px){.phub .ph-in{grid-template-columns:1fr}.phub .ph-l{border-inline-end:0;border-bottom:1px solid #e3e8f1}.phub .ph-g{flex-direction:column;align-items:stretch}.phub figure,.phub .ph-cc{align-self:center}}
 .pon.pot{align-items:stretch}.pon.pot>div{flex:1 1 100%}.pon.pot .pg{flex:1 1 300px;width:auto;margin:0}.pon.pot .pg header b{font-size:1.05rem}.pon.pot .pg p{flex-basis:auto}.pon.pot .pg header svg{color:inherit}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row3 input{min-width:0;width:100%}#o-ar .fld{min-width:0}#o-ar select{width:100%;min-width:0}
+/* the owner's visitors screen */
+.vs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.vs-top .dsk-t{flex:1;min-width:0}.vs-top .btn{min-height:44px;flex:none}
+.vis .dsk-s{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.vis .dsk-s b{display:block;font-size:1.5rem;line-height:1.4}.vis .dsk-s i{display:block;font-size:.78rem;line-height:1.5}
+.vs-box{min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.vs-box h2{margin:0 0 10px;font-size:1.05rem}.vs-in{margin:14px 0}.vs-in .hint{margin:12px 0 0;font-size:.8rem}.vs-in .dsk-s>div{background:var(--surface-2)}
+.vs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vs-g .w{grid-column:1/-1}@media (max-width:760px){.vs-g{grid-template-columns:minmax(0,1fr)}}
+.vs-bars{list-style:none;margin:0;padding:0;display:grid;gap:12px}.vs-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:.9rem}.vs-bars span{overflow-wrap:anywhere}.vs-bars b{white-space:nowrap}.vs-bars i{grid-column:1/-1;height:8px;width:max(3px,var(--w));border-radius:0 4px 4px 0;background:#d99a1f}[dir=rtl] .vs-bars i{border-radius:4px 0 0 4px}
+.vs-lead{margin:0 0 14px;color:var(--muted);font-size:.9rem}.vs-h{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line-2);direction:ltr}.vs-h span{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;outline:0}.vs-h i{width:100%;max-width:24px;min-height:2px;border-radius:4px 4px 0 0;background:#d99a1f;opacity:.62}.vs-h .pk i,.vs-h span:hover i,.vs-h span:focus i{opacity:1}
+.vs-h span:hover::after,.vs-h span:focus::after{content:attr(data-tip);position:absolute;z-index:3;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--surface);font-size:.78rem;white-space:nowrap;direction:rtl}.vs-h span:nth-child(-n+4)::after{left:0!important;transform:none!important}.vs-h span:nth-last-child(-n+4)::after{left:auto!important;right:0;transform:none!important}
+.vs-hx{display:flex;justify-content:space-between;direction:ltr;margin-top:6px;color:var(--muted);font-size:.76rem}.vs-t{margin:26px 0 12px;font-size:1.3rem}
+#vsQ{width:100%;box-sizing:border-box;min-height:46px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.vs-c{border-inline-start-width:4px}.vs-c.back{border-inline-start-color:#8b7bff;background:color-mix(in srgb,#8b7bff 11%,var(--surface))}.vs-c.known{border-inline-start-color:#2fae6b;background:color-mix(in srgb,#2fae6b 11%,var(--surface))}.vs-c.bot{opacity:.75}
+.vs-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}.vs-tags em{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-2);font-style:normal;font-size:.78rem;font-weight:600;color:var(--ink)}.vs-tags .ico{width:14px;height:14px}.vs-tags .re{border-color:#8b7bff}.vs-tags .re .ico{color:#8b7bff}.vs-tags .k-real .ico,.vs-tags .in .ico{color:#2fae6b}.vs-tags .hot{border-color:var(--amber);background:var(--amber-soft)}.vs-tags .hot .ico{color:var(--amber)}
+.vs-c .dsk-w .ico{width:14px;height:14px;vertical-align:-2px;margin-inline-end:5px}.vs-log{list-style:none;margin:0;padding:0 14px 0 0;border-inline-start:2px solid var(--line-2);display:grid;gap:11px;max-height:380px;overflow:auto}[dir=rtl] .vs-log{padding:0 14px 0 0}.vs-log li{font-size:.86rem;line-height:1.7;overflow-wrap:anywhere}.vs-log time{display:block;color:var(--muted);font-size:.78rem}.vs-log .ord span,.vs-log .inst span,.vs-log .wa span{font-weight:700}
 .dsk-g{display:flex;flex-direction:column;gap:8px}.dsk-x{display:flex;align-items:center;gap:8px;font-size:.88rem}.dsk-x .ico{width:18px;height:18px;flex:none}.dsk-x span{flex:1;min-width:0}.dsk-x a{text-decoration:underline}.dsk-x .linkb{text-decoration:underline;padding:8px 0;font:inherit}.bo{padding:14px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}.bo h4,.bo p{margin:0}.bo-p a{font-size:.84rem;text-decoration:underline;display:inline-block;padding:6px 0}.bo-p .hint{font-weight:400;margin-top:4px}.bo-w{display:flex;gap:8px;font-size:.86rem}.bo-w .ico{width:18px;height:18px;flex:none;margin-top:3px}.bo-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bo-g .w{grid-column:1/-1}.bo label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;min-width:0}.bo input,.bo select,.bo textarea{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:400}.bo pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.88rem}.sb{margin:12px 0;padding:6px 14px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}.sb p{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;padding:8px 0}.sb .ico{color:var(--amber);flex:none}.sb span{flex:1;min-width:150px}
 @media (max-width:480px){.bo-g{grid-template-columns:minmax(0,1fr)}}
 .dsk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;align-items:start}.dsk-c{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.dsk-a{display:flex;justify-content:space-between;gap:12px}.dsk-a>div{min-width:0}.dsk-a h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}.dsk-a small{color:var(--muted);font-size:.8rem}.dsk-p{text-align:end;flex:none}.dsk-p b{display:block;white-space:nowrap}.dsk-p em{font-style:normal;font-size:.82rem;font-weight:600;color:var(--muted)}.dsk-p em.ok{color:var(--ok)}.dsk .bad{color:var(--danger,#e0574b)}.dsk-w,.dsk-n{margin:0;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}.dsk-n{color:var(--ink)}
@@ -3759,16 +3772,37 @@ function visGet() {
   return (visBoss() ? FB.user.getIdToken() : Promise.resolve('')).then(function (k) { return fetch('/api/visit', k ? { headers: { authorization: 'Bearer ' + k } } : {}); }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 }
 /* after the owner signs in (or out) */
-function visAuth() { var h = document.getElementById('visH'); if (!visBoss()) { if (h) h.hidden = !visShow(); return; } visGet().then(function (j) { if (j && j.count) { VISN = j.count; if (h && h.tagName !== 'A') h.outerHTML = visSw(); visSet(j.count); } }); }
-function visSw() { var own = visBoss(), l = (LANG === 'ar' ? 'عدد الزيارات' : 'Visits') + (VISN ? ': ' + visFmt(VISN) : '') + (own ? (LANG === 'ar' ? ' · اضغط لتشوف مين دخل' : ' · tap to see who visited') : ''); return (own ? '<a href="' + VIS_SHEET + '" target="_blank" rel="noopener"' : '<span') + ' class="vis-h" id="visH" title="' + esc(l) + '" aria-label="' + esc(l) + '"' + (visShow() ? '' : ' hidden') + '>' + ic('eye') + '<b id="visN">' + (VISN ? visFmt(VISN) : '') + '</b>' + (own ? '</a>' : '</span>'); }
+function visAuth() { visAcc(); var h = document.getElementById('visH'); if (!visBoss()) { if (h) h.hidden = !visShow(); return; } visGet().then(function (j) { if (j && j.count) { VISN = j.count; if (h && h.tagName !== 'A') h.outerHTML = visSw(); visSet(j.count); } }); }
+function visSw() { var own = visBoss(), l = (LANG === 'ar' ? 'عدد الزيارات' : 'Visits') + (VISN ? ': ' + visFmt(VISN) : '') + (own ? (LANG === 'ar' ? ' · اضغط لتشوف مين دخل' : ' · tap to see who visited') : ''); return (own ? '<a href="#visitors"' : '<span') + ' class="vis-h" id="visH" title="' + esc(l) + '" aria-label="' + esc(l) + '"' + (visShow() ? '' : ' hidden') + '>' + ic('eye') + '<b id="visN">' + (VISN ? visFmt(VISN) : '') + '</b>' + (own ? '</a>' : '</span>'); }
 function visSet(n) { if (!(n > 0)) return; VISN = n; try { sessionStorage.setItem('solvita-visn', n); } catch (e) {} var h = document.getElementById('visH'), b = document.getElementById('visN'); if (h && b) { b.textContent = visFmt(n); h.hidden = !visShow(); h.title = (LANG === 'ar' ? 'عدد الزيارات: ' : 'Visits: ') + visFmt(n); } }
 function visVid() { var v, n = 0; try { v = localStorage.getItem('solvita-vid'); if (!v) { v = Math.random().toString(36).slice(2, 10); localStorage.setItem('solvita-vid', v); n = 1; } } catch (e) { v = 'anon'; } return { v: v, n: n }; }
-function visSend(ev) {
-  if (/[?&]admin|localhost|127\.0\.0\.1/.test(location.href) || visOwner()) return ev === 'visit' ? visGet() : Promise.resolve(null);
-  var id = visVid(), b = JSON.stringify({ ev: ev, vid: id.v, n: ev === 'visit' ? id.n : 0, page: location.hash || '#home', ref: ev === 'visit' ? document.referrer : '' });
+function visApp() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || /^android-app:/.test(document.referrer); } catch (e) { return false; } }
+// where he came from when the address says it: our own ?s=wa|fb|ig|tt|mail|card, utm_source, or the marks Facebook, Google and TikTok add. Kept for the visit, because the first page may move him on
+function visSrc() { try { var p = new URLSearchParams(location.search), q = p.get('s') || p.get('utm_source') || (p.get('fbclid') ? 'fb' : p.get('gclid') ? 'google' : p.get('ttclid') ? 'tt' : p.get('igshid') ? 'ig' : ''); if (q) sessionStorage.setItem('solvita-src', q.slice(0, 20)); return sessionStorage.getItem('solvita-src') || ''; } catch (e) { return ''; } }
+function visSend(ev, x) {
+  if (/[?&]admin|localhost|127\.0\.0\.1/.test(location.href) || (visOwner() && ev !== 'own')) return ev === 'visit' ? visGet() : Promise.resolve(null);
+  var id = visVid(), b = JSON.stringify(Object.assign({ ev: ev, vid: id.v, n: ev === 'visit' ? id.n : 0, page: visPage(), ref: ev === 'visit' || ev === 'inst' ? document.referrer : '', q: ev === 'visit' ? visSrc() : '', app: visApp() ? 1 : 0, h: VT.h }, x || {}));
   return fetch('/api/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: b, keepalive: true }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 }
+/* what he looked at, for the owner's #visitors screen (Ahmed, 2026-12-28; told in privacy.html): seconds on each page while it is really on screen, products put in the cart,
+   and whether a person touched the page. Sent in one line when he leaves or switches away, so it costs the site nothing */
+var VT = { h: 0, p: '', t: 0, l: [], c: null, n: 0 };
+function visPage() { return (location.hash || '#home').replace(/^(#(?:order|receipt)\/[^\/]+).*/, '$1'); }
+function visStep() { var now = Date.now(); if (VT.p && VT.t) { var s = Math.min(600, Math.round((now - VT.t) / 1000)), e = VT.l.filter(function (x) { return x[0] === VT.p; })[0]; if (s > 0) { if (e) e[1] += s; else VT.l.push([VT.p, s]); } } VT.p = visPage(); VT.t = document.hidden ? 0 : now; }
+function visFlush() {
+  visStep(); var ids = []; try { ids = Object.keys(CART).filter(function (k) { return CART[k] > 0 && k.indexOf('ship-') !== 0; }); } catch (e) {}
+  var add = VT.c ? ids.filter(function (k) { return VT.c.indexOf(k) < 0; }) : [], sum = VT.l.reduce(function (a, x) { return a + x[1]; }, 0); if ((sum < 4 && !add.length) || VT.n > 14) return;
+  var d = VT.l.map(function (x) { return '#' + encodeURIComponent(x[0].slice(1, 60)) + ':' + x[1]; }).concat(add.map(function (k) { return '+' + encodeURIComponent(k); })).slice(0, 40).join(' '); VT.l = []; VT.c = ids; VT.n++; visSend('trail', { d: d, s: sum });
+}
+['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (k) { addEventListener(k, function (e) { if (e.isTrusted) VT.h = 1; }, { passive: true, capture: true }); });
+addEventListener('hashchange', visStep); document.addEventListener('visibilitychange', function () { if (document.hidden) visFlush(); else { VT.p = visPage(); VT.t = Date.now(); } }); addEventListener('pagehide', function () { if (!document.hidden) visFlush(); });
+// installed: Android and computers say so themselves. iPhones never do, so there the first opening from the home screen counts
+function visInst() { try { if (localStorage.getItem('solvita-inst')) return; localStorage.setItem('solvita-inst', '1'); } catch (e) { return; } visSend('inst'); }
+addEventListener('appinstalled', visInst);
+// a signed-in customer's visits get his name; the owner's own devices are marked so that they are never counted
+function visAcc() { try { var u = FB.user, m = u && u.emailVerified !== false && u.email, own = visBoss(), k = own ? 'solvita-own-log' : 'solvita-acc-log'; if (!m || localStorage.getItem(k) === m) return; u.getIdToken().then(function (tk) { return visSend(own ? 'own' : 'acc', { token: tk }); }).then(function (j) { if (j) localStorage.setItem(k, m); }); } catch (e) {} }
 setTimeout(function () {
+  VT.p = visPage(); VT.t = document.hidden ? 0 : Date.now(); try { VT.c = Object.keys(CART); } catch (e) { VT.c = []; } if (visApp()) visInst();
   var done = false; try { done = sessionStorage.getItem('solvita-vis') === '1'; sessionStorage.setItem('solvita-vis', '1'); } catch (e) {}
   (done ? visGet() : visSend('visit')).then(function (j) { if (j && j.count) visSet(j.count); });
 }, 1200);
@@ -5336,6 +5370,7 @@ function route(o) {
   else if (h === 'orders' || h === 'track') { html = vOrders(); after = function () { ordList($('myOrd'), myOrders()); ordSync(); }; tab = ''; }
   else if (h === 'invoice') { html = vInvoice(); after = fillInvoice; tab = ''; }
   else if (h === 'desk') { html = vDesk(); after = fillDesk; tab = ''; }
+  else if (h === 'visitors') { html = vVis(); after = fillVis; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
   else if (h === 'admin') { html = vAdmin(); after = fillAdmin; tab = ''; }
   else if (h === 'fav') { html = vFav(); tab = 'fav'; }
@@ -6244,7 +6279,7 @@ function acctBtn() {
 function refreshAcct() {
   document.querySelectorAll('[data-acct]:not(.rv-in)').forEach(function (b) { b.outerHTML = acctBtn(); });
   paintRatings();
-  if (location.hash === '#account' || location.hash === '#customers' || location.hash === '#desk') route({ keep: true, quiet: true, force: true });
+  if (location.hash === '#account' || location.hash === '#customers' || location.hash === '#visitors' || location.hash === '#desk') route({ keep: true, quiet: true, force: true });
 }
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 function initAccounts() {
@@ -7013,6 +7048,82 @@ function dskCard(o) {
     '<div class="dsk-f"><button type="button" class="linkb" data-dskit data-no="' + no + '" aria-expanded="' + (DSK.open === o.no) + '">' + (DSK.open === o.no ? 'اخفي الأصناف' : 'الأصناف' + (/\d/.test(o.n) ? ' (' + esc(o.n) + ')' : '')) + '</button>' + (o.hash ? '<a href="' + esc(o.hash) + '">الفاتورة وكل الخيارات</a>' : '') + (k < 4 ? '<button type="button" class="linkb bad" data-dskst="اتلغى" data-no="' + no + '"' + dis + '>إلغاء الطلب</button>' : '') + '</div>' +
     (DSK.open === o.no ? '<div class="dsk-i">' + (!it ? '<p class="hint">' + t('loading') + '</p>' : it === 'bad' ? '<p class="bad">الأصناف ماحمّلتش. جرّب تاني.</p>' : it.length ? '<ul>' + it.map(function (i) { return '<li><span>' + esc(i.b) + '</span><b><bdi>' + ivNum(i.q) + '</bdi> × <bdi>' + ivNum(i.p) + '</bdi></b></li>'; }).join('') + '</ul>' : '<p class="hint">الأصناف مش مسجلة للطلب ده.</p>') + '</div>' : '') + '</article>';
 }
+/* ---------- the owner's visitors screen (#visitors, Ahmed 2026-12-28): who came, from where, what he looked at, who came back, downloads of the app. Data: api/_visits.js, only after his sign-in is checked ---------- */
+var VS = { d: 7, tab: 'all', q: '', j: null, err: '', open: '', n: 30, busy: false };
+var VSD = [[1, 'النهارده'], [7, '7 أيام'], [30, '30 يوم'], [0, 'من الأول']], VSK = { real: ['حقيقي', 'badge-check'], likely: ['غالبًا حقيقي', 'user-round'], maybe: ['مش مؤكد', 'circle-alert'], bot: ['برنامج آلي', 'radar'] };
+var VST = [['all', 'الكل'], ['back', 'رجعوا تاني'], ['hot', 'الأكثر اهتمامًا'], ['often', 'الأكثر دخولًا'], ['known', 'عملاء معروفين'], ['app', 'التطبيق'], ['bot', 'برامج آلية']];
+function vVis() {
+  var head = '<div class="wrap dsk vis"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>الزوار والتنزيلات</span></nav><h1>الزوار والتنزيلات</h1>';
+  if (!FB.cfg || !FB.ready) return head + '</div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
+  if (!isAdmin()) return head + '</div><div class="empty">' + ic('lock') + '<h3>الصفحة دي لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
+  return head + '</div><div class="vs-top"><div class="dsk-t" role="group" aria-label="المدة">' + VSD.map(function (x) { return '<button type="button" data-vsd="' + x[0] + '" aria-pressed="' + (VS.d === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><button class="btn line sm" type="button" data-vsre>' + ic('refresh-cw') + 'تحديث</button></div><div id="vsBody" aria-live="polite"><p class="hint">' + t('loading') + '</p></div></div>';
+}
+function fillVis() { if (isAdmin()) { if (VS.j) visDraw(); visLoad(); } }
+function visLoad() {
+  if (!isAdmin() || !$('vsBody')) return Promise.resolve(); var d = VS.d; VS.busy = true;
+  return FB.user.getIdToken().then(function (k) { return fetch('/api/visit?who=1&d=' + d, { headers: { authorization: 'Bearer ' + k } }); }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { if (d === VS.d) { VS.j = j; VS.err = ''; } }, function () { VS.err = 'البيانات ماحمّلتش. راجع النت ودوس تحديث.'; }).then(function () { VS.busy = false; visDraw(); });
+}
+// a page's address in words
+function vsPage(p) {
+  var h = String(p || '').replace(/^#/, ''), o = /^p-(.+)$/.exec(h), c = /^cat-(.+)$/.exec(h), x; if (!h || h === 'home') return 'الرئيسية';
+  if (o) { x = prod(o[1]); return x ? L(x.name) : 'منتج ' + o[1]; } if (c) { x = catOf(c[1]); return x ? 'قسم ' + catName(x) : 'قسم ' + c[1]; } if (/^d-/.test(h)) { x = deptOf(h.slice(2)); return x ? catName(x) : h; } x = typeof sysById === 'function' && sysById(h); if (x) return x.t[0];
+  if (/^order/.test(h)) return 'صفحة طلب ' + (h.split('/')[1] || ''); if (/^receipt/.test(h)) return 'إيصال دفع';
+  return { shop: 'كل المنتجات', labor: 'المصنعيات', projects: 'المشروعات', track: 'تابع طلبك', orders: 'طلباتي', account: 'حسابي', packages: 'الباقات', calc: 'حاسبة السلك', cams: 'حاسبة الكاميرات', ask: 'المساعد', rate: 'التقييم', fav: 'المفضلة', contact: 'طلب معاينة', about: 'عن الشركة', services: 'الأنظمة', categories: 'الأقسام' }[h] || h;
+}
+function vsDur(s) { s = Math.round(s || 0); return s < 60 ? s + ' ث' : s < 3600 ? Math.round(s / 60) + ' دقيقة' : (Math.round(s / 360) / 10) + ' ساعة'; }
+function vsHour(h) { return (h % 12 || 12) + (h < 12 ? ' ص' : ' م'); }
+function vsWhen(s, now) { var d = new Date(s * 1000), n = Math.floor(now / 86400) - Math.floor(s / 86400), p = function (x) { return ('0' + x).slice(-2); }, h = d.getUTCHours(), tm = (h % 12 || 12) + ':' + p(d.getUTCMinutes()) + (h < 12 ? ' ص' : ' م'); return (n === 0 ? 'النهارده' : n === 1 ? 'امبارح' : d.getUTCDate() + '/' + (d.getUTCMonth() + 1)) + ' ' + tm; }
+var VSC = { Giza: 'الجيزة', Cairo: 'القاهرة', Alexandria: 'الإسكندرية', Sohag: 'سوهاج', Mansoura: 'المنصورة', 'Al Mansurah': 'المنصورة', Tanta: 'طنطا', Zagazig: 'الزقازيق', Aswan: 'أسوان', Asyut: 'أسيوط', Luxor: 'الأقصر', Suez: 'السويس', Ismailia: 'الإسماعيلية', 'Port Said': 'بورسعيد', Damietta: 'دمياط', Hurghada: 'الغردقة', 'Al Maḩallah al Kubrá': 'المحلة الكبرى' };
+function vsCity(v) { var c = VSC[v.city] || v.city || 'مكان غير معروف', n = ''; if (v.country && v.country !== 'EG') try { n = '، ' + new Intl.DisplayNames(['ar'], { type: 'region' }).of(v.country); } catch (e) { n = '، ' + v.country; } return c + n; }
+function vsBars(title, list, name, val) {
+  var max = Math.max.apply(null, [1].concat(list.map(function (x) { return x[1]; }))); return '<section class="vs-box"><h2>' + title + '</h2>' + (list.length ? '<ul class="vs-bars">' + list.map(function (x) { return '<li><span>' + esc(name(x[0])) + '</span><b>' + val(x[1]) + '</b><i style="--w:' + (x[1] / max * 100).toFixed(1) + '%"></i></li>'; }).join('') + '</ul>' : '<p class="hint">لسه مفيش بيانات في المدة دي.</p>') + '</section>';
+}
+function vsHours(h) {
+  var max = Math.max.apply(null, h.concat(1)), pk = h.indexOf(Math.max.apply(null, h)), any = h.some(Boolean);
+  return '<section class="vs-box w"><h2>أكتر وقت بيدخلوا فيه</h2>' + (any ? '<p class="vs-lead">الذروة الساعة ' + vsHour(pk) + '، ' + h[pk] + ' زيارة</p><div class="vs-h" role="img" aria-label="الزيارات في كل ساعة. الذروة الساعة ' + vsHour(pk) + '">' + h.map(function (n, i) { return '<span tabindex="0" data-tip="' + vsHour(i) + ': ' + n + ' زيارة"' + (i === pk ? ' class="pk"' : '') + '><i style="height:' + (n / max * 100).toFixed(1) + '%"></i></span>'; }).join('') + '</div><div class="vs-hx"><span>12 ص</span><span>6 ص</span><span>12 م</span><span>6 م</span><span>11 م</span></div>' : '<p class="hint">لسه مفيش زيارات في المدة دي.</p>') + '</section>';
+}
+function visDraw() {
+  var B = $('vsBody'), j = VS.j; if (!B) return; document.querySelectorAll('[data-vsd]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-vsd') === VS.d)); });
+  if (!j) { if (VS.err) B.innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>' + esc(VS.err) + '</h3></div>'; return; }
+  var S = j.sum, I = S.inst, ppl = S.real + S.likely + S.maybe, box = function (n, v, x) { return '<div><small>' + n + '</small><b><bdi>' + v + '</bdi></b>' + (x ? '<i>' + x + '</i>' : '') + '</div>'; }, two = function (l, f) { return l.map(function (x) { return [f(x[0]), x[1]]; }); };
+  B.innerHTML = (VS.err ? '<p class="bad">' + esc(VS.err) + '</p>' : '') +
+    '<div class="dsk-s vs-s">' + box('ناس دخلوا', ppl, S.real + ' مؤكد أنهم حقيقيين') + box('زيارات', S.visits, S.secs ? 'قعدوا ' + vsDur(S.secs) : '') + box('رجعوا تاني', S.back, 'وجداد ' + S.fresh) + box('ضغطوا واتساب', S.wa) + box('برامج آلية', S.bot, 'مش محسوبة في الأرقام') + '</div>' +
+    '<section class="vs-box w vs-in"><h2>تنزيلات التطبيق</h2><div class="dsk-s">' + box('كل التنزيلات', I.all, 'في المدة دي ' + S.instR) + box('أندرويد', I.and, I.play ? 'من Google Play ' + I.play : '') + box('آيفون', I.ios) + box('كمبيوتر', I.pc) + box('فتحوا من التطبيق', S.app, 'في المدة دي') + '</div><p class="hint">العد بدأ يوم 28 ديسمبر 2026. اللي منزّله من قبل كده بيتحسب أول ما يفتحه. آيفون مابيبلّغش عن التنزيل، فبيتحسب من أول فتح للتطبيق.</p></section>' +
+    '<div class="vs-g">' + vsHours(S.hours) + vsBars('داخلين منين', S.src, function (x) { return x === 'مباشر' ? 'مباشر (كتب العنوان أو لينك من غير مصدر)' : x; }, function (n) { return n; }) + vsBars('المدن', S.city, function (x) { return VSC[x] || x; }, function (n) { return n; }) + vsBars('أكتر حاجات اتفرجوا عليها', S.pages, vsPage, vsDur) + vsBars('الأجهزة', S.dev, function (x) { return x; }, function (n) { return n; }) + '</div>' +
+    '<h2 class="vs-t">الناس واحد واحد</h2><div class="dsk-t" id="vsTabs" role="group" aria-label="نوع الزوار"></div><input id="vsQ" type="search" placeholder="ابحث بالاسم أو التليفون أو المدينة أو رقم الزائر" aria-label="ابحث في الزوار" value="' + esc(VS.q) + '"><div id="vsList"></div>';
+  visList();
+}
+function vsPick(k) {
+  var l = VS.j.list.filter(function (v) { return (v.kind === 'bot') === (k === 'bot'); });
+  if (k === 'back') l = l.filter(function (v) { return v.back; }); if (k === 'known') l = l.filter(function (v) { return v.name || v.email; }); if (k === 'app') l = l.filter(function (v) { return v.inst || v.app; });
+  if (k === 'hot') l = l.filter(function (v) { return v.score >= 15; }).sort(function (a, b) { return b.score - a.score; }); if (k === 'often') l = l.slice().sort(function (a, b) { return b.n - a.n || b.dayN - a.dayN; }); return l;
+}
+function visList() {
+  var X = $('vsList'); if (!X || !VS.j) return; var q = ivDigQ(VS.q), l = q ? VS.j.list.filter(function (v) { return [v.id, v.name, v.phone, v.email, v.city, VSC[v.city] || '', v.src, v.dev].join(' ').toLowerCase().indexOf(q) >= 0; }) : vsPick(VS.tab), more = l.length - VS.n;
+  $('vsTabs').innerHTML = VST.map(function (x) { return '<button type="button" data-vst="' + x[0] + '" aria-pressed="' + (!q && VS.tab === x[0]) + '">' + x[1] + '<span>' + vsPick(x[0]).length + '</span></button>'; }).join('');
+  X.innerHTML = l.length ? '<div class="dsk-l">' + l.slice(0, VS.n).map(vsCard).join('') + '</div>' + (more > 0 ? '<button type="button" class="btn line dsk-m" data-vsmore>عرض ' + Math.min(30, more) + ' كمان</button>' : '') : '<div class="empty">' + ic('users') + '<h3>' + (q ? 'مفيش حد بالكلام ده.' : 'مفيش حد هنا في المدة دي.') + '</h3></div>';
+}
+function vsCard(v) {
+  var now = VS.j.now, K = VSK[v.kind], hot = v.kind === 'bot' ? '' : v.score >= 40 ? 'مهتم جدًا' : v.score >= 15 ? 'مهتم' : '', tel = normPhone(v.phone), op = VS.open === v.id, tag = function (c, i, x) { return '<em class="' + c + '">' + (i ? ic(i) : '') + x + '</em>'; };
+  var line = function (l) {
+    var x = l.ev === 'in' ? 'دخل' + (l.src && l.src !== 'مباشر' ? ' من ' + esc(l.src) : '') + (l.app ? ' من التطبيق' : '') + ' على ' + esc(vsPage(l.x)) : l.ev === 'see' ? 'اتفرج ' + vsDur(l.s) + ': ' + l.pages.map(function (p) { return esc(vsPage(p[0])) + ' (' + vsDur(p[1]) + ')'; }).join(' ← ') + (l.cart.length ? '. حط في السلة: ' + l.cart.map(function (c) { return esc(vsPage('#p-' + c)); }).join('، ') : '') + '، ومشي' : l.ev === 'wa' ? 'ضغط واتساب من ' + esc(vsPage(l.x)) : l.ev === 'inst' ? 'نزّل التطبيق' : l.ev === 'ord' ? 'عمل طلب <bdi dir="ltr">' + esc(l.x) + '</bdi>' : 'سجّل دخول بحسابه';
+    return '<li class="' + l.ev + '"><time>' + vsWhen(l.t, now) + '</time><span>' + x + '</span></li>';
+  };
+  return '<article class="dsk-c vs-c' + (v.name || v.email ? ' known' : v.back ? ' back' : '') + (v.kind === 'bot' ? ' bot' : '') + '"><div class="dsk-a"><div><h3>' + (v.name ? esc(v.name) : v.email ? '<bdi dir="ltr">' + esc(v.email) + '</bdi>' : 'زائر <bdi dir="ltr">' + esc(v.id.slice(0, 5)) + '</bdi>') + '</h3><small>آخر دخول ' + vsWhen(v.last, now) + '</small></div><div class="dsk-p"><b>' + (v.visits < 2 ? 'زيارة واحدة' : v.visits === 2 ? 'زيارتين' : '<bdi>' + v.visits + '</bdi> ' + (v.visits < 11 ? 'زيارات' : 'زيارة')) + '</b><em>' + (v.dayN < 2 ? 'في يوم واحد' : v.dayN === 2 ? 'في يومين' : 'في ' + v.dayN + (v.dayN < 11 ? ' أيام' : ' يوم'))+ '</em></div></div>' +
+    '<p class="vs-tags">' + tag('k-' + v.kind, K[1], K[0]) + (v.back ? tag('re', 'rotate-ccw', 'رجع تاني') : tag('', '', 'أول مرة')) + (hot ? tag('hot', 'flame', hot) : '') + (v.inst ? tag('in', 'download', 'نزّل التطبيق') : '') + (v.wa ? tag('', 'message-circle', 'واتساب ' + v.wa) : '') + (v.cart.length ? tag('', 'shopping-cart', 'في السلة ' + v.cart.length) : '') + (v.orders.length ? tag('hot', 'badge-check', 'طلب ' + v.orders.length) : '') + '</p>' +
+    '<p class="dsk-w">' + ic('map-pin') + esc(vsCity(v)) + ' · ' + esc(v.dev) + (v.src ? ' · جاي من ' + esc(v.src) : '') + '</p>' + (v.visits > 2 ? '<p class="dsk-w">بيدخل غالبًا حوالي ' + vsHour(v.hour) + (v.secs ? '، وقعد في المجموع ' + vsDur(v.secs) : '') + '</p>' : v.secs ? '<p class="dsk-w">قعد ' + vsDur(v.secs) + '</p>' : '') +
+    (v.pages.length ? '<p class="dsk-n">مهتم بـ: ' + v.pages.filter(function (p) { return p[0] !== '#home'; }).slice(0, 4).map(function (p) { return esc(vsPage(p[0])); }).join('، ') + '</p>' : '') +
+    (tel ? '<div class="dsk-b"><a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waChat(tel, 'أهلاً ' + v.name + '، مع حضرتك سولفيتا الهندسية. ')) + '">' + ic('message-circle') + 'واتساب</a>' + (v.orders.length || v.name ? '<a class="btn amber sm" target="_blank" rel="noopener" href="' + esc(waChat(tel, 'أهلاً ' + v.name + '، مع حضرتك سولفيتا الهندسية. رأيك يهمنا، قيّم تجربتك معانا من هنا:\nhttps://www.solvitaengineering.com/rate\nشكرًا لثقتك.')) + '">' + ic('star') + 'اطلب تقييم</a>' : '') + '<a class="btn line sm" href="tel:' + tel + '">' + ic('phone') + 'اتصال</a></div>' : '') +
+    '<div class="dsk-f"><button type="button" class="linkb" data-vso="' + esc(v.id) + '" aria-expanded="' + op + '">' + (op ? 'اخفي الحركة' : 'دخل إمتى وعمل إيه (' + v.log.length + ')') + '</button></div>' + (op ? '<ol class="vs-log">' + v.log.map(line).join('') + '</ol>' : '') + '</article>';
+}
+document.addEventListener('input', function (e) { if (e.target.id === 'vsQ') { VS.q = e.target.value; VS.n = 30; visList(); } });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-vsd],[data-vsre],[data-vst],[data-vso],[data-vsmore]'); if (!b) return;
+  if (b.hasAttribute('data-vsd')) { VS.d = +b.getAttribute('data-vsd'); VS.n = 30; document.querySelectorAll('[data-vsd]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); return void visLoad(); }
+  if (b.hasAttribute('data-vsre')) { b.disabled = true; return void visLoad().then(function () { b.disabled = false; }); }
+  if (b.hasAttribute('data-vst')) { VS.tab = b.getAttribute('data-vst'); VS.q = ''; VS.n = 30; if ($('vsQ')) $('vsQ').value = ''; } else if (b.hasAttribute('data-vsmore')) VS.n += 30; else { var id = b.getAttribute('data-vso'); VS.open = VS.open === id ? '' : id; }
+  visList();
+});
 /* shipping from the orders screen (Ahmed, 2026-12-28): Bosta by API, only when he presses and confirms; inDrive has no open API, so its text is made ready to paste */
 var BSZ = [['SMALL', 'صغير، لحد 35×40 سم'], ['MEDIUM', 'متوسط، لحد 35×40 سم'], ['LARGE', 'كبير (L)، لحد 45×50 سم'], ['Light Bulky', 'شحنة كبيرة، أكبر من 50×100 سم'], ['Heavy Bulky', 'شحنة ضخمة، أثاث وأجهزة']];
 var BBAD = { place: 'المخزن ده مابقاش موجود عند بوسطة. اقفل الشباك وافتحه تاني.', area: 'اختار المنطقة من القايمة.', phone: 'رقم التليفون لازم يبقى 11 رقم ويبدأ بـ 01.', name: 'اكتب اسم المستلم.', addr: 'اكتب العنوان بالتفصيل.', size: 'اختار الحجم.', cod: 'المبلغ المطلوب تحصيله لازم يبقى من 0 لـ 30,000.', val: 'اكتب قيمة البضاعة.', n: 'عدد القطع من 1 لـ 999.', again: 'الطلب ده اتسجلتله شحنة من مكان تاني. اقفل الشباك وافتحه تاني.', nonumber: 'بوسطة ماردتش برقم تتبع. راجع لوحة بوسطة قبل ما تجرّب تاني.' };
@@ -7229,7 +7340,7 @@ function vAccount() {
   if (!FB.ready) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!FB.user) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('user-round') + '<h3>' + t('needSign') + '</h3><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button><button class="btn line sm" type="button" data-auth="up">' + ic('user-plus') + t('signUp') + '</button></div></div></div>';
   var p = FB.prof || {};
-  return head + '<div class="me">' + avHtml(myPhoto(), firstName(), 'lg') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p></div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
+  return head + '<div class="me">' + avHtml(myPhoto(), firstName(), 'lg') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p></div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
     '<div class="acct-grid"><form class="form" id="profForm" novalidate><h3>' + t('profH') + '</h3><div class="row2"><label class="fld">' + t('fName') + '<input id="p-name" autocomplete="name" value="' + esc(p.name || '') + '"></label><label class="fld">' + t('fPhone') + '<input id="p-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(p.phone || '') + '"></label></div>' +
     '<label class="fld">' + t('fAddr') + '<input id="p-addr" autocomplete="street-address" value="' + esc(p.address || '') + '"></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">' + ic('save') + t('saveProf') + '</button><button class="btn line" type="button" data-logout>' + ic('log-out') + t('signOut') + '</button></div></form>' +
     '<div class="form"><h3>' + t('ordersH') + '</h3><div id="ordList"><p class="hint">' + t('loading') + '</p></div></div></div>' + (isAdmin() ? '' : '<p class="acct-del"><button class="linkb" type="button" data-delacc>' + ic('trash-2') + A2('امسح حسابي', 'Delete my account') + '</button></p>') + '<div style="height:40px"></div></div>';
@@ -7242,7 +7353,7 @@ function delAccount(btn) {
   // sign-in must be fresh before anything is wiped, otherwise the data would go and the account would stay
   var last = +new Date(u.metadata && u.metadata.lastSignInTime || 0), again = A2('عشان نتأكد إنك صاحب الحساب: سجّل خروج وادخل تاني، وبعدين امسحه على طول.', 'To confirm it is you: sign out, sign in again, then delete it right away.');
   if (Date.now() - last > 240000) { btn.disabled = false; alert(again); return; }
-  Promise.all([wipe('orders'), wipe('memory')]).then(function () { return d.delete().catch(function () { return d.set({ name: '', phone: '', address: '', email: '', deleted: true }).catch(function () {}); }); }).then(function () { return u.delete(); }).then(function () {
+  u.getIdToken().then(function (tk) { return visSend('forget', { token: tk }); }).catch(function () {}).then(function () { try { localStorage.removeItem('solvita-acc-log'); } catch (e) {} return Promise.all([wipe('orders'), wipe('memory')]); }).then(function () { return d.delete().catch(function () { return d.set({ name: '', phone: '', address: '', email: '', deleted: true }).catch(function () {}); }); }).then(function () { return u.delete(); }).then(function () {
     MYO = MYO.filter(function (x) { return !x.a; }); ordSave(); CF.name = CF.phone = CF.addr = CF.email = ''; toast(A2('حسابك اتمسح.', 'Your account was deleted.')); location.hash = 'home';
   }).catch(function (e) { btn.disabled = false; alert(e && e.code === 'auth/requires-recent-login' ? again : A2('الحساب ماتمسحش. جرّب تاني، أو كلمنا على واتساب نمسحه.', 'The account was not deleted. Try again, or message us on WhatsApp.')); });
 }
@@ -7268,7 +7379,8 @@ function ordBook() {
     var again = function (n) { if (n) setTimeout(function () { go(n - 1); }, 1500); else done(false); };
     var go = function (n) { fetch('/api/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: body.length < 60000 }).then(function (r) { if (r.ok) done(true); else again(r.status >= 500 ? n : 0); }, function () { again(n); }); };
     go(2);
-  });
+  });  o.bk.then(function (ok) { if (ok) visSend('ord', { d: o.no }); });
+
 }
 var STEPS_O = [['استلمنا طلبك', 'Received', 'clipboard-list'], ['اتأكد', 'Confirmed', 'badge-check'], ['بيتجهز', 'Preparing', 'package'], ['خرج للتوصيل', 'On the way', 'car'], ['اتسلّم', 'Delivered', 'house']];
 function ordInfo(no, key) { var f = ''; try { if (sessionStorage.getItem('solvita-fresh')) { f = '&f=1'; setTimeout(function () { sessionStorage.removeItem('solvita-fresh'); }, 9000); } } catch (e) {} return fetch('/api/invoice?track=' + encodeURIComponent(no) + (key ? '&k=' + encodeURIComponent(key) : '') + f, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }

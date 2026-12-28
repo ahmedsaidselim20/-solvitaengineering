@@ -214,6 +214,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Visitors counter (Ahmed, 2026-12-27, i715257)
 - The number in the header is hidden from everybody but him until it reaches 1000 (`VIS_MIN`, and `SHOW` in `api/_visit.js`: the server itself sends 0 to anyone else, he is known by his Google sign-in). From 1000 it shows to all by itself.
+- Owner's screen `#visitors` «الزوار والتنزيلات» (Ahmed, 2026-12-28; opened from the eye in the header and his account page): people, visits, who came back (own colour), app downloads by device, busiest hours, where from, cities, pages, interest score, each person's movements, WhatsApp / rating request for those who gave a phone. Page: `vVis()`/`visDraw()`/`vsCard()`; server: `api/_visit.js` (`?who=1`, only after his sign-in) and the pure sums in `api/_visits.js`; test: `node tools/visits-test.js`.
+  - Log columns J-M: details (`#page:seconds +product`), seconds, app or browser, touched. Events: زيارة، تصفّح (one line per stay, sent on leaving: `visFlush()`), ضغط واتساب، تنزيل التطبيق، طلب، حساب، المالك. Never log the order's secret key.
+  - Real or program: `kind` in `people()` (server farms, Linux abroad, many «new» in the same seconds = برنامج آلي, not counted). iPhones do not report an install: the first opening from the home screen counts.
+  - Source: referrer, the app's own browser, `fbclid`…, or our mark in the address: `?s=wa|fb|ig|tt|mail|card`.
+  - Limits kept on purpose: no IP, no exact place, anonymous visitors stay anonymous; names only from orders and sign-ins. `privacy.html` says all this: change it whenever the log changes. Deleting the account clears the mail from the log (`forget`).
 - The visits log (tab «زوار») is in his PRIVATE sheet; it used to be in the shop sheet, which anyone with the link can read. Never move it back.
 
 ## Market prices and profit (Ahmed, 2026-12-27)

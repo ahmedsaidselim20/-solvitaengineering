@@ -10,9 +10,12 @@ const SRC = {
   kandil: { name: 'قنديل', url: 'https://kandilegypt.com', kind: 'shopify', cdn: '1/0985/5238/1716/', by: 'sku', slow: 1 },
   tawredaat: { name: 'توريدات', url: 'https://tawredaat.com', kind: 'shopify', cdn: '1/0813/6602/4410/', by: 'img', path: ['/collections/junction-boxes'] },
   wardany: { name: 'الورداني', url: 'https://elwardany.shop', kind: 'shopify', cdn: '1/0666/0636/6969/', by: 'img' },
+  sewedy: { name: 'السويدي شوب', url: 'https://www.elsewedyshop.com', kind: 'shopify', by: 'wire' },
   speed4: { name: 'سبيد فور', url: 'https://speed4tradingstore.com', kind: 'woo', q: 'DS-' },
   alfath: { name: 'الفتح', url: 'https://alfathtechnology.com', kind: 'woo', q: 'Hikvision' },
 };
+// the official El Sewedy shop: their wire codes are our sizes (t = stranded, f = flexible), all rolls of 100 m; 25 mm is sold by the metre here
+const WIRE = { 105002: 't-1', 105003: 't-1-5', 105004: 't-2', 105005: 't-2-5', 105006: 't-3', 105007: 't-4', 105008: 't-6', 105009: 't-10', 105010: 't-16', 105011: 't-25', 105040: 'f-1', 105041: 'f-1-5', 105042: 'f-2', 105043: 'f-2-5', 105044: 'f-3', 105045: 'f-4', 105046: 'f-6', 105047: 'f-10', 105048: 'f-16' }, WCOL = { black: 'bk', blue: 'bl', earth: 'e', green: 'g', red: 'r', yellow: 'y' };
 const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return n > 0 && isFinite(n) ? n : 0; };
 const col = i => i > 25 ? 'A' + String.fromCharCode(39 + i) : String.fromCharCode(65 + i);
 const today = () => new Date(Date.now() + 72e5).toISOString().slice(0, 10);
@@ -36,6 +39,7 @@ async function shop() {
 // the shop's products that belong to our product, exact ones only; null when it is not clear
 function matcher(S, ours) {
   if (S.kind === 'woo') { const m = {}; ours.forEach(p => { if (/^hik-/.test(p.id)) [...models(p.en), p.id.slice(4).toUpperCase().replace(/[^A-Z0-9]/g, '')].forEach(x => { m[x] = m[x] || p; }); }); return x => { const hit = [...new Set([...models(x.sku), ...models(x.title)].map(k => m[k]).filter(Boolean))]; return hit.length === 1 ? hit.map(p => [p, x.vars[0]]) : []; }; }
+  if (S.by === 'wire') { const m = {}; ours.forEach(p => { m[p.id] = p; }); return x => x.vars.map(v => { const w = WIRE[String(v.sku || '').trim()], c = WCOL[String(v.title || '').trim().toLowerCase()], p = w && c && m['ecol-' + w + '-' + c]; return p ? [p, w === 't-25' ? Object.assign({}, v, { price: v.price / 100 }) : v] : null; }).filter(Boolean); }
   const mine = ours.filter(p => { const i = pic(p.img); return i && i.shop === S.cdn; }), id = {}, sku = {}, img = {};
   mine.forEach(p => { const d = /-(\d{6,})$/.exec(p.id); if (S.by === 'id' && d) (id[d[1].slice(-6)] = id[d[1].slice(-6)] || []).push(p); if (S.by === 'sku') sku[p.id.replace(/^kd-/, '').toUpperCase()] = p; const f = pic(p.img).file; (img[f] = img[f] || []).push(p); });
   const one = (p, vars) => { if (vars.length < 2 || new Set(vars.map(v => v.price)).size === 1) return vars[0]; const s = vars.map(v => [like(p.name + ' ' + p.en, v.title), v]).sort((a, b) => b[0] - a[0]); return s[0][0] > s[1][0] ? s[0][1] : null; };

@@ -2800,7 +2800,7 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
 .od{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 20px}
 .od-i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--on-amber,#1a1204)}.od-i .ico{width:32px;height:32px}
 .od h3{margin:6px 0 0;font-size:1.25rem}.od>p{margin:0;color:var(--muted);max-width:34ch}
-.od-b{width:100%;display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.od-b b{direction:ltr}
+.od-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.od-2>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border:1.5px solid var(--amber);border-radius:14px;background:var(--amber-soft);color:var(--ink);font:inherit;font-size:.95rem;font-weight:700;text-decoration:none;cursor:pointer}.od-2 .ico{flex:none;width:20px;height:20px;color:var(--amber)}.od-2>*:hover{background:var(--surface-2)}.ivs{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#e9edf4;color:#14213a}.ivs-h{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#0b1b33;color:#fff;border-bottom:3px solid #e0ab2c}.ivs-h>b{flex:1;text-align:center;font-size:1.05rem}.ivs-h button,.ivs-h a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}.ivs-h a{background:#f2c14e;border-color:#f2c14e;color:#241a02}.ivs-h .ico{width:18px;height:18px}[dir="ltr"] .ivs-x .ico{transform:scaleX(-1)}.ivs-b{flex:1;overflow:auto;padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}.ivs-b>p{text-align:center}.ivs-b .ord-pg{max-width:794px;margin:0 auto 14px}@media(max-width:430px){.ivs-h>b{display:none}.ivs-h{justify-content:space-between}}.od-b{width:100%;display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.od-b b{direction:ltr}
 .od .btn{width:100%;justify-content:center}.od .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 .ot-n{margin:-8px 0 14px;text-align:center;font-weight:600;color:var(--amber-ink)}
 #ordBar:empty{display:none}.ob{display:flex;align-items:stretch;margin:12px 0;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);overflow:hidden}.ob a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 14px;color:inherit;text-decoration:none}.ob-i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:var(--on-amber,#1a1204)}.ob-i .ico{width:20px;height:20px}.ob-t{min-width:0;flex:1 1 auto}.ob-t b{display:block;font-size:.98rem;line-height:1.5}.ob-t small bdi{white-space:nowrap}.ob-t small{display:block;color:var(--muted);font-size:.8rem;line-height:1.5}.ob-p{display:flex;gap:4px;width:180px;flex:none}.ob-p i{flex:1;height:6px;border-radius:3px;background:var(--line-2)}.ob-p i.on{background:var(--amber)}.ob-go{flex:none;padding:7px 16px;border-radius:10px;background:var(--amber);color:var(--on-amber,#1a1204);font-weight:700;font-size:.88rem}.ob button{width:44px;flex:none;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}.ob button .ico{width:18px;height:18px}.ob.due{border-color:var(--amber)}
@@ -5865,7 +5865,7 @@ function layWatch() {
 }
 window.addEventListener('popstate', function (e) {
   if (LAY.on && !(e.state && e.state.lay)) {
-    if (document.body.classList.contains('ai-on')) aiClose(); else if (document.querySelector('#catSheet:not(.out)')) closeCats(); else if (document.querySelector('#ordPanel [data-ordbk]')) openCart(); else closeLayer();
+    if (document.body.classList.contains('ai-on')) aiClose(); else if (document.querySelector('#catSheet:not(.out)')) closeCats(); else if ($('ivSee')) ivSeeX(); else if (document.querySelector('#ordPanel [data-ordbk]')) openCart(); else closeLayer();
     LAY.on = layOpen(); if (LAY.on) history.pushState({ lay: 1 }, ''); return;
   }
   if (!LAY.on && e.state && e.state.lay) setTimeout(function () { if (!layOpen() && history.state && history.state.lay) history.back(); }, 60);
@@ -5876,9 +5876,11 @@ function closeLayer() { shStop(); $('layer').innerHTML = ''; document.body.style
 /* one number per order: date + time + two random digits (every customer's phone used to start again from 001) */
 var ORD = null;
 function rndKey() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', b = new Uint8Array(8); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach(function (x, i) { b[i] = Math.random() * 256; }); return Array.prototype.map.call(b, function (x) { return a[x % a.length]; }).join(''); }
+// «ضيف منتجات» in the last step: the order he goes on from is remembered even if the page reloads while he shops, so the new order replaces it and the book has no doubles
+function ordPrev() { try { return JSON.parse(sessionStorage.getItem('solvita-prev')) || null; } catch (e) { return null; } }
 function ordCur() {
   var its = ordItems(), sig = [CF.name, CF.phone, shipAddr(), CF.note, CF.email].map(function (x) { return String(x || '').trim(); }).join('|') + '|' + CF.pay + '|' + (cartDisc() ? CPN.code : '') + '|' + its.map(function (x) { return x.p.id + ':' + x.q; }).join(',');
-  if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }, was = ORD; ORD = { sig: sig, prev: was ? (was.saved ? { no: was.no, key: was.key } : was.prev) : null, no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: rndKey() }; }
+  if (!ORD || ORD.sig !== sig) { var d = new Date(), z = function (n) { return ('0' + n).slice(-2); }, was = ORD; ORD = { sig: sig, prev: was ? (was.saved ? { no: was.no, key: was.key } : was.prev) : ordPrev(), no: 'SOL-' + z(d.getFullYear() % 100) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(Math.floor(Math.random() * 100)), key: rndKey() }; }
   return ORD;
 }
 // the invoice page rebuilds the invoice from this link; it carries product codes only: no name, phone or address
@@ -6632,6 +6634,7 @@ function ordDone() {
   var o = ordCur(), its = ordItems(), T = cartNet(), D = cartDisc(), dc = D ? CPN.code : '', wa = waLink(ordText()), link = ordLink(), who = { name: CF.name, phone: CF.phone, addr: shipAddr(), note: CF.note }, mail = CF.email.trim();
   $('layer').innerHTML = '<div class="layer" id="ordPanel"><div class="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="' + A2('إتمام الطلب', 'Place order') + '"><div class="dr-h"><button class="dr-bk" type="button" data-ordbk>' + ic('arrow-right') + A2('رجوع', 'Back') + '</button><h2>' + A2('خطوة أخيرة', 'One last step') + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="dr-b"><div class="od"><span class="od-i">' + ic('clipboard-check') + '</span><h3>' + A2('ابعت الطلب على واتساب', 'Send the order on WhatsApp') + '</h3><p>' + A2('الرسالة جاهزة ومعاها لينك الفاتورة. دوس على الزرار وبعدين إرسال، وهنأكد معاك التوفر.', 'The message is ready with the invoice link. Press the button, then send; we will confirm availability.') + '</p>' +
     '<div class="od-b"><span>' + A2('رقم الطلب', 'Order no.') + '</span><b>' + esc(o.no) + '</b></div><div class="od-b"><span>' + t('total') + '</span><span><span class="price">' + fmt(T) + '</span> ' + t('egp') + '</span></div>' +
+    '<div class="od-2"><button type="button" data-ivsee>' + ic('receipt-text') + '<span>' + A2('عرض الفاتورة', 'View invoice') + '</span></button><a href="#shop" data-ordadd data-x>' + ic('plus') + '<span>' + A2('ضيف منتجات', 'Add products') + '</span></a></div>' +
     '<a class="btn wa" id="odWa" aria-disabled="true" href="' + wa + '" target="_blank" rel="noopener">' + ic('message-circle') + '<span>' + A2('بنجهّز الفاتورة...', 'Preparing the invoice...') + '</span></a>' +
     '<button class="btn line" id="odPdf" type="button" aria-disabled="true">' + ic('download') + A2('تحميل الفاتورة PDF', 'Download invoice PDF') + '</button><button class="btn line" id="odShare" type="button" hidden>' + ic('receipt-text') + A2('ابعت الفاتورة ملف PDF', 'Send the invoice as a PDF file') + '</button><p class="od-s" id="odS" aria-live="polite"></p>' +
     '</div></div></aside></div>';
@@ -6645,7 +6648,7 @@ function ordDone() {
     var w = $('odWa'); if (!w || !j.pay || w.getAttribute('data-used') || document.querySelector('#ordPanel .pon,#ordPanel .pad')) return; w.insertAdjacentHTML('beforebegin', onPhone() ? payPad({ amt: j.left, card: { no: o.no, key: o.key, test: j.pay === 'test' } }) : payOnBox(j, o.no, o.key)); w.classList.remove('wa'); w.classList.add('line');
     document.querySelector('#ordPanel .od h3').textContent = A2('كل الأصناف متاحة، ادفع دلوقتي', 'Everything is available, pay now'); document.querySelector('#ordPanel .od h3 + p').textContent = A2('طلبك اتسجل. ادفع أونلاين على طول، أو ابعته على واتساب وادفع بعدين.', 'Your order is saved. Pay online now, or send it on WhatsApp and pay later.');
   }); } }, say = function (x) { if ($('odS')) $('odS').textContent = x; };
-  var tm = setTimeout(on, 22000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc;
+  var tm = setTimeout(on, 22000), st = ordState(o.no, its, CF.pay, who); st.disc = D; st.code = dc; o.st = st; try { sessionStorage.removeItem('solvita-prev'); } catch (e) {}
   // sending on WhatsApp empties the cart at once (phones pause the page as soon as WhatsApp opens), then this panel turns into «your order is on its way to us»
   // WhatsApp ADDS the text to an unsent draft, so a second tap (or a second try) writes the message twice in one bubble: only the first tap opens it
   $('odWa').addEventListener('click', function (ev) {
@@ -6676,6 +6679,24 @@ function ordDone() {
     });
   }, function () { say(A2('ماقدرناش نجهّز الـ PDF على الجهاز ده. ابعت الطلب عادي، ولينك الفاتورة في الرسالة.', 'The PDF could not be built on this device. Send the order; the invoice link is in the message.')); }).then(function () { return bk; }).then(function () { clearTimeout(tm); on(); });
 }
+/* the last order step (Ahmed, 2026-12-28): «عرض الفاتورة» shows the whole invoice over the panel before paying, «ضيف منتجات» goes back to the shop with the cart as it is */
+function ivSeeX() { var v = $('ivSee'); if (!v) return; v.remove(); var b = document.querySelector('[data-ivsee]'); if (b) b.focus(); }
+function ivSee() {
+  var o = ORD; if (!o || !o.st || $('ivSee')) return; var pdf = $('odPdf');
+  $('layer').insertAdjacentHTML('beforeend', '<div class="ivs" id="ivSee" role="dialog" aria-modal="true" aria-label="' + A2('الفاتورة', 'Invoice') + '"><div class="ivs-h"><button class="ivs-x" type="button" data-ivx>' + ic('arrow-right') + '<span>' + A2('رجوع للدفع', 'Back to payment') + '</span></button><b>' + A2('الفاتورة', 'Invoice') + '</b><a class="ivs-a" href="#shop" data-ordadd data-x>' + ic('plus') + '<span>' + A2('ضيف منتجات', 'Add products') + '</span></a></div><div class="ivs-b" tabindex="0"><p>' + t('loading') + '</p></div></div>');
+  document.querySelector('.ivs-x').focus();
+  Promise.all([ivFonts(), ivQrOn()]).catch(function () {}).then(function () {
+    var b = document.querySelector('#ivSee .ivs-b'); if (!b) return; var host = document.createElement('div'); host.className = 'iv-off'; document.body.appendChild(host);
+    try { var pages = ivPages(o.st, host); b.innerHTML = ''; pages.forEach(function (p) { var w = document.createElement('div'); w.className = 'ord-pg'; w.appendChild(p); b.appendChild(w); }); fitOrder(); } catch (e) { b.innerHTML = '<p>' + A2('الفاتورة مافتحتش. نزّلها من زرار التحميل.', 'The invoice did not open. Use the download button.') + '</p>'; } host.remove();
+  });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-ivsee],[data-ivx],[data-ordadd]'); if (!b) return;
+  if (b.hasAttribute('data-ivsee')) return ivSee(); if (b.hasAttribute('data-ivx')) return ivSeeX();
+  if (ORD) try { var pv = ORD.saved ? { no: ORD.no, key: ORD.key } : ORD.prev; if (pv) sessionStorage.setItem('solvita-prev', JSON.stringify(pv)); } catch (x) {}
+  setTimeout(function () { toast(A2('سلتك زي ما هي. ضيف اللي ناقصك وافتح السلة.', 'Your cart is kept. Add what you need, then open the cart.'), true); }, 250);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('ivSee')) { e.stopImmediatePropagation(); ivSeeX(); } }, true);
 /* #order/<no>/<pay>/<total>/<id:qty,...> : the invoice page behind the link in the WhatsApp message.
    Prices always come from the live catalogue, never from the link, so nobody can make a Solvita invoice with prices of their own */
 var ODP = null;

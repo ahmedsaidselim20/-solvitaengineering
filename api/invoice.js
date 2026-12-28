@@ -47,7 +47,7 @@ async function send(to, subject, html, name, pdf, own) {
 }
 
 // Mail clients only understand tables and inline styles. Gmail on phones repaints dark areas in dark mode (navy came out lilac), so the design is all light areas with dark text:
-// Gmail turns those into a clean dark version by itself. No navy blocks, no white text on colour. The navy header is a picture (img/mail-head.png): pictures keep their colours in dark mode, like the product photos.
+// Gmail turns those into a clean dark version by itself. No navy blocks, no white text on colour. The navy header is a picture (img/mail-head2.png): pictures keep their colours in dark mode, like the product photos.
 const F = 'font-family:Tahoma,Arial,sans-serif;', INK = '#14213a', DIM = '#5b6780', LINE = '#e3e7ef', cell = 'padding:14px 0;border-bottom:1px solid ' + LINE + ';font-size:15px;line-height:1.7;color:' + INK + ';' + F;
 const T = (inner, st) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;' + (st || '') + '">' + inner + '</table>';
 const sum = (k, v, st) => '<tr><td style="padding:7px 0;font-size:15px;color:' + DIM + ';' + F + (st || '') + '">' + k + '</td><td align="left" style="padding:7px 0;font-size:15px;white-space:nowrap;color:' + INK + ';' + F + (st || '') + '">' + v + '</td></tr>';
@@ -66,7 +66,7 @@ const totalP = v => '<tr><td colspan="2" style="padding:10px 0">' + T('<tr><td b
 const GOLD = ['#fdf1d3', '#6b4a05'], GREEN = ['#e6f5ea', '#175c33'], n2 = n => (Number(n) || 0).toLocaleString('en-US');
 const wrap = (title, intro, body, pre) => '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>' + title + '</title></head><body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden">' + pre + '</div>' +
   '<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-collapse:separate">' +
-  '<tr><td><img src="https://www.solvitaengineering.com/img/mail-head.png" width="560" alt="سولفيتا الهندسية" style="display:block;width:100%;max-width:560px;height:auto;border-radius:14px;font-size:22px;font-weight:bold;color:#d9a62e;' + F + '"></td></tr>' +
+  '<tr><td><img src="https://www.solvitaengineering.com/img/mail-head2.png" width="560" alt="سولفيتا الهندسية" style="display:block;width:100%;max-width:560px;height:auto;border-radius:14px;font-size:22px;font-weight:bold;color:#d9a62e;' + F + '"></td></tr>' +
   '<tr><td style="padding:24px 0;' + F + '"><h1 style="margin:0 0 8px;font-size:22px;line-height:1.5;color:' + INK + ';' + F + '">' + title + '</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.9;color:' + DIM + ';' + F + '">' + intro + '</p>' + body + '</td></tr>' +
   '<tr><td bgcolor="#f1f4f9" style="padding:16px 18px;border-radius:14px;background:#f1f4f9;color:' + DIM + ';font-size:12px;line-height:1.9;' + F + '">سولفيتا الهندسية للمقاولات العامة<br>عمارات العبور، صلاح سالم، مصر الجديدة، القاهرة<br><span dir="ltr">01032330331</span> · www.solvitaengineering.com</td></tr></table></td></tr></table></body></html>';
 
@@ -221,7 +221,7 @@ async function bossDo(b) {
   if (b.kind === 'inv') {
     const x = b.inv || {}, num = v => { const n = Number(v); return isFinite(n) && n >= 0 ? n : 0; }, items = (Array.isArray(x.items) ? x.items : []).slice(0, 200).map(i => ({ id: clip(i.id, 80), b: clip(i.b, 200).trim(), u: clip(i.u, 30), q: num(i.q), p: num(i.p), sec: clip(i.sec, 60) })).filter(i => i.b && i.q > 0);
     const name = clip(b.name, 80).trim(), phone = clip(b.phone, 30).trim(), email = clip(b.email, 120).trim(); if (!name || !phone || !items.length || (email && !MAIL.test(email))) return { code: 400, err: 'bad' };
-    const wa = orders.phone(phone).replace(/\D/g, ''), data = { items, disc: num(x.disc), dp: !!x.dp, vat: !!x.vat, date: clip(x.date, 20), notes: clip(x.notes, 1500) };
+    const wa = orders.phone(phone).replace(/\D/g, ''), data = { items, disc: num(x.disc), dp: !!x.dp, vat: !!x.vat, sc: ['s', 'i', 'si'].includes(x.sc) ? x.sc : '', date: clip(x.date, 20), notes: clip(x.notes, 1500) };
     const r = await orders.saveInv({ no, key: String(b.key || ''), name, phone, addr: clip(b.addr, 320), email, pay: clip(b.pay, 120), paid: num(b.paid), paid0: num(b.paid0), data, wa: /^01\d{9}$/.test(wa) ? 'https://wa.me/2' + wa + '?text=' + encodeURIComponent('أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' });
     return r.clash ? { code: 409, err: 'clash' } : r;
   }

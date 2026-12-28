@@ -3,12 +3,13 @@ const fs = require('fs'), UA = 'SolvitaPriceCheck/1.0 (+https://www.solvitaengin
 const nap = ms => new Promise(r => setTimeout(r, ms));
 async function get(u, json) { for (let n = 0; ; n++) { let r; try { r = await fetch(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(40000) }); } catch (e) { if (n > 1) throw e; await nap(3000); continue; } if (r.ok) return json ? r.json() : r.text(); if (n > 1 || (r.status !== 429 && r.status < 500)) throw new Error(r.status + ' ' + u); await nap(4000 * (n + 1)); } }
 const blocked = {}; async function robots(b) { try { const t = await get(b + '/robots.txt'); const g = t.split(/user-agent:/i).filter(x => /^\s*\*/.test(x)).join('\n'); blocked[b] = (g.match(/^\s*disallow:\s*(\S+)/gim) || []).map(x => x.replace(/.*?:\s*/, '')); console.log(b, 'robots', blocked[b].slice(0, 25).join(' ')); } catch (e) { blocked[b] = []; console.log(b, 'robots?', e.message); } }
-const free = (b, p) => !blocked[b].some(d => d !== '' && p.startsWith(d.replace(/\*.*$/, '')) && d.replace(/\*.*$/, '') !== '');
+const free = (b, p) => !blocked[b].some(d => d && new RegExp('^' + d.replace(/[.+^${}()|[\]\\?]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')).test(p));
 async function woo(name, b, qs) {
-  await robots(b); if (!free(b, '/wp-json/')) return console.log(name, 'not allowed'); const all = {};
-  for (const q of qs) for (let p = 1; p < 40; p++) { let j; try { j = await get(b + '/wp-json/wc/store/v1/products?per_page=100&page=' + p + '&' + q, true); } catch (e) { console.log(name, q, p, e.message); break; }
+  const pp = () => free(b, '/wp-json/wc/store/v1/products?per_page=100&page=1') ? 100 : 10;
+  await robots(b); const N = pp(), path = (q, p) => '/wp-json/wc/store/v1/products?' + (N === 100 ? 'per_page=100&' : '') + 'page=' + p + '&' + q; console.log(name, 'page size', N); if (!free(b, path(qs[0], 1))) return console.log(name, 'not allowed'); const all = {};
+  for (const q of qs) for (let p = 1; p < 90; p++) { let j; try { j = await get(b + path(q, p), true); } catch (e) { console.log(name, q, p, e.message); break; }
     j.forEach(x => { all[x.id] = { id: x.id, name: x.name, sku: x.sku, url: x.permalink, price: x.prices && +x.prices.price / 10 ** (x.prices.currency_minor_unit || 0), reg: x.prices && +x.prices.regular_price / 10 ** (x.prices.currency_minor_unit || 0), cur: x.prices && x.prices.currency_code, stock: x.is_in_stock, cats: (x.categories || []).map(c => c.name), tags: (x.tags || []).map(c => c.name), brands: (x.brands || []).map(c => c.name), imgs: (x.images || []).map(i => i.src), short: String(x.short_description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 700), attrs: (x.attributes || []).map(a => a.name + '=' + (a.terms || []).map(t => t.name).join(',')) }; });
-    console.log(name, q, p, j.length); if (j.length < 100) break; await nap(1500); }
+    console.log(name, q, p, j.length); if (j.length < N) break; await nap(1500); }
   fs.writeFileSync('hv/' + name + '.json', JSON.stringify(Object.values(all), null, 0)); console.log(name, 'total', Object.keys(all).length);
 }
 async function dolink() {
@@ -24,5 +25,5 @@ async function dolink() {
   fs.writeFileSync('hv/dolink.json', JSON.stringify(out)); console.log('dolink total', out.length);
 }
 (async () => {
-  for (const f of [() => woo('speed4', 'https://speed4tradingstore.com', ['search=Hikvision', 'search=Dahua']), () => woo('alfath', 'https://alfathtechnology.com', ['search=Hikvision', 'search=Dahua', 'search=surveillance']), () => woo('motaheda', 'https://elmotaheda-group.com', ['search=dahua', 'search=hikvision', 'search=surveillance', 'search=camera']), () => woo('makka', 'https://mts-makka.com', ['search=dahua', 'search=hikvision']), dolink]) { try { await f(); } catch (e) { console.log('ERR', e.message); } }
+  for (const f of [dolink, () => woo('speed4', 'https://speed4tradingstore.com', ['search=Hikvision', 'search=Dahua']), () => woo('alfath', 'https://alfathtechnology.com', ['search=Hikvision', 'search=Dahua', 'search=surveillance']), () => woo('motaheda', 'https://elmotaheda-group.com', ['search=dahua', 'search=hikvision', 'search=surveillance', 'search=camera']), () => woo('makka', 'https://mts-makka.com', ['search=dahua', 'search=hikvision'])]) { try { await f(); } catch (e) { console.log('ERR', e.message); } }
 })();

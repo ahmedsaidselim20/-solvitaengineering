@@ -9,6 +9,8 @@ const SRC = {
   hegazy: { name: 'حجازي جروب', url: 'https://hegazy-group.com', kind: 'shopify', cdn: '1/0893/6960/8513/', by: 'id' },
   kandil: { name: 'قنديل', url: 'https://kandilegypt.com', kind: 'shopify', cdn: '1/0985/5238/1716/', by: 'sku', slow: 1 },
   tawredaat: { name: 'توريدات', url: 'https://tawredaat.com', kind: 'shopify', cdn: '1/0813/6602/4410/', by: 'img', path: ['/collections/junction-boxes'] },
+  tawredaat2: { name: 'توريدات', url: 'https://tawredaat.com', kind: 'shopify', by: 'tws', path: ['/collections/conduits'] },
+  tawredaat3: { name: 'توريدات', url: 'https://tawredaat.com', kind: 'shopify', by: 'tws', path: ['/collections/electrical-panels'] },
   wardany: { name: 'الورداني', url: 'https://elwardany.shop', kind: 'shopify', cdn: '1/0666/0636/6969/', by: 'img' },
   sewedy: { name: 'السويدي شوب', url: 'https://www.elsewedyshop.com', kind: 'shopify', by: 'wire' },
   speed4: { name: 'سبيد فور', url: 'https://speed4tradingstore.com', kind: 'woo', q: 'DS-' },
@@ -39,6 +41,7 @@ async function shop() {
 // the shop's products that belong to our product, exact ones only; null when it is not clear
 function matcher(S, ours) {
   if (S.kind === 'woo') { const m = {}; ours.forEach(p => { if (/^hik-/.test(p.id)) [...models(p.en), p.id.slice(4).toUpperCase().replace(/[^A-Z0-9]/g, '')].forEach(x => { m[x] = m[x] || p; }); }); return x => { const hit = [...new Set([...models(x.sku), ...models(x.title)].map(k => m[k]).filter(Boolean))]; return hit.length === 1 ? hit.map(p => [p, x.vars[0]]) : []; }; }
+  if (S.by === 'tws') { const m = {}; ours.forEach(p => { m[p.id] = p; }); return x => x.vars.map(v => { const p = m['tws-' + String(v.sku || '').trim().toLowerCase().replace(/\./g, '-')]; return p ? [p, v] : null; }).filter(Boolean); }
   if (S.by === 'wire') { const m = {}; ours.forEach(p => { m[p.id] = p; }); return x => x.vars.map(v => { const own = m['sws-' + String(v.sku || '').trim()]; if (own) return [own, v]; const w = WIRE[String(v.sku || '').trim()], c = WCOL[String(v.title || '').trim().toLowerCase()], p = w && c && m['ecol-' + w + '-' + c]; return p ? [p, w === 't-25' ? Object.assign({}, v, { price: v.price / 100 }) : v] : null; }).filter(Boolean); }
   const mine = ours.filter(p => { const i = pic(p.img); return i && i.shop === S.cdn; }), id = {}, sku = {}, img = {};
   mine.forEach(p => { const d = /-(\d{6,})$/.exec(p.id); if (S.by === 'id' && d) (id[d[1].slice(-6)] = id[d[1].slice(-6)] || []).push(p); if (S.by === 'sku') sku[p.id.replace(/^kd-/, '').toUpperCase()] = p; const f = pic(p.img).file; (img[f] = img[f] || []).push(p); });

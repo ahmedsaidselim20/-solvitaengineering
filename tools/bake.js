@@ -34,7 +34,7 @@ function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   let man = { v: BAKE_V, ok: {}, no: {} };
-  try { const m = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')); if (m.v === BAKE_V) man = m; else for (const h of Object.keys(m.hand || {})) { man.ok[h] = m.ok[h]; (man.hand = man.hand || {})[h] = 1; } /* hand-finished photos are never remade */ } catch (e) {}
+  try { const m = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')); if (m.v === BAKE_V) man = m; else for (const h of Object.keys(m.hand || {})) { man.ok[h] = m.ok[h]; (man.hand = man.hand || {})[h] = 1; if (m.rev && m.rev[h]) (man.rev = man.rev || {})[h] = m.rev[h]; } /* hand-finished photos are never remade */ } catch (e) {}
   let prod, cats = [];
   if (arg('rows')) prod = JSON.parse(fs.readFileSync(arg('rows'), 'utf8')); else { prod = await sheet('products'); cats = await sheet('categories'); }
   const want = new Set();
@@ -47,7 +47,7 @@ function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
   const todo = [...want].filter(u => { const h = ctx.cyrb(u); return !man.ok[h] && !man.no[h]; });
   console.log('links', want.size, 'to make', todo.length); if (arg('list')) todo.forEach(u => console.log(u));
   if (arg('dry')) return;
-  const save = () => { fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(man)); fs.writeFileSync(path.join(OUT, 'manifest.js'), 'window.PMAN=' + JSON.stringify({ ok: Object.keys(man.ok).join(','), no: Object.keys(man.no).join(',') }) + ';'); };
+  const save = () => { fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(man)); fs.writeFileSync(path.join(OUT, 'manifest.js'), 'window.PMAN=' + JSON.stringify({ ok: Object.keys(man.ok).join(','), no: Object.keys(man.no).join(','), rev: Object.keys(man.rev || {}).join(',') }) + ';'); };
   let done = 0, ok = 0, no = 0, retry = 0;
   const work = async () => { for (let u; (u = todo.shift()); ) {
     const h = ctx.cyrb(u); let r = await make(u);

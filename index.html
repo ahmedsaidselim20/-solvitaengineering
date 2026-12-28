@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715289"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715290"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2368,6 +2368,33 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 }
 @media (prefers-reduced-motion:reduce){.pc::before,.ctile::before{animation:none!important}}
 
+/* desktop section cards (Ahmed, 2026-12-28): the phone's look he liked: one light card white into ivory, Naskh, gold name of the department in the middle */
+@keyframes dpShine{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
+@media (min-width:861px){
+ .depts{--nsk:"Solvita Naskh","IBM Plex Sans Arabic",Tahoma,serif;--g1:#f3cf7a;--g2:#fffaf0;--gl:#d9a93a;gap:46px}html[data-theme="light"] .depts{--g1:#8a5a06;--g2:#d9a030;--gl:#b9811b}
+ .depts .dept{padding:0;border:0;background:none;box-shadow:none}
+ .depts .dept-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin:0 0 22px;padding:0;border:0}
+ .depts .dept-h .dic{display:none}
+ .depts .dept-h>div{grid-column:2;text-align:center}
+ .depts .dept-h h3{display:flex;align-items:center;justify-content:center;gap:18px;margin:0;font-family:var(--nsk);font-size:2.35rem;font-weight:700;line-height:1.65;letter-spacing:0}
+ .depts .dept-h h3 span{padding:0 6px;background:linear-gradient(100deg,var(--g1) 38%,var(--g2) 50%,var(--g1) 62%) 100% 0/280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:dpShine 5.5s ease-in-out infinite}
+ .depts .dept-h h3::before,.depts .dept-h h3::after{content:"";flex:none;width:clamp(90px,13vw,230px);height:11px;background:linear-gradient(to right,var(--gl),transparent);clip-path:polygon(0 50%,5.5px 0,11px 50%,11px 45%,100% 45%,100% 55%,11px 55%,11px 50%,5.5px 100%)}.depts .dept-h h3::before{transform:scaleX(-1)}
+ .depts .dept-h small{font-family:var(--nsk);font-size:1.05rem;font-weight:500;line-height:1.6;color:var(--muted)}
+ .depts .dept-h .more{grid-column:3;justify-self:end;height:42px;padding:0 22px;font-family:var(--nsk);font-size:1.02rem;font-weight:600}
+ .depts .dept .shelf{gap:18px}
+ .depts .dept .shelf .ctile,html[data-theme] .depts .dept .shelf .ctile{border:0;border-radius:22px;background:linear-gradient(#fff 0 50%,#fcf6e8 74%,#f1e2be);box-shadow:inset 0 0 0 1px rgba(201,143,30,.42),0 18px 34px -22px rgba(0,0,0,.75)}
+ .depts .dept .shelf .ctile .im,.depts .dept .shelf .ctile.all .im{margin:0;padding:8% 8% 2%;border-radius:0;aspect-ratio:1/.92;background:none!important}
+ .depts .dept .shelf .ctile .im img{background:none!important;mix-blend-mode:multiply}
+ .depts .dept .shelf .ctile .tx{gap:7px;min-height:0;padding:8px 12px 18px}
+ .depts .dept .shelf .ctile h4,.depts .dept .shelf .ctile:hover h4,.depts .dept .shelf .ctile:active h4{flex:1;min-height:3em;font-family:var(--nsk);font-size:clamp(1.02rem,1.16vw,1.3rem);font-weight:700;line-height:1.5;background:none;color:#14213d;-webkit-text-fill-color:#14213d;letter-spacing:0}
+ .depts .dept .shelf .ctile small,.depts .dept .shelf .ctile:hover small,.depts .dept .shelf .ctile:active small{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-family:var(--nsk);font-size:1.02rem;font-weight:600;line-height:1.5;color:#8a5a06;background:none;white-space:nowrap}
+ .depts .dept .shelf .ctile small::before,.depts .dept .shelf .ctile small::after{content:"";display:block;flex:1;width:auto;max-width:34px;height:1px;border-radius:0;box-shadow:none;background:linear-gradient(to left,#c98f1e,transparent)}.depts .dept .shelf .ctile small::after{background:linear-gradient(to right,#c98f1e,transparent)}
+ .depts .dept .shelf .ctile:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 2px #d9a93a,0 26px 40px -20px rgba(0,0,0,.8),0 14px 40px -16px rgba(242,193,78,.6)}
+ .depts .dept .shelf .ctile:hover .tx,.depts .dept .shelf .ctile:active .tx{background:none}
+ .depts .dept .shelf .ctile:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+}
+@media (prefers-reduced-motion:reduce){.depts .dept-h h3 span{animation:none}}
+
 /* need picker */
 .need{position:relative;background:var(--surface);border:1px solid rgba(224,172,43,.28);border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(10,35,72,.10);overflow:hidden}
 .need::before{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,212,106,.22),transparent);pointer-events:none}
@@ -3856,12 +3883,12 @@ function nProd(n) { if (LANG !== 'ar') return n + ' ' + t('products'); var r = n
 function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></a>'; }
 function shelfFill(cs, d) {
   // more than one row: every tile the same size; one empty place at the end becomes the "all products" tile
-  if (d && cs.length > 6 && cs.length % 6 === 5) return '<div class="shelf" style="--c:6">' + cs.map(ctile).join('') + '<a class="ctile' + (d.id === 'power' ? '' : ' all') + '" href="#d-' + esc(d.id) + '"><div class="im">' + (d.id === 'power' ? '<img src="img/cat/m2-all-power.webp" alt="" loading="lazy">' : '<span>' + ic(d.icon || 'package') + '</span>') + '</div><div class="tx"><h4>' + A2('كل منتجات ', 'All ') + esc(catName(d)) + '</h4><small>' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div></a></div>';
+  if (d && cs.length > 6 && cs.length % 6 === 5) return '<div class="shelf" style="--c:6">' + cs.map(ctile).join('') + '<a class="ctile' + (d.id === 'power' ? '' : ' all') + '" href="#d-' + esc(d.id) + '"><div class="im">' + (d.id === 'power' ? '<img src="img/cat/m2-all-power.webp" alt="" loading="lazy">' : '<span>' + ic(d.icon || 'package') + '</span>') + '</div><div class="tx"><h4>' + A2('كل منتجات ', 'All ') + esc(catName(d)) + '</h4><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></div></a></div>';
   if (cs.length === 7) return '<div class="shelf" style="--c:7">' + cs.map(ctile).join('') + '</div>';
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
   return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
 }
-function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nIn(function (p) { return p.cat === c.id; }) + ' ' + t('products') + '</small></div></a>'; }
+function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
 // one globe button: shows the other language and switches to it (no flags)
@@ -4304,7 +4331,7 @@ function vHome() {
     '<div class="hr-btns"><a class="btn amber" href="#shop">' + t('shopNow') + '</a><a class="btn glass" href="#contact">' + t('reqInstall') + '</a></div></div></div></section>' + (tkMine() ? '' : trackBand()) + trustStrip() + worksStrip() + statsBand() + needBand() +
     smartTour() +
     '<section class="sec" id="categories"><div class="wrap"><div class="sh"><div><h2>' + t('byCat') + '</h2><p>' + t('byCatP') + '</p></div><a class="more" href="#shop">' + t('browseS') + '</a></div>' + mxHome() + '<div class="depts">' +
-    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3>' + esc(catName(d)) + '</h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nIn(function (p) { return inDept(p, d.id); }) + ' ' + t('products') + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs, d) + '</div>'; }).join('') +
+    (CAT.depts || []).map(function (d) { var cs = catsIn(d.id); if (!cs.length) return ''; return '<div class="dept"><div class="dept-h"><span class="dic">' + ic(d.icon || 'package') + '</span><div><h3><span>' + esc(catName(d)) + '</span></h3><small>' + cs.length + ' ' + t('cats') + ' · ' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></div><a class="more" href="#d-' + esc(d.id) + '">' + t('browseP') + '</a></div>' + shelfFill(cs, d) + '</div>'; }).join('') +
     (loneCats().length ? '<div class="dept"><div class="shelf">' + loneCats().map(ctile).join('') + '</div></div>' : '') +
     '</div></div></section>' +
     '<section class="sec tight" id="featured"><div class="wrap"><div class="sh"><div><h2>' + t('featured') + '</h2></div><a class="more" href="#shop">' + t('browseP') + '</a></div><div class="pgrid">' + feat.map(card).join('') + '</div></div></section>' + kitBand() + dxBand() +
@@ -5820,7 +5847,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715289', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715290', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV); // an open invoice lives only in this page: a reload would lose it

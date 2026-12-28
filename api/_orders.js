@@ -192,7 +192,7 @@ async function row(no, max) { // max = how old it may be; without it, read now
 async function all() {
   const q = await snap(5000), out = [];
   for (const no in q) {
-    if (!NO.test(no)) continue; const o = await row(no, 6e5), r = q[no].r, l = o.link, k = /^SOL-(\d\d)(\d\d)(\d\d)-/.exec(no), tm = /\b(\d{1,2}:\d{2})\b/.exec(String(r[1] || '')), t = typeof r[1] === 'number' ? new Date(Math.round((r[1] % 1) * 864e5)).toISOString().slice(11, 16) : tm ? tm[1] : '';
+    if (!NO.test(no)) continue; const o = shown(await row(no, 6e5)), r = q[no].r, l = o.link, k = /^SOL-(\d\d)(\d\d)(\d\d)-/.exec(no), tm = /\b(\d{1,2}:\d{2})\b/.exec(String(r[1] || '')), t = typeof r[1] === 'number' ? new Date(Math.round((r[1] % 1) * 864e5)).toISOString().slice(11, 16) : tm ? tm[1] : '';
     out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
   }
   return out.sort((a, b) => a.no < b.no ? 1 : -1);
@@ -212,6 +212,9 @@ async function setState(no, from, to) {
   await api('/values/' + encodeURIComponent(TAB + '!C' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[to]] }) }); drop(); return true;
 }
 // paid in full: a new order becomes «اتأكد», a confirmed one «بيتجهز». → the order as it stands now
+// an unpaid order never SHOWS as being prepared or on its way, whatever the sheet says at this second: the sheet's script needs a few seconds to put it back (Ahmed, 2026-12-28)
+const held = o => !!o && (o.step === 2 || o.step === 3) && !(o.back > 0) && needPay(o);
+const shown = o => held(o) ? Object.assign({}, o, { st: 'اتأكد', step: 1 }) : o;
 async function advance(o) { const to = { 'جديد': 'اتأكد', 'اتأكد': 'بيتجهز' }[o.st]; if (!to || !(o.total > 0) || o.paid < o.total) return o; try { if (await module.exports.setState(o.no, o.st, to)) return Object.assign({}, o, { st: to, step: STATES.indexOf(to), moved: true }); } catch (e) { console.error('advance', e.message); } return o; }
 // the transfer numbers Ahmed keeps in the shop sheet, settings tab
 let PT = null, PT_T = 0;
@@ -336,4 +339,4 @@ async function replace(prev, no) {
 }
 // did Ahmed type a refund that nobody has announced yet: costs no read of its own
 async function fresh() { return Object.values(await rows()).some(r => r && r.sent && Math.abs(r.sent - r.back) >= 1); }
-module.exports = { WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

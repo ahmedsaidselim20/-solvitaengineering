@@ -239,7 +239,7 @@ async function bossDo(b) {
   let o = await orders.row(no), what = 'st', prev = 0; if (!o) return { code: 404, err: 'none' };
   if (b.st != null) {
     const to = String(b.st); if (!Object.prototype.hasOwnProperty.call(SAY, to)) return { code: 400, err: 'bad' }; const k = orders.STATES.indexOf(to);
-    if (k >= 2 && k <= 4 && orders.needPay(o)) return { need: true, total: o.total };
+    if (k >= 2 && k <= 4 && orders.needPay(o)) return askPay(o);
     if (o.st !== to) { if (!await orders.setState(no, o.st, to)) return { code: 409, err: 'changed' }; o = Object.assign({}, o, { st: to, step: k }); } else what = '';
   } else {
     const amt = Math.round(Number(b.paid) * 100) / 100; if (!(amt >= 0) || amt > 1e8) return { code: 400, err: 'bad' };
@@ -255,6 +255,23 @@ async function bossDo(b) {
   }
   if (what) await orders.mark(no, (what === 'paid' ? isBack(o, prev) ? 'تم رد ' + n2(prev - o.paid) : 'دفع ' + n2(o.paid) : o.st) + (mail === 'sent' ? ': الرسالة اتبعتت ' : mail === 'fail' ? ': الإيميل فشل ' : ': مفيش إيميل ') + clock()).catch(() => {});
   const p = orders.phone(c.phone).replace(/\D/g, ''); return { ok: true, step: o.step, st: o.st, paid: o.paid, total: o.total, mail, phone: /^01\d{9}$/.test(p) ? '2' + p : '', wa: waSay(o, what === 'paid' ? prev : null) };
+}
+
+// the owner pressed «بيتجهز» or later on an unpaid order: it stays «اتأكد» and the customer is asked to pay first (Ahmed, 2026-12-28)
+const ASKED = {};
+async function askPay(o) {
+  if (!(o.step >= 0 && o.step <= 4)) return { need: true, total: o.total };
+  if (o.step !== 1) { if (!await orders.setState(o.no, o.st, 'اتأكد')) return { code: 409, err: 'changed' }; o = Object.assign({}, o, { st: 'اتأكد', step: 1 }); }
+  let mail = 'none';
+  if (Date.now() - (ASKED[o.no] || 0) < 6e5) mail = 'again'; // pressed twice: one mail is enough
+  else if (MAIL.test(o.email)) {
+    const m = newsMail(o, 'st', 0, (await xpay.can(o.no, o)).pay, await orders.payTo()); mail = 'sent';
+    await send(m.to, m.subject, m.html, 'Solvita-' + o.no + '.pdf', receipt(['Order confirmed: ' + o.no, 'Amount to pay: ' + n2(o.total) + ' EGP', 'www.solvitaengineering.com'])).catch(e => { mail = 'fail'; console.error('askPay', e.message); });
+    if (mail === 'sent') { ASKED[o.no] = Date.now(); await copyOwner(o, m); }
+  }
+  if (mail !== 'again') await orders.mark(o.no, 'لسه مادفعش' + (mail === 'sent' ? '، طلبنا منه الدفع ' : mail === 'fail' ? '، والإيميل فشل ' : '. مفيش إيميل، بلّغه واتساب ') + clock()).catch(() => {});
+  const c = await orders.full(o.no).catch(() => null), p = orders.phone((c || {}).phone || '').replace(/\D/g, '');
+  return { need: true, total: o.total, paid: o.paid, step: 1, st: 'اتأكد', mail, phone: /^01\d{9}$/.test(p) ? '2' + p : '', wa: waSay(o, null) };
 }
 
 module.exports = async (req, res) => {
@@ -286,7 +303,7 @@ module.exports = async (req, res) => {
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const ro = await orders.row(no, req.query.f ? 0 : 12000); return res.end(JSON.stringify(Object.assign({ step: await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const r0 = await orders.row(no, req.query.f ? 0 : 12000), ro = orders.shown(r0); return res.end(JSON.stringify(Object.assign({ step: orders.held(r0) ? 1 : await orders.track(no), disc: await orders.disc(no), mail: await orders.mailed(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).inv) { // the lines of an invoice the owner made, for a page that knows its key
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');

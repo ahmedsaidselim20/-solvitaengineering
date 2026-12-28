@@ -6829,7 +6829,7 @@ document.addEventListener('click', function (e) {
     return ivBlob(s).then(ivB64).then(function (x) { if (x.length < 3900000) body.pdf = x; });
   }).catch(function () {}); }
   ready.then(function () { if ($('owR')) $('owR').innerHTML = '<p>بنبلّغ العميل...</p>'; return ownApi(body); }).then(function (j) {
-    if (j.need) { OWB = { no: o.no, html: '<p class="bad">الطلب ده لسه مادفعش (' + ivNum(j.total) + ' ج.م). سجّل المدفوع الأول، أو اكتب «آجل» في شروط الدفع لو هيدفع بعدين.</p>' }; }
+    if (j.need) { OWB = { no: o.no, html: '<p class="bad">' + needSay(j) + '</p>' + (j.phone ? '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waChat(j.phone.replace(/^2/, ''), j.wa)) + '">' + ic('message-circle') + 'اطلب الدفع على واتساب</a>' : '') }; }
     else OWB = { no: o.no, html: '<p>' + (j.mail === 'sent' ? (rf ? 'اتسجل الاسترداد، والعميل وصله إيميل' + (body.pdf ? ' ومعاه الفاتورة' : '') + '. فاضل واتساب، دوس على الزرار.' : 'اتحدّث، والعميل وصله إيميل.') : j.mail === 'fail' ? 'اتحدّث، بس الإيميل ماوصلش.' : j.mail === 'same' ? 'مفيش تغيير.' : 'اتحدّث. العميل من غير إيميل، بلّغه على واتساب.') + '</p>' + (j.phone ? '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waChat(j.phone.replace(/^2/, ''), j.wa)) + '">' + ic('message-circle') + 'بلّغه على واتساب</a>' : '') };
     try { sessionStorage.setItem('solvita-fresh', '1'); } catch (x) {} OBS = {}; ordTrack();
   }).catch(function (x) { OWB = { no: o.no, html: '<p class="bad">' + (x.message === 'owner' ? 'سجّل دخول بحساب صاحب الموقع.' : x.message === 'changed' ? 'الحالة اتغيرت من مكان تاني، راجعها.' : 'ماتحدّثش. جرّب تاني.') + '</p>' }; ordTrack(); });
@@ -6958,11 +6958,13 @@ function shipBox(j) {
   return '<div class="sb">' + l.map(function (x) { var s = S[x.code]; return '<p>' + ic('car') + '<span>' + A2('شحنتك مع بوسطة، رقم ', 'Your Bosta shipment ') + '<bdi dir="ltr">' + esc(x.tn) + '</bdi>' + (s ? ': <b>' + A2(s[0], s[1]) + '</b>' : '') + '</span><a class="btn line sm" target="_blank" rel="noopener" href="' + esc(bostaUrl(x.tn)) + '">' + A2('تتبّع الشحنة', 'Track') + '</a></p>'; }).join('') + '</div>';
 }
 function dskShip(o) { return o.step < 4 && o.step !== -1 && /[\/,]ship-\d+-x:1/.test(o.hash); }
+// an unpaid order was moved on: what the owner reads (the customer was asked to pay)
+function needSay(j) { return 'لسه مادفعش (' + ivNum(j.total) + ' ج.م)، فالطلب فضل «اتأكد» ومش هيتجهز. ' + (j.mail === 'sent' ? 'العميل وصله إيميل إنه لازم يدفع عشان نبدأ التجهيز.' : j.mail === 'again' ? 'طلب الدفع اتبعتله من شوية.' : j.mail === 'fail' ? 'الإيميل ماوصلش، بلّغه على واتساب.' : 'بلّغه على واتساب.') + ' لو استلمت منه، سجّل المدفوع الأول.'; }
 function dskOf(no) { return (DSK.list || []).filter(function (o) { return o.no === no; })[0]; }
 function dskSend(o, body) {
   DSK.busy = o.no; delete DSK.msg[o.no]; dskDraw(); body.kind = 'stage'; body.no = o.no;
   ownApi(body).then(function (j) {
-    if (j.need) { DSK.msg[o.no] = { bad: 1, t: 'الطلب ده لسه مادفعش. سجّل الدفع الأول، أو اكتب «آجل» في ملاحظاتك في الشيت.' }; return; }
+    if (j.need) { if (j.st) { o.step = j.step; o.st = j.st; o.need = true; DSK.tab = dskTab(o); OBS = {}; } DSK.msg[o.no] = { bad: 1, t: needSay(j), wa: j.phone ? waChat(j.phone.replace(/^2/, ''), j.wa) : '' }; return; }
     o.step = j.step; o.st = j.st; o.paid = j.paid; o.need = o.need && !(j.paid > 0); DSK.pay = ''; DSK.amt = '';
     DSK.msg[o.no] = { t: (j.mail === 'sent' ? 'اتحدّث، والعميل وصله إيميل.' : j.mail === 'fail' ? 'اتحدّث، بس الإيميل ماوصلش.' : j.mail === 'same' ? 'مفيش تغيير.' : 'اتحدّث. العميل من غير إيميل، بلّغه على واتساب.') + ' الطلب دلوقتي: ' + j.st + '.', wa: j.phone ? waChat(j.phone.replace(/^2/, ''), j.wa) : '' };
     DSK.tab = dskTab(o); OBS = {};

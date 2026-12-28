@@ -24,6 +24,17 @@ async function dolink() {
     console.log(c, p, n); if (!new RegExp('/page/' + (p + 1) + '\\b').test(h)) break; await nap(1500); }
   fs.writeFileSync('hv/dolink.json', JSON.stringify(out)); console.log('dolink total', out.length);
 }
+async function more() {
+  const b = 'https://dolinkegypt.com'; await robots(b); const out = [];
+  const read = async (c, from, max) => { for (let p = from; p <= max; p++) { const pt = c + (p > 1 ? '/page/' + p : ''); if (!free(b, pt)) return console.log('no', pt); let h; try { h = await get(b + pt); } catch (e) { console.log(pt, e.message); break; }
+    let n = 0; h.split(/<form[^>]*action="\/(?:en\/)?shop\/cart\/update"/).slice(1).forEach(t => { const u = /href="(\/(?:en\/)?shop\/[^"]+)"/.exec(t), pr = [...t.matchAll(/oe_currency_value">([\d,.]+)</g)].map(x => +x[1].replace(/,/g, '')); const tx = t.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#34;|&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 500); if (u) { n++; out.push({ cat: c, url: b + u[1], prices: pr, text: tx }); } });
+    console.log(c, p, n); if (!new RegExp('/page/' + (p + 1) + '\\b').test(h)) break; await nap(1200); } };
+  await read('/en/shop/category/hikvision-security-products-egypt-11', 15, 60);
+  fs.writeFileSync('hv/dolink2.json', JSON.stringify(out)); console.log('more', out.length);
+}
+async function maps(name, b, list) { await robots(b); const seen = new Set(), all = []; const q = [...list]; const t = await get(b + '/robots.txt').catch(() => ''); [...t.matchAll(/sitemap:\s*(\S+)/gi)].forEach(m => q.push(m[1])); while (q.length && seen.size < 60) { const u = q.shift(); if (seen.has(u)) continue; seen.add(u); try { const x = await get(u), l = [...x.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => m[1].replace(/&amp;/g, '&')); console.log('map', u, l.length); l.forEach(v => /\.xml/i.test(v) ? q.push(v) : all.push(v)); } catch (e) { console.log('map', u, e.message); } await nap(800); } fs.writeFileSync('hv/map-' + name + '.txt', all.filter(u => /product/i.test(u)).join('\n')); console.log(name, 'urls', all.length); }
+async function peek(u) { try { const h = await get(u); console.log('PEEK', u, h.length, (h.match(/og:image"[^>]*content="[^"]+"/) || [])[0], [...new Set(h.match(/https?:\/\/[^"'\s)]+\.(?:png|jpg|webp)/gi) || [])].slice(0, 12).join(' ')); } catch (e) { console.log('PEEK', u, e.message); } }
 (async () => {
-  for (const f of [dolink, () => woo('speed4', 'https://speed4tradingstore.com', ['search=Hikvision', 'search=Dahua']), () => woo('alfath', 'https://alfathtechnology.com', ['search=Hikvision', 'search=Dahua', 'search=surveillance']), () => woo('motaheda', 'https://elmotaheda-group.com', ['search=dahua', 'search=hikvision', 'search=surveillance', 'search=camera']), () => woo('makka', 'https://mts-makka.com', ['search=dahua', 'search=hikvision'])]) { try { await f(); } catch (e) { console.log('ERR', e.message); } }
+  for (const f of [more, () => maps('hik', 'https://www.hikvision.com', ['https://www.hikvision.com/sitemap.xml', 'https://www.hikvision.com/en/sitemap.xml']), () => maps('dahua', 'https://www.dahuasecurity.com', ['https://www.dahuasecurity.com/sitemap.xml']),
+    () => peek('https://www.hikvision.com/en/products/IP-Products/Network-Cameras/Pro-Series-EasyIP-/ds-2cd2143g2-li/'), () => peek('https://www.dahuasecurity.com/products/All-Products/HDCVI-Cameras/')]) { try { await f(); } catch (e) { console.log('ERR', e.message); } }
 })();

@@ -58,6 +58,8 @@ function from(ref, host, q, ua, page) {
     return /google\./.test(h) ? 'جوجل' : /facebook|fb\./.test(h) ? 'فيسبوك' : /instagram/.test(h) ? 'إنستجرام' : /whatsapp|wa\.me/.test(h) ? 'واتساب' : /tiktok/.test(h) ? 'تيك توك' : h; } catch (e) { return ''; }
 }
 const dec = s => { try { return decodeURIComponent(String(s || '')); } catch (e) { return String(s || ''); } };
+// a searched word is kept readable in the sheet: ?شريط_ليد:12. No phone numbers, no mails
+const ask = x => { const m = /^\?(.+):(\d+)$/.exec(x), w = dec(m[1]).replace(/[\s:_]+/g, '_').replace(/[\u0000-\u001f<>]/g, '').slice(0, 40); return !w || /@/.test(w) || w.replace(/[^0-9٠-٩]/g, '').length > 7 ? '' : '?' + w + ':' + m[2]; };
 const clip = (s, n) => String(s || '').replace(/[\r\n\t]+/g, ' ').slice(0, n);
 
 async function notify(text) {
@@ -111,7 +113,7 @@ module.exports = async (req, res) => {
     if (b.ev === 'forget') { const em = await mailOf(b.token); if (em) await forget(tok, em); return res.end('{"ok":true}'); }
     const ev = EV[Object.prototype.hasOwnProperty.call(EV, b.ev) ? b.ev : 'visit']; let info = '';
     if (b.ev === 'acc' || b.ev === 'own') { const em = await mailOf(b.token); if (!em || BOSS.includes(em) !== (b.ev === 'own')) return res.end('{}'); if (b.ev === 'acc') info = em; }
-    else if (b.ev === 'trail') { info = String(b.d || '').split(' ').filter(x => /^(#[^\s:]{1,120}:\d{1,5}|\+[^\s]{1,80})$/.test(x)).slice(0, 40).map(x => x.replace(/^(#order%2F[^%:]+)[^:]*/i, '$1').replace(/^(#(?:order|receipt)\/[^\/:]+)[^:]*/, '$1')).join(' ').slice(0, 1800); if (!info) return res.end('{}'); }
+    else if (b.ev === 'trail') { info = String(b.d || '').split(' ').filter(x => /^(#[^\s:]{1,120}:\d{1,5}|\+[^\s]{1,80}|\?[^\s:]{1,400}:\d{1,5})$/.test(x)).slice(0, 40).map(x => x[0] === '?' ? ask(x) : x.replace(/^(#order%2F[^%:]+)[^:]*/i, '$1').replace(/^(#(?:order|receipt)\/[^\/:]+)[^:]*/, '$1')).filter(Boolean).join(' ').slice(0, 1800); if (!info) return res.end('{}'); }
     else if (b.ev === 'ord') { if (!/^SOL-\d{6}-\d{6}$/.test(b.d || '')) return res.end('{}'); info = b.d; }
     else if (b.ev === 'inst') info = /^android-app:\/\//.test(b.ref || '') ? 'Google Play' : 'من الموقع';
     const secs = b.ev === 'trail' ? Math.max(0, Math.min(7200, Math.round(Number(b.s) || 0))) : '';

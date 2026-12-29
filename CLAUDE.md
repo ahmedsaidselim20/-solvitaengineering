@@ -261,6 +261,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
   - Real or program: `kind` in `people()` (server farms, Linux abroad, many «new» in the same seconds = برنامج آلي, not counted). iPhones do not report an install: the first opening from the home screen counts.
   - Source: referrer, the app's own browser, `fbclid`…, or our mark in the address: `?s=wa|fb|ig|tt|mail|card`.
   - Limits kept on purpose: no IP, no exact place, anonymous visitors stay anonymous; names only from orders and sign-ins. `privacy.html` says all this: change it whenever the log changes. Deleting the account clears the mail from the log (`forget`).
+- Searched words (Ahmed, 2026-12-29, i715351: he wants to know what people look for so he can help them, not to spy): `visFind()` keeps each word typed in the shop's search with the number of products found (token `?word:n` in the trail row; no phone numbers or mails). `#visitors` shows «بيدوّروا على إيه», «دوّروا عليها ومالقوهاش», the tab «دوّروا على حاجة» and the words on each card. A search result ends with «اسألنا على واتساب» (`askWa()`), which carries the word: the customer himself writes to us. Search forgives أ/ا, ة/ه, ى/ي and word order (`sNorm()`, `matches()`). Google never tells a site the words of one person's Google search, only totals in Search Console.
 - The visits log (tab «زوار») is in his PRIVATE sheet; it used to be in the shop sheet, which anyone with the link can read. Never move it back.
 
 ## Installing the app, and the sign-in reminder (Ahmed, 2026-12-28, i715290)

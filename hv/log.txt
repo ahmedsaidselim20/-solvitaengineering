@@ -1,3 +1,73 @@
-live {"v":"i715336"}
-rows 200 {"added":439,"had":0,"from":3746}
-photo 200
+
+== phone first hero 2638 sheet 6062 {"fcp":1721,"ls":"solvita-sheet2:2014 solvita-photos:2 solvita-vid:0 solvita-pending:19 solvita-labels:58","nodes":2787} req 87 KB 2309
+553KB 2800-6040 206 MISS /hero-lux-m.mp4
+340KB 2-1159 200 MISS /?guard=1
+233KB 2814-3680 200  https://doc-08-2c-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/g5uav2dv8e15j6dqo7smh7j7o8/17
+99KB 3578-6149 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js
+52KB 2481-3277 200 MISS /img/font/noto-naskh-arabic-arabic-600-normal.woff2
+52KB 2481-3277 200 MISS /chandelier.webp
+49KB 2481-3277 200 MISS /img/font/noto-naskh-arabic-arabic-700-normal.woff2
+45KB 2481-2496 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMR5Kw.woff2
+44KB 2481-3074 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOW_uCRXMR5Kw.woff2
+44KB 2481-3173 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CRXMR5Kw.woff2
+44KB 2481-3174 200 MISS /wire-blue.webp
+43KB 2481-2494 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2
+42KB 2481-2491 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2
+39KB 2867-3473 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js
+37KB 2481-3174 200 MISS /p/26c11ajfj2l.webp
+32KB 991-1478 200 MISS /p/manifest.js?t=2997512&b=i715348
+
+== phone second hero 2478 sheet 2718 {"fcp":360,"ls":"solvita-sheet2:2014 solvita-photos:2 solvita-vid:0 solvita-pending:19 solvita-labels:58","nodes":2787} req 64 KB 849
+233KB 2659-3231 200  https://doc-08-2c-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/5totsu894dkcrgsfg95lpe3slo/17
+99KB 2844-3111 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js
+45KB 2284-2313 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMR5Kw.woff2
+44KB 2286-2588 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOW_uCRXMR5Kw.woff2
+44KB 2286-2589 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CRXMR5Kw.woff2
+43KB 2284-2310 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2
+42KB 2284-2308 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2
+39KB 2718-2841 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js
+32KB 159-268 200 HIT /p/manifest.js?t=2997512&b=i715348
+31KB 349-2291 200  https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2
+29KB 349-2293 200  https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeai3dAw.woff2
+25KB 2284-2306 200  https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7.woff2
+20KB 2286-2581 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCUXMQ.woff2
+20KB 2286-2587 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CUXMQ.woff2
+20KB 2286-2587 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOW_uCUXMQ.woff2
+19KB 349-2288 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys93PU.woff2
+
+== pc first hero 642 sheet 2527 {"fcp":415,"ls":"solvita-sheet2:2014 solvita-photos:2 solvita-vid:0 solvita-pending:19 solvita-labels:58","nodes":2927} req 80 KB 1755
+340KB 1-674 200 HIT /?guard=1
+233KB 1034-1906 200  https://doc-08-2c-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/mbkab9a0kflac86vqj70nlruvs/17
+99KB 1624-1884 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js
+52KB 600-1584 200 HIT /chandelier.webp
+52KB 600-1586 200 HIT /img/font/noto-naskh-arabic-arabic-600-normal.woff2
+52KB 600-1586 200 MISS /img/font/noto-naskh-arabic-arabic-500-normal.woff2
+49KB 600-1537 200 HIT /img/font/noto-naskh-arabic-arabic-700-normal.woff2
+45KB 600-1535 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMR5Kw.woff2
+44KB 600-1533 200 HIT /wire-blue.webp
+44KB 600-1534 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CRXMR5Kw.woff2
+43KB 600-1533 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2
+42KB 600-1531 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2
+39KB 1017-1590 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js
+37KB 600-1446 200 HIT /p/26c11ajfj2l.webp
+32KB 242-376 200 HIT /p/manifest.js?t=2997512&b=i715348
+32KB 600-1381 200 MISS /hero-lux.webp
+
+== pc second hero 803 sheet 846 {"fcp":885,"ls":"solvita-sheet2:2014 solvita-photos:2 solvita-vid:0 solvita-pending:19 solvita-labels:58","nodes":2927} req 50 KB 828
+233KB 917-1602 200  https://doc-08-2c-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/f2fts671m429bnijestcm5kc98/17
+99KB 1355-2202 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js
+45KB 770-1290 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMR5Kw.woff2
+44KB 770-1293 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CRXMR5Kw.woff2
+43KB 770-1290 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2
+42KB 770-1289 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2
+39KB 957-1347 200  https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js
+32KB 121-231 200 HIT /p/manifest.js?t=2997512&b=i715348
+31KB 770-1228 200  https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2
+29KB 770-1228 200  https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeai3dAw.woff2
+25KB 770-1176 200  https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7.woff2
+23KB 770-1174 200  https://fonts.gstatic.com/s/elmessiri/v25/K2F0fZBRmr9vQ1pHEey6Mo2AAg.woff2
+22KB 770-1126 200  https://fonts.gstatic.com/s/elmessiri/v25/K2F0fZBRmr9vQ1pHEey6MoiAAhLz.woff2
+20KB 770-1123 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CUXMQ.woff2
+20KB 770-1126 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCUXMQ.woff2
+19KB 770-1077 200  https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys93PU.woff2
+[["access-control-allow-origin","*"],["age","35"],["cache-control","public, max-age=0, must-revalidate"],["content-disposition","inline"],["content-encoding","br"],["content-type","text/html; charset=utf-8"],["date","Tue, 29 Dec 2026 01:28:53 GMT"],["etag","W/\"c738a43572e0c2066a69314375216de1\""],["last-modified","Tue, 29 Dec 2026 01:28:18 GMT"],["server","Vercel"],["strict-transport-security","max-age=63072000"],["transfer-encoding","chunked"],["x-vercel-cache","HIT"],["x-vercel-id","pdx1::wptt4-1798507733922-09b441f31df2"]]

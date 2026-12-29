@@ -40,6 +40,9 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
    «يظهر» = لا in the sheet. Remove any temporary import endpoint.
 - Duplicates: the same Arabic name in one section shows once (client-side), keep names distinct per variant.
 
+## Running without Claude (Ahmed, 2026-12-29)
+- He wants everything to go on, and to control it himself, if this subscription stops. Nothing on the site may depend on Claude. His guide is the PDF «دليل تشغيل موقع سولفيتا» in his company folder on Drive: when a place he edits moves or a new screen is added, make it again. Any other developer or assistant starts from `README.md`, then this file.
+
 ## Ahmed's Drive (2026-12-28)
 - Everything of the company is in ONE folder «شركة سولفيتا الهندسية» (`1kh5LC-qK957Q4wvMFH_OPTRVcrfzakp5`, private): 01 الموقع والمنتجات (shop sheet, photos), 02 الطلبات والعملاء (private orders sheet), 03 منظومة الأعمال (with its daily backups), 04 المشروعات والمقايسات, 05 العمالة والحسابات, 06 نسخ قديمة. Put new files there. Ids did not change. Never share the main folder by link: the orders and wages are inside it.
 

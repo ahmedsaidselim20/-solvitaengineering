@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715340"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715341"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5964,7 +5964,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715340', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715341', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -6700,7 +6700,7 @@ Object.assign(T, {
   ctaH: ['لديك مشروع متكامل؟', 'Have a complete project?'],
   ctaP: ['أرسل لنا الرسومات أو اطلب معاينة، ونعود إليك بمقايسة وعرض سعر تفصيلي بنداً بنداً.', 'Send your drawings or request a survey and we will reply with a detailed, itemized quote.'],
   aboutP: ['شركة مصرية مسجلة رسمياً، متخصصة في المقاولات العامة وأعمال الكهرباء والإضاءة والتيار الخفيف، وفي التصميمات الهندسية الكهربائية: الرسومات التنفيذية والشوب دروينج ورسومات As-Built على برامج AutoCAD وRevit، وحسابات الأحمال والإضاءة والقصر على برامج ETAP وDIALux، مطابقة للكود المصري والمعايير الأمريكية NEC وNFPA والدولية IEC، من التصميم والتوريد حتى التركيب والصيانة.', 'An officially registered Egyptian company specialising in general contracting, electrical, lighting and low-current works, and in electrical engineering design: construction drawings, shop drawings and as-built drawings in AutoCAD and Revit, and load, lighting and short-circuit studies in ETAP and DIALux, compliant with the Egyptian Code and US (NEC, NFPA) and international (IEC) standards, from design and supply to installation and maintenance.'],
-  footP: ['تصميم وتوريد وتركيب أعمال الكهرباء والإضاءة والتيار الخفيف: كاميرات، وإنذار وحريق، ومنزل ذكي، وصوتيات، للبنوك والمباني الإدارية والسكنية والمواقع.', 'Design, supply and installation of electrical, lighting and low-current systems for banks, offices, homes and project sites.'],
+  footP: ['التصميم والرسومات الهندسية، وتوريد وتركيب أعمال الكهرباء والإضاءة والتيار الخفيف: كاميرات، وإنذار وحريق، ومنزل ذكي، وصوتيات، للبنوك والمباني الإدارية والسكنية والمواقع.', 'Engineering design and drawings, supply and installation of electrical, lighting and low-current systems for banks, offices, homes and project sites.'],
   orderHint: ['سنتواصل معك لتأكيد الطلب وتوفر المنتجات.', 'We will contact you to confirm the order and availability.'],
   payHint: ['ثم أرسل صورة التحويل في محادثة واتساب مع طلبك.', 'then send the transfer screenshot in the WhatsApp chat with your order.'],
   instP: ['المتجر على شاشتك الرئيسية، يفتح بلمسة واحدة مثل أي تطبيق.', 'The shop on your home screen, one tap away like any app.'],

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715361"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715365"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3390,6 +3390,9 @@ body:has(.fx) .ai-fab{display:none!important}.fx.wrap{max-width:1180px;padding-b
 .fx-now{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;line-height:1.7}.fx-now .ico{flex:none;color:#f0604f}.fx-gt{display:inline-flex;align-items:center;gap:8px}
 @media (max-width:1100px){.fx-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.fx-h{padding:20px 18px 0;gap:4px;border-radius:18px}.fx-h>div{padding-bottom:20px}.fx-h h1{font-size:1.45rem}.fx-h p{font-size:.86rem;margin-bottom:4px}.fx-h ul{display:grid;gap:7px;margin-top:12px}.fx-h li{font-size:.9rem}.fx-h img{width:104px;height:116px;margin-bottom:-12px;margin-inline-end:-6px}.fx-ty{gap:8px}.fx-ty button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px}.fx-ty b{font-size:.98rem;line-height:1.5}.fx-ty small{font-size:.86rem}.fx-m>section{padding:20px 14px}.fx-md{display:flex}.fx-md button{flex:1;padding:0 8px}.fx-k{gap:7px}.fx-k button{min-height:86px;padding:9px 3px;font-size:.78rem;gap:7px}.fx-k .ico{width:24px;height:24px}.fx-b .btn{display:none}.fx-bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px 9px 16px;border-radius:16px;border:1px solid var(--amber);background:var(--surface);box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}.fx-bar>div{display:grid;line-height:1.5}.fx-bar small{color:var(--muted);font-size:.8rem}.fx-bar b{font-size:1.1rem}.fx-bar .btn{min-height:48px;padding:0 22px}.fx-g{grid-template-columns:minmax(0,1fr);gap:24px}.fx-b{position:static}.fx-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fx-w{flex-wrap:wrap}.fx-w p{flex:1 1 200px}.fx-w .btn{width:100%;justify-content:center}}
+img[src*="sei-eg.com/"][src*="Untitled-340"]{object-fit:contain!important;background:#0C1D3A;padding:6%;box-sizing:border-box}
+img[src*="sei-eg.com/"]:not([src*="Untitled-340"]){object-fit:contain!important;background:white}
+img[src*="sei-eg.com/"][src*="Conduits"],img[src*="sei-eg.com/"][src*="Filxing"],img[src*="sei-eg.com/"][src*="Mounting"]{filter:brightness(1.66) contrast(1.06)!important}
 </style>
 </head>
 <body>
@@ -3465,7 +3468,7 @@ function sheetProducts(rows, cats) {
     c = c || cats[0];
     var id = (g('id') || 'r' + (n + 2)).replace(/[^A-Za-z0-9-]/g, '-'); if (seen[id]) id += '-' + (n + 2); seen[id] = 1;
     var im = g('img');
-    return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: num(g('price')), usd: /\$|usd|دولار/i.test(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') }, brand: g('brand'), type: g('type') };
+    return { id: id, cat: c.id, img: im ? libImg(im) : libImg(c.img), name: { ar: nar || nen, en: nen || nar }, price: g('brand') === 'Smart EI' && /^\d+\.\d{1,2}$/.test(g('price')) ? Number(g('price')) : num(g('price')), usd: /\$|usd|دولار/i.test(g('price')), old: num(g('old')), unit: { ar: g('uar') || 'قطعة', en: g('uen') || g('uar') || 'piece' }, stock: !no(g('stock')), featured: yes(g('feat')), specs: g('specs').split(/\n|\||،|;/).map(function (x) { return x.trim(); }).filter(Boolean), desc: { ar: g('dar') || g('den'), en: g('den') || g('dar') }, brand: g('brand'), type: g('type') };
   }).filter(Boolean);
   // no product twice: the same name in the same section shows once (the one with a photo and a price wins)
   var best = {}, key = function (p) { return p.cat + '|' + String(p.name.ar).replace(/\s+[–-]\s+[^–-]*[A-Za-z][^–-]*$/, '').toLowerCase().replace(/[|–\-_,.()#]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); },
@@ -3560,6 +3563,12 @@ function prodKey(t) {
   var poles = /ثنائي|2p|double/.test(t) ? '2p' : /ثلاثي|3p|three/.test(t) ? '3p' : /رباعي|4p/.test(t) ? '4p' : '';
   return kind + '|' + nums + '|' + poles;
 }
+var seiLogo = 'https://sei-eg.com/wp-content/uploads/2024/06/Untitled-340-x-110-px.png';
+document.addEventListener('error', function (e) {
+  var el = e.target;
+  if (!el || el.tagName !== 'IMG' || !el.src.startsWith('https://sei-eg.com/wp-content/uploads/2024/06/') || el.src === seiLogo || el.src.endsWith('-300x300.png')) return;
+  el.src = el.src.replace(/\.png$/, '-300x300.png');
+}, true);
 function applyPhotos() {
   if (!CAT.products) return;
   CAT.products = CAT.products.filter(function (p) { return !p.auto; });
@@ -4017,7 +4026,7 @@ function libImg(v) { v = String(v || ''); return v && v.indexOf(':') < 0 && v.in
 function shopArgs(h) { if (h === 'shop') return [null, null]; if (h.indexOf('cat-') === 0) return [h.slice(4), null]; if (h.indexOf('d-') === 0) return [null, h.slice(2)]; return null; }
 function fillShopH(h) { var a = shopArgs(h) || [null, null]; fillShop(a[0], a[1]); }
 /* category covers always go through the white plate (/api/pcut); library renders stay as they are */
-function coverImg(v) { var s = img(libImg(v)); return /^https:\/\//.test(s) ? pcutApi(thumb(s)) : s; }
+function coverImg(v) { if (v === seiLogo && v) return v; var s = img(libImg(v)); return /^https:\/\//.test(s) ? pcutApi(thumb(s)) : s; }
 // desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
 /* phones only (up to 860px): small tiles made for a phone, one swipeable row per department. Desktop keeps .depts as it is */
 var MXT = ''; // the department open on the phone's home page
@@ -4922,6 +4931,11 @@ function mkt(p) {
 function mkz(p) { var n = p.name.ar, f = function (r) { var m = r.exec(n); return m ? +m[1] : 0; }; return p.cat === 'breakers' ? f(/([\d.]+) (?:كيلو|ك )/) * 1e4 + f(/(\d+) [أا]مبير/) : p.cat === 'panels' ? f(/(\d+) خط/) : p.cat === 'conduits' ? f(/(\d+) مم/) : p.cat === 'cameras' ? (/4K/.test(n) && !/جهاز/.test(n) ? 8 : f(/(\d+) ?(?:ميجا|قناة|بورت|MP)/)) * 1e6 + (p.price ? Math.min(p.price, 9e5) : 99e7) : 0; }
 function lxOf(cat) { return MKK[cat] ? { K: MKK[cat].K, S: MKK[cat].S, f: mkt, all: ['كل الأنواع', 'All kinds'] } : cat === 'boxes' ? { K: BXK, S: BXS, f: btype, all: ['كل الماركات', 'All makers'] } : { K: LTK, S: LTS, f: ltype, all: ['كل الأشكال', 'All styles'] }; }
 function ptype(p) {
+  if (p.cat === 'sei-power' || p.cat === 'sei-rough') {
+    var types = ['المواسير والخراطيم','العلب والبواطات','الإكسسوارات','الأدابتور والأفيز','أسلاك','كابلات'];
+    var ix = types.indexOf(p.type);
+    return { ar:p.type, en:['Conduits','Boxes','Accessories','Adaptors & saddles','Wires','Cables'][ix] || p.type, o:ix };
+  }
   if (MKK[p.cat]) { var mt = mkt(p), mm = MKK[p.cat].K[mt.k]; PTIC[mm[0]] = mm[2]; return { ar: mm[0], en: mm[1], o: mt.k }; }
   if (p.cat === 'boxes') { var bt = btype(p), bk1 = BXK[bt.k]; PTIC[bk1[0]] = bk1[2]; return { ar: bk1[0], en: bk1[1], o: bt.k }; }
   if (p.cat === 'chandeliers') { var lt = ltype(p), lk = LTK[lt.k], ls = LTS[lt.s]; PTIC[lk[0] + ' ' + ls[0]] = lk[2]; return { ar: lk[0] + ' ' + ls[0], en: lk[1] + ', ' + ls[1].toLowerCase(), o: lt.k + lt.s / 10 }; }
@@ -6230,7 +6244,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715361', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715365', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

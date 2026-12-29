@@ -27,7 +27,7 @@ async function mymemory(q, sl, tl) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const net = require('./_net.js'); if (net.many('tr' + net.ipOf(req), 200)) { res.setHeader('Cache-Control', 'no-store'); res.status(429).json({ error: 'busy' }); return; }
   const q = String((req.query && req.query.q) || '').trim().slice(0, 2000);
   if (!q) { res.status(400).json({ error: 'q' }); return; }
   const ar = AR.test(q);

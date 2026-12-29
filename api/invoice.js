@@ -7,10 +7,10 @@
 const orders = require('./_orders.js');
 const xpay = require('./_xpay.js')(orders);
 const bosta = require('./_bosta.js')(orders); // shipping
-const HITS = new Map();
+const HITS = new Map(); let RFQ_T = 0;
 function tooMany(ip, max) {
   const now = Date.now(), h = (HITS.get(ip) || []).filter(t => now - t < 10 * 60 * 1000);
-  h.push(now); HITS.set(ip, h); return h.length > (max || 6);
+  h.push(now); HITS.set(ip, h); if (HITS.size > 5000) for (const [k, v] of HITS) if (now - v[v.length - 1] > 600000) HITS.delete(k); return h.length > (max || 6);
 }
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -311,20 +311,21 @@ module.exports = async (req, res) => {
     try { return res.end(JSON.stringify(await require('./_market.js').step())); } catch (e) { console.error('market', e.message); return fail(502, 'market'); }
   }
   if (req.method === 'GET' && (req.query || {}).refunds) { // called by the formula in Y1 of the orders sheet; the answer becomes that hidden cell
-    res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); if (tooMany('refunds', 120)) return fail(429, 'busy');
+    res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); if (tooMany('refunds', 120)) return fail(429, 'busy'); if (Date.now() - RFQ_T < 20000) return res.end("آخر فحص " + clock()); RFQ_T = Date.now();
     try { await refundsIn(false, true); return res.end('آخر فحص ' + clock()); } catch (e) { console.error('refunds', e.message); return fail(502, 'refunds'); }
   }
   if (req.method === 'GET' && (req.query || {}).xpay) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await xpay.check())); } catch (e) { console.error('xpay', e.message); return fail(502, 'xpay'); } }
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');
-    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const r0 = await orders.row(no, req.query.f ? 0 : 12000), ro = orders.shown(r0); return res.end(JSON.stringify(Object.assign({ step: orders.held(r0) ? 1 : await orders.track(no), disc: await orders.disc(no), ...(r0 && r0.tech ? { tech: r0.tech } : {}), mail: await orders.mailed(no), seen: await orders.seen(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
+    try { const no = String(req.query.track); if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() + '#t', 200)) return fail(429, 'busy'); if (!await orders.knows(no, String(req.query.k || ''))) return res.end('{}'); if (req.query.f) orders.forget(); /* just back from paying: read the sheet again */ if (await orders.fresh()) await refundsIn().catch(e => console.error('refunds', e.message)); const r0 = await orders.row(no, req.query.f ? 0 : 12000), ro = orders.shown(r0); return res.end(JSON.stringify(Object.assign({ step: orders.held(r0) ? 1 : await orders.track(no), disc: await orders.disc(no), ...(r0 && r0.tech ? { tech: r0.tech } : {}), mail: await orders.mailed(no), seen: await orders.seen(no), ...await xpay.can(no, ro), ...(ro && ro.step === 1 && orders.needPay(ro) ? { need: ro.total } : {}), ...(ro && ro.step >= 1 && ro.step <= 4 ? { ship: await bosta.track(no) } : {}) }, await orders.paid(no, String(req.query.k || ''))))); } catch (e) { console.error('track', e.message); return fail(502, 'track'); }
   }
   if (req.method === 'GET' && (req.query || {}).inv) { // the lines of an invoice the owner made, for a page that knows its key
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');
     try { const no = String(req.query.inv); if (!req.query.k || !await orders.knows(no, String(req.query.k))) return res.end('{}'); return res.end(JSON.stringify(await orders.invoiceOf(no) || {})); } catch (e) { console.error('inv', e.message); return fail(502, 'inv'); }
   }
-  if (req.method === 'GET' && (req.query || {}).mail) { // does the mail work: the Gmail script answers, the Resend key is accepted, the domain is verified; sends nothing
+  if (req.method === 'GET' && (req.query || {}).mail) {
+    if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); // does the mail work: the Gmail script answers, the Resend key is accepted, the domain is verified; sends nothing
     const gm = await orders.mailer(), out = { gmail: false, key: false, domain: 'none', env: String(process.env.OWNER_EMAIL || '').replace(/^(.{3}).*?(.{3}@.*)$/, '$1…$2'), owners: (await orders.owners()).length };
     if (gm && gm.url) try { out.gmail = /solvita-mail/.test(await (await fetch(gm.url)).text()); } catch (e) {}
     if (gm && gm.rs) try {
@@ -333,6 +334,7 @@ module.exports = async (req, res) => {
     } catch (e) {}
     res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(out));
   }
+  if (req.method === 'GET' && ((req.query || {}).r || (req.query || {}).o) && tooMany(ip0 + '#l', 120)) { res.setHeader('Retry-After', '60'); return fail(429, 'busy'); }
   if (req.method === 'GET' && (req.query || {}).r) { // /r/<key>: the payment receipt. A WhatsApp card of its own, then the receipt page
     let o = null, bad = false; try { o = await orders.open(String(req.query.r)); } catch (e) { bad = true; console.error('receipt', e.message); } if (o && !(o.paid > 0)) o = null;
     const title = o ? 'تم الدفع - إيصال من سولفيتا الهندسية' : 'سولفيتا الهندسية', desc = o ? 'استلمنا ' + n2(o.paid) + ' ج.م لطلب رقم ' + o.no + '. دوس هنا تفتح الإيصال وتحفظه.' : bad ? 'ماقدرناش نفتح الإيصال دلوقتي. جرّب تاني بعد دقيقة.' : 'مفيش إيصال على اللينك ده.', to = o ? '/#receipt/' + o.no + '/' + o.key : '/#track';
@@ -357,7 +359,7 @@ module.exports = async (req, res) => {
   if (req.method === 'GET') { res.setHeader('Cache-Control', 'public, max-age=60'); res.end(JSON.stringify({ on, codes: await orders.anyCode(), pay: await xpay.mode() })); return refundsIn(true).catch(e => console.error('refunds', e.message)).then(marketTick); }
   if (req.method !== 'POST') return fail(405, 'method');
   if (/"?kind"?\s*:\s*"news"/.test(typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {}))) { // Ahmed's own sheet asks, with the password from its private tab
-    res.setHeader('Cache-Control', 'no-store'); if (tooMany('news', 300)) return fail(429, 'busy');
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#news', 300)) return fail(429, 'busy');
     try {
       const q = typeof req.body === 'string' ? JSON.parse(req.body) : req.body, gm = await orders.mailer(), h = x => require('crypto').createHash('sha256').update(String(x)).digest();
       if (!gm || !gm.key || !require('crypto').timingSafeEqual(h(q.key), h(gm.key))) return fail(403, 'key'); if (q.ping) return res.end('{"ok":true}');
@@ -418,14 +420,17 @@ module.exports = async (req, res) => {
   if (tooMany(ip + (book ? '#o' : ''), 15)) return fail(429, 'busy');
   if (!book && !on) return fail(503, 'not_configured');
   if (!book && (!b || typeof b.pdf !== 'string' || b.pdf.length < 1000 || b.pdf.length > 4000000 || b.pdf.slice(0, 5) !== 'JVBER')) return fail(400, 'bad');
-  const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 320), pay = clip(b.pay, 120);
-  const total = Number(b.total) || 0, email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
-  const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ id: /^fix-[a-z]+-(\d{1,5}|x)$/.test(String(i.id || '')) ? i.id : '', name: clip(i.name, 160), sec: clip(i.sec, 60), ship: /^ship-\d{1,2}-(\d{1,5}|x)$/.test(String(i.id || '')), qty: Number(i.qty) || 0, price: Number(i.price) || 0 }));
+  const no = clip(b.no, 30).replace(/[^A-Za-z0-9-]/g, '') || 'SOL', name = clip(b.name, 80), phone = clip(b.phone, 30), addr = clip(b.addr, 320); let pay = clip(b.pay, 120);
+  const ok0 = v => { const n = Number(v); return isFinite(n) && n > 0 && n < 1e8 ? n : 0; }; // never a negative line
+  const total = ok0(b.total), email = clip(b.email, 120).trim(), file = 'Solvita-Invoice-' + no + '.pdf';
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, book ? 200 : 60).map(i => ({ id: /^fix-[a-z]+-(\d{1,5}|x)$/.test(String(i.id || '')) ? i.id : '', name: clip(i.name, 160), sec: clip(i.sec, 60), ship: /^ship-\d{1,2}-(\d{1,5}|x)$/.test(String(i.id || '')), qty: ok0(i.qty), price: ok0(i.price) }));
   const own = await orders.owners(), owner = own[0];
   const note = clip(b.note, 300), link = /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]{5,3000}$/.test(String(b.link || '')) ? b.link : '';
   const waTo = (p, text) => 'https://wa.me/' + p + '?text=' + encodeURIComponent(text), d = orders.phone(phone).replace(/\D/g, ''), custWa = /^01\d{9}$/.test(d) ? '2' + d : /^20\d{10}$/.test(d) ? d : '';
   if (book) {
-    if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length) return fail(400, 'bad');
+    if (!orders.NO.test(no) || !name.trim() || !phone.trim() || !items.length || !items.some(i => i.qty > 0)) return fail(400, 'bad');
+    // words that lift the pay-first rule count only where the shop itself offers them, whatever the page sent
+    if (/بعد الشغل/.test(pay) && !items.every(i => /^fix-/.test(i.id))) pay = 'إنستاباي'; if (/(^|\s)[آأا]جل/.test(pay) || (/استلام/.test(pay) && !await orders.codOn().catch(() => false))) pay = 'إنستاباي';
     try { const sum = items.reduce((t, i) => t + i.qty * i.price, 0); const ok = await orders.add({ no, name, phone, addr, pay, note, email, code: clip(b.code, 30), total: sum, items, link, wa: custWa ? waTo(custWa, 'أهلاً ' + name + '، مع حضرتك سولفيتا الهندسية بخصوص طلبك رقم ' + no + '.') : '' }); if (ok === 'added' && isFix({ link })) await Promise.race([fixMail({ no, name, phone, d, custWa, addr, note, link, items, total: sum }), new Promise(r => setTimeout(r, 9000))]).catch(e => console.error('fix mail', e.message)); if (ok === 'added' && b.prev) await orders.replace({ no: String(b.prev.no), key: String(b.prev.key) }, no).catch(e => console.error('replace', e.message)); return res.end(JSON.stringify({ ok })); }
     catch (e) { console.error('order', e.message); return fail(502, 'book'); }
   }
@@ -439,14 +444,18 @@ module.exports = async (req, res) => {
   // the customer's copy links only to the shop's own site: chat links and long addresses push mail into Spam
   const mailCust = wrap('شكرًا لطلبك يا ' + esc(name), 'استلمنا طلبك، وهنتواصل معاك نأكد توفر الأصناف والأسعار قبل الدفع. الفاتورة المبدئية PDF مرفقة مع الرسالة.', track5(0) + card(line('رقم الطلب', '<span dir="ltr">' + esc(no) + '</span>') + line('العنوان', esc(addr)) + line('الدفع', esc(pay))) + table +
     (link ? btn(shortLink, 'افتح الفاتورة وتابع طلبك', ...GOLD) : '') + RATE + '<p style="margin:18px 0 0;font-size:14px;line-height:1.9;color:' + DIM + ';' + F + '">عندك سؤال؟ كلمنا على واتساب <span dir="ltr">01032330331</span>.</p>', 'استلمنا طلبك رقم ' + esc(no) + '، والفاتورة مرفقة.');
+  const lkey = (/\/([a-z0-9]{8})$/.exec(link) || [])[1] || ''; let known = false, sentB = false, em2 = '';
+  if (lkey && orders.NO.test(no)) for (let i = 0; i < 3 && !known; i++) { if (i) await new Promise(r => setTimeout(r, 1800)); known = await orders.knows(no, lkey).catch(() => false); }
+  if (known) { sentB = await orders.mailed(no).catch(() => false); em2 = ((await orders.row(no, 12000).catch(() => null)) || {}).email || ''; }
+  if (sentB) return res.end('{"owner":true,"customer":true,"again":true}'); if (!known && tooMany(ip + '#u', 3)) return fail(429, 'busy'); // not in the book: only the owner hears of it
   const out = { owner: false, customer: false }; let cust = 0;
   // the customer's copy leaves first: Gmail allows about 100 mails a day, and the last one must not go to Ahmed's copy (2026-12-28)
   const jobs = [];
-  if (/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) && email.toLowerCase() !== owner.toLowerCase()) cust = jobs.push(send(email, 'فاتورة طلبك من سولفيتا الهندسية ' + no, mailCust, file, b.pdf).then(() => { out.customer = true; }));
+  if (known && em2.toLowerCase() === email.toLowerCase() && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) && email.toLowerCase() !== owner.toLowerCase()) cust = jobs.push(send(email, 'فاتورة طلبك من سولفيتا الهندسية ' + no, mailCust, file, b.pdf).then(() => { out.customer = true; }));
   if (cust) await new Promise(ok => setTimeout(ok, 900));
   jobs.push(...own.map(to => send(to, 'طلب جديد: ' + name + ' - ' + total.toLocaleString('en-US') + ' ج.م - ' + no, mailOwner, file, b.pdf, true).then(() => { out.owner = true; })));
   await Promise.all(jobs.map(p => p.catch(e => { out.err = clip(e.message, 160); })));
   const at = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' });
-  await orders.mark(no, (out.owner && out.customer ? 'الفاتورة اتبعتت للاتنين' : out.owner ? (cust ? 'الفاتورة وصلت لك بس' : 'الفاتورة اتبعتت لك') : out.customer ? 'الفاتورة اتبعتت للعميل بس' : 'الإيميل فشل') + ' ' + at + (out.err ? ' (' + clip(out.err, 60) + ')' : '')).catch(e => console.error('mark', e.message));
+  if (known) await orders.mark(no, (out.owner && out.customer ? 'الفاتورة اتبعتت للاتنين' : out.owner ? (cust ? 'الفاتورة وصلت لك بس' : 'الفاتورة اتبعتت لك') : out.customer ? 'الفاتورة اتبعتت للعميل بس' : 'الإيميل فشل') + ' ' + at + (out.err ? ' (' + clip(out.err, 60) + ')' : '')).catch(e => console.error('mark', e.message));
   res.statusCode = out.owner || out.customer ? 200 : 502; res.end(JSON.stringify(out));
 };

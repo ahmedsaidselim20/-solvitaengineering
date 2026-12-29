@@ -56,7 +56,7 @@ module.exports = orders => {
         { createDeveloperMetadata: { developerMetadata: { metadataId: uid, metadataKey: 'xpay', metadataValue: id, location: { spreadsheet: true }, visibility: 'DOCUMENT' } } },
         { insertDimension: { range: { sheetId: LGID, dimension: 'ROWS', startIndex: 1, endIndex: 2 }, inheritFromBefore: false } },
         { updateCells: { start: { sheetId: LGID, rowIndex: 1, columnIndex: 0 }, rows: [{ values: [S(when), S(no), N(amt / 100), S(k.live ? 'حقيقي' : 'تجربة'), S(id), S('بيتبعت')] }], fields: 'userEnteredValue' } },
-        { updateCells: { start: { sheetId: 0, rowIndex: at.row, columnIndex: 18 }, rows: [{ values: [N(Math.round((at.paid + amt / 100) * 100) / 100)] }], fields: 'userEnteredValue' } }] }) });
+      ].concat(k.live ? [{ updateCells: { start: { sheetId: 0, rowIndex: at.row, columnIndex: 18 }, rows: [{ values: [N(Math.round((at.paid + amt / 100) * 100) / 100)] }], fields: 'userEnteredValue' } }] : []) }) }); // a trial payment is only logged: it is not money, the order stays unpaid
     } catch (e) { if (await seen()) return { st: 'paid', no }; throw e; }
     orders.forget(); return { st: 'paid', fresh: true, no, prev: at.paid, amt: amt / 100, live: k.live };
   }

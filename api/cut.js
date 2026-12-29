@@ -77,7 +77,7 @@ async function cutout(buf) {
 module.exports = async (req, res) => {
   let url;
   try { url = new URL(String((req.query && req.query.u) || '')); } catch (e) { url = null; }
-  if (!url || url.protocol !== 'https:' || /^(localhost|\d+\.\d+\.\d+\.\d+|\[.*\])$/i.test(url.hostname)) { res.statusCode = 400; return res.end('bad url'); }
+  const net = require('./_net.js'); if (!url || url.protocol !== 'https:') { res.statusCode = 400; return res.end('bad url'); } if (net.many('cut' + net.ipOf(req), 120)) { res.statusCode = 429; return res.end('busy'); }
   // Google image links (Drive photos) come back as WebP unless asked for JPEG with -rj
   if (/(^|\.)googleusercontent\.com$/i.test(url.hostname)) {
     let s2 = url.toString();
@@ -85,12 +85,9 @@ module.exports = async (req, res) => {
     url = new URL(s2);
   }
   try {
-    const r = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (Solvita shop images)', accept: 'image/jpeg,image/png;q=0.9,*/*;q=0.5' } });
-    const type = (r.headers.get('content-type') || '').split(';')[0].trim();
-    if (!r.ok || !/^image\//i.test(type)) { res.statusCode = 502; return res.end('not an image'); }
-    if (+r.headers.get('content-length') > MAX) { res.statusCode = 413; return res.end('too large'); }
-    const buf = Buffer.from(await r.arrayBuffer());
-    if (buf.length > MAX) { res.statusCode = 413; return res.end('too large'); }
+    const r = await net.photo(url.toString(), { 'user-agent': 'Mozilla/5.0 (Solvita shop images)', accept: 'image/jpeg,image/png;q=0.9,*/*;q=0.5' }, MAX), buf = r.buf;
+    if (r.status === 400 || r.status === 413) { res.statusCode = r.status; return res.end(r.status === 400 ? 'bad url' : 'too large'); }
+    if (r.status !== 200 || !/^image\//i.test(r.type)) { res.statusCode = 502; return res.end('not an image'); }
     const png = await cutout(buf);
     if (!png) { res.statusCode = 415; return res.end('cannot cut this image'); }
     res.setHeader('Content-Type', 'image/png');

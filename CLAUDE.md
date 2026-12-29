@@ -315,6 +315,16 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - The customer's PDF (`pages()`, through `ivBlob` with `state.draw`) must never show cost or profit. «حوّلها فاتورة» opens `#invoice` with the same lines.
 - The older hidden program `/pricing/` still works and is separate (its data is in Firestore).
 
+## Speed and safety (Ahmed, 2026-12-29, i715349)
+- The whole sheet comes from ONE answer, `/data.json` (`api/_data.js`, through `api/folder.js?data=1`), kept 45 s at the edge; an incomplete answer is an error and the edge goes on with the last good one. Before, every visitor asked Google eight times, and one refused tab brought the shop up with 17 old sections and English names. The page asks Google itself only when `/data.json` fails, and half an answer never replaces a full shop. New tab in the shop sheet = add it to `TABS` there AND to `TB` in `loadSheet()`. His edits show within about two minutes.
+- Sections in the first paint are in the `catalog` JSON of `index.html`; change them there too when sections change.
+- The front film starts after the products (`heroGo()`); fonts do not block the page.
+- Security headers in `vercel.json` (no framing, no plugins, `base-uri`). No full script policy yet: it needs a real test of the Google sign-in first. PDF libraries are ours, `lib/`.
+- Photos named by a visitor go through `api/_net.js` (public addresses only, redirects checked, size and time limits). `/api/label` is closed to the outside.
+- The invoice mail goes out only for an order that is in the book, with its secret key, to the address written THERE, once. Unknown orders reach only the owner.
+- Words that lift the pay-first rule count only where the shop offers them; negative lines are refused; an XPay TEST payment is logged but never counted as money.
+- Open: Firestore rules were never seen (not in the repo): Ahmed must open them in the Firebase console; 2-step sign-in on Google, GitHub, Vercel is his to switch on. This repo is public: never write secrets or customer data here.
+
 ## The site checks itself (Ahmed, 2026-12-28)
 - Workflow `guard` (about hourly, free, no Claude): `tools/guard.js` visits the live shop with Chrome (phone: all sections and photos, cart; computer: a few), reads his sheet for price slips, cables under copper value, one photo on several lamps. Repairs: rolls a broken version back to the last good one (only when the new one also fails on the runner and the good one passes), re-bakes photos, switches timers on. The rest is mailed to him once a day per subject, through `kind:'guard'` in `api/invoice.js`, proved by GitHub's own signed token (`api/_guard.js`), no secret. State in the actions cache.
 - PHOTOS MUST BE OF THE PRODUCT ITSELF (Ahmed, 2026-12-28: a customer is afraid to buy): 7 Kandil chandeliers had general photos from Drive, replaced by the maker's own photo by code. `maglock-280` is hidden until there is a real photo.

@@ -72,6 +72,7 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   const q = req.query || {}, f = String(q.f || ''), cat = String(q.c || '').toLowerCase(), name = String(q.n || '').slice(0, 120);
   const fail = (code, err) => { res.statusCode = code; res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify({ error: err })); };
+  if (!req.internal) return fail(404, 'gone'); // only api/sync.js uses labelPhoto(), directly; the open address could spend his Gemini quota
   if (!process.env.GEMINI_API_KEY) return fail(503, 'not_configured');
   if (!/^[\w-]{20,}$/.test(f) || !/^[a-z][a-z0-9-]{1,30}$/.test(cat)) return fail(400, 'bad');
   try {

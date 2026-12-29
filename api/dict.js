@@ -27,7 +27,7 @@ async function ask(key, prompt) {
 const S = (x, n) => String(x == null ? '' : x).replace(/[<>]/g, '').trim().slice(0, n || 200);
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const net = require('./_net.js'); if (net.many('dict' + net.ipOf(req), 60)) { res.setHeader('Cache-Control', 'no-store'); res.status(429).json({ error: 'busy' }); return; }
   const w = String((req.query && req.query.w) || '').trim().toLowerCase().replace(/[^a-z' -]/g, '').slice(0, 40);
   if (!w) { res.status(400).json({ error: 'w' }); return; }
   const key = process.env.GEMINI_API_KEY;

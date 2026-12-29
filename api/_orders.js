@@ -142,10 +142,11 @@ async function add(o) {
 // 0..4 = step, -1 = cancelled, null = not in the book
 async function track(no) { if (!NO.test(no)) return null; const v = ((await rows())[no] || {}).st; if (v == null) return null; const i = STATES.indexOf(v); return i === 5 ? -1 : Math.max(0, i); }
 // the short link /o/<key> (older orders: /o/<date>-<time>-<key>): total and invoice link of one order, only when the key matches (no name, phone or address leaves the sheet)
+let MISS = 0;
 async function open(id) {
   const old = /^(\d{6}-\d{6})-([a-z0-9]{6})$/.exec(id); if (!old && !/^[a-z0-9]{8}$/.test(id)) return null; const key = old ? old[2] : id;
   const look = m => old ? (m['SOL-' + old[1]] || {}).key === key ? 'SOL-' + old[1] : '' : Object.keys(m).find(n => m[n].key === key) || '';
-  let m = await snap(12000), no = look(m); if (!no) { m = await snap(0); no = look(m); } if (!no) return null; // a new order may be a second old
+  let m = await snap(12000), no = look(m); if (!no && Date.now() - MISS > 8000) { MISS = Date.now(); m = await snap(0); no = look(m); } if (!no) return null; // a new order may be a second old; made-up links share one fresh read in 8 seconds
   const link = String(m[no].r[14] || ''); if (!/^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(link)) return null;
   return { no, key, paid: m[no].paid + m[no].back, total: m[no].total, inv: link.split('/')[5] === 'inv', n: (link.split('/')[7] || '').split(',').length, hash: link.slice(link.indexOf('#')) };
 }
@@ -231,11 +232,11 @@ const held = o => !!o && (o.step === 2 || o.step === 3) && !(o.back > 0) && need
 const shown = o => held(o) ? Object.assign({}, o, { st: 'اتأكد', step: 1 }) : o;
 async function advance(o) { const to = { 'جديد': 'اتأكد', 'اتأكد': 'بيتجهز' }[o.st]; if (!to || (o.st === 'اتأكد' && /[\/,]fix-[a-z]/.test(o.link || '')) || !(o.total > 0) || o.paid < o.total) return o; try { if (await module.exports.setState(o.no, o.st, to)) return Object.assign({}, o, { st: to, step: STATES.indexOf(to), moved: true }); } catch (e) { console.error('advance', e.message); } return o; }
 // the transfer numbers Ahmed keeps in the shop sheet, settings tab
-let PT = null, PT_T = 0;
+let PT = null, PT_T = 0, COD = false;
 async function payTo() {
   if (PT && Date.now() - PT_T < 300000) return PT;
   try { const r = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' + SHOP + '/values/' + encodeURIComponent('settings!A1:B60'), { headers: { authorization: 'Bearer ' + await token() } }), j = await r.json(), l = [];
-    if (!r.ok) throw new Error('settings ' + r.status); (j.values || []).forEach(x => { const k = String(x[0] || '').trim(), v = String(x[1] || '').trim(); if ((k === 'إنستاباي' || k === 'فودافون كاش') && v) l.push([k, v]); }); PT = l; PT_T = Date.now(); return l;
+    if (!r.ok) throw new Error('settings ' + r.status); (j.values || []).forEach(x => { const k = String(x[0] || '').trim(), v = String(x[1] || '').trim(); if ((k === 'إنستاباي' || k === 'فودافون كاش') && v) l.push([k, v]); if (k === 'الدفع عند الاستلام') COD = /^(نعم|اه|أه|yes)$/i.test(v); }); PT = l; PT_T = Date.now(); return l;
   } catch (e) { console.error('payTo', e.message); return PT || []; }
 }
 // ---- the owner's own invoices (#invoice): each one is an order too, so the customer can follow it. Hidden column V keeps the invoice itself (lines, discount, tax, notes)
@@ -353,4 +354,5 @@ async function replace(prev, no) {
 }
 // did Ahmed type a refund that nobody has announced yet: costs no read of its own
 async function fresh() { return Object.values(await rows()).some(r => r && r.sent && Math.abs(r.sent - r.back) >= 1); }
-module.exports = { west, say, seen, setTech, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+const codOn = async () => { await payTo(); return COD; };
+module.exports = { codOn, west, say, seen, setTech, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

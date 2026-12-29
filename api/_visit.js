@@ -104,7 +104,8 @@ module.exports = async (req, res) => {
     if (req.method !== 'POST' && /[?&]who=1/.test(req.url || '')) return await who(tok, req, res);
     await ensureTab(tok);
     if (req.method !== 'POST') { const n = await count(tok); return res.end(n < SHOW && await isBoss(req) ? JSON.stringify({ count: n }) : pub(n)); }
-    const b = await body(req), H = req.headers;
+    const b = await body(req), H = req.headers, net = require('./_net.js');
+    if (net.many('vis' + net.ipOf(req), 150) || !/^https:\/\/((www\.)?solvitaengineering\.com|solvitaengineering\.vercel\.app)$/i.test(String(H.origin || ''))) return res.end(pub(await count(tok)));
     if (/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(H['user-agent'] || '')) return res.end(pub(await count(tok)));
     const host = String(H['x-forwarded-host'] || H.host || '').replace(/^www\./, '');
     if (b.ev === 'forget') { const em = await mailOf(b.token); if (em) await forget(tok, em); return res.end('{"ok":true}'); }

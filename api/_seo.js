@@ -152,11 +152,14 @@ function sitemap(d) {
 // Ahmed (2026-12-27): only good-looking products, because WhatsApp shows any six of them on his profile. The list is hand-picked from the photos:
 // api/_wa-pick.json, best first. Pound prices, available and shown products only. Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
 const WAMAX = 500, WAPICK = require('./_wa-pick.json');
-const waPick = d => WAPICK.map(id => d.by[id]).filter(p => p && p.price && !p.usd && p.stock && p.big).slice(0, WAMAX);
+// the first six show on his WhatsApp profile (Ahmed, 2026-12-29: one of each kind, wires, sockets, LED...). WhatsApp sorts by the item's code, so these get 01-, 02-... in front in the feed
+const WATOP = ['ecol-t-2-5-r', 'hz-w-817985', 'ls-220-240w', 'kd-K1090011760661001', 'hik-ds-2ce10dv0t-lps', 'smart-lock-1', 'hz-b-054337', 'hz-trk-spot30-white', 'ls-h-d-b-r', 'la-1100977', 'moes-614843', 'hz-w-064321', 'ecol-t-4-bl', 'hz-cyl-spot-12w', 'ls-il240w', 'la-1100984', 'av-zb-flat-1-w', 'ecol-t-3-e'];
+const waId = id => { const i = WATOP.indexOf(id); return i < 0 ? id : ('0' + (i + 1)).slice(-2) + '-' + id; };
+const waPick = d => WATOP.concat(WAPICK.filter(x => !WATOP.includes(x))).map(id => d.by[id]).filter(p => p && p.price && !p.usd && p.stock && p.big).slice(0, WAMAX);
 function waFeed(d) {
   const q = v => '"' + String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"';
   const rows = waPick(d).map(p => { const c = d.cat[p.cat];
-    return [p.id, clip(p.name, 145), clip('السعر لكل ' + p.unit + '. ' + (p.desc || p.name) + (p.specs.length ? ' ' + p.specs.join('، ') : ''), 900), 'in stock', 'new', Number(p.price).toFixed(2) + ' EGP', SITE + purl(p), SITE + '/wa-photo/' + encodeURIComponent(p.id) + '.jpg?v=' + ver(p.big), p.brand || 'سولفيتا الهندسية', c.ar, c.ar].map(q).join(','); });
+    return [waId(p.id), clip(p.name, 145), clip('السعر لكل ' + p.unit + '. ' + (p.desc || p.name) + (p.specs.length ? ' ' + p.specs.join('، ') : ''), 900), 'in stock', 'new', Number(p.price).toFixed(2) + ' EGP', SITE + purl(p), SITE + '/wa-photo/' + encodeURIComponent(p.id) + '.jpg?v=' + ver(p.big), p.brand || 'سولفيتا الهندسية', c.ar, c.ar].map(q).join(','); });
   return ['id,title,description,availability,condition,price,link,image_link,brand,product_type,custom_label_0'].concat(rows).join('\r\n') + '\r\n';
 }
 const ver = s => { let h = 5381; for (const c of String(s)) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); }; // a changed photo gets a new address, so Meta fetches it again

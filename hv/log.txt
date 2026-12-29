@@ -1,23 +1,18 @@
-ver {"v":"i715351"}
-.mx-t 2637.203125
-.smt 2098.421875
-.pgrid 493.390625
-proj من أعمالنا
-
-صور وفيديوهات من مشروعات نفّذها فريق سولفيتا.
-
-قريباً صور من مشروعاتنا.
-لديك مشروع متكامل؟
-
-أرسل لنا الرسومات أو اطلب معاينة، ونعود إليك بمقايسة وعرض سعر تفصيلي بنداً بنداً.
-
-اطلب معاينة
-200 https://www.solvitaengineering.com/api/folder?id=19SCOcFEy0CERzcPVRl1HfCHJiRy9wfmP
-200 {"images":[],"videos":[],"folders":[],"ba":{}}
-200 id,title,description,availability,condition,price,link,image_link,brand,product_type,custo
-"01-ecol-t-2-5-r","سلك السويدي نحاس مجدول 2.5 مم أحمر - لفة 100 متر","السعر لكل لفة. سلك ن
-"02-hz-w-817985","بريزة شوكو اسود نيويونيكا بريزة ١٦ امبير مجوفة شنايدر اليكتريك NU303754"
-"03-ls-220-240w","شريط ليد 220 فولت 240 ليد وورم - 10 متر","السعر لكل لفة 10 متر. بيشتغل ع
-"04-kd-K1090011760661001","نجفة بيضاوية 9 لمبات 90×100 سم - ذهبي","السعر لكل قطعة. نجفة بي
-"05-hik-ds-2ce10dv0t-lps","كاميرا مراقبة بوليت هيكفيجن 2MP ColorVu ألوان بالليل - DS-2CE10
-"06-smart-lock-1","قفل باب ذكي بالبصمة","السعر لكل قطعة. فتح الباب بالبصمة أو الكود أو الك
+wiring as is 200 image/webp 58 KB 443 ms
+wiring =w1000 200 image/webp 68 KB 302 ms
+finish as is 200 image/jpeg 98 KB 214 ms
+finish =w1000 200 image/jpeg 186 KB 193 ms
+panel as is 200 image/jpeg 449 KB 320 ms
+panel =w1000 200 image/jpeg 164 KB 309 ms
+chand as is 200 image/webp 82 KB 356 ms
+chand =w1000 200 image/webp 73 KB 258 ms
+cctv as is 200 image/webp 50 KB 315 ms
+cctv =w1000 200 image/webp 50 KB 182 ms
+low as is 200 image/webp 220 KB 675 ms
+low =w1000 200 image/webp 132 KB 405 ms
+fire as is 200 image/webp 116 KB 396 ms
+fire =w1000 200 image/webp 90 KB 372 ms
+smart as is 200 image/png 567 KB 595 ms
+smart =w1000 200 image/png 230 KB 550 ms
+maint as is 200 image/webp 62 KB 318 ms
+maint =w1000 200 image/webp 62 KB 197 ms

@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715351"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715352"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -920,6 +920,8 @@ html[data-skin="sand"] .glob{color:#a8641f;border-color:rgba(168,100,31,.45)}
 .acct .hi b{color:var(--ink);font-weight:700}
 @media (min-width:761px){.acct .hi{display:inline}}
 .me{display:flex;align-items:center;gap:16px;margin-top:6px}
+.me-p{position:relative;flex:none;border-radius:50%;cursor:pointer}.me-p .me-c{position:absolute;bottom:-5px;inset-inline-end:-5px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f2c14e;color:#0b1b33;border:3px solid var(--bg,#0b1424)}.me-p .me-c .ico{width:15px;height:15px}.me-p input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.me-p:focus-within{outline:3px solid #f2c14e;outline-offset:6px}.me-p.busy{opacity:.5;pointer-events:none}
+.me-l{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:2px}.me-l .linkb{min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
 .me h1{margin:0}
 .me p{margin:4px 0 0}
 .lead-card .av.ph{padding:0;overflow:hidden;background:var(--navy-2)}
@@ -2712,7 +2714,7 @@ html[data-fam="lt"] .hdr{background:rgb(var(--l-bgrgb))!important;-webkit-backdr
 }
 
 @media (max-width:760px){
-.hdr .cart-btn{position:relative;overflow:visible!important;width:42px!important;min-width:42px!important;padding:0!important}
+.hdr .cart-btn::after{display:none}/* its light ran out over the customer's picture */.hdr .cart-btn{position:relative;overflow:visible!important;width:42px!important;min-width:42px!important;padding:0!important}
 .hdr .cart-btn .count{position:absolute!important;top:-6px!important;inset-inline-end:-6px!important;inset-inline-start:auto!important;margin:0!important;transform:none!important;min-width:18px;height:18px;padding:0 4px;font-size:.66rem;line-height:18px;z-index:2;box-shadow:0 0 0 2px var(--bg)}
 .hdr .cart-btn .ico{margin:0!important}
 .ai-fab{width:42px!important;height:42px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;opacity:.9}
@@ -6137,7 +6139,7 @@ document.addEventListener('submit', function (ev) {
   var pid = f.getAttribute('data-pid'), v = +(f.getAttribute('data-v') || 0), tx = ($('revTxt').value || '').trim().slice(0, 600);
   if (!v) { toast(t('revNeedStar')); return; }
   var btn = f.querySelector('[type=submit]'); btn.disabled = true;
-  var id = pid + '__' + FB.user.uid, doc = { pid: pid, uid: FB.user.uid, name: revName(), photo: String(myPhoto() || '').slice(0, 500), stars: v, text: tx, at: firebase.firestore.FieldValue.serverTimestamp() };
+  var id = pid + '__' + FB.user.uid, doc = { pid: pid, uid: FB.user.uid, name: revName(), photo: isCo(FB.user.email) ? COLOGO : gPic().slice(0, 500), stars: v, text: tx, at: firebase.firestore.FieldValue.serverTimestamp() };
   FB.db.collection('reviews').doc(id).set(doc).then(function () {
     var mine = Object.assign({}, doc, { id: id, at: new Date() });
     REV.by[pid] = (REV.by[pid] || []).filter(function (r) { return r.id !== id; }).concat([mine]); REV.err = false;
@@ -6169,7 +6171,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715351', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715352', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()); // an open invoice lives only in this page: a reload would lose it
@@ -6647,14 +6649,34 @@ function ceoAv() {
   var src = img(SET.ceoPhoto) || (CAT && CAT.lib && CAT.lib.ceo ? img('lib:ceo') : '');
   return src ? '<span class="av ph"><img src="' + esc(src) + '" alt="' + esc(t('ceoName')) + '" loading="lazy"></span>' : '<span class="av ltr" aria-hidden="true">AS</span>';
 }
+/* the customer's picture (Ahmed, 2026-12-29): the one he chose on his account page, else his Google picture, else his first letter.
+   Chosen = made small here (240px JPEG) and kept in his own account record; it never goes to the public reviews */
+var OWNPIC = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,90000}$/;
+// Firebase keeps the first Google picture for good in photoURL; the one in providerData is renewed at every sign-in
+function gPic() { var u = FB.user, g = u && (u.providerData || []).filter(function (x) { return x && x.providerId === 'google.com' && x.photoURL; })[0]; return String((g && g.photoURL) || (u && u.photoURL) || '').replace(/=s\d+-c$/, '=s240-c'); }
+function savePic(p) { return userDoc().set({ photo: p }, { merge: true }).then(function () { FB.prof = Object.assign({}, FB.prof, { photo: p }); refreshAcct(); }); }
+function pickPic(file, box) {
+  if (!file || !FB.user) return; var bad = function () { box.classList.remove('busy'); toast(A2('الصورة دي مافتحتش. جرّب صورة تانية.', 'This picture did not open. Try another one.')); };
+  box.classList.add('busy'); var im = new Image(), url = URL.createObjectURL(file);
+  im.onerror = function () { URL.revokeObjectURL(url); bad(); };
+  im.onload = function () {
+    var c = document.createElement('canvas'), n = Math.min(im.naturalWidth, im.naturalHeight), x; URL.revokeObjectURL(url); if (!n) return bad();
+    c.width = c.height = 240; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 240, 240); x.drawImage(im, (im.naturalWidth - n) / 2, (im.naturalHeight - n) / 2, n, n, 0, 0, 240, 240);
+    var d = c.toDataURL('image/jpeg', .85); if (!OWNPIC.test(d)) return bad();
+    savePic(d).then(function () { toast(A2('صورتك اتحفظت.', 'Your picture is saved.')); }, function () { box.classList.remove('busy'); toast(A2('الصورة ماتحفظتش. راجع النت وجرّب تاني.', 'The picture was not saved. Check your connection and try again.')); });
+  };
+  im.src = url;
+}
+document.addEventListener('change', function (e) { if (e.target && e.target.id === 'mePic') { pickPic(e.target.files && e.target.files[0], e.target.closest('.me-p')); e.target.value = ''; } });
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-nopic]'); if (!b || !FB.user) return; b.disabled = true; savePic(gPic()).catch(function () { b.disabled = false; toast(t('aErr')); }); });
 function avHtml(photo, name, cls) {
   var ini = esc((String(name || '?').trim().charAt(0) || '?').toUpperCase());
-  return '<span class="uav' + (cls ? ' ' + cls : '') + '"><span class="uav-i">' + ini + '</span>' + (photo && /^https:\/\//.test(photo) ? '<img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+  return '<span class="uav' + (cls ? ' ' + cls : '') + '"><span class="uav-i">' + ini + '</span>' + (photo && (/^https:\/\//.test(photo) || OWNPIC.test(photo)) ? '<img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">' : '') + '</span>';
 }
 /* the company's own account wears the logo, whatever its Google picture is (Ahmed, 2026-12-29) */
 var COMAIL = 'solvitaengineering@gmail.com', COLOGO = 'https://www.solvitaengineering.com/icon-512.png';
 function isCo(e) { return String(e || '').trim().toLowerCase() === COMAIL; }
-function myPhoto() { var u = FB.user; if (u && isCo(u.email)) return COLOGO; return (u && u.photoURL) || (FB.prof && FB.prof.photo) || ''; }
+function myPhoto() { var u = FB.user; if (u && isCo(u.email)) return COLOGO; var p = String((FB.prof && FB.prof.photo) || ''); return OWNPIC.test(p) ? p : gPic() || p; }
 function acctBtn() {
   if (!FB.cfg) return '';
   var u = FB.user, lab = u ? t('acc') : t('signIn');
@@ -6687,7 +6709,7 @@ function loadProfile() {
   userDoc().get().then(function (d) {
     FB.prof = d.exists ? d.data() : { name: u.displayName || '', phone: '', address: '', email: u.email || '' };
     if (!d.exists) userDoc().set({ name: FB.prof.name, phone: '', address: '', email: u.email || '', createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(function () {});
-    if (u.photoURL && FB.prof.photo !== u.photoURL) { FB.prof.photo = u.photoURL; userDoc().set({ photo: u.photoURL }, { merge: true }).catch(function () {}); }
+    var gp = gPic(); if (gp && !OWNPIC.test(FB.prof.photo || '') && FB.prof.photo !== gp) { FB.prof.photo = gp; userDoc().set({ photo: gp }, { merge: true }).catch(function () {}); }
     prefill(); refreshAcct();
   }).catch(function () {});
 }
@@ -7838,7 +7860,8 @@ function vAccount() {
   if (!FB.ready) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
   if (!FB.user) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('user-round') + '<h3>' + t('needSign') + '</h3><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button><button class="btn line sm" type="button" data-auth="up">' + ic('user-plus') + t('signUp') + '</button></div></div></div>';
   var p = FB.prof || {};
-  return head + '<div class="me">' + avHtml(myPhoto(), firstName(), 'lg') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p></div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn amber sm" href="#boq">' + ic('hard-hat') + 'المقايسات</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
+  var co = isCo(FB.user.email), av = avHtml(myPhoto(), firstName(), 'lg'), chg = myPhoto() ? A2('غيّر الصورة', 'Change picture') : A2('حط صورتك', 'Add your picture');
+  return head + '<div class="me">' + (co ? av : '<label class="me-p">' + av + '<span class="me-c">' + ic('pencil') + '</span><input type="file" id="mePic" accept="image/*" aria-label="' + chg + '"></label>') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p>' + (co ? '' : '<div class="me-l"><label class="linkb" for="mePic">' + chg + '</label>' + (OWNPIC.test(p.photo || '') ? '<button class="linkb" type="button" data-nopic>' + A2('شيل الصورة', 'Remove picture') + '</button>' : '') + '</div>') + '</div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn amber sm" href="#boq">' + ic('hard-hat') + 'المقايسات</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
     '<div class="acct-grid"><form class="form" id="profForm" novalidate><h3>' + t('profH') + '</h3><div class="row2"><label class="fld">' + t('fName') + '<input id="p-name" autocomplete="name" value="' + esc(p.name || '') + '"></label><label class="fld">' + t('fPhone') + '<input id="p-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(p.phone || '') + '"></label></div>' +
     '<label class="fld">' + t('fAddr') + '<input id="p-addr" autocomplete="street-address" value="' + esc(p.address || '') + '"></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">' + ic('save') + t('saveProf') + '</button><button class="btn line" type="button" data-logout>' + ic('log-out') + t('signOut') + '</button></div></form>' +
     '<div class="form"><h3>' + t('ordersH') + '</h3><div id="ordList"><p class="hint">' + t('loading') + '</p></div></div></div>' + (isAdmin() ? '' : '<p class="acct-del"><button class="linkb" type="button" data-delacc>' + ic('trash-2') + A2('امسح حسابي', 'Delete my account') + '</button></p>') + '<div style="height:40px"></div></div>';

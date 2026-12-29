@@ -19,3 +19,4 @@ const { chromium } = require('playwright');
     } await c.close(); }
   for (const u of ['/data.json','/version.json','/lib/jspdf-2.5.1.umd.min.js','/CLAUDE.md','/api/label?f=aaaaaaaaaaaaaaaaaaaaaaaa&c=led','/api/img?u=https://127.0.0.1.nip.io/x.png','/api/pcut?u=https://osatim.com.evil.example/a.png','/wa-photo/la-1100977.jpg','/product/la-1100977','/sitemap.xml']) { const t = Date.now(), r = await fetch('https://www.solvitaengineering.com' + u), x = await r.text(); console.log(r.status, u, x.length, Date.now() - t + 'ms', r.headers.get('x-vercel-cache'), r.headers.get('cache-control'), u === '/data.json' ? JSON.stringify(Object.entries(JSON.parse(x)).map(([k, v]) => [k, v.length])) : x.slice(0, 40).replace(/\n/g, ' ')); }
   const h = await fetch('https://www.solvitaengineering.com/'); console.log(JSON.stringify([...h.headers])); await b.close(); })().catch(e => console.log('ERR', e.message));
+// again after i715350

@@ -105,7 +105,7 @@ function newsMail(o, what, prev, pay, to) {
 
 // a one-page receipt in plain PDF (Latin letters only): the Gmail script in the orders sheet sends nothing without a file
 function receipt(l) {
-  const c = x => String(x).replace(/[^ -~]/g, '').replace(/[\\()]/g, '\\$&'), body = 'BT /F1 20 Tf 50 340 Td (Solvita Engineering) Tj /F1 13 Tf 0 -40 Td 24 TL ' + l.map(x => '(' + c(x) + ') Tj T*').join(' ') + ' ET';
+  const c = x => String(x).replace(/[^ -~]/g, '').replace(/[\\()]/g, '\\$&'), body = 'BT /F1 20 Tf 50 340 Td (SOLVITA ENGINEERING) Tj /F1 13 Tf 0 -40 Td 24 TL ' + l.map(x => '(' + c(x) + ') Tj T*').join(' ') + ' ET';
   const o = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 420 400]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>', '<</Length ' + body.length + '>>stream\n' + body + '\nendstream', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];
   let p = '%PDF-1.4\n'; const at = o.map((x, i) => { const n = p.length; p += (i + 1) + ' 0 obj\n' + x + '\nendobj\n'; return n; }), xr = p.length;
   p += 'xref\n0 6\n0000000000 65535 f \n' + at.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer<</Size 6/Root 1 0 R>>\nstartxref\n' + xr + '\n%%EOF'; return Buffer.from(p, 'latin1').toString('base64');

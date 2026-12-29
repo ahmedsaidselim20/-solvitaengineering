@@ -1,0 +1,27 @@
+# One button for Ahmed: Actions > restore > Run workflow. Takes the site back to the last approved version (tags ok-…). The sheets are not touched and nothing is lost.
+name: restore
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'سيبه فاضي = آخر نسخة موافق عليها. أو اكتب اسمها، مثلاً ok-i715358'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: restore
+  cancel-in-progress: false
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          WANT: ${{ github.event.inputs.version }}
+        run: node tools/back.js "$WANT" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

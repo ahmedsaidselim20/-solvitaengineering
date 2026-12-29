@@ -7,7 +7,7 @@ const OK = /^https:\/\/(www\.theben\.de\/ocsmedia\/|cdn\.webshopapp\.com\/shops\
 const MAKER = require('./_osa-photos.json');
 const OUT = 800;
 async function make(u, BT, BF) {
-  BT = BT || 30; BF = BF || 0.85;
+  BT = BT || 30; BF = BF || 0.85; const own = Buffer.isBuffer(u) ? u : null; if (own) u = 'own:'; // a photo Ahmed sent from his phone (_prods.js)
   // /img/cat files that are not a maker's real photo are crops from a printed catalogue: no photo rather than a poor one
   const cat = /\/img\/cat\/(_crop\/)?([^/?#]+)\.jpg/i.exec(u);
   if (cat && (cat[1] || !MAKER[cat[2].toLowerCase()])) return { code: 422, why: 'catalogue crop' };
@@ -17,7 +17,8 @@ async function make(u, BT, BF) {
     let src;
     // our own catalogue copies sit in the repo: read the file when it is there instead of calling our own site
     const lm = /^https:\/\/solvitaengineering\.vercel\.app\/(img\/cat\/[\w.-]+)$/.exec(u), lf = lm && path.join(__dirname, '..', lm[1]);
-    if (lf && fs.existsSync(lf)) src = fs.readFileSync(lf);
+    if (own) src = own;
+    else if (lf && fs.existsSync(lf)) src = fs.readFileSync(lf);
     else if (lm && cat) {
       // a maker photo that /img/cat/<code>.jpg passes through (api/osa.js): ask it directly, no call to our own site
       const got = await new Promise(resolve => {
@@ -37,7 +38,7 @@ async function make(u, BT, BF) {
       src = await sharp(src).flatten({ background: '#ffffff' }).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer();
     }
     // El Sewedy shop and Schneider: many products fill their photo to the edge; with four white corners they get a white margin first (dark photos do not)
-    if (/^https:\/\/(download\.se\.com\/|cdn\.shopify\.com\/s\/files\/1\/0704\/4972\/5740\/)/.test(u)) {
+    if (own || /^https:\/\/(download\.se\.com\/|cdn\.shopify\.com\/s\/files\/1\/0704\/4972\/5740\/)/.test(u)) {
       const { data: d0, info: i0 } = await sharp(src).rotate().flatten({ background: '#ffffff' }).resize(64, 64, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true }), k = i0.channels;
       const white = [0, 63, 63 * 64, 64 * 64 - 1].every(i => Math.min(d0[i * k], d0[i * k + 1], d0[i * k + 2]) > 238);
       if (white) { const b0 = await sharp(src).rotate().flatten({ background: '#ffffff' }).png().toBuffer(), md = await sharp(b0).metadata(), mg = Math.round(Math.max(md.width, md.height) * 0.2); src = await sharp(b0).extend({ top: mg, bottom: mg, left: mg, right: mg, background: '#ffffff' }).png().toBuffer(); }

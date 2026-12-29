@@ -4,6 +4,7 @@
 const { list } = require('./photos.js');
 module.exports = async (req, res) => {
   if ((req.query || {}).data) return require('./_data.js')(req, res); // /data.json
+  if ((req.query || {}).ph) return require('./_prods.js').show(req, res); // /ph/<id>.webp: product photos Ahmed sent from #products
   if ((req.query || {}).seo) return require('./_seo.js').handler(req, res); // /product, /category, /catalog and /sitemap.xml live here (the plan allows 12 functions)
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   const id = String((req.query || {}).id || '');

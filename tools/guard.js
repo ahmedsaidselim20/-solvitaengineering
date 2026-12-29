@@ -43,14 +43,7 @@ async function trial(browser, sha, cats) {
   await new Promise(r => s.listen(0, r)); const v = await visit(browser, 'http://localhost:' + s.address().port, cats, true, false); s.close(); execFileSync('git', ['worktree', 'remove', '--force', dir], { cwd: ROOT, stdio: 'ignore' });
   return bad.concat(v.dead);
 }
-function back(good) { // the last version that passed, as a new commit with a new number (history is kept, phones pick it up by themselves)
-  const cur = /i(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'))[0], next = 'i' + (+cur.slice(1) + 1);
-  const files = git('diff', '--name-only', good, 'HEAD').split('\n').filter(f => f && !/^(p\/|\.github\/|CLAUDE\.md|tools\/|api\/_guard\.js)/.test(f)), has = new Set(git('ls-tree', '-r', '--name-only', '-z', good).split('\0'));
-  files.forEach(f => { f = f.replace(/^"|"$/g, ''); if (has.has(f)) git('checkout', good, '--', f); else git('rm', '-q', '--', f); });
-  const old = /i(\d+)/.exec(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'))[0];
-  for (const f of ['index.html', 'version.json', 'sw.js']) { const p = path.join(ROOT, f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').split(old).join(next)); }
-  git('config', 'user.name', 'solvita-guard'); git('config', 'user.email', 'guard@users.noreply.github.com'); git('add', '-A', '--', '.', ':!.guard', ':!node_modules', ':!package-lock.json'); git('commit', '-qm', 'Guard: back to the last working version (' + good.slice(0, 7) + '), ' + cur + ' broke the shop'); git('pull', '-q', '--rebase'); git('push', '-q'); return next;
-}
+const back = good => require('./back.js').back(good, 'Guard: back to the last working version', 'solvita-guard'); // the last version that passed, as a new commit with a new number
 async function mail(m) {
   if (DRY || !process.env.ACTIONS_ID_TOKEN_REQUEST_URL) { console.log('MAIL', JSON.stringify(m, null, 1)); return true; }
   const t = await (await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=solvita-guard', { headers: { authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } })).json();
@@ -72,6 +65,12 @@ const names = l => l.slice(0, 4).join('، ') + (l.length > 4 ? ' و' + (l.length
   const full = async () => { const ph = await visit(browser, SITE, cats, true, true), pc = await visit(browser, SITE, cats, false, false); return { dead: [...new Set(ph.dead.concat(pc.dead))], empty: ph.empty, photos: [...new Set(ph.photos)], errors: [...new Set(ph.errors.concat(pc.errors))] }; };
   let v = await full(); if (v.dead.length) { console.log('first try', v.dead); await wait(120000); v = await full(); }
   console.log(JSON.stringify(v));
+  // a change on the site without Ahmed's yes («Ahmed-OK:» in the commit message, see AGENTS.md) is told to him, once
+  try {
+    const from = st.seen && git('cat-file', '-t', st.seen) === 'commit' ? st.seen : head, l = from === head ? [] : git('log', '--no-merges', '--format=%H%x1f%an%x1f%B%x1e', from + '..' + head).split('\x1e').map(x => x.trim().split('\x1f')).filter(x => x[0] && !/^solvita-(photos|guard|backup|restore)$/.test(x[1]) && !/^Ahmed-OK:\s*\S/m.test(x[2]));
+    l.forEach(x => { const f = git('show', '--name-only', '--format=', x[0]).split('\n').filter(Boolean); if (f.some(n => !/^(p\/|README|CLAUDE|AGENTS|GEMINI)/.test(n))) add('chg-' + x[0].slice(0, 7), 'حد عدّل الموقع من غير ما يكتب إنك موافق: «' + x[2].split('\n')[0].slice(0, 90) + '». لو مش انت اللي طلبت: افتح GitHub ثم Actions ثم restore ودوس Run workflow، الموقع يرجع زي ما كان. اللي اتغيّر: https://github.com/ahmedsaidselim20/-solvitaengineering/commit/' + x[0].slice(0, 10)); });
+    if (!DRY) st.seen = head;
+  } catch (e) { console.log('changes', e.message); st.seen = head; }
   let rolled = false;
   if (v.dead.length) {
     if (st.good && st.good !== head && (prod || []).length) {

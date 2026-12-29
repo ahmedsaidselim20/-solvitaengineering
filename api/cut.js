@@ -75,6 +75,7 @@ async function cutout(buf) {
   return Buffer.from(UPNG.encode([out.buffer], OUT, OUT, 0));
 }
 module.exports = async (req, res) => {
+  if (req.method === 'POST') return require('./_prods.js').photoCall(req, res, cutout); // the owner's own product photo (#products)
   let url;
   try { url = new URL(String((req.query && req.query.u) || '')); } catch (e) { url = null; }
   const net = require('./_net.js'); if (!url || url.protocol !== 'https:') { res.statusCode = 400; return res.end('bad url'); } if (net.many('cut' + net.ipOf(req), 120)) { res.statusCode = 429; return res.end('busy'); }

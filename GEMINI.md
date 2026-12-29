@@ -1,0 +1,1 @@
+Read `AGENTS.md` first and follow it exactly: this is a live shop, its look and rules are locked, and nothing changes without Ahmed's clear yes («موافق») to that exact change. Then read the part of `CLAUDE.md` about what you are changing.

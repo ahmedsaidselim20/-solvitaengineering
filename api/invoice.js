@@ -228,6 +228,7 @@ async function marketTick() { if (Date.now() - MK_T < 300000) return; MK_T = Dat
 async function bossDo(b) {
   if (b.kind === 'prices') return { n: await require('./_market.js').apply() }; // the prices he ticked in «الأسعار والمكسب», now
   if (b.kind === 'boq') return require('./_boq.js').run(b); // estimates: his costs and profits, private sheet only
+  if (b.kind === 'prod') return require('./_prods.js').run(b); // #products: he adds and edits products from his phone
   if (b.kind === 'desk') { const [list, m] = await Promise.all([orders.all(), bosta.byOrder()]); list.forEach(o => { if (m[o.no]) o.ships = m[o.no]; }); return { list }; }
   if (b.kind === 'bosta' && (b.do === 'news' || b.do === 'areas')) return bostaDo(b, '');
   const no = String(b.no || ''); if (!orders.NO.test(no)) return { code: 400, err: 'bad' };
@@ -412,7 +413,7 @@ module.exports = async (req, res) => {
       const r = await Promise.allSettled((await orders.owners()).map(x => send(x, sub, html))); return r.some(x => x.status === 'fulfilled') ? res.end('{"sent":true}') : fail(502, 'mail');
     } catch (e) { console.error('guard', e.message); return fail(502, 'guard'); }
   }
-  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta|boq)$/.test(b.kind)) {
+  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta|boq|prod)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }
   }

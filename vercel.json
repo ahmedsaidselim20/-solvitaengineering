@@ -150,6 +150,10 @@
       "destination": "/api/folder?data=1"
     },
     {
+      "source": "/ph/:id.webp",
+      "destination": "/api/folder?ph=:id"
+    },
+    {
       "source": "/api/visit",
       "destination": "/api/ai?visit=1"
     },

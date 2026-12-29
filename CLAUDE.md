@@ -9,6 +9,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - `git pull --rebase` before every push (another chat also edits this repo; on conflict take upstream and re-apply). If the pull brought commits with the SAME build number as yours, raise it once more, or phones keep the older copy.
 - The workspace shell cannot reach vercel.app / google.com; check the live site through the built-in browser.
 
+- Since i715358 (Ahmed, 2026-12-29: no assistant may change what he did not ask for): rules for every assistant are in `AGENTS.md`. Before a push run `node tools/check.js` (must say OK). The commit message of what he approved ends with a line `Ahmed-OK: <his words>`: it makes the tag `ok-<build>` (workflow `check`), which the button `restore` (`tools/back.js`) goes back to; a commit on `main` without the line is mailed to him by `guard`. Never write the line without his yes.
+
 ## CSS class names
 - `ph-p`, `ph-w`, `ph-d`, `ph-t`, `ph-ok` belong to the product PHOTOS (set by script on every `<img>`). The computer payment box used `.ph-p` too (i715270) and pushed every product photo down, on phones and computers, until i715278: the box is now `.phub` and its rules are all `.phub .ph-…`. Before adding a short class name, search the file for it, and look at a product page before pushing.
 
@@ -42,6 +44,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 ## Running without Claude (Ahmed, 2026-12-29)
 - He wants everything to go on, and to control it himself, if this subscription stops. Nothing on the site may depend on Claude. His guide is the PDF «دليل تشغيل موقع سولفيتا» in his company folder on Drive: when a place he edits moves or a new screen is added, make it again. Any other developer or assistant starts from `README.md`, then this file.
+
+## Products screen «المنتجات» (`#products`, Ahmed 2026-12-29, i715358)
+- He adds and edits products from his phone: `prods.js` (loaded only when he opens it; public file) and `api/_prods.js` (`kind:'prod'`: list, get, save, behind `BOSS`). It writes only the cells he changed, by column NAME; a renamed column stops it. A row changed meanwhile = 409, nothing written. No deleting: «ظاهر للناس» off = «يظهر» لا. Same name in the same section is refused (it would never show). New codes `my-xxxxxx`. Every change with its old value goes to «سجل المنتجات» in the PRIVATE sheet.
+- Photos from his phone: `POST /api/cut` (owner only) → plain light background is evened out (`_pcutcore.make(buffer)`), anything else is cut out and he looks at it first. Kept as text in the shop sheet, tab «صور الموقع», shown at `/ph/<id>.webp` (`api/folder.js?ph=`, a year at the edge). Never delete that tab.
+- Daily backup: workflow `backup` → branch `backup` (public shop tabs + these photos), Fridays also `sheet-backup.json`. Never the orders book.
 
 ## Ahmed's Drive (2026-12-28)
 - Everything of the company is in ONE folder «شركة سولفيتا الهندسية» (`1kh5LC-qK957Q4wvMFH_OPTRVcrfzakp5`, private): 01 الموقع والمنتجات (shop sheet, photos), 02 الطلبات والعملاء (private orders sheet), 03 منظومة الأعمال (with its daily backups), 04 المشروعات والمقايسات, 05 العمالة والحسابات, 06 نسخ قديمة. Put new files there. Ids did not change. Never share the main folder by link: the orders and wages are inside it.

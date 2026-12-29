@@ -1,0 +1,41 @@
+# Daily copy of the shop sheet into the branch «backup» (tools/backup.js). Free, works without Claude. A failure is mailed by GitHub to Ahmed.
+name: backup
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Write even if many products are gone (yes)'
+        required: false
+  schedule:
+    - cron: '17 1 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: backup
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copy the sheet
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          git config user.name "solvita-backup"
+          git config user.email "backup@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin backup >/dev/null; then git fetch -q --depth 1 origin backup && git worktree add -q -B backup ../bk FETCH_HEAD
+          else git worktree add -q --detach ../bk && (cd ../bk && git checkout -q --orphan backup && git rm -rfq . ); fi
+          SITE_COPY=/tmp/site-copy.json node tools/backup.js ../bk
+          cd ../bk && git add -A
+          git diff --cached --quiet || { git commit -qm "Backup $(TZ=Africa/Cairo date +%F)"; git push -q origin HEAD:refs/heads/backup; }
+      - name: Fresh copy for the site itself, on Fridays
+        run: |
+          if [ "$(date +%u)" = 5 ] || [ "$(wc -c < sheet-backup.json)" -lt 500000 ]; then
+            cp /tmp/site-copy.json sheet-backup.json; git add sheet-backup.json
+            git diff --cached --quiet || { git commit -qm "Backup: fresh copy of the sheet for the site"; git pull -q --rebase; git push -q; }
+          fi

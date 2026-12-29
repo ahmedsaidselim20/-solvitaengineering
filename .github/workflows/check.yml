@@ -1,0 +1,27 @@
+# Checks every change (tools/check.js). On main, an approved version («Ahmed-OK:» in the commit message) that passes is remembered as a tag ok-<build>, for the «restore» button.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/check.js
+      - name: Remember this approved version
+        if: github.event_name == 'push'
+        run: |
+          if git log -1 --format=%B | grep -qE '^Ahmed-OK: *[^ ]'; then
+            t="ok-$(node -p "require('./version.json').v")"
+            git ls-remote --exit-code --tags origin "$t" >/dev/null || { git tag "$t" && git push -q origin "$t"; }
+          fi

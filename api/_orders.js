@@ -213,7 +213,7 @@ async function where(no) {
   return i < 1 ? null : { row: i, paid: money((v[1][i] || [])[0]), back: money(((v[2] || [])[i] || [])[0]) };
 }
 // Ahmed's rule (2026-12-25): nothing is prepared before it is paid. Free from it: cash on delivery, and a customer he lets pay later (the word «آجل» in «ملاحظاتك»)
-const needPay = o => !!o && o.total > 0 && !(o.paid > 0) && !/استلام/.test(o.by || '') && !/(^|[\s،,.])[آأا]جل($|[\s،,.])/.test((o.memo || '') + ' ، ' + (o.by || ''));
+const needPay = o => !!o && o.total > 0 && !(o.paid > 0) && !/استلام|بعد الشغل/.test(o.by || '') && !/(^|[\s،,.])[آأا]جل($|[\s،,.])/.test((o.memo || '') + ' ، ' + (o.by || ''));
 // changes «الحالة» only if it is still what we think it is
 async function setState(no, from, to) {
   if (!NO.test(no) || !STATES.includes(to)) return false; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:C5000'))).values || [], i = v.findIndex(r => r[0] === no);
@@ -224,7 +224,7 @@ async function setState(no, from, to) {
 // an unpaid order never SHOWS as being prepared or on its way, whatever the sheet says at this second: the sheet's script needs a few seconds to put it back (Ahmed, 2026-12-28)
 const held = o => !!o && (o.step === 2 || o.step === 3) && !(o.back > 0) && needPay(o);
 const shown = o => held(o) ? Object.assign({}, o, { st: 'اتأكد', step: 1 }) : o;
-async function advance(o) { const to = { 'جديد': 'اتأكد', 'اتأكد': 'بيتجهز' }[o.st]; if (!to || !(o.total > 0) || o.paid < o.total) return o; try { if (await module.exports.setState(o.no, o.st, to)) return Object.assign({}, o, { st: to, step: STATES.indexOf(to), moved: true }); } catch (e) { console.error('advance', e.message); } return o; }
+async function advance(o) { const to = { 'جديد': 'اتأكد', 'اتأكد': 'بيتجهز' }[o.st]; if (!to || (o.st === 'اتأكد' && /[\/,]fix-[a-z]/.test(o.link || '')) || !(o.total > 0) || o.paid < o.total) return o; try { if (await module.exports.setState(o.no, o.st, to)) return Object.assign({}, o, { st: to, step: STATES.indexOf(to), moved: true }); } catch (e) { console.error('advance', e.message); } return o; }
 // the transfer numbers Ahmed keeps in the shop sheet, settings tab
 let PT = null, PT_T = 0;
 async function payTo() {

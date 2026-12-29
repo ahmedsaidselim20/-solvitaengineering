@@ -178,6 +178,11 @@
       "permanent": false
     },
     {
+      "source": "/fix",
+      "destination": "/#fix",
+      "permanent": false
+    },
+    {
       "source": "/ask",
       "destination": "/#ask",
       "permanent": false

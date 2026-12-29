@@ -30,8 +30,8 @@ async function snap(max) {
   if (SN && Date.now() - SN_T < max) return SN; if (max && SN_P) return SN_P;
   const g = SN_G, p = (async () => {
     try {
-      const [v, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:S5000', 'X2:AC5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'), undefined, max && SN ? 4 : 0)).valueRanges.map(x => x.values || []), m = {};
-      v.forEach((r, i) => { if (!NO.test(r[0] || '')) return; const k = (b || [])[i] || []; m[r[0]] = { r, st: String(r[2] || '').trim(), disc: Number(r[16]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String(r[17] || '')), key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || '')) || [])[1] || '', total: money(r[6]), paid: money(r[18]), back: money(k[0]), backAt: String(k[1] || ''), sent: money(k[2]), last: String(k[3] || ''), seen: String(k[4] || ''), said: String(k[5] || '') }; });
+      const [v, b] = (await api('/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&' + ['A2:S5000', 'X2:AD5000'].map(x => 'ranges=' + encodeURIComponent(TAB + '!' + x)).join('&'), undefined, max && SN ? 4 : 0)).valueRanges.map(x => x.values || []), m = {};
+      v.forEach((r, i) => { if (!NO.test(r[0] || '')) return; const k = (b || [])[i] || []; m[r[0]] = { r, st: String(r[2] || '').trim(), disc: Number(r[16]) || 0, mail: /^الفاتورة اتبعتت (للاتنين|للعميل)/.test(String(r[17] || '')), key: (/\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || '')) || [])[1] || '', total: money(r[6]), paid: money(r[18]), back: money(k[0]), backAt: String(k[1] || ''), sent: money(k[2]), last: String(k[3] || ''), seen: String(k[4] || ''), said: String(k[5] || ''), tech: String(k[6] || '').trim().slice(0, 40) }; });
       const at = Date.now(); if (g === SN_G) { SN = m; SN_T = at; SN.at = at; } return m;
     } catch (e) { if (max && SN && Date.now() - SN.at < 9e5) { console.error('snap', e.message); return SN; } throw e; } finally { if (SN_P === p) SN_P = null; }
   })(); if (max) SN_P = p; return p;
@@ -185,6 +185,11 @@ async function say(no, what, by) {
   const t = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: false, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
   await api('/values/' + encodeURIComponent(TAB + '!' + c + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[(what === 'paid' ? 'بيقول إنه دفع' + ({ instapay: ' بإنستاباي', wallet: ' بفودافون كاش' }[by] || '') : 'اتحقق من الفاتورة') + ' ' + t]] }) }); drop(); return true;
 }
+// column AD: the technician who goes to a quick repair (#fix). The customer sees the name on his page, the invoice and the messages
+async function setTech(no, name) {
+  if (!NO.test(no)) return false; const v = (await api('/values/' + encodeURIComponent(TAB + '!A1:A5000'))).values || [], i = v.findIndex(r => r[0] === no); if (i < 1) return false;
+  await api('/values/' + encodeURIComponent(TAB + '!AD' + (i + 1)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: [[name]] }) }); drop(); return true;
+}
 async function seen(no) { return !!((await rows())[no] || {}).seen; }
 async function disc(no) { return ((await rows())[no] || {}).disc || 0; }
 // column S «المدفوع»: what Ahmed received. Only for a page that knows the order's secret key, an order number alone shows nothing about money
@@ -195,14 +200,14 @@ async function row(no, max) { // max = how old it may be; without it, read now
   if (!NO.test(no)) return null;
   const q = (await snap(max || 0))[no]; if (!q) return null; const r = q.r;
   const k = /\/([a-z0-9]{6}|[a-z0-9]{8})$/.exec(String(r[14] || ''));
-  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), link: String(r[14] || ''), disc: money(r[16]), by: String(r[8] || ''), memo: String(r[12] || ''), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), back: q.back, backAt: q.backAt, url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
+  return { no, st: String(r[2] || '').trim(), step: STATES.indexOf(String(r[2] || '').trim()), name: String(r[3] || ''), link: String(r[14] || ''), disc: money(r[16]), by: String(r[8] || ''), memo: String(r[12] || ''), total: money(r[6]), email: String(r[13] || '').trim(), paid: money(r[18]), back: q.back, backAt: q.backAt, tech: q.tech, url: k ? 'https://www.solvitaengineering.com/o/' + (k[1].length === 6 ? no.slice(4) + '-' : '') + k[1] : 'https://www.solvitaengineering.com/#track' };
 }
 // the owner's screen «طلبات العملاء»: every order, newest first. Only ever sent after his sign-in was checked (bossDo)
 async function all() {
   const q = await snap(5000), out = [];
   for (const no in q) {
     if (!NO.test(no)) continue; const o = shown(await row(no, 6e5)), r = q[no].r, l = o.link, k = /^SOL-(\d\d)(\d\d)(\d\d)-/.exec(no), tm = /\b(\d{1,2}:\d{2})\b/.exec(String(r[1] || '')), t = typeof r[1] === 'number' ? new Date(Math.round((r[1] % 1) * 864e5)).toISOString().slice(11, 16) : tm ? tm[1] : '';
-    out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, email: o.email, seen: q[no].seen, said: q[no].said, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
+    out.push({ no, day: '20' + k[1] + '-' + k[2] + '-' + k[3], t, st: o.st, step: o.step, name: o.name, phone: phone(r[4]), addr: String(r[5] || ''), total: o.total, paid: o.paid, back: o.back || 0, by: o.by, n: String(r[7] || '').split('\n').length > 1 ? '' : String(r[7] || '').slice(0, 40), note: String(r[9] || '').slice(0, 500), memo: o.memo.slice(0, 500), mail: !!o.email, email: o.email, seen: q[no].seen, said: q[no].said, tech: q[no].tech, need: needPay(o), hash: /^https:\/\/www\.solvitaengineering\.com\/#order\/[^\s"<>]+$/.test(l) ? l.slice(l.indexOf('#')) : '' });
   }
   return out.sort((a, b) => a.no < b.no ? 1 : -1);
 }
@@ -348,4 +353,4 @@ async function replace(prev, no) {
 }
 // did Ahmed type a refund that nobody has announced yet: costs no read of its own
 async function fresh() { return Object.values(await rows()).some(r => r && r.sent && Math.abs(r.sent - r.back) >= 1); }
-module.exports = { west, say, seen, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };
+module.exports = { west, say, seen, setTech, WAIT: 1500, PAUSE: 4000, fresh, refunds, gave, told, whoIs, saveInv, invoiceOf, invSum, full, setPaid, needPay, held, shown, setState, advance, payTo, owners, parseShop, parseLines, goods, lines, ships, SGOV, payable, api, token, all, where, forget, row, STATES, knows, paid, mailed, replace, find, mine, mark, mailer, add, disc, coupon, anyCode, track, open, phone, NO };

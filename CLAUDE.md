@@ -314,7 +314,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Every price must exist in a real shop. `by: 'ref'` in `_market.js` compares by the maker's own reference (Schneider, Hager, Bticino). Names like «متر … (25-100) متر» hid which length the price was for: write one length in the name.
 - The closing line of the WhatsApp message is «شكرًا لاختياركم سولفيتا الهندسية».
 
-- The English name is written «SOLVITA ENGINEERING», all capitals, everywhere customers or search engines read it (Ahmed, 2026-12-29, i715340).
+- The English name is written «SOLVITA ENGINEERING», all capitals, everywhere customers or search engines read it (Ahmed, 2026-12-29, i715340). His own name in English is «Ahmed Saeed» (his choice, i715342); title: المهندس أحمد سعيد، المدير التنفيذي.
 
 ## Google Business Profile (2026-12-28)
 - Name «سولفيتا الهندسية» is the company, activity is electrical ENGINEERING: he refused «مقاولات عامة» as a category. Primary «Electrical engineer» (the only one Google has for it), plus design engineer, electrical equipment supplier, electrical installation, security systems, home automation. Hours daily 8:00-24:00, closed Friday. Not visible until he verifies it (address he can film + video).

@@ -153,6 +153,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - Phones: the last card «كل منتجات …» is a light card like the others with a group picture (`m3-all-<dept>.webp`, wide `m3-allw-<dept>.webp`); no dark empty card (Ahmed, 2026-12-28).
 
+- Foot of the page on phones: everything in the middle (Ahmed, 2026-12-29, i715353); computers keep their columns.
 - Kinds bar inside every section (`.ptiles`, `.chips.lsty`; Ahmed, 2026-12-29, i715333): computers show ALL kinds on as many rows as needed (one line used to hide two thirds of them), phones have two rows that slide sideways, 44px high; quiet plates, gold only on the chosen one. CSS block «kinds bar inside every section», last in the file.
 
 ## «جهّز شقتك» and the CCTV builder (i715282, 2026-12-28)

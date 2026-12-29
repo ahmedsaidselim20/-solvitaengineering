@@ -352,6 +352,8 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - PHOTOS MUST BE OF THE PRODUCT ITSELF (Ahmed, 2026-12-28: a customer is afraid to buy): 7 Kandil chandeliers had general photos from Drive, replaced by the maker's own photo by code. `maglock-280` is hidden until there is a real photo.
 - El Sewedy's official shop elsewedyshop.com is a market source for his wires (`WIRE` in `_market.js`). Thermo cables 4x6, 4x16, 4x35 have no price since 2026-12-28 (they stood below copper value); he brings the right ones.
 
+- The Gmail script refuses a mail without a PDF: every `send()` that can go through it needs a small `receipt([...])`. Guard's mails all failed for that reason since 28 Dec.
+
 ## Logos and prices (Ahmed, 2026-12-28)
 - NO COMPANY LOGO laid over a product photo (corner badges, brand marks beside the product, watermarks): his order, 240 photos cleaned in i715326 (`p/`, `hand`; `rev` in the manifest = `?r=2`, because `/p/` files are cached for a year). Size labels stand top right. What the maker printed on the product itself stays. Check every new import for this; a photo that is only a logo hides the product.
 - Every price must exist in a real shop. `by: 'ref'` in `_market.js` compares by the maker's own reference (Schneider, Hager, Bticino). Names like «متر … (25-100) متر» hid which length the price was for: write one length in the name.

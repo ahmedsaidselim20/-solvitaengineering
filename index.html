@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715354"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715355"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2413,7 +2413,11 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 @media (max-width:860px){html body #view .sh{flex-direction:column;align-items:center;text-align:center}html body #view .sh p{margin-inline:auto;text-wrap:balance}html body #view .sh h2::after{margin-inline:auto}html body #view .sh .more{align-self:center!important}
 .dx-tx{align-items:center;text-align:center}.dx p{text-wrap:balance}.dx ul{width:fit-content;margin-inline:auto;text-align:start}.dx-b{width:100%;justify-content:center}
 .need-h,.need-p,.need-pn h3,.need-pn h4,.need-pn>div>b,.need-pn p{text-align:center;text-wrap:balance}.need-go{justify-content:center}
-.pjx-t{text-align:center}.pjx-pl{justify-content:center}.pjx-s{margin-inline:auto}}
+.pjx-t{text-align:center}.pjx-pl{justify-content:center}.pjx-s{margin-inline:auto}
+.reg-top{flex-direction:column;justify-content:center}.reg,.c-map{text-align:center}.reg dt{justify-content:center}.reg dd,.c-map p{text-wrap:balance}.c-map .btn{display:flex;width:fit-content;max-width:100%;margin-inline:auto}
+html body #view .cr-line,html body #view .c-line{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+#contact h3,#contact .form>h3,#contact .form>.hint,#contact .form>p,.c-card>p{text-align:center;text-wrap:balance}.c-line b,.c-line small{text-wrap:balance}.c-card .btns{justify-content:center}.c-card .btns .btn{flex:1 1 130px;justify-content:center}
+html body #view .sector{align-items:center;text-align:center}.sector p{text-wrap:balance}}
 /* the foot of the page on phones: everything in the middle (Ahmed, 2026-12-29) */
 @media (max-width:860px){.foot{text-align:center}.foot .logo{justify-content:center;margin-inline:auto}.foot-in>div:first-child{display:flex;flex-direction:column;align-items:center}.foot p{max-width:34ch;margin-inline:auto;text-wrap:balance}.foot ul{justify-items:center}.foot li{max-width:100%}.foot li a{justify-content:center}.foot .cr{flex-direction:column;align-items:center;justify-content:center;gap:8px}.foot-in>div:last-child{border-top:1px solid var(--navy-line);padding-top:26px}}
 .ft-all summary{cursor:pointer;min-height:32px}.ft-all a{display:block;padding:5px 12px;font-size:.92em;opacity:.85}
@@ -3761,7 +3765,7 @@ document.addEventListener('click', function (ev) {
   if (b) {
     var rs = [['مش محتاجه', 'Do not need it'], ['بطيء أو بيهنج', 'Slow'], ['مش لاقي اللي عايزه', 'Cannot find what I need'], ['الأسعار', 'Prices'], ['السبب حاجة تانية', 'Something else']];
     var d = document.createElement('div'); d.className = 'rm-ov';
-    d.innerHTML = '<div class="rm-bx" dir="' + (LANG === 'ar' ? 'rtl' : 'ltr') + '"><div class="rm-e">😢</div><h3>' + A2('زعلانين إنك همسحنا', 'Sad to see you go') + '</h3><p>' + A2('قولنا ليه عشان نتحسن؟', 'Tell us why so we can improve') + '</p><div class="rm-op">' + rs.map(function (r, i) { return '<label><input type="radio" name="rmr" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' + A2(r[0], r[1]) + '</label>'; }).join('') + '</div><textarea id="rmTxt" placeholder="' + esc(A2('اكتب رأيك (اختياري)', 'Your feedback (optional)')) + '"></textarea><div class="rm-bt"><button type="button" class="rm-send" data-rmsend>' + A2('ابعت رأيي', 'Send feedback') + '</button><button type="button" class="rm-stay" data-rmstay>' + A2('هفضل معاكم', 'I will stay') + '</button></div><span class="rm-how">' + A2('لحذف التطبيق: اضغط مطولاً على الأيقونة واختار إزالة.', 'To remove: long-press the icon and choose Remove.') + '</span></div>';
+    d.innerHTML = '<div class="rm-bx" dir="' + (LANG === 'ar' ? 'rtl' : 'ltr') + '"><div class="rm-e">😢</div><h3>' + A2('زعلانين إنك هتمسحنا', 'Sad to see you go') + '</h3><p>' + A2('قولنا ليه عشان نتحسن؟', 'Tell us why so we can improve') + '</p><div class="rm-op">' + rs.map(function (r, i) { return '<label><input type="radio" name="rmr" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' + A2(r[0], r[1]) + '</label>'; }).join('') + '</div><textarea id="rmTxt" placeholder="' + esc(A2('اكتب رأيك (اختياري)', 'Your feedback (optional)')) + '"></textarea><div class="rm-bt"><button type="button" class="rm-send" data-rmsend>' + A2('ابعت رأيي', 'Send feedback') + '</button><button type="button" class="rm-stay" data-rmstay>' + A2('هفضل معاكم', 'I will stay') + '</button></div><span class="rm-how">' + A2('لحذف التطبيق: اضغط مطولاً على الأيقونة واختار إزالة.', 'To remove: long-press the icon and choose Remove.') + '</span></div>';
     document.body.appendChild(d); return;
   }
   if (!ov) return;
@@ -6178,7 +6182,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715354', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715355', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()); // an open invoice lives only in this page: a reload would lose it

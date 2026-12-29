@@ -21,7 +21,8 @@ async function load() {
 module.exports = async (req, res) => {
   try {
     const o = await load(); res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); res.setHeader('CDN-Cache-Control', 'public, s-maxage=45, stale-while-revalidate=86400, stale-if-error=86400'); res.end(JSON.stringify(o));
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); res.setHeader('CDN-Cache-Control', 'public, s-maxage=45, stale-while-revalidate=86400, stale-if-error=86400'); const t = JSON.stringify(o), tag = 'W/"' + require('crypto').createHash('sha1').update(t).digest('base64url').slice(0, 20) + '"'; res.setHeader('ETag', tag);
+    if (String(req.headers['if-none-match'] || '') === tag) { res.statusCode = 304; return res.end(); } res.end(t);
   } catch (e) { console.error('data', e.message); res.statusCode = 502; res.setHeader('Cache-Control', 'no-store'); res.end('{}'); }
 };
 module.exports.TABS = TABS;

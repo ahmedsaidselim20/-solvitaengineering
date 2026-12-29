@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715360"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715361"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3310,16 +3310,17 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
 .mx-all{--nsk:"Solvita Naskh","IBM Plex Sans Arabic",Tahoma,serif}
 #categories .sh{margin-bottom:14px}#categories .sh p,#categories .sh .more{display:none}
 .mx-t{position:relative;display:flex;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.mx-t button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;border:0;border-radius:12px;background:none;color:var(--muted);font:600 .88rem/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;white-space:nowrap;cursor:pointer;transition:color .2s;-webkit-tap-highlight-color:transparent}.mx-t button[aria-selected=true]{color:#14213d;font-weight:700}.mx-t button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-.mx-t i{box-shadow:0 4px 14px -4px rgba(243,197,88,.55);position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:#f3c558;transform:translateX(calc(-100%*var(--k)));transition:transform .42s cubic-bezier(.3,1.25,.4,1)}[dir=ltr] .mx-t i{transform:translateX(calc(100%*var(--k)))}
+.mx-t button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;border:0;border-radius:12px;background:none;color:var(--muted);font:600 .88rem/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;white-space:nowrap;cursor:pointer;transition:color .38s ease;-webkit-tap-highlight-color:transparent}.mx-t button[aria-selected=true]{color:#14213d;font-weight:700}.mx-t button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.mx-t i{box-shadow:0 4px 14px -4px rgba(243,197,88,.55);position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:#f3c558;transform:translateX(calc(-100%*var(--k)));transition:transform .62s cubic-bezier(.22,1,.36,1)}[dir=ltr] .mx-t i{transform:translateX(calc(100%*var(--k)))}
 .mx{margin-top:14px}.mx[hidden]{display:none}.mx{overflow-x:clip;overflow-y:visible;overflow-clip-margin:16px}
-/* changing the department (Ahmed, 2026-12-29: a beautiful effect): the cards glide in one after another from the side he moves to, each product rises on its plate and one light passes over the card. Only transform and opacity, so it stays smooth */
-.mx.in .mx-c{animation:mxIn .46s cubic-bezier(.2,.9,.25,1.12) backwards;animation-delay:calc(var(--i)*38ms)}.mx.in .mx-i img{animation:mxUp .56s cubic-bezier(.2,.9,.25,1.25) backwards;animation-delay:calc(var(--i)*38ms + 90ms)}
-.mx.in .mx-c::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(243,197,88,.42) 50%,transparent 62%);opacity:0;animation:mxGl .62s ease-out calc(var(--i)*38ms + 240ms)}
-@keyframes mxIn{from{opacity:0;transform:translate3d(calc(var(--d,-1)*54px),10px,0) scale(.93)}}@keyframes mxUp{from{opacity:0;transform:translate3d(0,16px,0) scale(.8)}}@keyframes mxGl{from{opacity:1;transform:translate3d(-100%,0,0)}to{opacity:1;transform:translate3d(100%,0,0)}}
+/* changing the department (Ahmed, 2026-12-29: professional and luxurious, not the bouncing slide of i715360): the old cards fade away, the new ones rise calmly one after another, the picture settles into its place and the two gold hairlines draw themselves. No bounce, no sweep of light. Only transform and opacity, so it stays smooth */
+.mx{transition:opacity .15s ease-out}.mx.out{opacity:0}
+.mx.in .mx-c{animation:mxIn .78s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*55ms)}.mx.in .mx-i img{animation:mxUp 1.05s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*55ms + 60ms)}
+.mx.in .mx-c small::before,.mx.in .mx-c small::after{animation:mxLn .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*55ms + 340ms)}
+@keyframes mxIn{from{opacity:0;transform:translate3d(0,30px,0)}}@keyframes mxUp{from{opacity:0;transform:scale(1.12)}}@keyframes mxLn{from{opacity:0;transform:scaleX(0)}}
 .mx-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mx-c.mx-a.s2{grid-column:span 2}.mx-c.mx-a.s3{grid-column:span 3}.mx-a.s2 .mx-i{padding-bottom:calc(50% - 5px)}.mx-a.s3 .mx-i{padding-bottom:46%}.mx-a.s2 .mx-i img,.mx-a.s3 .mx-i img{inset:6% 3% 2%;width:94%;height:92%}.mx-c.mx-a{box-shadow:inset 0 0 0 1.5px #d9a93a,0 8px 20px -12px rgba(0,0,0,.55)}.mx-c.mx-a b{gap:7px}.mx-c.mx-a b .ico{flex:none;width:18px;height:18px;color:#a86f0c}.mx-a.s3 b,.mx-a.s2 b{font-size:1.12rem}.mx-a.s3 b{min-height:2.4em}
-@media (prefers-reduced-motion:reduce){.mx-t i{transition:none}.mx.in .mx-c,.mx.in .mx-i img,.mx.in .mx-c::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.mx-t i,.mx{transition:none}.mx.in .mx-c,.mx.in .mx-i img,.mx.in .mx-c small::before,.mx.in .mx-c small::after{animation:none}}
 /* one light card, photo and name on the same plate (the photos are on white, so white runs into ivory under them) */
 .mx-c{min-width:0;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0 0 11px;border-radius:20px;background:linear-gradient(#fff 0 52%,#fbf4e4 78%,#f3e6c8);box-shadow:inset 0 0 0 1px rgba(201,143,30,.38),0 8px 20px -12px rgba(0,0,0,.55);text-align:center;color:#14213d}
 .mx-i{display:block;position:relative;height:0;padding:0 0 100%}.mx-i img{position:absolute;inset:7% 5% 4%;display:block;width:90%;height:89%;object-fit:contain;background:none!important}
@@ -4029,9 +4030,12 @@ function mxHome() {
 }
 function mxShow(id) {
   if (!id || id === MXT) return; var bs = [].slice.call(document.querySelectorAll('[data-mxt]')), at = function (f) { return bs.findIndex(f); }, was = at(function (b) { return b.getAttribute('aria-selected') === 'true'; }), now = at(function (b) { return b.getAttribute('data-mxt') === id; }); MXT = id; if (was === now) return;
-  var side = (now > was) === (LANG === 'ar') ? -1 : 1; mxPics();
+  mxPics();
   document.querySelectorAll('[data-mxt]').forEach(function (b, i) { var on = b.getAttribute('data-mxt') === id; b.setAttribute('aria-selected', on); if (on) b.parentNode.style.setProperty('--k', i); });
-  document.querySelectorAll('[data-mxp]').forEach(function (p) { var on = p.getAttribute('data-mxp') === id; p.hidden = !on; p.classList.toggle('in', on); if (on) { p.style.setProperty('--d', side); p.querySelectorAll('.mx-c').forEach(function (c, i) { c.style.setProperty('--i', Math.min(i, 9)); }); } });
+  document.querySelectorAll('.mx[data-mxp]:not([hidden])').forEach(function (p) { p.classList.add('out'); });
+  clearTimeout(mxShow.t); mxShow.t = setTimeout(function () { // a quick second tap only changes which one comes in
+    document.querySelectorAll('[data-mxp]').forEach(function (p) { var on = p.getAttribute('data-mxp') === MXT; p.classList.remove('out', 'in'); p.hidden = !on; if (!on) return; p.querySelectorAll('.mx-c').forEach(function (c, i) { c.style.setProperty('--i', Math.min(i, 9)); }); p.classList.add('in'); });
+  }, 150);
 }
 // the pictures of the closed departments are fetched when he comes near the block, so no card glides in empty
 function mxPics() { document.querySelectorAll('.mx[hidden] img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; }); }
@@ -6226,7 +6230,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715360', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715361', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

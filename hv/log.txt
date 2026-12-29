@@ -1,18 +1,10 @@
-wiring as is 200 image/webp 58 KB 443 ms
-wiring =w1000 200 image/webp 68 KB 302 ms
-finish as is 200 image/jpeg 98 KB 214 ms
-finish =w1000 200 image/jpeg 186 KB 193 ms
-panel as is 200 image/jpeg 449 KB 320 ms
-panel =w1000 200 image/jpeg 164 KB 309 ms
-chand as is 200 image/webp 82 KB 356 ms
-chand =w1000 200 image/webp 73 KB 258 ms
-cctv as is 200 image/webp 50 KB 315 ms
-cctv =w1000 200 image/webp 50 KB 182 ms
-low as is 200 image/webp 220 KB 675 ms
-low =w1000 200 image/webp 132 KB 405 ms
-fire as is 200 image/webp 116 KB 396 ms
-fire =w1000 200 image/webp 90 KB 372 ms
-smart as is 200 image/png 567 KB 595 ms
-smart =w1000 200 image/png 230 KB 550 ms
-maint as is 200 image/webp 62 KB 318 ms
-maint =w1000 200 image/webp 62 KB 197 ms
+{"v":"i715356"} تأسيس الكهرباء img/svc/wiring.webp
+تشطيب الكهرباء img/svc/finish.webp
+تجميع وتركيب اللوحات img/svc/panel.webp
+تركيب النجف والدلايات img/svc/chand.webp
+تركيب كاميرات المراقبة img/svc/cctv.webp
+تأسيس التيار الخفيف img/svc/low.webp
+تركيب الإنذار والحريق img/svc/fire.webp
+تركيب وبرمجة المنزل الذكي img/svc/smart.webp
+عمل الأرضي ومانعات الصواعق svc-earth.webp
+الصيانة وعقود الصيانة img/svc/maint.webp Eng. Ahmed Saeed Selim Hassouna

@@ -1,10 +1,2 @@
-{"v":"i715356"} تأسيس الكهرباء img/svc/wiring.webp
-تشطيب الكهرباء img/svc/finish.webp
-تجميع وتركيب اللوحات img/svc/panel.webp
-تركيب النجف والدلايات img/svc/chand.webp
-تركيب كاميرات المراقبة img/svc/cctv.webp
-تأسيس التيار الخفيف img/svc/low.webp
-تركيب الإنذار والحريق img/svc/fire.webp
-تركيب وبرمجة المنزل الذكي img/svc/smart.webp
-عمل الأرضي ومانعات الصواعق svc-earth.webp
-الصيانة وعقود الصيانة img/svc/maint.webp Eng. Ahmed Saeed Selim Hassouna
+/api/invoice?xpay=1 200 {"key":true,"mode":"test","hook":true}
+/api/invoice 200 {"on":true,"codes":true,"pay":"test"}

@@ -10,11 +10,14 @@ const { chromium } = require('playwright'), fs = require('fs'); fs.mkdirSync('hv
   console.log('ver', await p.evaluate(() => fetch('/version.json').then(r => r.text())));
   const shot = async n => { await p.evaluate(() => document.querySelectorAll('.toast').forEach(e => e.remove())); await p.screenshot({ path: 'hv/shots/' + n + '.png' }); };
   const go = async (h, w) => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(w || 4000); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(800); };
-  await shot('1-home');
-  for (const s of ['.mx-t', '.smt']) { const ok = await p.evaluate(s => { const e = document.querySelector(s); if (!e) return 0; e.scrollIntoView({ block: 'start' }); scrollBy(0, -150); return 1; }, s); await p.waitForTimeout(4000); if (ok) await shot(s === '.smt' ? '3-smart' : '2-sections'); }
-  await go('#cat-chandeliers', 6000); await p.evaluate(() => { const e = document.querySelector('.pgrid'); if (e) { e.scrollIntoView(); scrollBy(0, -130); } }); await p.waitForTimeout(3000); await shot('4-section');
-  await go('#cat-smart', 5000); const id = await p.evaluate(() => { const a = [...document.querySelectorAll('.pgrid a[href^="#p-"]')][0]; return a && a.getAttribute('href'); }); console.log('product', id); if (id) { await go(id, 5000); await shot('5-product'); }
-  await go('#fix', 4000); await shot('6-fix'); await go('#cams', 4000); await shot('7-cams'); await go('#projects', 6000); await shot('8-projects');
-  await go('#shop', 4000);
-  for (const q of ['مفتاح شنايدر', 'شنايدر مفتاح', 'كاميرا داهوا', 'لمبه', 'شريط ليد', 'سلك 3 مم', 'نجفه', 'هارد كاميرات']) { await p.evaluate(q => { const i = document.querySelector('#q'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }, q); await p.waitForTimeout(900); console.log(q, '=>', await p.textContent('#shopN')); }
+
+  const at = async (sel, n, up) => { const y = await p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(x => x.offsetHeight > 20); return e ? e.getBoundingClientRect().top + scrollY : -1; }, sel); console.log(sel, y); if (y < 0) return; await p.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo({ top: y, behavior: 'instant' }); }, Math.max(0, y - (up || 130))); await p.waitForTimeout(4500); await shot(n); };
+  await shot('1-home'); await at('.mx-t', '2-sections'); await at('.smt', '3-smart');
+  await go('#cat-chandeliers', 6000); await at('.pgrid', '4-section');
+  await go('#cat-smart', 5000); await go('#p-kd-K1090011760661001', 6000); await shot('5-product');
+  await go('#fix', 4000); await shot('6-fix'); await go('#cams', 4000); await shot('7-cams');
+  p.on('response', r => { if (/folder|sheet|data\.json|drive/.test(r.url())) console.log(r.status(), r.url().slice(0, 160)); });
+  await go('#projects', 3000); await p.waitForTimeout(12000); await shot('8-projects'); console.log('proj', await p.evaluate(() => (document.querySelector('main') || document.body).innerText.slice(0, 400)));
+  const F = 'https://www.solvitaengineering.com/api/folder?id=19SCOcFEy0CERzcPVRl1HfCHJiRy9wfmP'; console.log(await p.evaluate(u => fetch(u).then(async r => r.status + ' ' + (await r.text()).slice(0, 300)), F));
+  console.log(await p.evaluate(() => fetch('/whatsapp-catalog.csv?x=' + Date.now()).then(async r => r.status + ' ' + (await r.text()).split('\n').slice(0, 7).map(l => l.slice(0, 90)).join('\n'))));
   await b.close(); })().catch(e => { console.log('FAIL', e.message); process.exit(1); });

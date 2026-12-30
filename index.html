@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715391"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715392"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3466,10 +3466,14 @@ html body #view .sf-rail.sf-expanded .ptiles,html body #view .sf-rail.sf-expande
 #view .toolmain-choice.on{background:linear-gradient(180deg,#f7d680,#e5ae3a);border-color:#f3cd6c;color:#1b1405}
 #view .toolmain-choice.on small,#view .toolmain-choice.on .toolmain-icon{color:#1b1405}
 #view .toolmain-choice:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* Tools shop only: make the many cards stable and cheap to paint. */
+#view .tools-fast-grid .pc,#view .tools-fast-grid .pc:hover{transition:none!important;transform:none!important;animation:none!important;box-shadow:none!important}
+#view .tools-fast-grid .pc::before,#view .tools-fast-grid .pc-im::after{display:none!important}
+#view .tools-fast-grid .pc-im img{transition:none!important;will-change:auto!important}
 #view .tools-dept-rail .ptiles .pt{text-decoration:none}
 @media(min-width:981px){
  html body #view .tools-dept-rail .ptiles{display:grid!important;grid-template-columns:repeat(var(--tool-cols,3),minmax(0,1fr));overflow:visible!important}
- html body #view .tools-dept-rail .ptiles .pt{min-width:0!important;max-width:none!important;min-height:48px;height:auto!important;padding:6px 9px!important;justify-content:center!important}
+ html body #view .tools-dept-rail .ptiles .pt{grid-column:span var(--tool-span,1);min-width:0!important;max-width:none!important;min-height:42px;height:auto!important;padding:5px 8px!important;justify-content:center!important}
  html body #view .tools-dept-rail .ptiles .pt b{white-space:normal!important;line-height:1.2}
  #view .tools-dept-rail .sf-head button{display:none}
 }
@@ -5043,14 +5047,25 @@ function matches(p, q) {
 }
 // one colour per main section in the shop side menu (lighting gold, electricity blue, infrastructure copper, low current teal)
 var DEPC = ['#f6c453', '#4da3ff', '#f08a4b', '#2ec4a5', '#b48cff', '#ff7aa8'];
+/* A tools view used to re-count the entire catalog once per sidebar link. Count all visible products in one pass. */
+function toolCountSnapshot(onlyTools) {
+  var byCat=Object.create(null), byDept=Object.create(null), cats=Object.create(null), fam={power:0,hand:0};
+  CAT.cats.forEach(function(c){cats[c.id]=c.dept;});
+  CAT.products.forEach(function(p){var dep=cats[p.cat];if(onlyTools&&dep!=='tools')return;if(noPh(p))return;byCat[p.cat]=(byCat[p.cat]||0)+1;if(dep)byDept[dep]=(byDept[dep]||0)+1;if(dep==='tools')fam[toolFamily(p.cat)]++;});
+  return {cats:byCat,depts:byDept,fam:fam};
+}
+function isToolsView(h) { return /^#?(?:d-tools(?:-power|-hand)?$|cat-tools-)/.test(h || ''); }
+function toolShopStep() { return isToolsView(location.hash) ? 24 : 48; }
+var TOOLSCROLL = null;
 function vShop(catId, deptId) {
   if (toolGroupFromDept(deptId)) deptId = 'tools';
-  var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats();
+  var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats(), counts = (d && d.id==='tools') ? toolCountSnapshot(false) : null;
+  var countCat = function(id){return counts ? counts.cats[id]||0 : nIn(function(p){return p.cat===id;});}, countDept = function(id){return counts ? counts.depts[id]||0 : nIn(function(p){return inDept(p,id);});};
   var cr = '<a href="#home">' + t('home') + '</a><span class="s">/</span>' + (c || d ? '<a href="#shop">' + t('shop') + '</a><span class="s">/</span>' : '<span>' + t('shop') + '</span>') +
     (d ? (c ? '<a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a><span class="s">/</span>' : '<span>' + esc(catName(d)) + '</span>') : '') + (c ? '<span>' + esc(catName(c)) + '</span>' : '');
-  var cnt = function (y) { return '<small>' + nIn(function (p) { return p.cat === y.id; }) + '</small>'; };
+  var cnt = function (y) { return '<small>' + countCat(y.id) + '</small>'; };
   var side = '<a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + ic('store') + t('all') + '<small>' + CAT.products.length + '</small></a>' +
-    visibleDepts().map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && !c ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + nIn(function (p) { return inDept(p, x.id); }) + '</small></a>' +
+    visibleDepts().map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && !c ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + countDept(x.id) + '</small></a>' +
       catsIn(x.id).map(function (y) { return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>'; }).join('') +
     (lone.length ? '<div class="sg">' + lone.map(function (y) { return '<a class="' + (c && c.id === y.id ? 'on' : '') + '" href="#cat-' + esc(y.id) + '">' + ic(y.icon || 'package') + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>' : '');
   var chips = '<div class="chips' + (c || d ? ' m-hide' : '') + '"><a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + t('all') + '</a>' + visibleDepts().map(function (x) { return '<a href="#d-' + esc(x.id) + '" class="' + (d && d.id === x.id ? 'on' : '') + '">' + esc(catName(x)) + '</a>'; }).join('') +
@@ -5058,7 +5073,7 @@ function vShop(catId, deptId) {
     (d ? '<div class="chips sub' + (c ? ' m-hide' : '') + '"><a href="#d-' + esc(d.id) + '" class="' + (!c ? 'on' : '') + '">' + t('allIn') + '</a>' + catsIn(d.id).map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' : '');
   var bn = '';
   if (c || d) { // phone: section banner under the back button (hidden on desktop)
-    var bx = c || d, bi = (CAT.depts || []).indexOf(d), bcs = c ? [c] : catsIn(d.id), bk = nIn(function (p) { return c ? p.cat === c.id : inDept(p, d.id); });
+    var bx = c || d, bi = (CAT.depts || []).indexOf(d), bcs = c ? [c] : catsIn(d.id), bk = c ? countCat(c.id) : countDept(d.id);
     bn = '<div class="dbn" style="--dc:' + DEPC[(bi < 0 ? 0 : bi) % DEPC.length] + '"><span class="dbn-ic">' + ic(bx.icon || (d && d.icon) || 'package') + '</span><div class="dbn-t">' + (c && d ? '<small>' + esc(catName(d)) + '</small>' : '<small>' + (LANG === 'ar' ? 'قسم' : 'Department') + '</small>') + '<b>' + esc(catName(bx)) + '</b><em>' + (c ? '' : bcs.length + ' ' + t('cats') + ' · ') + bk + ' ' + t('products') + '</em></div>' + (bcs[0] && bcs[0].img ? '<span class="dbn-ph"><img src="' + esc(coverImg(bcs[0].img)) + '" alt="" loading="lazy"></span>' : '') + '</div>';
   }
   return '<div class="wrap"><div class="phead' + (bn ? ' has-bn' : '') + '"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1>' + bn + '</div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
@@ -5371,19 +5386,21 @@ function toolGroupName(g) { return g === 'power' ? A2('العِدّة الكهر
 function toolDeptRail(c, d, group) {
   if (!(c && c.dept === 'tools' || d && d.id === 'tools')) return '';
   group = c ? toolFamily(c.id) : group || '';
-  var all = catsIn('tools'), cs = group ? all.filter(function (y) { return toolFamily(y.id) === group; }) : [], keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb','tools-bits':'drill','tools-discs':'wrench','tools-measure':'layout-grid','tools-pliers':'wrench','tools-electric-hand':'zap','tools-hand-drivers':'wrench','tools-wrenches':'wrench','tools-meters':'zap','tools-cutters':'cable','tools-manual-hammers':'wrench','tools-hand-kits':'package','tools-accessories':'package'};
-  var head = '<div class="tools-main" role="navigation" aria-label="' + A2('اختار نوع العِدّة','Choose tool family') + '">' + [['','layout-grid'],['power','drill'],['hand','wrench']].map(function (x) { var k=x[0], current=k===group, n=nIn(function(p){return inDept(p,'tools') && (!k || toolFamily(p.cat)===k);});return '<a href="#d-tools' + (k ? '-' + k : '') + '" class="toolmain-choice' + (current ? ' on' : '') + '"' + (current ? ' aria-current="page"' : '') + '><span class="toolmain-icon">' + ic(x[1]) + '</span><b>' + esc(toolGroupName(k)) + '</b><small>' + n + '</small></a>';}).join('') + '</div>';
+  var all = catsIn('tools'), cs = group ? all.filter(function (y) { return toolFamily(y.id) === group; }) : [], ct = toolCountSnapshot(true), keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb','tools-bits':'drill','tools-discs':'wrench','tools-measure':'layout-grid','tools-pliers':'wrench','tools-electric-hand':'zap','tools-hand-drivers':'wrench','tools-wrenches':'wrench','tools-meters':'zap','tools-cutters':'cable','tools-manual-hammers':'wrench','tools-hand-kits':'package','tools-accessories':'package'};
+  var head = '<div class="tools-main" role="navigation" aria-label="' + A2('اختار نوع العِدّة','Choose tool family') + '">' + [['','layout-grid'],['power','drill'],['hand','wrench']].map(function (x) { var k=x[0], current=k===group, n=k ? ct.fam[k] : ct.depts.tools||0;return '<a href="#d-tools' + (k ? '-' + k : '') + '" class="toolmain-choice' + (current ? ' on' : '') + '"' + (current ? ' aria-current="page"' : '') + '><span class="toolmain-icon">' + ic(x[1]) + '</span><b>' + esc(toolGroupName(k)) + '</b><small>' + n + '</small></a>';}).join('') + '</div>';
   if (!group || !cs.length) return head;
-  var tile = function (y) { var current=c && c.id===y.id;return '<a class="pt' + (current ? ' on' : '') + '" href="#cat-' + esc(y.id) + '"' + (current ? ' aria-current="page"' : '') + '><span class="pt-ic">' + ic(keys[y.id] || y.icon || 'package') + '</span><b>' + esc(catName(y)) + '</b><small>' + nIn(function(p){return p.cat===y.id;}) + '</small></a>'; };
-  var html = '<div class="ptiles" role="navigation" style="--tool-cols:' + Math.max(2,Math.min(4,Math.ceil(cs.length/3))) + '" aria-label="' + A2('أنواع العِدّة','Tool categories') + '">' + cs.map(tile).join('') + '</div>';
+  var top = cs.length<=6 ? cs.length : Math.ceil(cs.length/2), bot=cs.length-top, cols=!bot||top===bot?top:top*bot;
+  var tile = function (y,i) { var current=c && c.id===y.id, span=bot&&top!==bot?(i<top?bot:top):1;return '<a class="pt' + (current ? ' on' : '') + '" style="--tool-span:' + span + '" href="#cat-' + esc(y.id) + '"' + (current ? ' aria-current="page"' : '') + '><span class="pt-ic">' + ic(keys[y.id] || y.icon || 'package') + '</span><b>' + esc(catName(y)) + '</b><small>' + (ct.cats[y.id]||0) + '</small></a>'; };
+  var html = '<div class="ptiles" role="navigation" style="--tool-cols:' + cols + '" aria-label="' + A2('أنواع العِدّة','Tool categories') + '">' + cs.map(tile).join('') + '</div>';
   return head + sfRail(html, A2('التصنيفات الفرعية','Subcategories'), 'tools-dept', cs.length).replace('class="sf-rail"', 'class="sf-rail tools-dept-rail"');
 }
 function fillShop(catId, deptId) {
   var rawDept = deptId, toolGroup = toolGroupFromDept(deptId); if (toolGroup) deptId = 'tools';
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
-  var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && (!toolGroup || toolFamily(p.cat) === toolGroup) && matches(p, ST.q) && (!ST.inStock || p.stock); });
+  var toolScope = !!(c && c.dept==='tools' || d && d.id==='tools');
+  var list = CAT.products.filter(function (p) { if(toolScope && (!/^tools-/.test(p.cat)||c&&p.cat!==c.id||toolGroup&&toolFamily(p.cat)!==toolGroup))return false; return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
-  var key = (catId || '') + '|' + (rawDept || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.wsize = ''; ST.lim = 48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
+  var key = (catId || '') + '|' + (rawDept || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.wsize = ''; ST.lim = toolScope?24:48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
   if (ST.brand && brands.indexOf(ST.brand) < 0) ST.brand = '';
   if (ST.brand) list = list.filter(function (p) { return bnd(p.brand) === ST.brand; });
@@ -5405,7 +5422,7 @@ function fillShop(catId, deptId) {
   var wc = c && c.id === 'cables' ? wireSizeControls(list) : null;
   if (wc) { list = wc.list; shown=list.slice(0,ST.lim); more=list.length-shown.length; $('shopN').textContent=list.length + ' ' + t('results'); }
   bar = toolDeptRail(c, d, toolGroup) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
-  g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
+  g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + (toolScope?' tools-fast-grid':'') + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
 }
 var PQ = 1;
 function vProduct(id) {
@@ -6571,7 +6588,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715391', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715392', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -6957,7 +6974,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-pj')) { openProject(+el.getAttribute('data-pj'), +el.getAttribute('data-pjk') || 0); return; }
   if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === 'next') { var si = SKINS.map(function (x) { return x[0]; }).indexOf(SKIN); ns = SKINS[(si + 1) % SKINS.length][0]; } if (ns === SKIN) return; var wasBlue = SKIN === 'blue'; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); if (SKIN === 'blue' || wasBlue) { keepSpot(function () { shell(); CUR = ''; route({ keep: true, quiet: true }); }); return; } document.querySelectorAll('[data-sk="next"]').forEach(function (b) { b.outerHTML = skinSw(); }); return; } // colours are all CSS: nothing is drawn again, so the customer stays exactly where he was
   if (el.hasAttribute('data-themet')) { THEME = THEME === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('solvita-theme2', THEME); } catch (e) {} applyTheme(); el.setAttribute('aria-label', t(THEME === 'dark' ? 'toLight' : 'toDark')); el.innerHTML = ic(THEME === 'dark' ? 'sun' : 'moon') + '<span class="hide-sm">' + t(THEME === 'dark' ? 'toLight' : 'toDark') + '</span>'; return; }
-  if (el.hasAttribute('data-ptype')) { ST.ptype = el.getAttribute('data-ptype'); ST.lim = 48; var rail = el.closest('.sf-rail'), rid = rail && rail.getAttribute('data-sf-id'), sc = rail && rail.querySelector('.ptiles,.lsty'), sx = sc ? sc.scrollLeft : 0; var h0 = (location.hash || '').slice(1); fillShopH(h0); var nr = rid && document.querySelector('.sf-rail[data-sf-id="' + rid + '"]'), nt = nr && nr.querySelector('.ptiles,.lsty'); if (nt) { nt.scrollLeft = sx; var on = nt.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } return; }
+  if (el.hasAttribute('data-ptype')) { ST.ptype = el.getAttribute('data-ptype'); ST.lim = toolShopStep(); var rail = el.closest('.sf-rail'), rid = rail && rail.getAttribute('data-sf-id'), sc = rail && rail.querySelector('.ptiles,.lsty'), sx = sc ? sc.scrollLeft : 0; var h0 = (location.hash || '').slice(1); fillShopH(h0); var nr = rid && document.querySelector('.sf-rail[data-sf-id="' + rid + '"]'), nt = nr && nr.querySelector('.ptiles,.lsty'); if (nt) { nt.scrollLeft = sx; var on = nt.querySelector('.on'); if (on && !isToolsView(location.hash)) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } return; }
   if (el.hasAttribute('data-tg')) { ev.preventDefault(); var tg = $('tg' + el.getAttribute('data-tg')); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (el.hasAttribute('data-lang')) { var nl = el.getAttribute('data-lang') || (LANG === 'ar' ? 'en' : 'ar'); if (nl === LANG) return; LANG = nl; try { localStorage.setItem('solvita-lang', LANG); } catch (e) {} keepSpot(function () { shell(); CUR = ''; route({ keep: true, quiet: true }); }); return; }
   if (el.hasAttribute('data-clearq')) { ST.q = ''; $('q').value = ''; route({ keep: true, quiet: true, force: true }); return; }
@@ -6995,7 +7012,7 @@ document.addEventListener('input', function (ev) {
 });
 document.addEventListener('change', function (ev) {
   var el = ev.target;
-  if (el.id === 'shopBrand') { ST.brand = el.value; ST.lim = 48; fillShopH(location.hash.slice(1)); }
+  if (el.id === 'shopBrand') { ST.brand = el.value; ST.lim = toolShopStep(); fillShopH(location.hash.slice(1)); }
   else if (el.id === 'sortSel') { ST.sort = el.value; var h = location.hash.slice(1); fillShopH(h); }
   else if (el.id === 'inStock') { ST.inStock = el.checked; var h2 = location.hash.slice(1); fillShopH(h2); }
   else if (el.id === 'af-cat') { AF.cat = el.value; fillAdmin(); }
@@ -7015,6 +7032,8 @@ window.addEventListener('pagehide', plSave);
 window.addEventListener('hashchange', function () {
   if ($('layer').innerHTML) closeLayer();
   plSave(); var ix = plIx(), was = PL.m[ix]; PL.ix = ix; PL.h = location.hash; PL.y = 0; if (was && was.h !== PL.h) was = null;
+  var hold=TOOLSCROLL; TOOLSCROLL=null;
+  if(hold && hold.h===PL.h){var tok=++TOPTOK;USERSCR=false;route({keep:true,quiet:true});var restore=function(){if(tok!==TOPTOK||USERSCR||location.hash!==hold.h)return;var side=document.querySelector('#view .side');if(side)side.scrollTop=hold.sy;window.scrollTo({top:hold.y,behavior:'instant'});PL.y=window.scrollY;};restore();requestAnimationFrame(restore);return;}
   if (!was) { route(); return; }
   if (was.k !== undefined && /^#(shop|cat-|d-)/.test(PL.h)) { ST.q = was.q || ''; ST.bkey = was.k; ST.brand = was.b || ''; ST.ptype = was.t || ''; ST.wsize = was.ws || ''; ST.lim = was.l || 48; if ($('q')) $('q').value = ST.q; }
   route({ keep: true }); PL.y = was.y; var tok = ++TOPTOK; USERSCR = false;
@@ -7412,7 +7431,7 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-brand],[data-more]'); if (!b || !$('shopGrid')) return;
-  e.preventDefault(); if (b.hasAttribute('data-more')) ST.lim += 48; else { ST.brand = b.getAttribute('data-brand'); ST.lim = 48; }
+  e.preventDefault(); if (b.hasAttribute('data-more')) ST.lim += toolShopStep(); else { ST.brand = b.getAttribute('data-brand'); ST.lim = toolShopStep(); }
   var h = (location.hash || '').slice(1); fillShop(/^cat-/.test(h) ? h.slice(4) : '', /^d-/.test(h) ? h.slice(2) : '');
 });
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ldcsv]')) { e.preventDefault(); leadsCsv(); } });
@@ -8648,7 +8667,9 @@ document.addEventListener('click', function (e) {
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   var h = a.getAttribute('href'); if (!h || h === location.hash) return;
   if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;
-  e.preventDefault(); location.replace(h);
+  e.preventDefault();
+  if(isToolsView(location.hash)&&isToolsView(h)){var side=document.querySelector('#view .side');TOOLSCROLL={h:h,y:window.scrollY,sy:side?side.scrollTop:0};}
+  location.replace(h);
 });
 Object.assign(T, {
   instGo: ['تثبيت', 'Install'], instPm: ['مجاني، ويفتح بلمسة واحدة من شاشة هاتفك.', 'Free, one tap away on your home screen.'], instPc: ['مجاني، ويفتح من سطح المكتب بضغطة واحدة.', 'Free, one click away on your desktop.'],

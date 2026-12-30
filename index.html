@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715404"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715405"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4489,12 +4489,10 @@ function addCatalogModels() {
     ["Crown","CDi 4|600","أمبليفاير 4 قنوات بقدرة 600 وات لكل قناة","Four-channel installation amplifier","4 × 600 W • Analog inputs","أمبليفايرات","https://adn.harmanpro.com/product_attachments/product_attachments/6060_1728939532/Crown_CDi_DriveCore_4600_Front_x_large.webp"],
     ["Bose Professional","PowerShareX PSX2404D","أمبليفاير ذكي 4 قنوات بقدرة إجمالية 2400 وات","Four-channel smart amplifier","2400 W total • Dante","أمبليفايرات","https://assets.boseprofessional.com/m/2f4c145451569b35/original/PSX_2404D_I-Studio_FrontRightFacing-png.png"]
   ];
-  if (!deptOf('fire')) CAT.depts.push({id:'fire', ar:'إنذار الحريق', en:'Fire Alarm', icon:'siren', img:models[0][6]});
   models.forEach(function (r) {
     var brand = r[0], model = r[1], sound = r[5] === 'سماعات' || r[5] === 'أمبليفايرات';
-    var cat = sound ? 'sound' : 'fire-' + brand.toLowerCase();
-    var id = (sound ? 'snd-' + brand : cat).toLowerCase().replace(/ /g, '-') + '-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-    if (!sound && !catOf(cat)) CAT.cats.push({id:cat, dept:'fire', ar:brand, en:brand, icon:'siren', img:r[6]});
+    var cat = sound ? 'sound' : 'alarm';
+    var id = ((sound ? 'snd-' : 'fire-') + brand).toLowerCase().replace(/ /g, '-') + '-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
     if (CAT.products.some(function (p) { return p.id === id; })) return;
     var name = {ar:brand+' '+model+' – '+r[2], en:brand+' '+model+' '+r[3]};
     CAT.products.push({id:id, cat:cat, img:r[6], name:name, price:0, old:0, unit:{ar:'قطعة',en:'piece'}, stock:false, quoteOnly:true, featured:false, specs:[model,r[4]], desc:{ar:r[2]+' • '+r[4],en:r[3]+' • '+r[4]}, brand:brand, type:r[5]});
@@ -5490,9 +5488,20 @@ function fillShop(catId, deptId) {
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
   var key = (catId || '') + '|' + (rawDept || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.wsize = ''; ST.lim = toolScope?24:48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
+  var alarmBrands = '';
+  if (catId === 'alarm' && brands.length) {
+    var fireList = list;
+    var choices = [''].concat(brands.slice().sort());
+    alarmBrands = sfRail('<div class="ptiles" role="group">' + choices.map(function (b, i) {
+      var active = b === ST.brand || (!b && brands.indexOf(ST.brand) < 0);
+      var count = b ? fireList.filter(function (p) { return bnd(p.brand) === b; }).length : fireList.length;
+      return '<button type="button" data-brand="' + esc(b) + '" aria-pressed="' + active + '" class="pt' + (active ? ' on' : '') + '" style="--i:' + i + '"><b>' + esc(b || t('allBrands')) + '</b><small>' + count + '</small></button>';
+    }).join('') + '</div>', A2('الماركات', 'Brands'), 'alarm-brands', choices.length);
+  }
   if (ST.brand && brands.indexOf(ST.brand) < 0) ST.brand = '';
   if (ST.brand) list = list.filter(function (p) { return bnd(p.brand) === ST.brand; });
   list = wireOrder(sorted(list));
+  if (catId === 'alarm' && ST.sort === 'featured') list.sort(function (a, b) { return Number(!!b.quoteOnly) - Number(!!a.quoteOnly); });
   var bar = '', brandSlot = $('shopBrandSlot'), brandControl = function () { return brands.length > 1 ? '<select class="sf-brand" id="shopBrand" aria-label="' + A2('الماركة', 'Brand') + '"><option value="">' + t('allBrands') + '</option>' + brands.sort(function (a, b) { return a.localeCompare(b, LANG === 'ar' ? 'ar' : 'en'); }).map(function (b) { return '<option value="' + esc(b) + '"' + (ST.brand === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select>' : ''; };
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : toolGroup ? toolGroupName(toolGroup) : d ? catName(d) : t('all'));
@@ -5509,7 +5518,7 @@ function fillShop(catId, deptId) {
   if (brandSlot) { var bc = lv && (MKK[c.id] || c.id === 'boxes') ? '' : brandControl(); if (brandSlot.innerHTML !== bc) brandSlot.innerHTML = bc; }
   var wc = c && c.id === 'cables' ? wireSizeControls(list) : null;
   if (wc) { list = wc.list; shown=list.slice(0,ST.lim); more=list.length-shown.length; $('shopN').textContent=list.length + ' ' + t('results'); }
-  bar = toolDeptRail(c, d, toolGroup) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
+  bar = alarmBrands + toolDeptRail(c, d, toolGroup) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
   g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + (toolScope?' tools-fast-grid':'') + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
 }
 var PQ = 1;
@@ -6356,6 +6365,7 @@ setInterval(tickOffer, 1000);
 function baSlider(before, after) { return '<div class="ba" style="--p:50%"><img src="' + esc(after) + '" alt=""><div class="ba-b"><img src="' + esc(before) + '" alt=""></div><i class="ba-h"></i><span class="ba-l b">' + A2('قبل', 'Before') + '</span><span class="ba-l a">' + A2('بعد', 'After') + '</span><input class="ba-r" type="range" min="0" max="100" value="50" aria-label="' + A2('قبل وبعد', 'Before and after') + '"></div>'; }
 
 function route(o) {
+  if (/^#(d-fire|cat-fire-(honeywell|notifier|simplex|hochiki|apollo|gst|c-tec|bosch))$/.test(location.hash)) { location.replace('#cat-alarm'); return; }
   if (location.hash === '#cat-pendants' || location.hash === '#cat-sconces') { LTGO = location.hash === '#cat-pendants' ? 'دلايات|' : 'أباليك|'; location.replace('#cat-chandeliers'); return; } // now inside the chandeliers section
   if (location.hash === '#cat-sei-power' || location.hash === '#cat-sei-rough') { location.replace(location.hash === '#cat-sei-power' ? '#cat-cables' : '#d-rough'); return; }
   if (location.hash === '#cat-sas-flat') { LTGO = 'ساس فلات|'; location.replace('#cat-wiring'); return; }
@@ -6810,7 +6820,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715404', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715405', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -7653,7 +7663,7 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-brand],[data-more]'); if (!b || !$('shopGrid')) return;
-  e.preventDefault(); if (b.hasAttribute('data-more')) ST.lim += toolShopStep(); else { ST.brand = b.getAttribute('data-brand'); ST.lim = toolShopStep(); }
+  e.preventDefault(); if (b.hasAttribute('data-more')) ST.lim += toolShopStep(); else { ST.brand = b.getAttribute('data-brand'); if (location.hash === '#cat-alarm') ST.ptype = ''; ST.lim = toolShopStep(); }
   var h = (location.hash || '').slice(1); fillShop(/^cat-/.test(h) ? h.slice(4) : '', /^d-/.test(h) ? h.slice(2) : '');
 });
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ldcsv]')) { e.preventDefault(); leadsCsv(); } });

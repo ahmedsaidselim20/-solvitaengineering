@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715393"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715394"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3397,6 +3397,23 @@ body:has(.fx) .ai-fab{display:none!important}.fx.wrap{max-width:1180px;padding-b
 .fx-ok{max-width:520px;margin:26px auto;padding:32px 22px;border-radius:20px;background:var(--surface);border:1px solid var(--line-2);display:grid;gap:12px;justify-items:center;text-align:center}.fx-ok>.ico{width:52px;height:52px;color:#2f9e5b}.fx-ok h1{font-size:1.5rem;margin:0}.fx-ok p{margin:0;line-height:1.8}.fx-ob{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .ot.ot4{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-tag{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--amber);color:var(--on-amber)}.fx-tag .ico{width:13px;height:13px}.fx-tag.u{background:#c8362a;color:#fff}
 .fx-now{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;line-height:1.7}.fx-now .ico{flex:none;color:#f0604f}.fx-gt{display:inline-flex;align-items:center;gap:8px}
+/* Desktop appointment picker: keep the upright reels and their 52px step; only polish this section. */
+@media (min-width:861px){
+  #fxTime .fx-wh{width:100%;max-width:536px;margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+  #fxTime .fx-wn{font-size:.96rem;font-weight:700;letter-spacing:0;color:var(--ink);padding:0 4px}
+  #fxTime .fx-wr{height:226px;border-radius:20px;border-color:color-mix(in srgb,var(--amber) 25%,var(--line));background:linear-gradient(160deg,#192b42 0%,#101c2c 48%,#0b1522 100%);box-shadow:0 8px 24px -18px #000}
+  html[data-theme="light"] #fxTime .fx-wr{border-color:var(--line-2);background:linear-gradient(160deg,#f4f7fb,#eef2f8 48%,#e8edf4)}
+  #fxTime .fx-wr:before{inset-inline:8px;top:86px;height:52px;border-radius:12px;background:linear-gradient(105deg,color-mix(in srgb,var(--amber) 17%,var(--surface)),var(--amber-soft));border:1px solid var(--amber);box-shadow:0 2px 10px -5px var(--amber)}
+  #fxTime .fx-wc{padding-block:86px;-webkit-mask:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+  #fxTime .fx-wc>div{opacity:.76}
+  #fxTime .fx-wc>[aria-selected=true]{opacity:1}
+  #fxTime .fx-wc>[aria-selected=true] b{font-size:1.12rem}
+  #fxTime .fx-wa{width:52px;height:32px;margin-left:-26px;background:color-mix(in srgb,var(--surface) 86%,var(--amber));border:1px solid color-mix(in srgb,var(--amber) 36%,var(--line));color:var(--amber-ink)}
+  #fxTime .fx-wa:hover{background:var(--amber-soft);border-color:var(--amber)}
+  #fxTime .fx-wa.l{top:8px}#fxTime .fx-wa.r{bottom:8px}
+  #fxTime #fxPk{box-sizing:border-box;max-width:536px;min-height:48px;justify-content:center;margin:14px auto 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--amber) 38%,var(--line));border-radius:14px;background:var(--amber-soft);font-weight:700;text-align:center}
+  #fxTime #fxPk .ico{width:20px;height:20px;color:var(--amber-ink)}
+}
 @media (max-width:1100px){.fx-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.fx-h{padding:20px 18px 0;gap:4px;border-radius:18px}.fx-h>div{padding-bottom:20px}.fx-h h1{font-size:1.45rem}.fx-h p{font-size:.86rem;margin-bottom:4px}.fx-h ul{display:grid;gap:7px;margin-top:12px}.fx-h li{font-size:.9rem}.fx-h img{width:104px;height:116px;margin-bottom:-12px;margin-inline-end:-6px}.fx-ty{gap:8px}.fx-ty button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px}.fx-ty b{font-size:.98rem;line-height:1.5}.fx-ty small{font-size:.86rem}.fx-m>section{padding:20px 14px}.fx-md{display:flex}.fx-md button{flex:1;padding:0 8px}.fx-k{gap:7px}.fx-k button{min-height:86px;padding:9px 3px;font-size:.78rem;gap:7px}.fx-k .ico{width:24px;height:24px}.fx-b .btn{display:none}.fx-bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px 9px 16px;border-radius:16px;border:1px solid var(--amber);background:var(--surface);box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}.fx-bar>div{display:grid;line-height:1.5}.fx-bar small{color:var(--muted);font-size:.8rem}.fx-bar b{font-size:1.1rem}.fx-bar .btn{min-height:48px;padding:0 22px}.fx-g{grid-template-columns:minmax(0,1fr);gap:24px}.fx-b{position:static}.fx-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fx-w{flex-wrap:wrap}.fx-w p{flex:1 1 200px}.fx-w .btn{width:100%;justify-content:center}}
 img[src*="sei-eg.com/"][src*="Untitled-340"]{object-fit:contain!important;background:#0C1D3A;padding:6%;box-sizing:border-box}
@@ -6588,7 +6605,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715393', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715394', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715365"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715370"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3453,16 +3453,170 @@ function catMatch(cats, cv, nar, nen) {
   var score = function (x) { var n = 0; norm(x.ar).split(' ').concat(norm(x.en).split(' ')).forEach(function (w) { w = w.replace(/(ات|ة|s)$/, ''); if (w.length > 2 && name.indexOf(w) >= 0) n++; }); return n; };
   return cand.slice().sort(function (a, b) { return score(b) - score(a); })[0];
 }
+// Preview overlay only. Keep existing sheet records and cable photos intact.
+var seiPlasticPhotos = {
+  "1": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "2": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "3": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "4": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "5": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "6": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "7": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "8": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "9": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "10": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "11": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "12": "https://www.solvitaengineering.com/p/26dkwm5i3sb.webp",
+  "13": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "14": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "15": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "16": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "17": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "18": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "19": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "20": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "21": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "22": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "23": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "24": "https://www.solvitaengineering.com/p/hn1fh59w0c.webp",
+  "25": "img/cat/pv-pipe-20.webp",
+  "26": "img/cat/pv-pipe-25.webp",
+  "27": "img/cat/pv-pipe-32.webp",
+  "28": "img/cat/pv-pipe-40.webp",
+  "29": "img/cat/pv-pipe-50.webp",
+  "30": "img/cat/pv-pipe-20.webp",
+  "31": "img/cat/pv-pipe-25.webp",
+  "32": "img/cat/pv-pipe-32.webp",
+  "33": "img/cat/pv-pipe-40.webp",
+  "34": "img/cat/pv-pipe-50.webp",
+  "35": "img/cat/pv-pipe-20.webp",
+  "36": "img/cat/pv-pipe-25.webp",
+  "37": "img/cat/pv-pipe-32.webp",
+  "38": "img/cat/pv-pipe-40.webp",
+  "39": "img/cat/pv-pipe-50.webp",
+  "40": "https://www.solvitaengineering.com/p/10gq9j7rcs2.webp",
+  "41": "https://www.solvitaengineering.com/p/10gq9j7rcs2.webp",
+  "42": "https://www.solvitaengineering.com/p/10gq9j7rcs2.webp",
+  "43": "https://www.solvitaengineering.com/p/10gq9j7rcs2.webp",
+  "46": "https://www.solvitaengineering.com/p/1v0vgcbjj5y.webp",
+  "53": "img/cat/pv-bend-20.webp",
+  "54": "img/cat/pv-bend-25.webp",
+  "55": "img/cat/pv-bend-32.webp",
+  "56": "img/cat/pv-bend-40.webp",
+  "57": "img/cat/pv-bend-50.webp",
+  "58": "img/cat/pv-adp-20.webp",
+  "59": "img/cat/pv-adp-25.webp",
+  "60": "img/cat/pv-adp-32.webp",
+  "61": "img/cat/pv-adp-40.webp",
+  "62": "img/cat/pv-adp-50.webp",
+  "63": "img/cat/pv-base-20.webp",
+  "64": "img/cat/pv-base-25.webp",
+  "65": "img/cat/pv-base-32.webp",
+  "66": "img/cat/pv-base-40.webp",
+  "67": "img/cat/pv-base-50.webp",
+  "68": "img/cat/pv-sad-20.webp",
+  "69": "img/cat/pv-sad-25.webp",
+  "70": "img/cat/pv-sad-32.webp",
+  "71": "img/cat/pv-end-20.webp",
+  "72": "img/cat/pv-end-25.webp",
+  "73": "img/cat/pv-thr-20.webp",
+  "74": "img/cat/pv-thr-25.webp",
+  "75": "img/cat/pv-ang-20.webp",
+  "76": "img/cat/pv-ang-25.webp",
+  "77": "img/cat/pv-b3-20.webp",
+  "78": "img/cat/pv-b3-25.webp",
+  "79": "img/cat/pv-b4-20.webp",
+  "80": "img/cat/pv-b4-25.webp",
+  "81": "img/cat/pv-h-20.webp",
+  "82": "img/cat/pv-h-25.webp",
+  "83": "img/cat/pv-y-20.webp",
+  "84": "img/cat/pv-y-25.webp",
+  "85": "img/cat/pv-u-20.webp",
+  "86": "img/cat/pv-u-25.webp",
+  "87": "img/cat/pv-lid.webp",
+  "88": "https://www.solvitaengineering.com/p/y5f77aqrjj.webp",
+  "90": "https://www.solvitaengineering.com/p/1vxj0norzq4.webp",
+  "91": "img/cat/pv-sq-10.webp",
+  "92": "https://www.solvitaengineering.com/p/7ykzuberue.webp",
+  "94": "https://www.solvitaengineering.com/p/m3qwg1392t.webp",
+  "95": "https://www.solvitaengineering.com/p/1vxj0norzq4.webp"
+};
+var seiCatalogItems = [
+["spr-0-20","سوستة ثني مواسير خفيف 20 مم","Bending spring light 20 mm","img/cat/pv-spr-20.webp#sei","سوست الثني","L 4120","قطعة","piece"],
+["spr-0-25","سوستة ثني مواسير خفيف 25 مم","Bending spring light 25 mm","img/cat/pv-spr-25.webp#sei","سوست الثني","L 4125","قطعة","piece"],
+["spr-0-32","سوستة ثني مواسير خفيف 32 مم","Bending spring light 32 mm","img/cat/pv-spr-32.webp#sei","سوست الثني","L 4132","قطعة","piece"],
+["spr-1-20","سوستة ثني مواسير عادي 20 مم","Bending spring normal 20 mm","img/cat/pv-spr-20.webp#sei","سوست الثني","M 4120","قطعة","piece"],
+["spr-1-25","سوستة ثني مواسير عادي 25 مم","Bending spring normal 25 mm","img/cat/pv-spr-25.webp#sei","سوست الثني","M 4125","قطعة","piece"],
+["spr-1-32","سوستة ثني مواسير عادي 32 مم","Bending spring normal 32 mm","img/cat/pv-spr-32.webp#sei","سوست الثني","M 4132","قطعة","piece"],
+["spr-2-20","سوستة ثني مواسير ثقيل 20 مم","Bending spring heavy 20 mm","img/cat/pv-spr-20.webp#sei","سوست الثني","1/1320s","قطعة","piece"],
+["spr-2-25","سوستة ثني مواسير ثقيل 25 مم","Bending spring heavy 25 mm","img/cat/pv-spr-25.webp#sei","سوست الثني","1/1325s","قطعة","piece"],
+["spr-2-32","سوستة ثني مواسير ثقيل 32 مم","Bending spring heavy 32 mm","img/cat/pv-spr-32.webp#sei","سوست الثني","1/1332s","قطعة","piece"],
+["spr-3-20","سوستة ثني مواسير ثقيل جدًا 20 مم","Bending spring very heavy 20 mm","img/cat/pv-spr-20.webp#sei","سوست الثني","V 1320s","قطعة","piece"],
+["spr-3-25","سوستة ثني مواسير ثقيل جدًا 25 مم","Bending spring very heavy 25 mm","img/cat/pv-spr-25.webp#sei","سوست الثني","V 1325s","قطعة","piece"],
+["spr-3-32","سوستة ثني مواسير ثقيل جدًا 32 مم","Bending spring very heavy 32 mm","img/cat/pv-spr-32.webp#sei","سوست الثني","V 1332s","قطعة","piece"],
+["red-25","جلبة تخفيض 25 إلى 20 مم","Reducer 25 to 20 mm","img/cat/pv-red-25.webp#sei","الإكسسوارات","MF 25/20","قطعة","piece"],
+["red-32","جلبة تخفيض 32 إلى 25 مم","Reducer 32 to 25 mm","img/cat/pv-red-32.webp#sei","الإكسسوارات","MF 32/25","قطعة","piece"],
+["exp-25","جلبة تمدد 25 مم","Expansion coupler 25 mm","img/cat/pv-exp-25.webp#sei","الإكسسوارات","C 25","قطعة","piece"],
+["ad-0-16","أدابتور فليكسبل 16 مم","Flexible conduit adaptor 16 mm","img/cat/pv-flex-16.webp#sei","الأدابتور والأفيز","AF 16","قطعة","piece"],
+["ad-1-16","أدابتور خرطوم مموج 16 مم","Corrugated conduit adaptor 16 mm","img/cat/pv-flex-16.webp#sei","الأدابتور والأفيز","A-F 16","قطعة","piece"],
+["ad-0-20","أدابتور فليكسبل 20 مم","Flexible conduit adaptor 20 mm","img/cat/pv-flex-20.webp#sei","الأدابتور والأفيز","AF 20","قطعة","piece"],
+["ad-1-20","أدابتور خرطوم مموج 20 مم","Corrugated conduit adaptor 20 mm","img/cat/pv-flex-20.webp#sei","الأدابتور والأفيز","A-F 20","قطعة","piece"],
+["ad-0-25","أدابتور فليكسبل 25 مم","Flexible conduit adaptor 25 mm","img/cat/pv-flex-25.webp#sei","الأدابتور والأفيز","AF 25","قطعة","piece"],
+["ad-1-25","أدابتور خرطوم مموج 25 مم","Corrugated conduit adaptor 25 mm","img/cat/pv-flex-25.webp#sei","الأدابتور والأفيز","A-F 25","قطعة","piece"],
+["ad-0-32","أدابتور فليكسبل 32 مم","Flexible conduit adaptor 32 mm","img/cat/pv-flex-32.webp#sei","الأدابتور والأفيز","AF 32","قطعة","piece"],
+["ad-1-32","أدابتور خرطوم مموج 32 مم","Corrugated conduit adaptor 32 mm","img/cat/pv-flex-32.webp#sei","الأدابتور والأفيز","A-F 32","قطعة","piece"],
+["ad-0-40","أدابتور فليكسبل 40 مم","Flexible conduit adaptor 40 mm","img/cat/pv-flex-40.webp#sei","الأدابتور والأفيز","AF 40","قطعة","piece"],
+["ad-0-50","أدابتور فليكسبل 50 مم","Flexible conduit adaptor 50 mm","img/cat/pv-flex-50.webp#sei","الأدابتور والأفيز","AF 50","قطعة","piece"],
+["flex-30-12","خرطوم فليكسبل PVC 12 مم لفة 30 متر","Flexible PVC 12 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2012","لفة 30 متر","30 m roll"],
+["flex-30-14","خرطوم فليكسبل PVC 14 مم لفة 30 متر","Flexible PVC 14 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2014","لفة 30 متر","30 m roll"],
+["flex-30-16","خرطوم فليكسبل PVC 16 مم لفة 30 متر","Flexible PVC 16 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2016","لفة 30 متر","30 m roll"],
+["flex-30-20","خرطوم فليكسبل PVC 20 مم لفة 30 متر","Flexible PVC 20 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2020","لفة 30 متر","30 m roll"],
+["flex-30-25","خرطوم فليكسبل PVC 25 مم لفة 30 متر","Flexible PVC 25 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2025","لفة 30 متر","30 m roll"],
+["flex-30-32","خرطوم فليكسبل PVC 32 مم لفة 30 متر","Flexible PVC 32 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2032","لفة 30 متر","30 m roll"],
+["flex-30-40","خرطوم فليكسبل PVC 40 مم لفة 30 متر","Flexible PVC 40 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2040","لفة 30 متر","30 m roll"],
+["flex-30-50","خرطوم فليكسبل PVC 50 مم لفة 30 متر","Flexible PVC 50 mm 30 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","2050","لفة 30 متر","30 m roll"],
+["flex-50-16","خرطوم فليكسبل PVC 16 مم لفة 50 متر","Flexible PVC 16 mm 50 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","3016","لفة 50 متر","50 m roll"],
+["flex-50-20","خرطوم فليكسبل PVC 20 مم لفة 50 متر","Flexible PVC 20 mm 50 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","3020","لفة 50 متر","50 m roll"],
+["flex-50-25","خرطوم فليكسبل PVC 25 مم لفة 50 متر","Flexible PVC 25 mm 50 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","3025","لفة 50 متر","50 m roll"],
+["flex-50-32","خرطوم فليكسبل PVC 32 مم لفة 50 متر","Flexible PVC 32 mm 50 m","https://www.solvitaengineering.com/p/10gq9j7rcs2.webp","المواسير والخراطيم","3032","لفة 50 متر","50 m roll"],
+["gray-20","مواسير PVC رمادي قطر خارجي 20 مم","Gray PVC 20 mm OD","pipes-grey.webp","المواسير والخراطيم","3120","عود 3 متر","3 m pipe"],
+["gray-25","مواسير PVC رمادي قطر خارجي 25 مم","Gray PVC 25 mm OD","pipes-grey.webp","المواسير والخراطيم","3125","عود 3 متر","3 m pipe"],
+["gray-32","مواسير PVC رمادي قطر خارجي 32 مم","Gray PVC 32 mm OD","pipes-grey.webp","المواسير والخراطيم","3132","عود 3 متر","3 m pipe"],
+["gray-40","مواسير PVC رمادي قطر خارجي 40 مم","Gray PVC 40 mm OD","pipes-grey.webp","المواسير والخراطيم","3140","عود 3 متر","3 m pipe"],
+["gray-50","مواسير PVC رمادي قطر خارجي 50 مم","Gray PVC 50 mm OD","pipes-grey.webp","المواسير والخراطيم","3150","عود 3 متر","3 m pipe"],
+["gray-63","مواسير PVC رمادي قطر خارجي 63 مم","Gray PVC 63 mm OD","pipes-grey.webp","المواسير والخراطيم","3163","عود 3 متر","3 m pipe"],
+["gray-13","مواسير PVC رمادي قطر داخلي 13 مم","Gray PVC 13 mm ID","pipes-grey.webp","المواسير والخراطيم","3013","عود 3 متر","3 m pipe"],
+["gray-16","مواسير PVC رمادي قطر داخلي 16 مم","Gray PVC 16 mm ID","pipes-grey.webp","المواسير والخراطيم","3016","عود 3 متر","3 m pipe"],
+["gray-19","مواسير PVC رمادي قطر داخلي 19 مم","Gray PVC 19 mm ID","pipes-grey.webp","المواسير والخراطيم","3019","عود 3 متر","3 m pipe"],
+["gray-23","مواسير PVC رمادي قطر داخلي 23 مم","Gray PVC 23 mm ID","pipes-grey.webp","المواسير والخراطيم","3023","عود 3 متر","3 m pipe"],
+["gray-29","مواسير PVC رمادي قطر داخلي 29 مم","Gray PVC 29 mm ID","pipes-grey.webp","المواسير والخراطيم","3029","عود 3 متر","3 m pipe"],
+["gray-36","مواسير PVC رمادي قطر داخلي 36 مم","Gray PVC 36 mm ID","pipes-grey.webp","المواسير والخراطيم","3036","عود 3 متر","3 m pipe"]
+];
+function seiCatalogRows(idx) {
+  return seiCatalogItems.map(function (x) {
+    var r = [], fields = { id:'sei-plast-cat-'+x[0], cat:'sei-rough', nar:x[1]+' • Smart EI', nen:x[2]+' • Smart EI', img:x[3], type:x[4], specs:x[5], uar:x[6], uen:x[7], brand:'Smart EI', stock:'لا', show:'نعم', dar:'الصورة توضيحية من سولفيتا. السعر عند الطلب.', den:'Illustrative Solvita photo. Request a quote.' };
+    Object.keys(fields).forEach(function (key) { if (idx[key] != null) r[idx[key]] = fields[key]; });
+    return r;
+  });
+}
 function sheetProducts(rows, cats) {
   cats = cats && cats.length ? cats : CAT.cats;
   if (!rows.length) return [];
   var idx = {}; rows[0].forEach(function (h, i) { var k = HMAP[String(h).trim()]; if (k) idx[k] = i; });
   if (idx.nar == null || idx.price == null) return [];
   var seen = {}, extra = [];
-  var out = rows.slice(1).map(function (r, n) {
+  var source = rows.slice(1);
+  if (cats.some(function (c) { return c.id === 'sei-rough'; }) && idx.id != null && idx.img != null && idx.cat != null) source = source.concat(seiCatalogRows(idx));
+  var out = source.map(function (r, n) {
     var g = function (k) { return idx[k] == null ? '' : String(r[idx[k]] || '').trim(); };
     var nar = g('nar'), nen = g('nen'); if (!nar && !nen) return null;
-    if (idx.show != null && no(g('show'))) return null;
+    var seiPhoto = g('cat') === 'sei-rough' && /^sei-plast-\d+$/.test(g('id')) && seiPlasticPhotos[g('id').slice(10)];
+    if (seiPhoto) {
+      r = r.slice();
+      r[idx.img] = seiPhoto.indexOf('img/cat/') !== 0 ? seiPhoto : seiPhoto + '#sei';
+      r[idx.dar] = 'الصورة توضيحية من سولفيتا. ' + g('dar');
+      r[idx.den] = 'Illustrative Solvita photo. ' + g('den');
+    } else if (idx.show != null && no(g('show'))) return null;
     var cv = g('cat'), c = catMatch(cats, cv, g('nar'), g('nen')) || catMatch(extra, cv);
     if (!c && cv) { c = { id: 'x' + (extra.length + 1), dept: '', ar: cv, en: cv, icon: 'package', img: '', ord: 999 }; extra.push(c); }
     c = c || cats[0];
@@ -3569,6 +3723,11 @@ document.addEventListener('error', function (e) {
   if (!el || el.tagName !== 'IMG' || !el.src.startsWith('https://sei-eg.com/wp-content/uploads/2024/06/') || el.src === seiLogo || el.src.endsWith('-300x300.png')) return;
   el.src = el.src.replace(/\.png$/, '-300x300.png');
 }, true);
+function seiDestination(p) {
+  if (/^(علبة|بواط|غطاء بواط)/.test(p.name.ar)) return 'boxes';
+  if (/^خرطوم/.test(p.name.ar)) return 'conduits';
+  return 'pvc';
+}
 function applyPhotos() {
   if (!CAT.products) return;
   CAT.products = CAT.products.filter(function (p) { return !p.auto; });
@@ -3597,6 +3756,12 @@ function applyPhotos() {
     if (!q.photo && p.photo) { q.img = p.img; q.photo = 1; }
   });
   CAT.products = keep;
+  CAT.cats = CAT.cats.filter(function (c) { return c.id !== 'sei-power' && c.id !== 'sei-rough'; });
+  CAT.products.forEach(function (p) {
+    if (p.brand !== 'Smart EI') return;
+    if (p.cat === 'sei-power') p.cat = 'cables';
+    else if (p.cat === 'sei-rough') p.cat = seiDestination(p);
+  });
 }
 /* ask the server to write matched photos and new products into the sheet (it skips if it ran in the last minute) */
 function syncSheet(now) {
@@ -4901,11 +5066,12 @@ function ltype(p) {
 }
 /* boxes section: kind of box x maker. The sheet's «النوع» column holds the kind; an empty cell is worked out from the name. A maker that is not listed goes to «ماركات تانية» */
 var BXK = [['علب مفاتيح وماجيك', 'Switch & magic boxes', 'layout-grid'], ['بواطات حيطة', 'Wall junction boxes', 'package'], ['بواطات مواسير PVC', 'Conduit boxes', 'plus'], ['بواطات سقف وسبوت', 'Ceiling & spot boxes', 'lightbulb'], ['بواطات ووتر بروف', 'Waterproof boxes', 'shield-check'], ['بواطات صاعد', 'Riser boxes', 'rows-3'], ['علب أرضية', 'Floor boxes', 'grid-2x2'], ['أغطية وإكسسوارات', 'Lids & accessories', 'drill']], BXS = [['مصطفى محمود', 'Mostafa Mahmoud'], ['نيو إيجا', 'New Ega'], ['علاء الدين', 'Alaa Eldin'], ['بيت الهندسة', 'Engineering Home'], ['سيجا إم', 'Sega M'], ['شنايدر', 'Schneider'], ['ماركات تانية', 'Other makers']];
+BXS.push(['Smart EI','Smart EI']);
 function btype(p) {
   var n = p.name.ar, k = BXK.map(function (x) { return x[0]; }).indexOf(String(p.type || '').trim()), b = String(p.brand || '');
   if (k < 0) k = /^غطا|حلقة|وصلة/.test(n) ? 7 : /أرضية/.test(n) ? 6 : /صاعد/.test(n) ? 5 : /ماء|مياه|IP\d\d|ووتر/i.test(n) ? 4 : /سقف|سبوت/.test(n) ? 3 : /PVC.*مم/.test(n) ? 2 : /^علب/.test(n) ? 0 : 1;
   var z = [/مصطف[ىي] محمود|mostafa/i, /نيو [إا]يجا|new ega/i, /علاء الدين|alaa/i, /بيت الهندسة|engineering home/i, /سيجا|sega/i, /شنايدر|schneider/i].findIndex(function (r) { return r.test(b); });
-  return { k: k, s: z < 0 ? 6 : z };
+  return { k: k, s: b === 'Smart EI' ? BXS.length - 1 : z < 0 ? 6 : z };
 }
 /* sections divided by maker first, then by kind (Ahmed, 2026-12-28): breakers, panels, hoses, switches. Kind = sheet column «النوع», or worked out from the name.
    maker: [Arabic, English, icon, brand or name]; kind: [Arabic, English, name]; the last maker and the last kind take whatever is left */
@@ -4914,7 +5080,7 @@ var MKK = {
     S: [['ليكدج (تسريب أرضي)', 'Earth leakage', /ليكدج|تسريب|RCBO|RCCB/i, 5], ['حماية وتحويل وملحقات', 'Protection, changeover & accessories', /حماية (ال)?(جهد|محرك)|تحويل|سكينة|MPCB|كونتاكت/i, 6], ['قاطع عمومي MCCB', 'Moulded case (MCCB)', /^(?!.*منتشر).*(عمومي|MCCB|مولدد)/i, 4], ['أوتوماتيك رباعي', '4 poles', /رباعي/, 3], ['أوتوماتيك ثلاثي (3 فاز)', '3 poles', /ثلاثي|3 فاز|3p/i, 2], ['أوتوماتيك ثنائي', '2 poles', /ثنائي|زوجي|2 فاز/, 1], ['أوتوماتيك أحادي (1 فاز)', '1 pole', /./, 0]] },
   panels: { K: [['شنايدر', 'Schneider', 'layout-grid', /schneider|شنايدر/i], ['السويدي', 'Elsewedy', 'layout-grid', /elsewedy|السويدي/i], ['بيتا إلكتريك', 'Beta Electric', 'layout-grid', /beta|بيتا/i], ['إيه بي بي', 'ABB', 'layout-grid', /abb/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['لوحات عداد', 'Meter boards', /عداد/, 3], ['إكسسوارات لوحات', 'Panel accessories', /^بارات|^مروحة|معلومات/, 4], ['صناديق وكبائن كنترول', 'Control boxes & enclosures', /spacial|thalassa|panelset|كنترول|بولي كربون|\d+ ?[*x×] ?\d+/i, 2], ['لوحات ضد المياه', 'Waterproof boards', /مياه|IP ?6\d|كيادرا/i, 1], ['لوحات توزيع', 'Distribution boards', /./, 0]] },
-  conduits: { K: [['مصطفى محمود', 'Mostafa Mahmoud', 'cable', /مصطف[ىي] محمود|mou?stafa/i], ['بيت الهندسة', 'Engineering Home', 'cable', /بيت الهندسة/], ['الوسام', 'El Wesam', 'cable', /الوسام/], ['مواسير EMT ومعدن', 'EMT & metal', 'cylinder', /./]],
+  conduits: { K: [['مصطفى محمود', 'Mostafa Mahmoud', 'cable', /مصطف[ىي] محمود|mou?stafa/i], ['بيت الهندسة', 'Engineering Home', 'cable', /بيت الهندسة/], ['الوسام', 'El Wesam', 'cable', /الوسام/], ['Smart EI','Smart EI','cable',/Smart EI/i], ['مواسير EMT ومعدن', 'EMT & metal', 'cylinder', /./]],
     S: [['جلاندات فليكسبل', 'Flexible glands', /^جلاند/, 4], ['خراطيم مقاومة للحريق', 'Fire-resistant hoses', /خرطوم.*مقاوم/, 1], ['خراطيم كهرباء', 'Electrical hoses', /خرطوم/, 0], ['فليكسبل حراري مقاوم للحريق', 'Fire-resistant flexible', /حراري/, 3], ['فليكسبل بلاستيك', 'Plastic flexible', /^(?!.*معدن).*فلي?كسبل/, 2], ['مواسير EMT وإكسسواراتها', 'EMT pipes & fittings', /./, 5]] },
   // cameras (Ahmed, 2026-12-29): the whole Hikvision and Dahua range, each maker on its own, then the kind of device
   cameras: { K: [['هيكفيجن', 'Hikvision', 'cctv', /hikvision|هيكفيجن|hiksemi/i], ['داهوا', 'Dahua', 'cctv', /dahua|داهوا/i], ['ماركات تانية', 'Other makers', 'package', /./]],
@@ -4924,6 +5090,7 @@ var MKK = {
 };
 var MKS = Object.keys(MKK).forEach(function (c) { MKK[c].R = MKK[c].S; MKK[c].S = MKK[c].S.slice().sort(function (a, b) { return a[3] - b[3]; }); });
 function mkt(p) {
+  if (p.cat === 'conduits' && p.brand === 'Smart EI') return {k:MKK.conduits.K.findIndex(function (x) { return x[0] === 'Smart EI'; }), s:/فليكسبل/.test(p.name.ar) ? 2 : /مقاوم/.test(p.name.ar) ? 1 : 0};
   var M = MKK[p.cat], b = (p.brand || '') + ' ' + p.name.ar, n = p.name.ar, ty = String(p.type || '').trim(), z = M.S.map(function (x) { return x[0]; }).indexOf(ty);
   return { k: M.K.findIndex(function (x) { return x[3].test(b); }), s: z < 0 ? M.R.filter(function (x) { return x[2].test(n); })[0][3] : z };
 }
@@ -4931,11 +5098,7 @@ function mkt(p) {
 function mkz(p) { var n = p.name.ar, f = function (r) { var m = r.exec(n); return m ? +m[1] : 0; }; return p.cat === 'breakers' ? f(/([\d.]+) (?:كيلو|ك )/) * 1e4 + f(/(\d+) [أا]مبير/) : p.cat === 'panels' ? f(/(\d+) خط/) : p.cat === 'conduits' ? f(/(\d+) مم/) : p.cat === 'cameras' ? (/4K/.test(n) && !/جهاز/.test(n) ? 8 : f(/(\d+) ?(?:ميجا|قناة|بورت|MP)/)) * 1e6 + (p.price ? Math.min(p.price, 9e5) : 99e7) : 0; }
 function lxOf(cat) { return MKK[cat] ? { K: MKK[cat].K, S: MKK[cat].S, f: mkt, all: ['كل الأنواع', 'All kinds'] } : cat === 'boxes' ? { K: BXK, S: BXS, f: btype, all: ['كل الماركات', 'All makers'] } : { K: LTK, S: LTS, f: ltype, all: ['كل الأشكال', 'All styles'] }; }
 function ptype(p) {
-  if (p.cat === 'sei-power' || p.cat === 'sei-rough') {
-    var types = ['المواسير والخراطيم','العلب والبواطات','الإكسسوارات','الأدابتور والأفيز','أسلاك','كابلات'];
-    var ix = types.indexOf(p.type);
-    return { ar:p.type, en:['Conduits','Boxes','Accessories','Adaptors & saddles','Wires','Cables'][ix] || p.type, o:ix };
-  }
+  if (p.brand === 'Smart EI' && (p.cat === 'pvc' || p.cat === 'cables')) return { ar:'Smart EI', en:'Smart EI', o:99 };
   if (MKK[p.cat]) { var mt = mkt(p), mm = MKK[p.cat].K[mt.k]; PTIC[mm[0]] = mm[2]; return { ar: mm[0], en: mm[1], o: mt.k }; }
   if (p.cat === 'boxes') { var bt = btype(p), bk1 = BXK[bt.k]; PTIC[bk1[0]] = bk1[2]; return { ar: bk1[0], en: bk1[1], o: bt.k }; }
   if (p.cat === 'chandeliers') { var lt = ltype(p), lk = LTK[lt.k], ls = LTS[lt.s]; PTIC[lk[0] + ' ' + ls[0]] = lk[2]; return { ar: lk[0] + ' ' + ls[0], en: lk[1] + ', ' + ls[1].toLowerCase(), o: lt.k + lt.s / 10 }; }
@@ -4993,7 +5156,7 @@ function wcInfo(p) {
   var cable = /كابل/.test(n.replace(/للكابلات/g, '')) || cores > 1;
   return { bo: bo, cable: cable ? 1 : 0, cores: cores, size: size == null ? 999 : size, col: col, flex: /مرن|شعر/.test(n) ? 1 : 0, n: n };
 }
-function isWC(p) { var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
+function isWC(p) { if (p.brand === 'Smart EI') return false; var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
 /* wires: every size starts its own row with a small title, all its colours after it */
 function wireRows(arr) { return arr.map(function (p) { return card(p); }).join(''); }
 function wireOrder(list) {
@@ -5788,6 +5951,7 @@ function baSlider(before, after) { return '<div class="ba" style="--p:50%"><img 
 
 function route(o) {
   if (location.hash === '#cat-pendants' || location.hash === '#cat-sconces') { LTGO = location.hash === '#cat-pendants' ? 'دلايات|' : 'أباليك|'; location.replace('#cat-chandeliers'); return; } // now inside the chandeliers section
+  if (location.hash === '#cat-sei-power' || location.hash === '#cat-sei-rough') { location.replace(location.hash === '#cat-sei-power' ? '#cat-cables' : '#d-rough'); return; }
   if (location.hash === '#cat-osa') { LTGO = 'أوسا|'; location.replace('#cat-wiring'); return; } // OSA is a maker inside «مفاتيح وبرايز» (Ahmed, 2026-12-29)
   if (location.hash === '#cat-smart-knx') { location.replace('#cat-smart'); return; } // the section moved into Smart Home
   o = o || {};
@@ -6244,7 +6408,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715365', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715370', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

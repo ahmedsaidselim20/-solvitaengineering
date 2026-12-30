@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715398"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715399"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3531,7 +3531,9 @@ html body .total-plate img{padding:3%!important;object-fit:contain!important;mix
 .prv-dialog{position:absolute;inset:16px;max-width:1050px;margin:auto;max-height:calc(100dvh - 32px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;padding:12px;border:1px solid var(--line-2);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.45);overflow:hidden}
 .prv-head{display:flex;align-items:center;gap:8px;min-width:0}.prv-head strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
 .prv-stage{position:relative;min-height:0;overflow:hidden;border-radius:12px;background:#fff;touch-action:none;overscroll-behavior:contain;display:grid;place-items:center;user-select:none}
-.prv-stage img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transform-origin:center center;user-select:none}
+.prv-stage img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;object-position:center;display:block;pointer-events:none;transform-origin:center center;user-select:none}
+.prv-stage .prv-btn[data-pr-action="left"],.prv-stage .prv-btn[data-pr-action="right"]{position:absolute;z-index:1;top:50%;transform:translateY(-50%);min-width:42px;width:42px;height:42px;padding:0;border-radius:50%;border-color:rgba(224,172,43,.65);background:#0c1d3a;color:#f2c14e;box-shadow:0 3px 12px rgba(12,29,58,.18);touch-action:manipulation}
+.prv-stage .prv-btn[data-pr-action="left"]{left:9px}.prv-stage .prv-btn[data-pr-action="right"]{right:9px}.prv-stage .prv-btn[data-pr-action="left"] .ico{transform:rotate(180deg)}.prv-stage .prv-btn .ico{pointer-events:none}
 .prv-stage.prv-zoomed{cursor:grab}.prv-stage.prv-drag{cursor:grabbing}
 .prv-tools,.prv-angles{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.prv-tools{gap:7px}
 .prv-btn{min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--amber);font:700 .84rem var(--f-body);cursor:pointer;white-space:nowrap}.prv-btn .ico{width:18px;height:18px}.prv-btn[disabled]{opacity:.38;cursor:default}.prv-btn:focus-visible,.prv-open:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -5497,8 +5499,8 @@ function prPhotoManifest(id, table) {
   }); } catch (e) { return null; }
   return {frames:frames,spin:a.spin===true && frames.length>=8};
 }
-function prPhotoButton(action,label,icon,text) {
-  return '<button type="button" class="prv-btn" data-pr-action="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+(icon?ic(icon):'')+(text?' '+esc(text):'')+'</button>';
+function prPhotoButton(action,label,icon,text,hidden) {
+  return '<button type="button" class="prv-btn" data-pr-action="'+action+'"'+(hidden?' hidden':'')+' aria-label="'+esc(label)+'" title="'+esc(label)+'">'+(icon?ic(icon):'')+(text?' '+esc(text):'')+'</button>';
 }
 function prPhotoDraw(s) {
   var im=s.im, w=s.stage.clientWidth||1, h=s.stage.clientHeight||1, iw=im.naturalWidth||w, ih=im.naturalHeight||h;
@@ -5545,7 +5547,8 @@ async function prPhotoGallery(s,entry){
     if(PRV!==s)return;
     s.frames=loaded;s.at=0;s.im.src=loaded[0].src;prPhotoReset(s);
     var a=s.d.querySelector('.prv-angles');
-    a.innerHTML=prPhotoButton('left',A2('لف زاوية لليسار','Rotate one step left'),'','←')+'<span class="prv-count" dir="ltr">1 / '+loaded.length+'</span>'+prPhotoButton('right',A2('لف زاوية لليمين','Rotate one step right'),'','→')+(entry.spin?prPhotoButton('run',A2('تشغيل دوران 360 درجة','Play 360° rotation'),'','360°'):'');
+    a.innerHTML='<span class="prv-count" dir="ltr">1 / '+loaded.length+'</span>'+(entry.spin?prPhotoButton('run',A2('تشغيل دوران 360 درجة','Play 360° rotation'),'','360°'):'');
+    s.stage.querySelectorAll('[data-pr-action]').forEach(function(b){b.hidden=false;});
     var run=a.querySelector('[data-pr-action="run"]');if(run)run.setAttribute('aria-pressed','false');
     a.hidden=false;status.hidden=true;
   } catch(e) {
@@ -5557,11 +5560,11 @@ function prPhotoOpen(photo,button){
   if(PRV||!photo||!photo.complete||!photo.naturalWidth||photo.hasAttribute('data-fb'))return;
   var p=prod(decodeURIComponent(location.hash.slice(3)));if(!p)return;
   var layer=$('layer');if(layer.innerHTML)return;
-  layer.innerHTML='<div class="layer"><div class="scrim" data-x></div><section class="prv-dialog" role="dialog" aria-modal="true" aria-label="'+esc(A2('عرض صورة المنتج','Product photo viewer'))+'"><div class="prv-head"><strong>'+esc(L(p.name))+'</strong>'+prPhotoButton('close',A2('إغلاق','Close'),'x','')+'</div><div class="prv-stage"><img data-fb="1" draggable="false" referrerpolicy="no-referrer" alt="'+esc(L(p.name))+'"></div><div><p class="prv-status" hidden aria-live="polite"></p><div class="prv-angles" hidden style="margin-bottom:7px"></div><div class="prv-tools">'+prPhotoButton('out',A2('تصغير','Zoom out'),'minus','')+'<span class="prv-zoom" dir="ltr">100%</span>'+prPhotoButton('in',A2('تكبير','Zoom in'),'plus','')+prPhotoButton('reset',A2('رجوع للحجم الأصلي','Reset zoom'),'rotate-ccw',A2('إعادة الضبط','Reset'))+'</div></div></section></div>';
+  layer.innerHTML='<div class="layer"><div class="scrim" data-x></div><section class="prv-dialog" role="dialog" aria-modal="true" aria-label="'+esc(A2('عرض صورة المنتج','Product photo viewer'))+'"><div class="prv-head"><strong>'+esc(L(p.name))+'</strong>'+prPhotoButton('close',A2('إغلاق','Close'),'x','')+'</div><div class="prv-stage"><img data-fb="1" draggable="false" referrerpolicy="no-referrer" alt="'+esc(L(p.name))+'">'+prPhotoButton('left',A2('لف زاوية لليسار','Rotate one step left'),'arrow-right','',true)+prPhotoButton('right',A2('لف زاوية لليمين','Rotate one step right'),'arrow-right','',true)+'</div><div><p class="prv-status" hidden aria-live="polite"></p><div class="prv-angles" hidden style="margin-bottom:7px"></div><div class="prv-tools">'+prPhotoButton('out',A2('تصغير','Zoom out'),'minus','')+'<span class="prv-zoom" dir="ltr">100%</span>'+prPhotoButton('in',A2('تكبير','Zoom in'),'plus','')+prPhotoButton('reset',A2('رجوع للحجم الأصلي','Reset zoom'),'rotate-ccw',A2('إعادة الضبط','Reset'))+'</div></div></section></div>';
   document.body.style.overflow='hidden';
   var d=layer.querySelector('.prv-dialog'), stage=d.querySelector('.prv-stage'), im=stage.querySelector('img');
   var s=PRV={d:d,stage:stage,im:im,button:button,base:photo.currentSrc||photo.src,z:1,x:0,y:0,at:0,frames:null,timer:0,points:new Map(),dist:0};
-  im.onload=function(){if(PRV===s)prPhotoDraw(s);}; im.onerror=function(){if(PRV===s){prPhotoPause(s);s.frames=null;d.querySelector('.prv-angles').hidden=true;var v=d.querySelector('.prv-status');v.hidden=false;v.textContent=A2('تعذر فتح الصورة','Unable to open the photo');}};
+  im.onload=function(){if(PRV===s)prPhotoDraw(s);}; im.onerror=function(){if(PRV===s){prPhotoPause(s);s.frames=null;stage.querySelectorAll('[data-pr-action]').forEach(function(b){b.hidden=true;});d.querySelector('.prv-angles').hidden=true;var v=d.querySelector('.prv-status');v.hidden=false;v.textContent=A2('تعذر فتح الصورة','Unable to open the photo');}};
   im.src=s.base;prPhotoDraw(s);
   d.querySelector('[data-pr-action="close"]').focus();
   d.addEventListener('click',function(e){var b=e.target.closest('[data-pr-action]');if(!b)return;var a=b.getAttribute('data-pr-action');if(a==='close')return closeLayer();
@@ -5573,9 +5576,9 @@ function prPhotoOpen(photo,button){
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(s.frames){e.preventDefault();prPhotoPause(s);prPhotoStep(s,e.key==='ArrowLeft'?-1:1);}}
   });
   stage.addEventListener('wheel',function(e){e.preventDefault();prPhotoPause(s);prPhotoZoom(s,s.z*(e.deltaY<0?1.18:1/1.18));},{passive:false});
-  stage.addEventListener('dblclick',function(e){e.preventDefault();prPhotoPause(s);prPhotoZoom(s,s.z>1?1:2);});
+  stage.addEventListener('dblclick',function(e){if(e.target.closest&&e.target.closest('[data-pr-action]'))return;e.preventDefault();prPhotoPause(s);prPhotoZoom(s,s.z>1?1:2);});
   function distance(){var v=Array.from(s.points.values());return v.length===2?Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]):0;}
-  stage.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0||s.points.size>=2)return;prPhotoPause(s);s.points.set(e.pointerId,[e.clientX,e.clientY]);s.dist=distance();if(stage.setPointerCapture)stage.setPointerCapture(e.pointerId);if(s.z>1)stage.classList.add('prv-drag');});
+  stage.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('[data-pr-action]')||e.pointerType==='mouse'&&e.button!==0||s.points.size>=2)return;prPhotoPause(s);s.points.set(e.pointerId,[e.clientX,e.clientY]);s.dist=distance();if(stage.setPointerCapture)stage.setPointerCapture(e.pointerId);if(s.z>1)stage.classList.add('prv-drag');});
   stage.addEventListener('pointermove',function(e){var old=s.points.get(e.pointerId);if(!old)return;s.points.set(e.pointerId,[e.clientX,e.clientY]);if(s.points.size===2){var n=distance();if(s.dist>0&&n>0)prPhotoZoom(s,s.z*n/s.dist);s.dist=n;}
     else if(s.z>1){s.x+=e.clientX-old[0];s.y+=e.clientY-old[1];prPhotoDraw(s);}
   });
@@ -6754,7 +6757,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715398', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715399', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715375"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715377"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4184,7 +4184,9 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function ic(n, c) { return '<svg class="ico' + (c ? ' ' + c : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 var IMGMAP = {};
-function img(src) { var s = String(src || '').trim(); if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; s = s.replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=1000,height=1000'); return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
+function img(src) { var s = String(src || '').trim();
+  if (/^img\/sas-flat\/[\w.-]+\.webp$/i.test(s)) return s + '?v=' + BUILD;
+  if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; s = s.replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=1000,height=1000'); return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
 function $(id) { return document.getElementById(id); }
 function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
 function catOf(id) { for (var i = 0; i < CAT.cats.length; i++) if (CAT.cats[i].id === id) return CAT.cats[i]; return null; }
@@ -5213,9 +5215,9 @@ function ltView(all, cat) {
   var sp = String(ST.ptype || '').split('|'), k = LTK.map(function (x) { return x[0]; }).indexOf(sp[0]), z = LTS.map(function (x) { return x[0]; }).indexOf(sp[1] || ''), ar = LANG === 'ar';
   var inK = all.filter(function (p) { return k < 0 || ltype(p).k === k; }); if (z >= 0 && !inK.some(function (p) { return ltype(p).s === z; })) z = -1;
   var val = function (a, b) { return a < 0 && b < 0 ? '' : (a < 0 ? '' : LTK[a][0]) + '|' + (b < 0 ? '' : LTS[b][0]); };
-  var tile = function (i, n, icon, name) { return n ? '<button type="button" role="tab" data-ptype="' + esc(val(i, z)) + '" class="pt' + (i === k ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></button>' : ''; };
-  var chip = function (j, n, name) { return n ? '<button type="button" data-ptype="' + esc(val(k, j)) + '" class="' + (j === z ? 'on' : '') + '">' + esc(name) + ' <small>' + n + '</small></button>' : ''; };
-  return { tiles: '<div class="ptiles" role="tablist">' + tile(-1, all.length, 'layout-grid', ar ? 'الكل' : 'All') + LTK.map(function (x, i) { return tile(i, all.filter(function (p) { return ltype(p).k === i; }).length, x[2], ar ? x[0] : x[1]); }).join('') + '</div>' +
+  var tile = function (i, n, icon, name) { return n ? '<button type="button" role="tab" data-ptype="' + esc(val(i, MKK[cat] && i >= 0 ? -1 : z)) + '" class="pt' + (i === k ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></button>' : ''; };
+  var chip = function (j, n, name) { return n ? '<button type="button" data-ptype="' + esc(val(cat === 'boxes' && j >= 0 ? -1 : k, j)) + '" class="' + (j === z ? 'on' : '') + '">' + esc(name) + ' <small>' + n + '</small></button>' : ''; };
+  return { maker: MKK[cat] ? k >= 0 : cat === 'boxes' && z >= 0, tiles: '<div class="ptiles" role="tablist">' + tile(-1, all.length, 'layout-grid', ar ? 'الكل' : 'All') + LTK.map(function (x, i) { return tile(i, all.filter(function (p) { return ltype(p).k === i; }).length, x[2], ar ? x[0] : x[1]); }).join('') + '</div>' +
     '<div class="chips brands lsty">' + chip(-1, inK.length, ar ? X.all[0] : X.all[1]) + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('') + '</div>',
     list: inK.filter(function (p) { return z < 0 || ltype(p).s === z; }) };
 }
@@ -5239,14 +5241,14 @@ function fillShop(catId, deptId) {
   $('shopN').textContent = list.length + ' ' + t('results'); if (ST.q) visFind(ST.q, list.length);
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
   var grp = c && !ST.q ? groupedRows(list) : [], tiles = '';
-  if (c && LXC.test(c.id) && grp.length > 1) { var lv = ltView(list, c.id); tiles = lv.tiles; list = lv.list; if (c.id !== 'chandeliers' && ST.sort === 'featured') list = [].concat.apply([], groupedRows(list).map(function (x) { return x.items; })); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
+  if (c && LXC.test(c.id) && grp.length > 1) { var lv = ltView(list, c.id); tiles = lv.tiles; list = lv.list; if (c.id !== 'chandeliers' && ST.sort === 'featured') list = [].concat.apply([], groupedRows(list).map(function (x) { return x.items; })); shown = lv.maker ? list : list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   else if (grp.length > 1) {
     if (ST.ptype && !grp.some(function (x) { return x.t.ar === ST.ptype; })) ST.ptype = '';
     tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
     if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
   bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
-  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
+  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
 }
 var PQ = 1;
 function vProduct(id) {
@@ -6417,7 +6419,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715375', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715377', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -6456,6 +6458,11 @@ document.addEventListener('visibilitychange', function () {
 });
 setInterval(function () { if (document.visibilityState === 'visible') { checkUpdate(); if (Date.now() - UPD.sheet > 4 * 60000) { UPD.sheet = Date.now(); loadSheet(); loadPhotos(); } } }, 3 * 60000);
 setTimeout(checkUpdate, 5000);
+// Check more often only while browsing SAS FLAT. Keep the existing busy-page and reload guards.
+setInterval(function () {
+  if (document.visibilityState === 'visible' && Date.now() - UPD.last >= 10000 &&
+      document.querySelector('.pc-im img[src*="img/sas-flat/"], .pd-im img[src*="img/sas-flat/"]')) checkUpdate();
+}, 15000);
 
 /* ---------- motion: header shadow on scroll, sections fade up into view ---------- */
 (function () {

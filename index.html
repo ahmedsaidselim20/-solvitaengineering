@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715401"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715402"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5101,24 +5101,24 @@ function matches(p, q) {
 var DEPC = ['#f6c453', '#4da3ff', '#f08a4b', '#2ec4a5', '#b48cff', '#ff7aa8'];
 /* A tools view used to re-count the entire catalog once per sidebar link. Count all visible products in one pass. */
 function toolCountSnapshot(onlyTools) {
-  var byCat=Object.create(null), byDept=Object.create(null), cats=Object.create(null), fam={power:0,hand:0};
+  var byCat=Object.create(null), byDept=Object.create(null), cats=Object.create(null), fam={power:0,hand:0}, groups=Object.create(null);
   CAT.cats.forEach(function(c){cats[c.id]=c.dept;});
-  CAT.products.forEach(function(p){var dep=cats[p.cat];if(onlyTools&&dep!=='tools')return;if(noPh(p))return;byCat[p.cat]=(byCat[p.cat]||0)+1;if(dep)byDept[dep]=(byDept[dep]||0)+1;if(dep==='tools')fam[toolFamily(p.cat)]++;});
-  return {cats:byCat,depts:byDept,fam:fam};
+  CAT.products.forEach(function(p){var dep=cats[p.cat];if(onlyTools&&dep!=='tools')return;if(noPh(p))return;byCat[p.cat]=(byCat[p.cat]||0)+1;if(dep)byDept[dep]=(byDept[dep]||0)+1;if(dep==='tools'){fam[toolFamily(p.cat)]++;var k=toolSideFamily(p.cat);groups[k]=(groups[k]||0)+1;}});
+  return {cats:byCat,depts:byDept,fam:fam,groups:groups};
 }
-function isToolsView(h) { return /^#?(?:d-tools(?:-power|-hand)?$|cat-tools-)/.test(h || ''); }
+function isToolsView(h) { return /^#?(?:d-tools(?:-(?:power|hand|power-only|hand-only|measure|accessories))?$|cat-tools-)/.test(h || ''); }
 function toolShopStep() { return isToolsView(location.hash) ? 24 : 48; }
 var TOOLSCROLL = null;
 function vShop(catId, deptId) {
-  if (toolGroupFromDept(deptId)) deptId = 'tools';
-  var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats(), counts = (d && d.id==='tools') ? toolCountSnapshot(false) : null;
+  var toolGroup=toolGroupFromDept(deptId); if (toolGroup) deptId = 'tools';
+  var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats(), counts = (d && d.id==='tools') ? toolCountSnapshot(false) : null, tc=counts||toolCountSnapshot(true);
   var countCat = function(id){return counts ? counts.cats[id]||0 : nIn(function(p){return p.cat===id;});}, countDept = function(id){return counts ? counts.depts[id]||0 : nIn(function(p){return inDept(p,id);});};
   var cr = '<a href="#home">' + t('home') + '</a><span class="s">/</span>' + (c || d ? '<a href="#shop">' + t('shop') + '</a><span class="s">/</span>' : '<span>' + t('shop') + '</span>') +
     (d ? (c ? '<a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a><span class="s">/</span>' : '<span>' + esc(catName(d)) + '</span>') : '') + (c ? '<span>' + esc(catName(c)) + '</span>' : '');
   var cnt = function (y) { return '<small>' + countCat(y.id) + '</small>'; };
   var side = '<a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + ic('store') + t('all') + '<small>' + CAT.products.length + '</small></a>' +
     visibleDepts().map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && (!c || x.id === 'tools') ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + countDept(x.id) + '</small></a>' +
-      (x.id === 'tools' ? [] : catsIn(x.id)).map(function (y) { return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>'; }).join('') +
+      (x.id === 'tools' ? TOOL_SIDE.map(function(y){var active=toolGroup===y[0]||c&&c.dept==='tools'&&toolSideFamily(c.id)===y[0];return '<a class="sc'+(active?' on':'')+'" href="#d-tools-'+esc(y[0])+'"'+(active?' aria-current="page"':'')+'>'+esc(A2(y[1],y[2]))+'<small>'+(tc.groups[y[0]]||0)+'</small></a>';}).join('') : catsIn(x.id).map(function(y){ return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('')) + '</div>'; }).join('') +
     (lone.length ? '<div class="sg">' + lone.map(function (y) { return '<a class="' + (c && c.id === y.id ? 'on' : '') + '" href="#cat-' + esc(y.id) + '">' + ic(y.icon || 'package') + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>' : '');
   var chips = '<div class="chips' + (c || d ? ' m-hide' : '') + '"><a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + t('all') + '</a>' + visibleDepts().map(function (x) { return '<a href="#d-' + esc(x.id) + '" class="' + (d && d.id === x.id ? 'on' : '') + '">' + esc(catName(x)) + '</a>'; }).join('') +
     lone.map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' +
@@ -5433,13 +5433,16 @@ function ltRows(l, all, cat) {
 // he did not find it: one tap sends us the word he searched for, from his own WhatsApp
 function askWa() { return '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink((LANG === 'ar' ? 'السلام عليكم، بدوّر على: ' : 'Hello, I am looking for: ') + ST.q)) + '">' + ic('message-circle') + t('qAsk') + '</a>'; }
 /* tools only: two product families, each with its own category filters */
-function toolGroupFromDept(id) { return id === 'tools-power' ? 'power' : id === 'tools-hand' ? 'hand' : ''; }
+var TOOL_SIDE = [['power-only','العِدّة الكهربائية','Power tools'],['hand-only','العِدّة اليدوية','Hand tools'],['measure','أدوات القياس والفحص','Measuring & testing'],['accessories','الملحقات','Accessories']];
+function toolGroupFromDept(id) { if(!/^tools-/.test(id||''))return '';var g=id.slice(6);return g==='power'||g==='hand'||TOOL_SIDE.some(function(x){return x[0]===g;}) ? g : ''; }
+function toolSideFamily(id) { return /^tools-(measure|meters)$/.test(id) ? 'measure' : /^tools-(battery|bits|discs|accessories)$/.test(id) ? 'accessories' : toolFamily(id)==='power' ? 'power-only' : 'hand-only'; }
+function toolGroupMatch(id,g) { return !g || (g==='power'||g==='hand' ? toolFamily(id)===g : toolSideFamily(id)===g); }
 function toolFamily(id) { return /^tools-(drills|hammers|grind|saws|kits|battery|paint-clean|heat-weld|site|work)$/.test(id) ? 'power' : 'hand'; }
-function toolGroupName(g) { return g === 'power' ? A2('العِدّة الكهربائية','Power tools') : g === 'hand' ? A2('العِدّة اليدوية والملحقات','Hand tools & accessories') : A2('الكل','All tools'); }
+function toolGroupName(g) { var a=TOOL_SIDE.find(function(x){return x[0]===g;});if(a)return A2(a[1],a[2]);return g === 'power' ? A2('العِدّة الكهربائية','Power tools') : g === 'hand' ? A2('العِدّة اليدوية والملحقات','Hand tools & accessories') : A2('الكل','All tools'); }
 function toolDeptRail(c, d, group) {
   if (!(c && c.dept === 'tools' || d && d.id === 'tools')) return '';
   group = c ? toolFamily(c.id) : group || '';
-  var all = catsIn('tools'), cs = group ? all.filter(function (y) { return toolFamily(y.id) === group; }) : [], ct = toolCountSnapshot(true), keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb','tools-bits':'drill','tools-discs':'wrench','tools-measure':'layout-grid','tools-pliers':'wrench','tools-electric-hand':'zap','tools-hand-drivers':'wrench','tools-wrenches':'wrench','tools-meters':'zap','tools-cutters':'cable','tools-manual-hammers':'wrench','tools-hand-kits':'package','tools-accessories':'package'};
+  var all = catsIn('tools'), cs = group ? all.filter(function (y) { return toolGroupMatch(y.id,group); }) : [], ct = toolCountSnapshot(true), keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb','tools-bits':'drill','tools-discs':'wrench','tools-measure':'layout-grid','tools-pliers':'wrench','tools-electric-hand':'zap','tools-hand-drivers':'wrench','tools-wrenches':'wrench','tools-meters':'zap','tools-cutters':'cable','tools-manual-hammers':'wrench','tools-hand-kits':'package','tools-accessories':'package'};
   var head = '<div class="tools-main" role="navigation" aria-label="' + A2('اختار نوع العِدّة','Choose tool family') + '">' + [['','layout-grid'],['power','drill'],['hand','wrench']].map(function (x) { var k=x[0], current=k===group, n=k ? ct.fam[k] : ct.depts.tools||0;return '<a href="#d-tools' + (k ? '-' + k : '') + '" class="toolmain-choice' + (current ? ' on' : '') + '"' + (current ? ' aria-current="page"' : '') + '><span class="toolmain-icon">' + ic(x[1]) + '</span><b>' + esc(toolGroupName(k)) + '</b><small>' + n + '</small></a>';}).join('') + '</div>';
   if (!group || !cs.length) return head;
   var top = cs.length<=6 ? cs.length : Math.ceil(cs.length/2), bot=cs.length-top, cols=!bot||top===bot?top:top*bot;
@@ -5451,7 +5454,7 @@ function fillShop(catId, deptId) {
   var rawDept = deptId, toolGroup = toolGroupFromDept(deptId); if (toolGroup) deptId = 'tools';
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var toolScope = !!(c && c.dept==='tools' || d && d.id==='tools');
-  var list = CAT.products.filter(function (p) { if(toolScope && (!/^tools-/.test(p.cat)||c&&p.cat!==c.id||toolGroup&&toolFamily(p.cat)!==toolGroup))return false; return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
+  var list = CAT.products.filter(function (p) { if(toolScope && (!/^tools-/.test(p.cat)||c&&p.cat!==c.id||!toolGroupMatch(p.cat,toolGroup)))return false; return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
   var key = (catId || '') + '|' + (rawDept || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.wsize = ''; ST.lim = toolScope?24:48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
@@ -6369,7 +6372,7 @@ function route(o) {
     if (tgt) requestAnimationFrame(function () { tgt.scrollIntoView({ behavior: same && !o.init ? 'smooth' : 'instant', block: 'start' }); });
     else if (!o.init) { window.scrollTo({ top: 0, behavior: 'instant' }); var tok = ++TOPTOK; [60, 250, 700].forEach(function (ms) { setTimeout(function () { if (tok === TOPTOK && !USERSCR && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' }); }, ms); }); USERSCR = false; }
   }
-  var pp = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : pp ? catOf(pp.cat) : null, navKey = cc ? (deptOf(cc.dept) ? 'd-' + cc.dept : 'cat-' + cc.id) : (/^d-tools-(power|hand)$/.test(h) ? 'd-tools' : (h || 'home'));
+  var pp = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : pp ? catOf(pp.cat) : null, navKey = cc ? (deptOf(cc.dept) ? 'd-' + cc.dept : 'cat-' + cc.id) : ((h.indexOf('d-')===0&&toolGroupFromDept(h.slice(2))) ? 'd-tools' : (h || 'home'));
   document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
   document.querySelectorAll('[data-tab]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === tab); });
   if (PICK) { var sel = $('s-sys'); if (sel) sel.value = PICK; PICK = ''; }
@@ -6775,7 +6778,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715401', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715402', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

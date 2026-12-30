@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715395"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715396"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1987,6 +1987,15 @@ html[data-fam="dk"] .svc-box{background:rgba(var(--k-rgb),.06);border-color:rgba
 @media (max-width:900px){.pkh{grid-template-columns:repeat(6,minmax(0,1fr))}.pkh-t{grid-column:span 2}.pkh-t:nth-child(3n+1):nth-last-child(2),.pkh-t:nth-child(3n+2):last-child{grid-column:span 3}.pkh-t:nth-child(3n+1):last-child{grid-column:span 6}}
 @media (max-width:440px){.pkh{gap:8px}.pkh-t{padding:12px 5px 11px;border-radius:16px}.pkh-ic{width:40px;height:40px;border-radius:13px}.pkh-ic .ico{width:20px;height:20px}.pkh-t b{font-size:.8rem}.pkh-t small{font-size:.66rem}}
 .pkb{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin:6px 0 18px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;text-align:start;transition:border-color .2s,transform .2s}
+.led-shop-head{display:contents}
+@media(min-width:861px){
+  #view .led-shop-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:center;gap:18px;padding-block:12px 4px}
+  #view .led-shop-head>.phead{padding:0;min-width:0}
+  #view .led-shop-head .crumbs{margin-bottom:5px}
+  #view .led-shop-head .phead h1{margin:0}
+  #view .led-shop-head>.pkb{margin:0;padding:10px 13px;min-height:64px}
+  #view .led-shop-head+.shop{padding-top:8px}
+}
 .pkb:hover{border-color:var(--amber);transform:translateY(-2px)}
 .pkb-ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-ink)}
 .pkb-ic .ico{width:20px;height:20px}
@@ -5103,7 +5112,8 @@ function vShop(catId, deptId) {
     var bx = c || d, bi = (CAT.depts || []).indexOf(d), bcs = c ? [c] : catsIn(d.id), bk = c ? countCat(c.id) : countDept(d.id);
     bn = '<div class="dbn" style="--dc:' + DEPC[(bi < 0 ? 0 : bi) % DEPC.length] + '"><span class="dbn-ic">' + ic(bx.icon || (d && d.icon) || 'package') + '</span><div class="dbn-t">' + (c && d ? '<small>' + esc(catName(d)) + '</small>' : '<small>' + (LANG === 'ar' ? 'قسم' : 'Department') + '</small>') + '<b>' + esc(catName(bx)) + '</b><em>' + (c ? '' : bcs.length + ' ' + t('cats') + ' · ') + bk + ' ' + t('products') + '</em></div>' + (bcs[0] && bcs[0].img ? '<span class="dbn-ph"><img src="' + esc(coverImg(bcs[0].img)) + '" alt="" loading="lazy"></span>' : '') + '</div>';
   }
-  return '<div class="wrap"><div class="phead' + (bn ? ' has-bn' : '') + '"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1>' + bn + '</div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
+  var packageBar = c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '', compactLed = c && c.id === 'led' && packageBar;
+  return '<div class="wrap">' + (compactLed ? '<div class="led-shop-head">' : '') + '<div class="phead' + (bn ? ' has-bn' : '') + '"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1>' + bn + '</div>' + packageBar + (compactLed ? '</div>' : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
     '<div class="sf-tools"><label class="sf-search">' + ic('search') + '<input id="shopSearch" type="search" autocomplete="off" aria-label="' + A2('البحث داخل القسم', 'Search this section') + '" placeholder="' + A2('ابحث داخل القسم...', 'Search this section...') + '" value="' + esc(ST.q) + '"></label><div id="shopBrandSlot"></div></div>' +
     '<div class="toolbar"><span class="n" id="shopN"></span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="dens" role="group" aria-label="' + esc(t('dens')) + '">' + [['l', 'grid-2x2'], ['m', 'layout-grid'], ['s', 'grid-3x3']].map(function (o) { return '<button type="button" data-dens="' + o[0] + '" class="' + (DENS === o[0] ? 'on' : '') + '" aria-label="' + esc(t('dens_' + o[0])) + '" title="' + esc(t('dens_' + o[0])) + '">' + ic(o[1]) + '</button>'; }).join('') + '</span><label class="chk"><input type="checkbox" id="inStock"' + (ST.inStock ? ' checked' : '') + '>' + t('inStock') + '</label><label class="sr" for="sortSel">' + t('sort') + '</label><select id="sortSel">' +
     [['featured', 'sFeat'], ['low', 'sLow'], ['high', 'sHigh'], ['name', 'sName']].map(function (o) { return '<option value="' + o[0] + '"' + (ST.sort === o[0] ? ' selected' : '') + '>' + t(o[1]) + '</option>'; }).join('') + '</select></span></div>' +
@@ -6615,7 +6625,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715395', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715396', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -169,10 +169,23 @@ async function waPhoto(d, id) {
   return toJpg(Buffer.from(await r.arrayBuffer()));
 }
 const toJpg = b => require('sharp')(b).flatten({ background: '#ffffff' }).resize(1024, 1024, { fit: 'contain', background: '#ffffff' }).jpeg({ quality: 88 }).toBuffer();
+// Product links must still open the normal shop if the SEO data request fails or stalls.
+// The shop uses its shared data cache and its bundled backup; keep the 503 for crawlers,
+// and never cache this emergency response or change the normal canonical product page.
+function productLoad() {
+  let timer;
+  return Promise.race([load(), new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('product data timeout')), 4000); })]).finally(() => clearTimeout(timer));
+}
+function productFallback(res, id) {
+  const hash = '#p-' + encodeURIComponent(id), href = '/' + hash;
+  res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  return res.end('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سولفيتا الهندسية</title><script>location.replace("/"+location.search+' + JSON.stringify(hash) + ')</script></head><body><a href="' + href + '">افتح المنتج في متجر سولفيتا</a></body></html>');
+}
 async function handler(req, res) {
   const q = req.query || {}, kind = String(q.seo), id = String(q.id || '');
   try {
-    const d = await load(), xml = kind === 'sitemap';
+    const d = await (kind === 'product' ? productLoad() : load()), xml = kind === 'sitemap';
     if (kind === 'wafeed') { res.setHeader('Content-Type', 'text/csv; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=1800'); return res.end(waFeed(d)); }
     if (kind === 'waphoto') { const small = !!q.s; let b = await waPhoto(d, id).catch(e => { if (small) return null; throw e; }); if (small) { // for mails: 180px, never blank
       const sh = require('sharp'); b = await (b ? sh(b) : sh(Buffer.from(await (await fetch(SITE + '/icon-512.png', { signal: AbortSignal.timeout(9000) })).arrayBuffer())).flatten({ background: '#ffffff' })).resize(180, 180).jpeg({ quality: 82 }).toBuffer(); }
@@ -182,6 +195,6 @@ async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=604800');
     if (!out) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300'); return res.end(page(d, { path: '/catalog', noindex: true, title: 'الصفحة مش موجودة | سولفيتا الهندسية', desc: 'المنتج ده مش متاح حاليًا.', body: '<h1 style="margin-top:44px">المنتج ده مش متاح حاليًا</h1><p class="in">ممكن يكون اتشال أو اسمه اتغيّر. شوف الأقسام أو اسألنا على واتساب.</p><div class="cta"><a class="bt" href="/catalog">كل الأقسام</a><a class="bt g" href="' + esc(wa('السلام عليكم، بدوّر على منتج')) + '">اسأل على واتساب</a></div>' })); }
     res.end(out);
-  } catch (e) { console.error('seo', e && e.message); res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('الموقع مشغول، جرّب بعد دقايق. ' + SITE); }
+  } catch (e) { console.error('seo', e && e.message); if (kind === 'product' && id) return productFallback(res, id); res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('الموقع مشغول، جرّب بعد دقايق. ' + SITE); }
 }
 module.exports = { handler, waPick, waFeed, toJpg, build, product, category, service, about, catalog, sitemap };

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715383"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715384"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3317,19 +3317,21 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
 /* like a shopping app: one bar with the four departments, a gold thumb slides to the chosen one, its cards stand under it three in a row; the last place in the grid is "view all". No frames, no ornaments (Ahmed) */
 .mx-all{--nsk:"Solvita Naskh","IBM Plex Sans Arabic",Tahoma,serif}
 #categories .sh{margin-bottom:14px}#categories .sh p,#categories .sh .more{display:none}
-.mx-t{position:relative;display:flex;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.mx-t{position:relative;display:flex;padding:4px;border-radius:13px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .mx-t button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;border:0;border-radius:12px;background:none;color:var(--muted);font:600 .88rem/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;white-space:nowrap;cursor:pointer;transition:color .16s ease;-webkit-tap-highlight-color:transparent}.mx-t button[aria-selected=true]{color:#14213d;font-weight:700}.mx-t button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-.mx-t i{box-shadow:0 4px 14px -4px rgba(243,197,88,.55);position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:#f3c558;transform:translateX(calc(-100%*var(--k)));transition:transform .26s cubic-bezier(.22,1,.36,1)}[dir=ltr] .mx-t i{transform:translateX(calc(100%*var(--k)))}
+.mx-t i{box-shadow:0 4px 12px -5px rgba(243,197,88,.45);position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px)/var(--n));border-radius:10px;background:linear-gradient(180deg,#f7d477,#e9b643);transform:translateX(calc(-100%*var(--k)));transition:transform .26s cubic-bezier(.22,1,.36,1)}[dir=ltr] .mx-t i{transform:translateX(calc(100%*var(--k)))}
 .mx{margin-top:14px}.mx[hidden]{display:none}.mx{overflow-x:clip;overflow-y:visible;overflow-clip-margin:16px}
 /* Department changes are immediate: only the gold tab indicator moves. */
-.mx-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mx-c.mx-a.s2{grid-column:span 2}.mx-c.mx-a.s3{grid-column:span 3}.mx-a.s2 .mx-i{padding-bottom:calc(50% - 5px)}.mx-a.s3 .mx-i{padding-bottom:46%}.mx-a.s2 .mx-i img,.mx-a.s3 .mx-i img{inset:6% 3% 2%;width:94%;height:92%}.mx-c.mx-a{box-shadow:inset 0 0 0 1.5px #d9a93a,0 8px 20px -12px rgba(0,0,0,.55)}.mx-c.mx-a b{gap:7px}.mx-c.mx-a b .ico{flex:none;width:18px;height:18px;color:#a86f0c}.mx-a.s3 b,.mx-a.s2 b{font-size:1.12rem}.mx-a.s3 b{min-height:2.4em}
+.mx-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mx-c.mx-a.s2{grid-column:span 2}.mx-c.mx-a.s3{grid-column:span 3}.mx-a.s2 .mx-i{padding-bottom:calc(50% - 5px)}.mx-a.s3 .mx-i{padding-bottom:46%}.mx-a.s2 .mx-i img,.mx-a.s3 .mx-i img{inset:6% 3% 2%;width:94%;height:92%}
+.mx-c.mx-a{border-color:rgba(242,193,78,.68)}.mx-c.mx-a b{gap:6px}.mx-c.mx-a b .ico{flex:none;width:17px;height:17px;color:#f2c14e}.mx-a.s3 b,.mx-a.s2 b{font-size:1rem}.mx-a.s3 b{min-height:2.4em}
 @media (prefers-reduced-motion:reduce){.mx-t i,.mx-t button{transition:none}}
-/* one light card, photo and name on the same plate (the photos are on white, so white runs into ivory under them) */
-.mx-c{min-width:0;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0 0 11px;border-radius:20px;background:linear-gradient(#fff 0 52%,#fbf4e4 78%,#f3e6c8);box-shadow:inset 0 0 0 1px rgba(201,143,30,.38),0 8px 20px -12px rgba(0,0,0,.55);text-align:center;color:#14213d}
-.mx-i{display:block;position:relative;height:0;padding:0 0 100%}.mx-i img{position:absolute;inset:7% 5% 4%;display:block;width:90%;height:89%;object-fit:contain;background:none!important}
-.mx-c b{display:flex;align-items:center;justify-content:center;flex:1;min-height:3em;padding:0 5px;font-family:var(--nsk);font-size:.97rem;font-weight:700;line-height:1.5;text-wrap:balance}.mx-c small{display:block;margin-top:6px;font-family:var(--nsk);font-size:.9rem;font-weight:600;line-height:1.5;color:#8a5a06;white-space:nowrap}.mx-c small{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 8px}.mx-c small::before,.mx-c small::after{content:"";flex:1;max-width:20px;height:1px;background:linear-gradient(to left,#c98f1e,transparent)}.mx-c small::after{background:linear-gradient(to right,#c98f1e,transparent)}
-@media (max-width:374px){.mx-c b{font-size:.88rem}.mx-t button{font-size:.8rem}}.mx-c:active{transform:scale(.97)}.mx-c:focus-visible{outline:2px solid var(--amber);outline-offset:3px}}
+/* Compact mobile home category cards: clean white photo plate, navy information panel. */
+.mx-c{min-width:0;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0 0 10px;border:1px solid rgba(242,193,78,.22);border-radius:14px;background:linear-gradient(180deg,#1b2c43,#0e1a2d);box-shadow:0 6px 14px -10px rgba(0,0,0,.65);text-align:center;color:#f6f7fb}
+.mx-i{display:block;position:relative;height:0;padding:0 0 100%;background:#fff;border-bottom:1px solid rgba(242,193,78,.28)}.mx-i img{position:absolute;inset:6% 5% 4%;display:block;width:90%;height:90%;object-fit:contain;background:none!important}
+.mx-c b{display:flex;align-items:center;justify-content:center;flex:1;min-height:3.05em;padding:8px 5px 0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:.88rem;font-weight:700;line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
+.mx-c small{display:block;align-self:center;max-width:calc(100% - 12px);margin-top:7px;padding:2px 8px;border:1px solid rgba(242,193,78,.26);border-radius:999px;background:rgba(242,193,78,.08);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:.75rem;font-weight:600;line-height:1.45;color:#f3c558;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:374px){.mx-c b{font-size:.81rem}.mx-c small{font-size:.71rem;padding:2px 5px}.mx-t button{font-size:.8rem}}.mx-c:active{border-color:#f2c14e}.mx-c:focus-visible{outline:2px solid var(--amber);outline-offset:3px}}
 @media (min-width:861px) and (max-width:1100px){#featured .pc:nth-child(n+7){display:none!important}}
 /* narrow phones: a five-digit price must not go under the cart button */
 @media (max-width:411px){html body .pgrid .pc-pr .price,html body .pgrid.three .pc-pr .price{font-size:.98rem!important;letter-spacing:0!important}}
@@ -6466,7 +6468,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715383', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715384', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

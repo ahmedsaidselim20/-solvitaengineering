@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715381"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715382"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3433,6 +3433,23 @@ img[src*="sei-eg.com/"][src*="Conduits"],img[src*="sei-eg.com/"][src*="Filxing"]
  .cs-catalog .cs-tiles>.cs-tile:nth-child(odd):last-child .cs-ph{flex:0 0 43%;padding:3%}
  html body .cs-catalog .cs-tiles>.cs-tile:nth-child(odd):last-child .cs-tx{min-width:0;min-height:0;border-top:0;border-inline-start:2px solid var(--dc)}
 }
+/* Compact shop filters: one scrollable rail per filter group; expansion is optional. */
+#view .sf-tools{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-width:0}
+#view .sf-search{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;height:44px;padding:0 13px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--muted)}
+#view .sf-search>.ico{color:var(--amber);width:19px;height:19px;flex:none}
+#view .sf-search input{min-width:0;width:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:1rem;padding:0}
+#view .sf-search:focus-within{border-color:var(--amber)}
+#view #shopBrandSlot{flex:0 1 34%;min-width:0}
+#view #shopBrandSlot:empty{display:none}
+#view .sf-brand{height:44px;width:100%;max-width:100%;min-width:0;padding:0 10px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}
+#view .sf-rail{margin:0 0 9px;padding:9px 10px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#view .sf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:.84rem;font-weight:700;color:var(--muted)}
+#view .sf-head button{border:0;background:none;color:var(--amber);font:inherit;font-weight:700;padding:3px 4px;cursor:pointer;white-space:nowrap}
+html body #view .sf-rail .ptiles,html body #view .sf-rail .chips.lsty{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:0 0 9px!important;scroll-snap-type:none;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+html body #view .sf-rail .ptiles .pt{flex:0 0 auto!important;width:auto!important;min-height:40px;height:40px!important;padding:0 11px!important;border-radius:10px!important}
+html body #view .sf-rail .chips.lsty button{flex:0 0 auto!important;height:36px!important}
+html body #view .sf-rail.sf-expanded .ptiles,html body #view .sf-rail.sf-expanded .chips.lsty{flex-wrap:wrap!important;overflow:visible!important}
+@media(max-width:760px){#view .sf-tools{gap:7px}#view .sf-search{padding:0 9px}#view .sf-search input{font-size:16px}#view #shopBrandSlot{flex-basis:42%}#view .sf-brand{font-size:.82rem;padding:0 6px}#view .sf-rail{padding:8px 8px 0}html body #view .sf-rail .ptiles .pt{height:38px!important;padding:0 9px!important;gap:6px!important}html body #view .sf-rail .ptiles .pt b{font-size:.86rem!important}}
 </style>
 </head>
 <body>
@@ -4976,8 +4993,8 @@ function sNorm(x) { return String(x || '').toLowerCase().replace(/[\u064B-\u065F
 var SQ = { q: '', w: [] };
 function matches(p, q) {
   if (!q) return true; if (SQ.q !== q) SQ = { q: q, w: sNorm(q).split(/\s+/).filter(Boolean) };
-  var k = LANG + p.cat + p.name.ar; if (p._sk !== k) { p._sk = k; p._s = sNorm([p.name.ar, p.name.en, p.brand || '', bnd(p.brand), (p.specs || []).join(' '), catName(catOf(p.cat))].join(' ')); }
-  return SQ.w.every(function (w) { return p._s.indexOf(w) >= 0; });
+  var k = LANG + p.cat + p.name.ar; if (p._sfkey !== k) { p._sfkey = k; p._sftext = sNorm([p.name.ar, p.name.en, p.brand || '', bnd(p.brand), (p.specs || []).join(' '), catName(catOf(p.cat))].join(' ')); }
+  return SQ.w.every(function (w) { return p._sftext.indexOf(w) >= 0; });
 }
 // one colour per main section in the shop side menu (lighting gold, electricity blue, infrastructure copper, low current teal)
 var DEPC = ['#f6c453', '#4da3ff', '#f08a4b', '#2ec4a5', '#b48cff', '#ff7aa8'];
@@ -4999,6 +5016,7 @@ function vShop(catId, deptId) {
     bn = '<div class="dbn" style="--dc:' + DEPC[(bi < 0 ? 0 : bi) % DEPC.length] + '"><span class="dbn-ic">' + ic(bx.icon || (d && d.icon) || 'package') + '</span><div class="dbn-t">' + (c && d ? '<small>' + esc(catName(d)) + '</small>' : '<small>' + (LANG === 'ar' ? 'قسم' : 'Department') + '</small>') + '<b>' + esc(catName(bx)) + '</b><em>' + (c ? '' : bcs.length + ' ' + t('cats') + ' · ') + bk + ' ' + t('products') + '</em></div>' + (bcs[0] && bcs[0].img ? '<span class="dbn-ph"><img src="' + esc(coverImg(bcs[0].img)) + '" alt="" loading="lazy"></span>' : '') + '</div>';
   }
   return '<div class="wrap"><div class="phead' + (bn ? ' has-bn' : '') + '"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1>' + bn + '</div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
+    '<div class="sf-tools"><label class="sf-search">' + ic('search') + '<input id="shopSearch" type="search" autocomplete="off" aria-label="' + A2('البحث داخل القسم', 'Search this section') + '" placeholder="' + A2('ابحث داخل القسم...', 'Search this section...') + '" value="' + esc(ST.q) + '"></label><div id="shopBrandSlot"></div></div>' +
     '<div class="toolbar"><span class="n" id="shopN"></span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="dens" role="group" aria-label="' + esc(t('dens')) + '">' + [['l', 'grid-2x2'], ['m', 'layout-grid'], ['s', 'grid-3x3']].map(function (o) { return '<button type="button" data-dens="' + o[0] + '" class="' + (DENS === o[0] ? 'on' : '') + '" aria-label="' + esc(t('dens_' + o[0])) + '" title="' + esc(t('dens_' + o[0])) + '">' + ic(o[1]) + '</button>'; }).join('') + '</span><label class="chk"><input type="checkbox" id="inStock"' + (ST.inStock ? ' checked' : '') + '>' + t('inStock') + '</label><label class="sr" for="sortSel">' + t('sort') + '</label><select id="sortSel">' +
     [['featured', 'sFeat'], ['low', 'sLow'], ['high', 'sHigh'], ['name', 'sName']].map(function (o) { return '<option value="' + o[0] + '"' + (ST.sort === o[0] ? ' selected' : '') + '>' + t(o[1]) + '</option>'; }).join('') + '</select></span></div>' +
     '<div id="shopGrid"></div></div></div></div>';
@@ -5242,15 +5260,21 @@ document.addEventListener('input', function (e) { var el = e.target; if (!el.has
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wcadd]'); if (!b) return; var a = b.getAttribute('data-wcadd').split('|'); addToCart(a[0], +a[1] || 1); });
 /* chandeliers section: first row = chandeliers / pendants / wall lights, second row = modern / new classic / classic. ST.ptype = "kind|style", either side may be empty */
 var LTGO = '', LXC = /^(chandeliers|boxes|breakers|panels|conduits|wiring|cameras)$/;
+function sfRail(content, name, id, count) { if (!content || count < 2) return ''; return '<div class="sf-rail" data-sf-id="' + id + '"><div class="sf-head"><span>' + esc(name) + '</span>' + (count > 4 ? '<button type="button" data-sf-more aria-expanded="false">' + A2('عرض الكل', 'Show all') + '</button>' : '') + '</div>' + content + '</div>'; }
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-sf-more]'); if (!b) return; var r = b.closest('.sf-rail'), on = r.classList.toggle('sf-expanded'); b.setAttribute('aria-expanded', String(on)); b.textContent = on ? A2('طي القائمة', 'Show less') : A2('عرض الكل', 'Show all'); });
 function ltView(all, cat) {
   var X = lxOf(cat), LTK = X.K, LTS = X.S, ltype = X.f;
   var sp = String(ST.ptype || '').split('|'), k = LTK.map(function (x) { return x[0]; }).indexOf(sp[0]), z = LTS.map(function (x) { return x[0]; }).indexOf(sp[1] || ''), ar = LANG === 'ar';
-  var inK = all.filter(function (p) { return k < 0 || ltype(p).k === k; }); if (z >= 0 && !inK.some(function (p) { return ltype(p).s === z; })) z = -1;
+  var inK = all.filter(function (p) { return k < 0 || ltype(p).k === k; }); if (k >= 0 && !inK.length) { k = -1; inK = all; } if (z >= 0 && !inK.some(function (p) { return ltype(p).s === z; })) z = -1;
   var val = function (a, b) { return a < 0 && b < 0 ? '' : (a < 0 ? '' : LTK[a][0]) + '|' + (b < 0 ? '' : LTS[b][0]); };
-  var tile = function (i, n, icon, name) { return n ? '<button type="button" role="tab" data-ptype="' + esc(val(i, MKK[cat] && i >= 0 ? -1 : z)) + '" class="pt' + (i === k ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></button>' : ''; };
+  ST.ptype = val(k, z);
+  var tile = function (i, n, icon, name) { return n ? '<button type="button" role="tab" aria-selected="' + (i === k) + '" data-ptype="' + esc(val(i, MKK[cat] && i >= 0 ? -1 : z)) + '" class="pt' + (i === k ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></button>' : ''; };
   var chip = function (j, n, name) { return n ? '<button type="button" data-ptype="' + esc(val(cat === 'boxes' && j >= 0 ? -1 : k, j)) + '" class="' + (j === z ? 'on' : '') + '">' + esc(name) + ' <small>' + n + '</small></button>' : ''; };
-  return { maker: MKK[cat] ? k >= 0 : cat === 'boxes' && z >= 0, tiles: '<div class="ptiles" role="tablist">' + tile(-1, all.length, 'layout-grid', ar ? 'الكل' : 'All') + LTK.map(function (x, i) { return tile(i, all.filter(function (p) { return ltype(p).k === i; }).length, x[2], ar ? x[0] : x[1]); }).join('') + '</div>' +
-    '<div class="chips brands lsty">' + chip(-1, inK.length, ar ? X.all[0] : X.all[1]) + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('') + '</div>',
+  var primary = tile(-1, all.length, 'layout-grid', ar ? 'الكل' : 'All') + LTK.map(function (x, i) { return tile(i, all.filter(function (p) { return ltype(p).k === i; }).length, x[2], ar ? x[0] : x[1]); }).join('');
+  var secondary = chip(-1, inK.length, ar ? X.all[0] : X.all[1]) + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('');
+  return { maker: MKK[cat] ? k >= 0 : cat === 'boxes' && z >= 0,
+    tiles: sfRail('<div class="ptiles" role="tablist">' + primary + '</div>', MKK[cat] ? A2('الماركات', 'Brands') : A2('نوع المنتج', 'Product type'), 'primary', (primary.match(/<button /g) || []).length) +
+      sfRail('<div class="chips brands lsty">' + secondary + '</div>', MKK[cat] ? A2('نوع المنتج', 'Product type') : cat === 'boxes' ? A2('الماركات', 'Brands') : A2('الشكل', 'Style'), 'secondary', (secondary.match(/<button /g) || []).length),
     list: inK.filter(function (p) { return z < 0 || ltype(p).s === z; }) };
 }
 function ltRows(l, all, cat) {
@@ -5265,22 +5289,25 @@ function fillShop(catId, deptId) {
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
   var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
+  if (ST.brand && brands.indexOf(ST.brand) < 0) ST.brand = '';
   if (ST.brand) list = list.filter(function (p) { return bnd(p.brand) === ST.brand; });
   list = wireOrder(sorted(list));
-  var bar = false && brands.length > 1 ? '<div class="chips brands"><button type="button" data-brand="" class="' + (!ST.brand ? 'on' : '') + '">' + t('allBrands') + '</button>' + brands.sort(function (a, b) { return a.localeCompare(b, LANG === 'ar' ? 'ar' : 'en'); }).map(function (b) { return '<button type="button" data-brand="' + esc(b) + '" class="' + (ST.brand === b ? 'on' : '') + '">' + esc(b) + '</button>'; }).join('') + '</div>' : '';
+  var bar = '', brandSlot = $('shopBrandSlot'), brandControl = function () { return brands.length > 1 ? '<select class="sf-brand" id="shopBrand" aria-label="' + A2('الماركة', 'Brand') + '"><option value="">' + t('allBrands') + '</option>' + brands.sort(function (a, b) { return a.localeCompare(b, LANG === 'ar' ? 'ar' : 'en'); }).map(function (b) { return '<option value="' + esc(b) + '"' + (ST.brand === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select>' : ''; };
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
   $('shopN').textContent = list.length + ' ' + t('results'); if (ST.q) visFind(ST.q, list.length);
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
-  var grp = c && !ST.q ? groupedRows(list) : [], tiles = '';
-  if (c && LXC.test(c.id) && grp.length > 1) { var lv = ltView(list, c.id); tiles = lv.tiles; list = lv.list; if (c.id !== 'chandeliers' && ST.sort === 'featured') list = [].concat.apply([], groupedRows(list).map(function (x) { return x.items; })); shown = lv.maker ? list : list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
+  var grp = c ? groupedRows(list) : [], tiles = '';
+  if (c && LXC.test(c.id) && list.length) { var lv = ltView(list, c.id); tiles = lv.tiles; list = lv.list; if (c.id !== 'chandeliers' && ST.sort === 'featured') list = [].concat.apply([], groupedRows(list).map(function (x) { return x.items; })); shown = lv.maker ? list : list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   else if (grp.length > 1) {
     if (ST.ptype && !grp.some(function (x) { return x.t.ar === ST.ptype; })) ST.ptype = '';
     tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
+    tiles = sfRail(tiles, A2('التصنيفات والأنواع', 'Product groups and types'), 'primary', grp.length + 1);
     if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
-  bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
-  g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
+  if (brandSlot) { var bc = lv && (MKK[c.id] || c.id === 'boxes') ? '' : brandControl(); if (brandSlot.innerHTML !== bc) brandSlot.innerHTML = bc; }
+  bar = (list.length && c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
+  g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
 }
 var PQ = 1;
 function vProduct(id) {
@@ -6446,7 +6473,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715381', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715382', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -6832,7 +6859,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-pj')) { openProject(+el.getAttribute('data-pj'), +el.getAttribute('data-pjk') || 0); return; }
   if (el.hasAttribute('data-sk')) { var ns = el.getAttribute('data-sk'); if (ns === 'next') { var si = SKINS.map(function (x) { return x[0]; }).indexOf(SKIN); ns = SKINS[(si + 1) % SKINS.length][0]; } if (ns === SKIN) return; var wasBlue = SKIN === 'blue'; SKIN = ns; try { localStorage.setItem('solvita-skin', SKIN); } catch (e) {} applyTheme(); applySettings(); if (SKIN === 'blue' || wasBlue) { keepSpot(function () { shell(); CUR = ''; route({ keep: true, quiet: true }); }); return; } document.querySelectorAll('[data-sk="next"]').forEach(function (b) { b.outerHTML = skinSw(); }); return; } // colours are all CSS: nothing is drawn again, so the customer stays exactly where he was
   if (el.hasAttribute('data-themet')) { THEME = THEME === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('solvita-theme2', THEME); } catch (e) {} applyTheme(); el.setAttribute('aria-label', t(THEME === 'dark' ? 'toLight' : 'toDark')); el.innerHTML = ic(THEME === 'dark' ? 'sun' : 'moon') + '<span class="hide-sm">' + t(THEME === 'dark' ? 'toLight' : 'toDark') + '</span>'; return; }
-  if (el.hasAttribute('data-ptype')) { ST.ptype = el.getAttribute('data-ptype'); ST.lim = 48; var sx = (document.querySelector('.ptiles') || {}).scrollLeft; var h0 = (location.hash || '').slice(1); fillShop(/^cat-/.test(h0) ? h0.slice(4) : '', /^d-/.test(h0) ? h0.slice(2) : ''); var nt = document.querySelector('.ptiles'); if (nt) { nt.scrollLeft = sx; var on = nt.querySelector('.on'); if (on) { on.classList.add('pop'); on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } } return; }
+  if (el.hasAttribute('data-ptype')) { ST.ptype = el.getAttribute('data-ptype'); ST.lim = 48; var rail = el.closest('.sf-rail'), rid = rail && rail.getAttribute('data-sf-id'), sc = rail && rail.querySelector('.ptiles,.lsty'), sx = sc ? sc.scrollLeft : 0; var h0 = (location.hash || '').slice(1); fillShopH(h0); var nr = rid && document.querySelector('.sf-rail[data-sf-id="' + rid + '"]'), nt = nr && nr.querySelector('.ptiles,.lsty'); if (nt) { nt.scrollLeft = sx; var on = nt.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } return; }
   if (el.hasAttribute('data-tg')) { ev.preventDefault(); var tg = $('tg' + el.getAttribute('data-tg')); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (el.hasAttribute('data-lang')) { var nl = el.getAttribute('data-lang') || (LANG === 'ar' ? 'en' : 'ar'); if (nl === LANG) return; LANG = nl; try { localStorage.setItem('solvita-lang', LANG); } catch (e) {} keepSpot(function () { shell(); CUR = ''; route({ keep: true, quiet: true }); }); return; }
   if (el.hasAttribute('data-clearq')) { ST.q = ''; $('q').value = ''; route({ keep: true, quiet: true, force: true }); return; }
@@ -6856,7 +6883,7 @@ document.addEventListener('click', function (ev) {
 });
 document.addEventListener('input', function (ev) {
   var el = ev.target;
-  if (el.id === 'q') { ST.q = el.value.trim(); var h = location.hash.slice(1); if (!shopArgs(h)) { if (ST.q) location.hash = '#shop'; } else fillShopH(h); return; }
+  if (el.id === 'q' || el.id === 'shopSearch') { ST.q = el.value.trim(); var other = $(el.id === 'q' ? 'shopSearch' : 'q'); if (other && other.value !== el.value) other.value = el.value; var h = location.hash.slice(1); if (!shopArgs(h)) { if (ST.q) location.hash = '#shop'; } else fillShopH(h); return; }
   if (el.id && el.id.indexOf('o-') === 0) { CF[{ 'o-name': 'name', 'o-phone': 'phone', 'o-addr': 'addr', 'o-note': 'note', 'o-email': 'email', 'o-gov': 'gov', 'o-zone': 'zone', 'o-area': 'area', 'o-bld': 'bld', 'o-flr': 'flr', 'o-apt': 'apt' }[el.id]] = el.value; if ($('o-gvm') && CF.gov && !addrBad()) $('o-gvm').remove(); var pbx = document.querySelector('#cartPanel .pay'); if (pbx && payOn() !== !!pbx.querySelector('[value=online]')) pbx.outerHTML = payBlock(); updateOrder(); return; }
   if (el.id && el.id.indexOf('s-') === 0) { updateSurvey(); return; }
   if (el.id === 'af-q') { AF.q = el.value.trim(); fillAdmin(); return; }
@@ -6870,7 +6897,8 @@ document.addEventListener('input', function (ev) {
 });
 document.addEventListener('change', function (ev) {
   var el = ev.target;
-  if (el.id === 'sortSel') { ST.sort = el.value; var h = location.hash.slice(1); fillShopH(h); }
+  if (el.id === 'shopBrand') { ST.brand = el.value; ST.lim = 48; fillShopH(location.hash.slice(1)); }
+  else if (el.id === 'sortSel') { ST.sort = el.value; var h = location.hash.slice(1); fillShopH(h); }
   else if (el.id === 'inStock') { ST.inStock = el.checked; var h2 = location.hash.slice(1); fillShopH(h2); }
   else if (el.id === 'af-cat') { AF.cat = el.value; fillAdmin(); }
   else if (el.id === 'ed-file' && el.files && el.files[0]) uploadImage(el.files[0]);

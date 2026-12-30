@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715388"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715389"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3455,6 +3455,14 @@ html body #view .sf-rail.sf-expanded .ptiles,html body #view .sf-rail.sf-expande
  html body #view .sf-rail .ptiles .pt,html body #view .sf-rail .chips.lsty button{flex:1 0 auto!important;justify-content:center!important;text-align:center}
 }
 @media(max-width:760px){#view .sf-tools{gap:7px}#view .sf-search{padding:0 9px}#view .sf-search input{font-size:16px}#view #shopBrandSlot{flex-basis:42%}#view .sf-brand{font-size:.82rem;padding:0 6px}#view .sf-rail{padding:8px 8px 0}html body #view .sf-rail .ptiles .pt{height:38px!important;padding:0 9px!important;gap:6px!important}html body #view .sf-rail .ptiles .pt b{font-size:.86rem!important}}
+/* TOTAL filter and photos: the existing full-width filter look, scoped to the tools department. */
+#view .tools-dept-rail .ptiles .pt{text-decoration:none}
+@media(min-width:981px){
+ html body #view .tools-dept-rail .ptiles{flex-wrap:wrap!important;overflow:visible!important}
+ #view .tools-dept-rail .sf-head button{display:none}
+}
+html body .total-plate{background:#fff!important}
+html body .total-plate img{padding:3%!important;object-fit:contain!important;mix-blend-mode:normal!important;filter:none!important;transform:none!important;animation:none!important}
 /* Cable category only: compact size rail and a closed-by-default calculator. */
 #view .wire-size-rail .pt b{direction:ltr;unicode-bidi:isolate}
 #view .wire-calc-fold{margin:0 0 12px}
@@ -4380,7 +4388,7 @@ function card(p) {
   var c = catOf(p.cat), disc = p.price && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
   return '<article class="pc">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') +
     '<div class="pc-acts"><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
-    '<a class="pc-im" href="#p-' + esc(p.id) + '"><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
+    '<a class="pc-im' + (/^total-/.test(p.id) ? ' plate total-plate' : '') + '" href="#p-' + esc(p.id) + '"><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
     '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
     '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>' + (LANG === 'ar' && useFor(p) ? '<span class="pc-for">' + esc(useFor(p)) + '</span>' : '') + '<span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + cur(p) + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
@@ -5330,6 +5338,14 @@ function ltRows(l, all, cat) {
   return groupedRows(l).map(function (g) { var tot = all.filter(function (p) { return ptype(p).ar === g.t.ar; }).length; return '<h3 class="lgh"><span>' + esc(LANG === 'ar' ? g.t.ar : g.t.en) + '</span><small>' + tot + '</small></h3>' + wireRows(g.items); }).join(''); }
 // he did not find it: one tap sends us the word he searched for, from his own WhatsApp
 function askWa() { return '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink((LANG === 'ar' ? 'السلام عليكم، بدوّر على: ' : 'Hello, I am looking for: ') + ST.q)) + '">' + ic('message-circle') + t('qAsk') + '</a>'; }
+/* tool department: one named category rail, on the department and its subcategory pages */
+function toolDeptRail(c, d) {
+  if (!(c && c.dept === 'tools' || d && d.id === 'tools')) return '';
+  var cs = catsIn('tools'), keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb'};
+  var tile = function (id, name, icon, n, current) { return '<a class="pt' + (current ? ' on' : '') + '" href="#' + esc(id) + '"' + (current ? ' aria-current="page"' : '') + '><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></a>'; };
+  var html = '<div class="ptiles" role="navigation" aria-label="' + A2('أنواع العِدّة', 'Tool categories') + '">' + tile('d-tools', A2('الكل','All'), 'layout-grid', nIn(function (p) { return inDept(p,'tools'); }), !c) + cs.map(function (y) { return tile('cat-' + y.id, catName(y), keys[y.id] || y.icon || 'package', nIn(function (p) { return p.cat === y.id; }), c && c.id === y.id); }).join('') + '</div>';
+  return sfRail(html, A2('أنواع العِدّة', 'Tool categories'), 'tools-dept', cs.length + 1).replace('class="sf-rail"', 'class="sf-rail tools-dept-rail"');
+}
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
   var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
@@ -5355,7 +5371,7 @@ function fillShop(catId, deptId) {
   if (brandSlot) { var bc = lv && (MKK[c.id] || c.id === 'boxes') ? '' : brandControl(); if (brandSlot.innerHTML !== bc) brandSlot.innerHTML = bc; }
   var wc = c && c.id === 'cables' ? wireSizeControls(list) : null;
   if (wc) { list = wc.list; shown=list.slice(0,ST.lim); more=list.length-shown.length; $('shopN').textContent=list.length + ' ' + t('results'); }
-  bar = tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
+  bar = toolDeptRail(c, d) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
   g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
 }
 var PQ = 1;
@@ -5367,7 +5383,7 @@ function vProduct(id) {
   var msg = (LANG === 'ar' ? 'أريد طلب: ' : 'I would like to order: ') + L(p.name) + (p.price ? ' (' + fmt(p.price) + ' ' + cur(p) + ')' : '');
   PQ = 1;
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><a href="#shop">' + t('shop') + '</a><span class="s">/</span>' + (c && deptOf(c.dept) ? '<a href="#d-' + esc(c.dept) + '">' + esc(catName(deptOf(c.dept))) + '</a><span class="s">/</span>' : '') + '<a href="#cat-' + esc(p.cat) + '">' + esc(catName(c)) + '</a></nav></div>' +
-    '<div class="pd"><div class="pd-im"><img src="' + esc(pcut(img(p.img))) + '" alt="' + esc(L(p.name)) + '">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') + '</div>' +
+    '<div class="pd"><div class="pd-im' + (/^total-/.test(p.id) ? ' plate total-plate' : '') + '"><img src="' + esc(pcut(img(p.img))) + '" alt="' + esc(L(p.name)) + '">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') + '</div>' +
     '<div class="pd-i"><a class="cat-l" href="#cat-' + esc(p.cat) + '">' + ic(c ? c.icon : 'package') + esc(catName(c)) + '</a><h1>' + esc(L(p.name)) + '</h1>' +
     '<a class="pd-rt" href="#revBox" data-revjump><span data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span></a>' +
     '<div class="pd-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + cur(p) + '</span>' : '<span class="ask">' + t('askPrice') + '</span>') + (disc ? '<s>' + fmt(p.old) + '</s><span class="save">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + '<span class="unit">' + t('unitL') + ': ' + esc(L(p.unit)) + '</span></div>' +
@@ -6522,7 +6538,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715388', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715389', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -8560,6 +8576,8 @@ document.addEventListener('submit', function (ev) {
   function handle(im) {
     if (im.getAttribute('data-ph')) return; im.setAttribute('data-ph', '1');
     var src = im.currentSrc || im.src, got = MEMO[src];
+    // TOTAL catalogue photographs already contain exact product and kit details. Never erase or crop those details.
+    if (im.closest('.total-plate') || /\/img\/total-covers\//.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); return; }
     if (got) { if (got.then) got.then(function (r) { apply(im, r); }); else apply(im, got); return; }
     /* makers' own studio photos (from their sites, or our /img/cat copies) are already clean: show them as they are */
     if (/download\.se\.com|api\/img\?u=https%3A%2F%2F(download\.se\.com|elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); return; }
@@ -8593,7 +8611,7 @@ document.addEventListener('submit', function (ev) {
 (function () { var stop = function (e) { e.preventDefault(); }; document.addEventListener('gesturestart', stop, { passive: false }); document.addEventListener('gesturechange', stop, { passive: false }); document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); var last = 0; document.addEventListener('touchend', function (e) { var n = Date.now(); if (n - last < 300 && !/^(INPUT|TEXTAREA|SELECT|A|BUTTON)$/.test((e.target || {}).tagName || '')) e.preventDefault(); last = n; }, { passive: false }); })();
 /* switching filter chips inside a section replaces the history entry, so one Back leaves the section */
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('.chips a[href^="#"], .side a[href^="#"]');
+  var a = e.target.closest && e.target.closest('.chips a[href^="#"], .side a[href^="#"], .tools-dept-rail a[href^="#"]');
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   var h = a.getAttribute('href'); if (!h || h === location.hash) return;
   if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;

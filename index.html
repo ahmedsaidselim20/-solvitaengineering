@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715377"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715378"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3763,7 +3763,24 @@ function applyPhotos() {
     if (!q) { seen[k] = p; keep.push(p); return; }
     if (!q.photo && p.photo) { q.img = p.img; q.photo = 1; }
   });
-  CAT.products = keep;
+  // Preview only. The approved list belongs in the products sheet.
+  var sasMcb = [];
+  [45, 60].forEach(function (series) {
+    [1, 2, 3, 4].forEach(function (poles) {
+      var ratings = series === 45 ? [1,2,3,4,5,10,16,20,25,32,40,50,63] : poles === 3 ? [1,2,4,32,40,50,63] : [1,2,4,10,16,20,25,32,40,50,63];
+      ratings.forEach(function (amps) {
+        var code = (series === 45 ? 'SD45' : 'SD60N63') + poles + 'C' + amps + (series === 45 ? 'N' : '');
+        var kind = ['','أحادي','ثنائي','ثلاثي','رباعي'][poles];
+        sasMcb.push({ id:'sas-mcb-' + code, cat:'breakers', brand:'SAS', type:'',
+          img:'img/sas-mcb/sd' + series + '-' + poles + 'p.webp',
+          name:{ ar:'قاطع ' + kind + ' ' + amps + ' أمبير • SAS ' + code, en:'SAS ' + poles + 'P ' + amps + 'A MCB • ' + code },
+          price:0, old:0, usd:false, stock:false, featured:false, unit:{ar:'قطعة',en:'piece'},
+          specs:[code, 'MCB', poles + 'P', amps + 'A'],
+          desc:{ar:'صورة السلسلة للتوضيح. قد يختلف الأمبير المطبوع على الصورة عن الصنف المختار.',en:'Series photo. The rating printed on the pictured breaker may differ from the selected item.'} });
+      });
+    });
+  });
+  CAT.products = keep.filter(function (p) { return !/^sas-mcb-/.test(p.id); }).concat(sasMcb);
   CAT.cats = CAT.cats.filter(function (c) { return c.id !== 'sei-power' && c.id !== 'sei-rough'; });
   CAT.products.forEach(function (p) {
     if (p.brand !== 'Smart EI') return;
@@ -4185,7 +4202,7 @@ function ic(n, c) { return '<svg class="ico' + (c ? ' ' + c : '') + '" aria-hidd
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 var IMGMAP = {};
 function img(src) { var s = String(src || '').trim();
-  if (/^img\/sas-flat\/[\w.-]+\.webp$/i.test(s)) return s + '?v=' + BUILD;
+  if (/^img\/sas-(?:flat|mcb)\/[\w.-]+\.webp$/i.test(s)) return s + '?v=' + BUILD;
   if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; s = s.replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=1000,height=1000'); return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
 function $(id) { return document.getElementById(id); }
 function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
@@ -5086,7 +5103,7 @@ function btype(p) {
 /* sections divided by maker first, then by kind (Ahmed, 2026-12-28): breakers, panels, hoses, switches. Kind = sheet column «النوع», or worked out from the name.
    maker: [Arabic, English, icon, brand or name]; kind: [Arabic, English, name]; the last maker and the last kind take whatever is left */
 var MKK = {
-  breakers: { K: [['شنايدر', 'Schneider', 'zap', /schneider|شنايدر/i], ['سيمنس', 'Siemens', 'zap', /siemens/i], ['هيميل', 'Himel', 'zap', /himel/i], ['إيه بي بي', 'ABB', 'zap', /abb/i], ['هاجر', 'Hager', 'zap', /hager/i], ['هيو', 'HUYU', 'zap', /huyu/i], ['هيونداي', 'Hyundai', 'zap', /hyundai/i], ['ماركات تانية', 'Other makers', 'package', /./]],
+  breakers: { K: [['شنايدر', 'Schneider', 'zap', /schneider|شنايدر/i], ['سيمنس', 'Siemens', 'zap', /siemens/i], ['هيميل', 'Himel', 'zap', /himel/i], ['إيه بي بي', 'ABB', 'zap', /abb/i], ['هاجر', 'Hager', 'zap', /hager/i], ['هيو', 'HUYU', 'zap', /huyu/i], ['هيونداي', 'Hyundai', 'zap', /hyundai/i], ['ساس', 'SAS', 'zap', /\bSAS\b/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['ليكدج (تسريب أرضي)', 'Earth leakage', /ليكدج|تسريب|RCBO|RCCB/i, 5], ['حماية وتحويل وملحقات', 'Protection, changeover & accessories', /حماية (ال)?(جهد|محرك)|تحويل|سكينة|MPCB|كونتاكت/i, 6], ['قاطع عمومي MCCB', 'Moulded case (MCCB)', /^(?!.*منتشر).*(عمومي|MCCB|مولدد)/i, 4], ['أوتوماتيك رباعي', '4 poles', /رباعي/, 3], ['أوتوماتيك ثلاثي (3 فاز)', '3 poles', /ثلاثي|3 فاز|3p/i, 2], ['أوتوماتيك ثنائي', '2 poles', /ثنائي|زوجي|2 فاز/, 1], ['أوتوماتيك أحادي (1 فاز)', '1 pole', /./, 0]] },
   panels: { K: [['شنايدر', 'Schneider', 'layout-grid', /schneider|شنايدر/i], ['السويدي', 'Elsewedy', 'layout-grid', /elsewedy|السويدي/i], ['بيتا إلكتريك', 'Beta Electric', 'layout-grid', /beta|بيتا/i], ['إيه بي بي', 'ABB', 'layout-grid', /abb/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['لوحات عداد', 'Meter boards', /عداد/, 3], ['إكسسوارات لوحات', 'Panel accessories', /^بارات|^مروحة|معلومات/, 4], ['صناديق وكبائن كنترول', 'Control boxes & enclosures', /spacial|thalassa|panelset|كنترول|بولي كربون|\d+ ?[*x×] ?\d+/i, 2], ['لوحات ضد المياه', 'Waterproof boards', /مياه|IP ?6\d|كيادرا/i, 1], ['لوحات توزيع', 'Distribution boards', /./, 0]] },
@@ -6419,7 +6436,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715377', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715378', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -8459,7 +8476,7 @@ document.addEventListener('submit', function (ev) {
     if (got) { if (got.then) got.then(function (r) { apply(im, r); }); else apply(im, got); return; }
     /* makers' own studio photos (from their sites, or our /img/cat copies) are already clean: show them as they are */
     if (/download\.se\.com|api\/img\?u=https%3A%2F%2F(download\.se\.com|elsewedyelectric\.com|new\.gahzly\.com|cdn\.shopify\.com)/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); return; }
-    if (/\/img\/sas-flat\/|\/api\/pcut\?|\/p\/[a-z0-9]+\.webp/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); var tile = im.closest('.pc-im,.pd-im'); if (tile) tile.classList.add('plate'); return; }
+    if (/\/img\/sas-(?:flat|mcb)\/|\/api\/pcut\?|\/p\/[a-z0-9]+\.webp/.test(src)) { MEMO[src] = { k: 'ph-p' }; apply(im, MEMO[src]); var tile = im.closest('.pc-im,.pd-im'); if (tile) tile.classList.add('plate'); return; }
     if (/img\.zid\.store|media\.zid\.store|tecled\.com\.au|huyuelectric\.com|osatim\.com|\/img\/cat\//i.test(src)) { MEMO[src] = { k: 'ph-w' }; apply(im, MEMO[src]); return; }
     var rs = readable(src), guess = { k: /\.(png|webp)(\?|$)/i.test(src) ? 'ph-t' : 'ph-w' };
     var plain = function () { return (rs ? load(rs).then(study) : Promise.reject(0)).catch(function () { return guess; }); };

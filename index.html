@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715396"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715398"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3523,6 +3523,20 @@ html body .total-plate img{padding:3%!important;object-fit:contain!important;mix
 #view .wire-calc-fold summary::after{content:"+";font-size:1.1rem;line-height:1;color:var(--muted)}
 #view .wire-calc-fold[open] summary::after{content:"−"}
 #view .wire-calc-fold .wcalc{margin:8px 0 0}
+
+/* Product detail photo viewer only; the shop's existing image and cards stay unchanged. */
+.pd-im>img[data-pr-photo]{cursor:zoom-in}
+.pd-im .prv-open{position:absolute;inset-inline-end:10px;inset-block-end:10px;z-index:2;border:1px solid #e0ac2b;background:#0c1d3a;color:#f2c14e;border-radius:12px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;font:700 .84rem var(--f-body);cursor:pointer}
+.pd-im .prv-open .ico{width:18px;height:18px}
+.prv-dialog{position:absolute;inset:16px;max-width:1050px;margin:auto;max-height:calc(100dvh - 32px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;padding:12px;border:1px solid var(--line-2);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.45);overflow:hidden}
+.prv-head{display:flex;align-items:center;gap:8px;min-width:0}.prv-head strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.prv-stage{position:relative;min-height:0;overflow:hidden;border-radius:12px;background:#fff;touch-action:none;overscroll-behavior:contain;display:grid;place-items:center;user-select:none}
+.prv-stage img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transform-origin:center center;user-select:none}
+.prv-stage.prv-zoomed{cursor:grab}.prv-stage.prv-drag{cursor:grabbing}
+.prv-tools,.prv-angles{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.prv-tools{gap:7px}
+.prv-btn{min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--amber);font:700 .84rem var(--f-body);cursor:pointer;white-space:nowrap}.prv-btn .ico{width:18px;height:18px}.prv-btn[disabled]{opacity:.38;cursor:default}.prv-btn:focus-visible,.prv-open:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.prv-btn[data-pr-action="run"].on{background:var(--amber);color:#1b1405}.prv-count,.prv-zoom{font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:48px;text-align:center}.prv-status{margin:0 0 5px;text-align:center;font-size:.78rem;color:var(--muted)}
+@media(max-width:760px){.prv-dialog{inset:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));padding:8px;border-radius:14px;gap:8px}.prv-btn{height:42px;padding:0 8px}.pd-im .prv-open{inset-inline-end:7px;inset-block-end:7px;padding:7px 9px}}
 </style>
 </head>
 <body>
@@ -5462,6 +5476,121 @@ function fillShop(catId, deptId) {
   g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + (toolScope?' tools-fast-grid':'') + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
 }
 var PQ = 1;
+
+/* Approved multi-angle images only. Keep this empty until a real exact-SKU sequence
+   is available with permission to publish. Add reviewed entries here, not from product
+   sheet text: {approved:true,host:'approved-cdn.example',frames:[https URLs],spin:true}.
+   No image request is made by this manifest or by the product page itself. */
+var PR_ANGLES = Object.freeze({}), PRV = null;
+function prPhotoManifest(id, table) {
+  table = table || PR_ANGLES;
+  var a = Object.prototype.hasOwnProperty.call(table,id) && table[id];
+  if (!a || a.approved !== true || !Array.isArray(a.frames) || a.frames.length < 2 || a.frames.length > 36 || typeof a.host !== 'string') return null;
+  var host = a.host.toLowerCase();
+  if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(host) || /(^|\.)(vercel\.app|solvitaengineering\.com|localhost|local|internal)$/.test(host)) return null;
+  var frames = [];
+  try { a.frames.forEach(function (raw) {
+    if (typeof raw !== 'string' || raw.length > 1800) throw Error('frame');
+    var u = new URL(raw);
+    if (u.protocol !== 'https:' || u.hostname !== host || u.username || u.password || u.port || u.hash || frames.indexOf(u.href) !== -1) throw Error('frame');
+    frames.push(u.href);
+  }); } catch (e) { return null; }
+  return {frames:frames,spin:a.spin===true && frames.length>=8};
+}
+function prPhotoButton(action,label,icon,text) {
+  return '<button type="button" class="prv-btn" data-pr-action="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+(icon?ic(icon):'')+(text?' '+esc(text):'')+'</button>';
+}
+function prPhotoDraw(s) {
+  var im=s.im, w=s.stage.clientWidth||1, h=s.stage.clientHeight||1, iw=im.naturalWidth||w, ih=im.naturalHeight||h;
+  var fit=Math.min(w/iw,h/ih), bx=Math.max(0,(iw*fit*s.z-w)/2), by=Math.max(0,(ih*fit*s.z-h)/2);
+  s.x=Math.max(-bx,Math.min(bx,s.x)); s.y=Math.max(-by,Math.min(by,s.y));
+  im.style.transform='translate('+s.x+'px,'+s.y+'px) scale('+s.z+')';
+  s.stage.classList.toggle('prv-zoomed',s.z>1);
+  s.d.querySelector('.prv-zoom').textContent=Math.round(s.z*100)+'%';
+  s.d.querySelector('[data-pr-action="out"]').disabled=s.z<=1; s.d.querySelector('[data-pr-action="in"]').disabled=s.z>=4;
+}
+function prPhotoZoom(s,z) { s.z=Math.max(1,Math.min(4,z)); if(s.z===1)s.x=s.y=0;prPhotoDraw(s); }
+function prPhotoReset(s){s.x=s.y=0;prPhotoZoom(s,1);}
+function prPhotoPause(s){
+  if(s.timer){clearInterval(s.timer);s.timer=0;}
+  var b=s.d.querySelector('[data-pr-action="run"]');
+  if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');b.textContent='360°';}
+}
+function prPhotoStep(s,dir){
+  if(!s.frames||!s.frames.length)return;
+  s.at=(s.at+dir+s.frames.length)%s.frames.length;
+  s.im.src=s.frames[s.at].src;
+  s.d.querySelector('.prv-count').textContent=(s.at+1)+' / '+s.frames.length;prPhotoReset(s);
+}
+function prPhotoLoadFrame(url,s) {
+  return new Promise(function(resolve,reject){
+    if(PRV!==s)return reject(Error('closed'));
+    var im=new Image(), timer=setTimeout(function(){im.onload=im.onerror=null;reject(Error('timeout'));},12000);
+    im.referrerPolicy='no-referrer';
+    im.onload=function(){clearTimeout(timer);im.onload=im.onerror=null;if(im.naturalWidth>0&&im.naturalHeight>0)resolve(im);else reject(Error('image'));};
+    im.onerror=function(){clearTimeout(timer);im.onload=im.onerror=null;reject(Error('image'));};
+    im.src=url;
+  });
+}
+async function prPhotoGallery(s,entry){
+  if(!entry)return;
+  var status=s.d.querySelector('.prv-status'), loaded=[];
+  status.hidden=false;status.textContent=A2('جاري تحميل الزوايا الأصلية…','Loading original views…');
+  try {
+    for(var i=0;i<entry.frames.length;i+=3){
+      if(PRV!==s)return;
+      var batch=await Promise.all(entry.frames.slice(i,i+3).map(function(u){return prPhotoLoadFrame(u,s);}));
+      loaded=loaded.concat(batch);
+    }
+    if(PRV!==s)return;
+    s.frames=loaded;s.at=0;s.im.src=loaded[0].src;prPhotoReset(s);
+    var a=s.d.querySelector('.prv-angles');
+    a.innerHTML=prPhotoButton('left',A2('لف زاوية لليسار','Rotate one step left'),'','←')+'<span class="prv-count" dir="ltr">1 / '+loaded.length+'</span>'+prPhotoButton('right',A2('لف زاوية لليمين','Rotate one step right'),'','→')+(entry.spin?prPhotoButton('run',A2('تشغيل دوران 360 درجة','Play 360° rotation'),'','360°'):'');
+    var run=a.querySelector('[data-pr-action="run"]');if(run)run.setAttribute('aria-pressed','false');
+    a.hidden=false;status.hidden=true;
+  } catch(e) {
+    if(PRV!==s)return;
+    status.textContent=A2('الزوايا غير متاحة الآن؛ الصورة الأصلية بالأسفل.','Views unavailable; the original photo is shown.');
+  }
+}
+function prPhotoOpen(photo,button){
+  if(PRV||!photo||!photo.complete||!photo.naturalWidth||photo.hasAttribute('data-fb'))return;
+  var p=prod(decodeURIComponent(location.hash.slice(3)));if(!p)return;
+  var layer=$('layer');if(layer.innerHTML)return;
+  layer.innerHTML='<div class="layer"><div class="scrim" data-x></div><section class="prv-dialog" role="dialog" aria-modal="true" aria-label="'+esc(A2('عرض صورة المنتج','Product photo viewer'))+'"><div class="prv-head"><strong>'+esc(L(p.name))+'</strong>'+prPhotoButton('close',A2('إغلاق','Close'),'x','')+'</div><div class="prv-stage"><img data-fb="1" draggable="false" referrerpolicy="no-referrer" alt="'+esc(L(p.name))+'"></div><div><p class="prv-status" hidden aria-live="polite"></p><div class="prv-angles" hidden style="margin-bottom:7px"></div><div class="prv-tools">'+prPhotoButton('out',A2('تصغير','Zoom out'),'minus','')+'<span class="prv-zoom" dir="ltr">100%</span>'+prPhotoButton('in',A2('تكبير','Zoom in'),'plus','')+prPhotoButton('reset',A2('رجوع للحجم الأصلي','Reset zoom'),'rotate-ccw',A2('إعادة الضبط','Reset'))+'</div></div></section></div>';
+  document.body.style.overflow='hidden';
+  var d=layer.querySelector('.prv-dialog'), stage=d.querySelector('.prv-stage'), im=stage.querySelector('img');
+  var s=PRV={d:d,stage:stage,im:im,button:button,base:photo.currentSrc||photo.src,z:1,x:0,y:0,at:0,frames:null,timer:0,points:new Map(),dist:0};
+  im.onload=function(){if(PRV===s)prPhotoDraw(s);}; im.onerror=function(){if(PRV===s){prPhotoPause(s);s.frames=null;d.querySelector('.prv-angles').hidden=true;var v=d.querySelector('.prv-status');v.hidden=false;v.textContent=A2('تعذر فتح الصورة','Unable to open the photo');}};
+  im.src=s.base;prPhotoDraw(s);
+  d.querySelector('[data-pr-action="close"]').focus();
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-pr-action]');if(!b)return;var a=b.getAttribute('data-pr-action');if(a==='close')return closeLayer();
+    if(a==='run'){if(s.timer)return prPhotoPause(s);b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent=A2('إيقاف','Pause');s.timer=setInterval(function(){if(PRV===s)prPhotoStep(s,1);},180);return;}
+    prPhotoPause(s);if(a==='in')prPhotoZoom(s,s.z+.5);else if(a==='out')prPhotoZoom(s,s.z-.5);else if(a==='reset')prPhotoReset(s);else if(a==='left'||a==='right')prPhotoStep(s,a==='left'?-1:1);
+  });
+  d.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){var bs=Array.from(d.querySelectorAll('button')).filter(function(x){return !x.disabled&&x.getClientRects().length;});if(bs.length&&((e.shiftKey&&document.activeElement===bs[0])||(!e.shiftKey&&document.activeElement===bs[bs.length-1]))){e.preventDefault();bs[e.shiftKey?bs.length-1:0].focus();}}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(s.frames){e.preventDefault();prPhotoPause(s);prPhotoStep(s,e.key==='ArrowLeft'?-1:1);}}
+  });
+  stage.addEventListener('wheel',function(e){e.preventDefault();prPhotoPause(s);prPhotoZoom(s,s.z*(e.deltaY<0?1.18:1/1.18));},{passive:false});
+  stage.addEventListener('dblclick',function(e){e.preventDefault();prPhotoPause(s);prPhotoZoom(s,s.z>1?1:2);});
+  function distance(){var v=Array.from(s.points.values());return v.length===2?Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]):0;}
+  stage.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0||s.points.size>=2)return;prPhotoPause(s);s.points.set(e.pointerId,[e.clientX,e.clientY]);s.dist=distance();if(stage.setPointerCapture)stage.setPointerCapture(e.pointerId);if(s.z>1)stage.classList.add('prv-drag');});
+  stage.addEventListener('pointermove',function(e){var old=s.points.get(e.pointerId);if(!old)return;s.points.set(e.pointerId,[e.clientX,e.clientY]);if(s.points.size===2){var n=distance();if(s.dist>0&&n>0)prPhotoZoom(s,s.z*n/s.dist);s.dist=n;}
+    else if(s.z>1){s.x+=e.clientX-old[0];s.y+=e.clientY-old[1];prPhotoDraw(s);}
+  });
+  function up(e){s.points.delete(e.pointerId);s.dist=distance();if(!s.points.size)stage.classList.remove('prv-drag');}
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);stage.addEventListener('lostpointercapture',up);
+  if(window.ResizeObserver){s.ro=new ResizeObserver(function(){if(PRV===s)prPhotoDraw(s);});s.ro.observe(stage);}
+  // A gallery exists only after an authorized exact-SKU entry and all original images succeed.
+  prPhotoGallery(s,prPhotoManifest(p.id));
+}
+function prPhotoStop(){
+  if(!PRV)return;var s=PRV;PRV=null;prPhotoPause(s);if(s.ro)s.ro.disconnect();
+  if(s.button&&s.button.isConnected)requestAnimationFrame(function(){if(s.button.isConnected)try{s.button.focus({preventScroll:true});}catch(e){}});
+}
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-pr-photo-open],[data-pr-photo]');if(!x)return;var box=x.closest('.pd-im');if(box)prPhotoOpen(box.querySelector('[data-pr-photo]'),box.querySelector('[data-pr-photo-open]'));});
+
 function vProduct(id) {
   var p = prod(id);
   if (!p) return '<div class="wrap sec"><div class="empty">' + ic('package') + '<h3>' + t('notFound') + '</h3><a class="btn primary sm" href="#shop">' + t('back') + '</a></div></div>';
@@ -5470,7 +5599,7 @@ function vProduct(id) {
   var msg = (LANG === 'ar' ? 'أريد طلب: ' : 'I would like to order: ') + L(p.name) + (p.price ? ' (' + fmt(p.price) + ' ' + cur(p) + ')' : '');
   PQ = 1;
   return '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><a href="#shop">' + t('shop') + '</a><span class="s">/</span>' + (c && deptOf(c.dept) ? '<a href="#d-' + esc(c.dept) + '">' + esc(catName(deptOf(c.dept))) + '</a><span class="s">/</span>' : '') + '<a href="#cat-' + esc(p.cat) + '">' + esc(catName(c)) + '</a></nav></div>' +
-    '<div class="pd"><div class="pd-im' + (/^total-/.test(p.id) ? ' plate total-plate' : '') + '"><img src="' + esc(pcut(img(p.img))) + '" alt="' + esc(L(p.name)) + '">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') + '</div>' +
+    '<div class="pd"><div class="pd-im' + (/^total-/.test(p.id) ? ' plate total-plate' : '') + '"><img data-pr-photo src="' + esc(pcut(img(p.img))) + '" alt="' + esc(L(p.name)) + '"><button class="prv-open" type="button" data-pr-photo-open aria-label="' + esc(A2('تكبير صورة المنتج','Enlarge product photo')) + '">' + ic('search') + A2('تكبير الصورة','Enlarge photo') + '</button>' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') + '</div>' +
     '<div class="pd-i"><a class="cat-l" href="#cat-' + esc(p.cat) + '">' + ic(c ? c.icon : 'package') + esc(catName(c)) + '</a><h1>' + esc(L(p.name)) + '</h1>' +
     '<a class="pd-rt" href="#revBox" data-revjump><span data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span></a>' +
     '<div class="pd-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + cur(p) + '</span>' : '<span class="ask">' + t('askPrice') + '</span>') + (disc ? '<s>' + fmt(p.old) + '</s><span class="save">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + '<span class="unit">' + t('unitL') + ': ' + esc(L(p.unit)) + '</span></div>' +
@@ -6625,7 +6754,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715396', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715398', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -6857,7 +6986,7 @@ window.addEventListener('popstate', function (e) {
 });
 new MutationObserver(layWatch).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ordbk]')) openCart(); });
-function closeLayer() { shStop(); $('layer').innerHTML = ''; document.body.style.overflow = ''; }
+function closeLayer() { prPhotoStop(); shStop(); $('layer').innerHTML = ''; document.body.style.overflow = ''; }
 /* one number per order: date + time + two random digits (every customer's phone used to start again from 001) */
 var ORD = null;
 function rndKey() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', b = new Uint8Array(8); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach(function (x, i) { b[i] = Math.random() * 256; }); return Array.prototype.map.call(b, function (x) { return a[x % a.length]; }).join(''); }

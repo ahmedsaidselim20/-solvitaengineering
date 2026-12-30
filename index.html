@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715390"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715391"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3457,10 +3457,29 @@ html body #view .sf-rail.sf-expanded .ptiles,html body #view .sf-rail.sf-expande
 @media(max-width:760px){#view .sf-tools{gap:7px}#view .sf-search{padding:0 9px}#view .sf-search input{font-size:16px}#view #shopBrandSlot{flex-basis:42%}#view .sf-brand{font-size:.82rem;padding:0 6px}#view .sf-rail{padding:8px 8px 0}html body #view .sf-rail .ptiles .pt{height:38px!important;padding:0 9px!important;gap:6px!important}html body #view .sf-rail .ptiles .pt b{font-size:.86rem!important}}
 /* TOTAL filter and photos: the existing full-width filter look, scoped to the tools department. */
 .dept .tools-shelf+.tools-shelf{margin-block-start:10px}
+#view .tools-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:9px;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+#view .toolmain-choice{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:58px;padding:8px 10px;border:1px solid var(--line-2);border-radius:12px;text-decoration:none;background:var(--surface);color:var(--ink);text-align:center;transition:background .18s,border-color .18s}
+#view .toolmain-icon{display:grid;place-items:center;flex:0 0 28px;color:var(--amber)}
+#view .toolmain-icon .ico{width:23px;height:23px}
+#view .toolmain-choice b{font-size:.98rem;line-height:1.25;overflow-wrap:anywhere}
+#view .toolmain-choice small{font-weight:700;font-size:.78rem;flex:none;color:var(--muted);border-inline-start:1px solid var(--line-2);padding-inline-start:8px}
+#view .toolmain-choice.on{background:linear-gradient(180deg,#f7d680,#e5ae3a);border-color:#f3cd6c;color:#1b1405}
+#view .toolmain-choice.on small,#view .toolmain-choice.on .toolmain-icon{color:#1b1405}
+#view .toolmain-choice:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #view .tools-dept-rail .ptiles .pt{text-decoration:none}
 @media(min-width:981px){
- html body #view .tools-dept-rail .ptiles{flex-wrap:wrap!important;overflow:visible!important}
+ html body #view .tools-dept-rail .ptiles{display:grid!important;grid-template-columns:repeat(var(--tool-cols,3),minmax(0,1fr));overflow:visible!important}
+ html body #view .tools-dept-rail .ptiles .pt{min-width:0!important;max-width:none!important;min-height:48px;height:auto!important;padding:6px 9px!important;justify-content:center!important}
+ html body #view .tools-dept-rail .ptiles .pt b{white-space:normal!important;line-height:1.2}
  #view .tools-dept-rail .sf-head button{display:none}
+}
+@media(max-width:760px){
+ #view .tools-main{gap:5px;padding:6px;border-radius:13px}
+ #view .toolmain-choice{flex-direction:column;gap:4px;min-height:80px;padding:6px 3px;border-radius:10px}
+ #view .toolmain-icon{flex:0 0 auto}
+ #view .toolmain-icon .ico{width:19px;height:19px}
+ #view .toolmain-choice b{font-size:.78rem}
+ #view .toolmain-choice small{border:0;padding:0;font-size:.7rem}
 }
 html body .total-plate{background:#fff!important}
 html body .total-plate img{padding:3%!important;object-fit:contain!important;mix-blend-mode:normal!important;filter:none!important;transform:none!important;animation:none!important}
@@ -5025,6 +5044,7 @@ function matches(p, q) {
 // one colour per main section in the shop side menu (lighting gold, electricity blue, infrastructure copper, low current teal)
 var DEPC = ['#f6c453', '#4da3ff', '#f08a4b', '#2ec4a5', '#b48cff', '#ff7aa8'];
 function vShop(catId, deptId) {
+  if (toolGroupFromDept(deptId)) deptId = 'tools';
   var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats();
   var cr = '<a href="#home">' + t('home') + '</a><span class="s">/</span>' + (c || d ? '<a href="#shop">' + t('shop') + '</a><span class="s">/</span>' : '<span>' + t('shop') + '</span>') +
     (d ? (c ? '<a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a><span class="s">/</span>' : '<span>' + esc(catName(d)) + '</span>') : '') + (c ? '<span>' + esc(catName(c)) + '</span>' : '');
@@ -5344,26 +5364,33 @@ function ltRows(l, all, cat) {
   return groupedRows(l).map(function (g) { var tot = all.filter(function (p) { return ptype(p).ar === g.t.ar; }).length; return '<h3 class="lgh"><span>' + esc(LANG === 'ar' ? g.t.ar : g.t.en) + '</span><small>' + tot + '</small></h3>' + wireRows(g.items); }).join(''); }
 // he did not find it: one tap sends us the word he searched for, from his own WhatsApp
 function askWa() { return '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink((LANG === 'ar' ? 'السلام عليكم، بدوّر على: ' : 'Hello, I am looking for: ') + ST.q)) + '">' + ic('message-circle') + t('qAsk') + '</a>'; }
-/* tool department: one named category rail, on the department and its subcategory pages */
-function toolDeptRail(c, d) {
+/* tools only: two product families, each with its own category filters */
+function toolGroupFromDept(id) { return id === 'tools-power' ? 'power' : id === 'tools-hand' ? 'hand' : ''; }
+function toolFamily(id) { return /^tools-(drills|hammers|grind|saws|kits|battery|paint-clean|heat-weld|site|work)$/.test(id) ? 'power' : 'hand'; }
+function toolGroupName(g) { return g === 'power' ? A2('العِدّة الكهربائية','Power tools') : g === 'hand' ? A2('العِدّة اليدوية والملحقات','Hand tools & accessories') : A2('الكل','All tools'); }
+function toolDeptRail(c, d, group) {
   if (!(c && c.dept === 'tools' || d && d.id === 'tools')) return '';
-  var cs = catsIn('tools'), keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb','tools-bits':'drill','tools-discs':'wrench','tools-measure':'layout-grid','tools-pliers':'wrench','tools-electric-hand':'zap','tools-hand-drivers':'wrench','tools-wrenches':'wrench','tools-meters':'zap','tools-cutters':'cable','tools-manual-hammers':'wrench','tools-hand-kits':'package','tools-accessories':'package'};
-  var tile = function (id, name, icon, n, current) { return '<a class="pt' + (current ? ' on' : '') + '" href="#' + esc(id) + '"' + (current ? ' aria-current="page"' : '') + '><span class="pt-ic">' + ic(icon) + '</span><b>' + esc(name) + '</b><small>' + n + '</small></a>'; };
-  var html = '<div class="ptiles" role="navigation" aria-label="' + A2('أنواع العِدّة', 'Tool categories') + '">' + tile('d-tools', A2('الكل','All'), 'layout-grid', nIn(function (p) { return inDept(p,'tools'); }), !c) + cs.map(function (y) { return tile('cat-' + y.id, catName(y), keys[y.id] || y.icon || 'package', nIn(function (p) { return p.cat === y.id; }), c && c.id === y.id); }).join('') + '</div>';
-  return sfRail(html, A2('أنواع العِدّة', 'Tool categories'), 'tools-dept', cs.length + 1).replace('class="sf-rail"', 'class="sf-rail tools-dept-rail"');
+  group = c ? toolFamily(c.id) : group || '';
+  var all = catsIn('tools'), cs = group ? all.filter(function (y) { return toolFamily(y.id) === group; }) : [], keys = {'tools-drills':'drill','tools-hammers':'drill','tools-grind':'wrench','tools-saws':'wrench','tools-kits':'package','tools-battery':'zap','tools-paint-clean':'package','tools-heat-weld':'flame','tools-site':'hard-hat','tools-work':'lightbulb','tools-bits':'drill','tools-discs':'wrench','tools-measure':'layout-grid','tools-pliers':'wrench','tools-electric-hand':'zap','tools-hand-drivers':'wrench','tools-wrenches':'wrench','tools-meters':'zap','tools-cutters':'cable','tools-manual-hammers':'wrench','tools-hand-kits':'package','tools-accessories':'package'};
+  var head = '<div class="tools-main" role="navigation" aria-label="' + A2('اختار نوع العِدّة','Choose tool family') + '">' + [['','layout-grid'],['power','drill'],['hand','wrench']].map(function (x) { var k=x[0], current=k===group, n=nIn(function(p){return inDept(p,'tools') && (!k || toolFamily(p.cat)===k);});return '<a href="#d-tools' + (k ? '-' + k : '') + '" class="toolmain-choice' + (current ? ' on' : '') + '"' + (current ? ' aria-current="page"' : '') + '><span class="toolmain-icon">' + ic(x[1]) + '</span><b>' + esc(toolGroupName(k)) + '</b><small>' + n + '</small></a>';}).join('') + '</div>';
+  if (!group || !cs.length) return head;
+  var tile = function (y) { var current=c && c.id===y.id;return '<a class="pt' + (current ? ' on' : '') + '" href="#cat-' + esc(y.id) + '"' + (current ? ' aria-current="page"' : '') + '><span class="pt-ic">' + ic(keys[y.id] || y.icon || 'package') + '</span><b>' + esc(catName(y)) + '</b><small>' + nIn(function(p){return p.cat===y.id;}) + '</small></a>'; };
+  var html = '<div class="ptiles" role="navigation" style="--tool-cols:' + Math.max(2,Math.min(4,Math.ceil(cs.length/3))) + '" aria-label="' + A2('أنواع العِدّة','Tool categories') + '">' + cs.map(tile).join('') + '</div>';
+  return head + sfRail(html, A2('التصنيفات الفرعية','Subcategories'), 'tools-dept', cs.length).replace('class="sf-rail"', 'class="sf-rail tools-dept-rail"');
 }
 function fillShop(catId, deptId) {
+  var rawDept = deptId, toolGroup = toolGroupFromDept(deptId); if (toolGroup) deptId = 'tools';
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
-  var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
+  var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && (!toolGroup || toolFamily(p.cat) === toolGroup) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
-  var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.wsize = ''; ST.lim = 48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
+  var key = (catId || '') + '|' + (rawDept || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.wsize = ''; ST.lim = 48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
   if (ST.brand && brands.indexOf(ST.brand) < 0) ST.brand = '';
   if (ST.brand) list = list.filter(function (p) { return bnd(p.brand) === ST.brand; });
   list = wireOrder(sorted(list));
   var bar = '', brandSlot = $('shopBrandSlot'), brandControl = function () { return brands.length > 1 ? '<select class="sf-brand" id="shopBrand" aria-label="' + A2('الماركة', 'Brand') + '"><option value="">' + t('allBrands') + '</option>' + brands.sort(function (a, b) { return a.localeCompare(b, LANG === 'ar' ? 'ar' : 'en'); }).map(function (b) { return '<option value="' + esc(b) + '"' + (ST.brand === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select>' : ''; };
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
-  $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
+  $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : toolGroup ? toolGroupName(toolGroup) : d ? catName(d) : t('all'));
   $('shopN').textContent = list.length + ' ' + t('results'); if (ST.q) visFind(ST.q, list.length);
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
   var grp = c ? groupedRows(list) : [], tiles = '';
@@ -5377,7 +5404,7 @@ function fillShop(catId, deptId) {
   if (brandSlot) { var bc = lv && (MKK[c.id] || c.id === 'boxes') ? '' : brandControl(); if (brandSlot.innerHTML !== bc) brandSlot.innerHTML = bc; }
   var wc = c && c.id === 'cables' ? wireSizeControls(list) : null;
   if (wc) { list = wc.list; shown=list.slice(0,ST.lim); more=list.length-shown.length; $('shopN').textContent=list.length + ' ' + t('results'); }
-  bar = toolDeptRail(c, d) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
+  bar = toolDeptRail(c, d, toolGroup) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
   g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
 }
 var PQ = 1;
@@ -6138,7 +6165,7 @@ function route(o) {
     if (tgt) requestAnimationFrame(function () { tgt.scrollIntoView({ behavior: same && !o.init ? 'smooth' : 'instant', block: 'start' }); });
     else if (!o.init) { window.scrollTo({ top: 0, behavior: 'instant' }); var tok = ++TOPTOK; [60, 250, 700].forEach(function (ms) { setTimeout(function () { if (tok === TOPTOK && !USERSCR && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' }); }, ms); }); USERSCR = false; }
   }
-  var pp = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : pp ? catOf(pp.cat) : null, navKey = cc ? (deptOf(cc.dept) ? 'd-' + cc.dept : 'cat-' + cc.id) : (h || 'home');
+  var pp = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, cc = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : pp ? catOf(pp.cat) : null, navKey = cc ? (deptOf(cc.dept) ? 'd-' + cc.dept : 'cat-' + cc.id) : (/^d-tools-(power|hand)$/.test(h) ? 'd-tools' : (h || 'home'));
   document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
   document.querySelectorAll('[data-tab]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === tab); });
   if (PICK) { var sel = $('s-sys'); if (sel) sel.value = PICK; PICK = ''; }
@@ -6544,7 +6571,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715390', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715391', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -8617,7 +8644,7 @@ document.addEventListener('submit', function (ev) {
 (function () { var stop = function (e) { e.preventDefault(); }; document.addEventListener('gesturestart', stop, { passive: false }); document.addEventListener('gesturechange', stop, { passive: false }); document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); var last = 0; document.addEventListener('touchend', function (e) { var n = Date.now(); if (n - last < 300 && !/^(INPUT|TEXTAREA|SELECT|A|BUTTON)$/.test((e.target || {}).tagName || '')) e.preventDefault(); last = n; }, { passive: false }); })();
 /* switching filter chips inside a section replaces the history entry, so one Back leaves the section */
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('.chips a[href^="#"], .side a[href^="#"], .tools-dept-rail a[href^="#"]');
+  var a = e.target.closest && e.target.closest('.chips a[href^="#"], .side a[href^="#"], .tools-dept-rail a[href^="#"], .tools-main a[href^="#"]');
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
   var h = a.getAttribute('href'); if (!h || h === location.hash) return;
   if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;

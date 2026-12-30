@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715372"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715373"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3744,7 +3744,7 @@ function sasFlatPreview() {
     [78,"FLT 75 528","مفتاح ستارة 3 دكات 10AX","Curtain switch 10AX"],
     [86,"FLT 75 579","مفتاح ديجياتوري بلمبة LED 16AX","Reversing LED switch 16AX"],
     [50,"FLT 75 503","مفتاح سخان ثنائي بلمبة 20A","Double-pole LED switch 20A"],
-    [58,"FLT 75 585","مفتاح تكييف ثنائي بلمبة 32A","AC LED switch 32A"],
+    [5850,"FLT 75 585","مفتاح تكييف ثنائي بلمبة 32A","AC LED switch 32A"],
     [58,"FLT 75 595","مفتاح تكييف ثنائي بلمبة 45A","AC LED switch 45A"],
     [117,"FLT 75 515","زر جرس بلمبة 16A","Bell push with LED 16A"],
     [101,"FLT 75 646","جرس 29 نغمة 230V","Buzzer 29 melodies 230V"],
@@ -3767,9 +3767,9 @@ function sasFlatPreview() {
     [346,"FLT 75 228","بريزة تلفزيون","TV socket"],
     [354,"FLT 75 253","بريزة صوت","Audio socket"],
     [342,"FLT 75 271","بريزة كمبيوتر CAT5e","CAT5e data socket"],
-    [342,"FLT 75 684","بريزة كمبيوتر CAT6","CAT6 data socket"],
+    [6840,"FLT 75 684","بريزة كمبيوتر CAT6","CAT6 data socket"],
     [374,"FLT 75 251","بريزة تليفون 4 طرف","Telephone socket 4P"],
-    [374,"FLT 75 232","بريزة تليفون 8 طرف","Telephone socket 8P"],
+    [2320,"FLT 75 232","بريزة تليفون 8 طرف","Telephone socket 8P"],
     [453,"FLT 75 733","كشاف طوارئ","Emergency light"],
     [457,"FLT 75 732","وناسة ليد","LED night light"],
     [473,"FLT 75 451","غطاء مانع للمياه ثلاثي IP54","Weatherproof cover 3 gang IP54"],
@@ -6506,7 +6506,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715372', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715373', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

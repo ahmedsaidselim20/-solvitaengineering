@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715392"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715393"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5065,8 +5065,8 @@ function vShop(catId, deptId) {
     (d ? (c ? '<a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a><span class="s">/</span>' : '<span>' + esc(catName(d)) + '</span>') : '') + (c ? '<span>' + esc(catName(c)) + '</span>' : '');
   var cnt = function (y) { return '<small>' + countCat(y.id) + '</small>'; };
   var side = '<a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + ic('store') + t('all') + '<small>' + CAT.products.length + '</small></a>' +
-    visibleDepts().map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && !c ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + countDept(x.id) + '</small></a>' +
-      catsIn(x.id).map(function (y) { return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>'; }).join('') +
+    visibleDepts().map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && (!c || x.id === 'tools') ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + countDept(x.id) + '</small></a>' +
+      (x.id === 'tools' ? [] : catsIn(x.id)).map(function (y) { return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>'; }).join('') +
     (lone.length ? '<div class="sg">' + lone.map(function (y) { return '<a class="' + (c && c.id === y.id ? 'on' : '') + '" href="#cat-' + esc(y.id) + '">' + ic(y.icon || 'package') + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>' : '');
   var chips = '<div class="chips' + (c || d ? ' m-hide' : '') + '"><a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + t('all') + '</a>' + visibleDepts().map(function (x) { return '<a href="#d-' + esc(x.id) + '" class="' + (d && d.id === x.id ? 'on' : '') + '">' + esc(catName(x)) + '</a>'; }).join('') +
     lone.map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' +
@@ -6588,7 +6588,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715392', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715393', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

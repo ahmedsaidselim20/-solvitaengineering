@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715370"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715371"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2421,6 +2421,14 @@ html body #view .cr-line,html body #view .c-line{flex-direction:column;align-ite
 html body #view .sector{align-items:center;text-align:center}.sector p{text-wrap:balance}}
 /* the foot of the page on phones: everything in the middle (Ahmed, 2026-12-29) */
 @media (max-width:860px){.foot{text-align:center}.foot .logo{justify-content:center;margin-inline:auto}.foot-in>div:first-child{display:flex;flex-direction:column;align-items:center}.foot p{max-width:34ch;margin-inline:auto;text-wrap:balance}.foot ul{justify-items:center}.foot li{max-width:100%}.foot li a{justify-content:center}.foot .cr{flex-direction:column;align-items:center;justify-content:center;gap:8px}.foot-in>div:last-child{border-top:1px solid var(--navy-line);padding-top:26px}}
+/* Footer identity and New Year greeting only (Ahmed, 2026-12-30). */
+.foot .ft-brand{width:100%;gap:clamp(9px,1vw,14px);align-items:center}
+.foot .ft-brand svg,.foot .ft-brand img{width:clamp(42px,5vw,66px);height:clamp(42px,5vw,66px);flex:none}
+.foot .ft-brand b{font-size:clamp(1.4rem,2.6vw,2.35rem);letter-spacing:.12em;line-height:1.06}
+.foot .ft-brand small{font-size:clamp(.88rem,1.15vw,1.1rem);margin-top:7px;text-align:center;letter-spacing:normal}
+.foot .ft-newyear{color:var(--amber);font-weight:700;font-size:clamp(.92rem,1.4vw,1.14rem);line-height:1.55;text-wrap:balance;margin-top:14px}
+.foot .ft-newyear::before{content:"";display:block;width:52px;height:1px;background:currentColor;margin-bottom:10px;opacity:.7}
+@media (max-width:900px){.foot .ft-brand{justify-content:center;gap:clamp(10px,3vw,20px)}.foot .ft-brand svg,.foot .ft-brand img{width:clamp(48px,18vw,82px);height:clamp(48px,18vw,82px)}.foot .ft-brand b{font-size:clamp(1.8rem,9vw,3.1rem);letter-spacing:.11em}.foot .ft-brand small{font-size:clamp(.95rem,4vw,1.35rem)}.foot .ft-newyear{text-align:center;font-size:clamp(1rem,4vw,1.35rem)}.foot .ft-newyear::before{margin-inline:auto}}
 .ft-all summary{cursor:pointer;min-height:32px}.ft-all a{display:block;padding:5px 12px;font-size:.92em;opacity:.85}
 /* need picker */
 .need{position:relative;background:var(--surface);border:1px solid rgba(224,172,43,.28);border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(10,35,72,.10);overflow:hidden}
@@ -4343,7 +4351,7 @@ function shell() {
   if (document.body.classList.contains('ai-on') && typeof aiRender === 'function') { aiRender(); if (aiT && $('aiQ')) $('aiQ').value = aiT; } // the frame is redrawn when the sheet arrives: keep the assistant open, with what was being typed
 }
 function footer() {
-  return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><p>' + t('footP') + '</p></div>' +
+  return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo ft-brand" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><div class="ft-newyear">' + A2('سولفيتا الهندسية تتمنى لكم عامًا سعيدًا 2027', 'Solvita Engineering wishes you a Happy New Year 2027') + '</div><p>' + t('footP') + '</p></div>' +
     '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#track">' + t('trackH') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><details class="ft-all"><summary>' + A2('كل الأقسام والخدمات', 'All sections and services') + '</summary>' + '<a href="/about">' + A2('عن الشركة والمدير التنفيذي', 'About the company') + '</a>' + (CAT.cats || []).filter(function (c) { return nIn(function (p) { return p.cat === c.id; }); }).map(function (c) { return '<a href="/category/' + esc(c.id) + '">' + esc(catName(c)) + '</a>'; }).concat((CAT.services || []).map(function (x) { return '<a href="/service/' + esc(String(x.id).replace(/^svc-/, '')) + '">' + esc(L(x.name)) + '</a>'; })).join('') + '</details></li><li><a href="#fix">' + A2('صيانة سريعة', 'Quick repair') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
     '<div><h4>' + t('services') + '</h4><ul>' + SYS.map(function (s) { return '<li><a href="#' + s.id + '">' + A(s.t) + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li>' + (EMERG && EMERG !== TEL.replace('+2', '') ? '<li class="emerg">' + t('emerg') + ': <a href="tel:+2' + EMERG + '" class="ltr">' + EMERG.slice(0, 4) + ' ' + EMERG.slice(4, 7) + ' ' + EMERG.slice(7) + '</a></li>' : '') + '<li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="' + MAPS2 + '" target="_blank" rel="noopener">' + t('addr2') + '</a></li><li><a href="#reviews">' + t('coRevTitle') + '</a></li><li><a href="#rate">' + t('rateUs') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
@@ -6408,7 +6416,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715370', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715371', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715371"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715374"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5093,7 +5093,7 @@ var MKK = {
   // cameras (Ahmed, 2026-12-29): the whole Hikvision and Dahua range, each maker on its own, then the kind of device
   cameras: { K: [['هيكفيجن', 'Hikvision', 'cctv', /hikvision|هيكفيجن|hiksemi/i], ['داهوا', 'Dahua', 'cctv', /dahua|داهوا/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['أجهزة تسجيل NVR للشبكة', 'NVR (IP) recorders', /NVR/, 7], ['أجهزة تسجيل DVR للكابل', 'DVR (coax) recorders', /DVR|XVR|جهاز تسجيل/, 6], ['سويتشات PoE وشبكة', 'PoE & network switches', /سويتش/, 8], ['إكسسوارات ومونيتورات', 'Accessories & monitors', /^(كابل|كارت|مونيتور|بالون|مايك|حامل|هارد)/, 9], ['كاميرات متحركة PTZ', 'PT & PTZ cameras', /متحركة|سبيد دوم|PTZ/, 4], ['كاميرات واي فاي', 'Wi-Fi cameras', /واي فاي/, 5], ['كاميرات IP بوليت خارجي', 'IP bullet cameras', /بوليت.*IP|IP.*بوليت/, 2], ['كاميرات IP دوم وتيريت', 'IP dome & turret cameras', /\bIP\b/, 3], ['كاميرات HD بوليت خارجي', 'HD bullet cameras', /بوليت/, 0], ['كاميرات HD دوم وتيريت', 'HD dome & turret cameras', /./, 1]] },
-  wiring: { K: [['شنايدر', 'Schneider', 'plug', /schneider|شنايدر/i], ['أوسا', 'OSA', 'plug', /\bosa\b|أوسا/i], ['باناسونيك', 'Panasonic', 'plug', /panasonic|باناسونيك/i], ['بلو السويدي', 'Blue by Elsewedy', 'plug', /blue by|بلو السويدي/i], ['بي تيشينو', 'BTicino', 'plug', /bticino/i], ['ماركات تانية', 'Other makers', 'package', /./]],
+  wiring: { K: [['شنايدر', 'Schneider', 'plug', /schneider|شنايدر/i], ['أوسا', 'OSA', 'plug', /\bosa\b|أوسا/i], ['باناسونيك', 'Panasonic', 'plug', /panasonic|باناسونيك/i], ['بلو السويدي', 'Blue by Elsewedy', 'plug', /blue by|بلو السويدي/i], ['بي تيشينو', 'BTicino', 'plug', /bticino/i], ['ساس فلات', 'SAS FLAT', 'plug', /SAS FLAT/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['وشوش وفريمات', 'Plates & frames', /^(وش|شاسي|غطاء)/, 2], ['فيش', 'Plugs', /^فيشة/, 7], ['سدادات', 'Blanks', /سداد/, 6], ['أجراس', 'Bells', /جرس/, 5], ['ديمر وحساسات وطوارئ', 'Dimmers, sensors & emergency', /ديمر|حساس|طوار|تحكم|الإسم|فوليوم|وناسة/, 4], ['نت وتليفون ودش', 'Data, phone & TV', /نت|تلي?فون|تيليفون|دش|تلي?فزيون|تيليفزيون|كمبيوتر|معلومات/, 3], ['برايز', 'Sockets', /بريز|يو أس بي|USB/i, 1], ['مفاتيح', 'Switches', /./, 0]] }
 };
 var MKS = Object.keys(MKK).forEach(function (c) { MKK[c].R = MKK[c].S; MKK[c].S = MKK[c].S.slice().sort(function (a, b) { return a[3] - b[3]; }); });
@@ -5960,6 +5960,7 @@ function baSlider(before, after) { return '<div class="ba" style="--p:50%"><img 
 function route(o) {
   if (location.hash === '#cat-pendants' || location.hash === '#cat-sconces') { LTGO = location.hash === '#cat-pendants' ? 'دلايات|' : 'أباليك|'; location.replace('#cat-chandeliers'); return; } // now inside the chandeliers section
   if (location.hash === '#cat-sei-power' || location.hash === '#cat-sei-rough') { location.replace(location.hash === '#cat-sei-power' ? '#cat-cables' : '#d-rough'); return; }
+  if (location.hash === '#cat-sas-flat') { LTGO = 'ساس فلات|'; location.replace('#cat-wiring'); return; }
   if (location.hash === '#cat-osa') { LTGO = 'أوسا|'; location.replace('#cat-wiring'); return; } // OSA is a maker inside «مفاتيح وبرايز» (Ahmed, 2026-12-29)
   if (location.hash === '#cat-smart-knx') { location.replace('#cat-smart'); return; } // the section moved into Smart Home
   o = o || {};
@@ -6416,7 +6417,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715371', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715374', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715366"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715367"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3453,6 +3453,88 @@ function catMatch(cats, cv, nar, nen) {
   var score = function (x) { var n = 0; norm(x.ar).split(' ').concat(norm(x.en).split(' ')).forEach(function (w) { w = w.replace(/(ات|ة|s)$/, ''); if (w.length > 2 && name.indexOf(w) >= 0) n++; }); return n; };
   return cand.slice().sort(function (a, b) { return score(b) - score(a); })[0];
 }
+// Preview overlay only. Keep existing sheet records and cable photos intact.
+var seiPlasticPhotos = {
+  "1": "hose.webp",
+  "2": "hose.webp",
+  "3": "hose.webp",
+  "4": "hose.webp",
+  "5": "hose.webp",
+  "6": "hose.webp",
+  "7": "hose.webp",
+  "8": "hose.webp",
+  "9": "hose.webp",
+  "10": "hose.webp",
+  "11": "hose.webp",
+  "12": "hose.webp",
+  "13": "hose.webp",
+  "14": "hose.webp",
+  "15": "hose.webp",
+  "16": "hose.webp",
+  "17": "hose.webp",
+  "18": "hose.webp",
+  "19": "hose.webp",
+  "20": "hose.webp",
+  "21": "hose.webp",
+  "22": "hose.webp",
+  "23": "hose.webp",
+  "24": "hose.webp",
+  "25": "img/cat/pv-pipe-20.webp",
+  "26": "img/cat/pv-pipe-25.webp",
+  "27": "img/cat/pv-pipe-32.webp",
+  "28": "img/cat/pv-pipe-40.webp",
+  "29": "img/cat/pv-pipe-50.webp",
+  "30": "img/cat/pv-pipe-20.webp",
+  "31": "img/cat/pv-pipe-25.webp",
+  "32": "img/cat/pv-pipe-32.webp",
+  "33": "img/cat/pv-pipe-40.webp",
+  "34": "img/cat/pv-pipe-50.webp",
+  "35": "img/cat/pv-pipe-20.webp",
+  "36": "img/cat/pv-pipe-25.webp",
+  "37": "img/cat/pv-pipe-32.webp",
+  "38": "img/cat/pv-pipe-40.webp",
+  "39": "img/cat/pv-pipe-50.webp",
+  "40": "flex.webp",
+  "41": "flex.webp",
+  "42": "flex.webp",
+  "43": "flex.webp",
+  "53": "img/cat/pv-bend-20.webp",
+  "54": "img/cat/pv-bend-25.webp",
+  "55": "img/cat/pv-bend-32.webp",
+  "56": "img/cat/pv-bend-40.webp",
+  "57": "img/cat/pv-bend-50.webp",
+  "58": "img/cat/pv-adp-20.webp",
+  "59": "img/cat/pv-adp-25.webp",
+  "60": "img/cat/pv-adp-32.webp",
+  "61": "img/cat/pv-adp-40.webp",
+  "62": "img/cat/pv-adp-50.webp",
+  "63": "img/cat/pv-base-20.webp",
+  "64": "img/cat/pv-base-25.webp",
+  "65": "img/cat/pv-base-32.webp",
+  "66": "img/cat/pv-base-40.webp",
+  "67": "img/cat/pv-base-50.webp",
+  "68": "img/cat/pv-sad-20.webp",
+  "69": "img/cat/pv-sad-25.webp",
+  "70": "img/cat/pv-sad-32.webp",
+  "71": "img/cat/pv-end-20.webp",
+  "72": "img/cat/pv-end-25.webp",
+  "73": "img/cat/pv-thr-20.webp",
+  "74": "img/cat/pv-thr-25.webp",
+  "75": "img/cat/pv-ang-20.webp",
+  "76": "img/cat/pv-ang-25.webp",
+  "77": "img/cat/pv-b3-20.webp",
+  "78": "img/cat/pv-b3-25.webp",
+  "79": "img/cat/pv-b4-20.webp",
+  "80": "img/cat/pv-b4-25.webp",
+  "81": "img/cat/pv-h-20.webp",
+  "82": "img/cat/pv-h-25.webp",
+  "83": "img/cat/pv-y-20.webp",
+  "84": "img/cat/pv-y-25.webp",
+  "85": "img/cat/pv-u-20.webp",
+  "86": "img/cat/pv-u-25.webp",
+  "87": "img/cat/pv-lid.webp",
+  "91": "img/cat/pv-sq-10.webp"
+};
 function sheetProducts(rows, cats) {
   cats = cats && cats.length ? cats : CAT.cats;
   if (!rows.length) return [];
@@ -3462,7 +3544,13 @@ function sheetProducts(rows, cats) {
   var out = rows.slice(1).map(function (r, n) {
     var g = function (k) { return idx[k] == null ? '' : String(r[idx[k]] || '').trim(); };
     var nar = g('nar'), nen = g('nen'); if (!nar && !nen) return null;
-    if (idx.show != null && no(g('show'))) return null;
+    var seiPhoto = g('cat') === 'sei-rough' && /^sei-plast-\d+$/.test(g('id')) && seiPlasticPhotos[g('id').slice(10)];
+    if (seiPhoto) {
+      r = r.slice();
+      r[idx.img] = seiPhoto.indexOf('/') < 0 ? seiPhoto : seiPhoto + '#sei';
+      r[idx.dar] = 'الصورة توضيحية من سولفيتا. ' + g('dar');
+      r[idx.den] = 'Illustrative Solvita photo. ' + g('den');
+    } else if (idx.show != null && no(g('show'))) return null;
     var cv = g('cat'), c = catMatch(cats, cv, g('nar'), g('nen')) || catMatch(extra, cv);
     if (!c && cv) { c = { id: 'x' + (extra.length + 1), dept: '', ar: cv, en: cv, icon: 'package', img: '', ord: 999 }; extra.push(c); }
     c = c || cats[0];
@@ -6257,7 +6345,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715366', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715367', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715378"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715379"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3763,24 +3763,7 @@ function applyPhotos() {
     if (!q) { seen[k] = p; keep.push(p); return; }
     if (!q.photo && p.photo) { q.img = p.img; q.photo = 1; }
   });
-  // Preview only. The approved list belongs in the products sheet.
-  var sasMcb = [];
-  [45, 60].forEach(function (series) {
-    [1, 2, 3, 4].forEach(function (poles) {
-      var ratings = series === 45 ? [1,2,3,4,5,10,16,20,25,32,40,50,63] : poles === 3 ? [1,2,4,32,40,50,63] : [1,2,4,10,16,20,25,32,40,50,63];
-      ratings.forEach(function (amps) {
-        var code = (series === 45 ? 'SD45' : 'SD60N63') + poles + 'C' + amps + (series === 45 ? 'N' : '');
-        var kind = ['','أحادي','ثنائي','ثلاثي','رباعي'][poles];
-        sasMcb.push({ id:'sas-mcb-' + code, cat:'breakers', brand:'SAS', type:'',
-          img:'img/sas-mcb/sd' + series + '-' + poles + 'p.webp',
-          name:{ ar:'قاطع ' + kind + ' ' + amps + ' أمبير • SAS ' + code, en:'SAS ' + poles + 'P ' + amps + 'A MCB • ' + code },
-          price:0, old:0, usd:false, stock:false, featured:false, unit:{ar:'قطعة',en:'piece'},
-          specs:[code, 'MCB', poles + 'P', amps + 'A'],
-          desc:{ar:'صورة السلسلة للتوضيح. قد يختلف الأمبير المطبوع على الصورة عن الصنف المختار.',en:'Series photo. The rating printed on the pictured breaker may differ from the selected item.'} });
-      });
-    });
-  });
-  CAT.products = keep.filter(function (p) { return !/^sas-mcb-/.test(p.id); }).concat(sasMcb);
+  CAT.products = keep;
   CAT.cats = CAT.cats.filter(function (c) { return c.id !== 'sei-power' && c.id !== 'sei-rough'; });
   CAT.products.forEach(function (p) {
     if (p.brand !== 'Smart EI') return;
@@ -6436,7 +6419,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715378', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715379', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

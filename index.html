@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715368"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715369"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3723,6 +3723,11 @@ document.addEventListener('error', function (e) {
   if (!el || el.tagName !== 'IMG' || !el.src.startsWith('https://sei-eg.com/wp-content/uploads/2024/06/') || el.src === seiLogo || el.src.endsWith('-300x300.png')) return;
   el.src = el.src.replace(/\.png$/, '-300x300.png');
 }, true);
+function seiDestination(p) {
+  if (/^(علبة|بواط|غطاء بواط)/.test(p.name.ar)) return 'boxes';
+  if (/^خرطوم/.test(p.name.ar)) return 'conduits';
+  return 'pvc';
+}
 function applyPhotos() {
   if (!CAT.products) return;
   CAT.products = CAT.products.filter(function (p) { return !p.auto; });
@@ -3751,6 +3756,12 @@ function applyPhotos() {
     if (!q.photo && p.photo) { q.img = p.img; q.photo = 1; }
   });
   CAT.products = keep;
+  CAT.cats = CAT.cats.filter(function (c) { return c.id !== 'sei-power' && c.id !== 'sei-rough'; });
+  CAT.products.forEach(function (p) {
+    if (p.brand !== 'Smart EI') return;
+    if (p.cat === 'sei-power') p.cat = 'cables';
+    else if (p.cat === 'sei-rough') p.cat = seiDestination(p);
+  });
 }
 /* ask the server to write matched photos and new products into the sheet (it skips if it ran in the last minute) */
 function syncSheet(now) {
@@ -4220,7 +4231,7 @@ var MXN = { panels: '2', frames: '3', outdoor: '3', strips: '2', boxes: '2', pvc
 function mxImg(c) { return MXI[c.id] && String(c.img || '').slice(-14) === MXI[c.id] ? 'img/cat/' + (MX3.indexOf(' ' + c.id + ' ') < 0 ? 'm-' : 'm3-') + c.id + (MXN[c.id] || '') + '.webp' : coverImg(c.img); }
 // the count in proper Arabic: منتج واحد، منتجان، 5 منتجات، 50 منتجًا، 100 منتج
 function nProd(n) { if (LANG !== 'ar') return n + ' ' + t('products'); var r = n % 100; return n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n + (r >= 3 && r <= 10 ? ' منتجات' : r >= 11 ? ' منتجًا' : ' منتج'); }
-function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(nIn(function (p) { return categoryIncludes(c, p); })) + '</small></a>'; }
+function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></a>'; }
 function shelfFill(cs, d) {
   // more than one row: every tile the same size; one empty place at the end becomes the "all products" tile
   if (d && cs.length > 6 && cs.length % 6 === 5) return '<div class="shelf" style="--c:6">' + cs.map(ctile).join('') + '<a class="ctile' + (d.id === 'power' ? '' : ' all') + '" href="#d-' + esc(d.id) + '"><div class="im">' + (d.id === 'power' ? '<img src="img/cat/m3-all-power.webp" alt="" loading="lazy">' : '<span>' + ic(d.icon || 'package') + '</span>') + '</div><div class="tx"><h4>' + A2('كل منتجات ', 'All ') + esc(catName(d)) + '</h4><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></div></a></div>';
@@ -4228,7 +4239,7 @@ function shelfFill(cs, d) {
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
   return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
 }
-function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return categoryIncludes(c, p); })) + '</small></div></a>'; }
+function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
 // one globe button: shows the other language and switches to it (no flags)
@@ -4333,7 +4344,7 @@ function shell() {
 }
 function footer() {
   return '<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="#home">' + LOGO + '<span><b>SOLVITA</b><small>' + t('brandSub') + '</small></span></a><p>' + t('footP') + '</p></div>' +
-    '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#track">' + t('trackH') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><details class="ft-all"><summary>' + A2('كل الأقسام والخدمات', 'All sections and services') + '</summary>' + '<a href="/about">' + A2('عن الشركة والمدير التنفيذي', 'About the company') + '</a>' + (CAT.cats || []).filter(function (c) { return nIn(function (p) { return categoryIncludes(c, p); }); }).map(function (c) { return '<a href="/category/' + esc(c.id) + '">' + esc(catName(c)) + '</a>'; }).concat((CAT.services || []).map(function (x) { return '<a href="/service/' + esc(String(x.id).replace(/^svc-/, '')) + '">' + esc(L(x.name)) + '</a>'; })).join('') + '</details></li><li><a href="#fix">' + A2('صيانة سريعة', 'Quick repair') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
+    '<div><h4>' + t('shopCats') + '</h4><ul>' + (CAT.depts || []).map(function (d) { return '<li><a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a></li>'; }).join('') + '<li><a href="#shop">' + t('all') + '</a></li><li><a href="#track">' + t('trackH') + '</a></li><li><a href="/catalog">' + A2('دليل الأسعار', 'Price guide') + '</a></li><li><details class="ft-all"><summary>' + A2('كل الأقسام والخدمات', 'All sections and services') + '</summary>' + '<a href="/about">' + A2('عن الشركة والمدير التنفيذي', 'About the company') + '</a>' + (CAT.cats || []).filter(function (c) { return nIn(function (p) { return p.cat === c.id; }); }).map(function (c) { return '<a href="/category/' + esc(c.id) + '">' + esc(catName(c)) + '</a>'; }).concat((CAT.services || []).map(function (x) { return '<a href="/service/' + esc(String(x.id).replace(/^svc-/, '')) + '">' + esc(L(x.name)) + '</a>'; })).join('') + '</details></li><li><a href="#fix">' + A2('صيانة سريعة', 'Quick repair') + '</a></li><li><a href="#labor">' + t('labor') + '</a></li>' + (projList().length ? '<li><a href="#projects">' + t('projects') + '</a></li>' : '') + '</ul></div>' +
     '<div><h4>' + t('services') + '</h4><ul>' + SYS.map(function (s) { return '<li><a href="#' + s.id + '">' + A(s.t) + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>' + t('contact') + '</h4><ul><li><a href="tel:' + TEL + '" class="ltr">' + PHONE + '</a></li><li><a href="mailto:' + EMAIL + '" class="ltr em">' + EMAIL + '</a></li>' + (EMERG && EMERG !== TEL.replace('+2', '') ? '<li class="emerg">' + t('emerg') + ': <a href="tel:+2' + EMERG + '" class="ltr">' + EMERG.slice(0, 4) + ' ' + EMERG.slice(4, 7) + ' ' + EMERG.slice(7) + '</a></li>' : '') + '<li><a href="' + waLink(t('greet')) + '" target="_blank" rel="noopener">' + t('wa') + '</a></li>' + (SET.instapay ? '<li>' + t('payInsta') + ': <span class="ltr">' + esc(SET.instapay) + '</span></li>' : '') + '<li><a href="' + MAPS + '" target="_blank" rel="noopener">' + t('addrShort') + '</a></li><li><a href="' + MAPS2 + '" target="_blank" rel="noopener">' + t('addr2') + '</a></li><li><a href="#reviews">' + t('coRevTitle') + '</a></li><li><a href="#rate">' + t('rateUs') + '</a></li><li><a href="#about">' + t('compInfo') + '</a></li><li><a href="#contact">' + t('survey') + '</a></li></ul></div></div>' +
     '<nav class="wrap ft-pol"><a href="/refund-policy.html">' + A2('الاستبدال والاسترجاع', 'Exchange and refunds') + '</a><a href="/terms.html">' + A2('الشروط والأحكام', 'Terms and conditions') + '</a><a href="/privacy.html">' + A2('سياسة الخصوصية', 'Privacy policy') + '</a><a href="#policy-shipping">' + A2('الشحن والتوصيل', 'Shipping') + '</a><a href="#policy-warranty">' + A2('الضمان', 'Warranty') + '</a></nav>' +
@@ -4932,7 +4943,7 @@ function vShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = deptOf(c ? c.dept : deptId), lone = loneCats();
   var cr = '<a href="#home">' + t('home') + '</a><span class="s">/</span>' + (c || d ? '<a href="#shop">' + t('shop') + '</a><span class="s">/</span>' : '<span>' + t('shop') + '</span>') +
     (d ? (c ? '<a href="#d-' + esc(d.id) + '">' + esc(catName(d)) + '</a><span class="s">/</span>' : '<span>' + esc(catName(d)) + '</span>') : '') + (c ? '<span>' + esc(catName(c)) + '</span>' : '');
-  var cnt = function (y) { return '<small>' + nIn(function (p) { return categoryIncludes(y, p); }) + '</small>'; };
+  var cnt = function (y) { return '<small>' + nIn(function (p) { return p.cat === y.id; }) + '</small>'; };
   var side = '<a href="#shop" class="' + (!c && !d ? 'on' : '') + '">' + ic('store') + t('all') + '<small>' + CAT.products.length + '</small></a>' +
     (CAT.depts || []).map(function (x, i) { return '<div class="sg" style="--dc:' + DEPC[i % DEPC.length] + '"><a class="dh' + (d && d.id === x.id && !c ? ' on' : '') + '" href="#d-' + esc(x.id) + '">' + ic(x.icon || 'package') + esc(catName(x)) + '<small>' + nIn(function (p) { return inDept(p, x.id); }) + '</small></a>' +
       catsIn(x.id).map(function (y) { return '<a class="sc' + (c && c.id === y.id ? ' on' : '') + '" href="#cat-' + esc(y.id) + '">' + esc(catName(y)) + cnt(y) + '</a>'; }).join('') + '</div>'; }).join('') +
@@ -4942,7 +4953,7 @@ function vShop(catId, deptId) {
     (d ? '<div class="chips sub' + (c ? ' m-hide' : '') + '"><a href="#d-' + esc(d.id) + '" class="' + (!c ? 'on' : '') + '">' + t('allIn') + '</a>' + catsIn(d.id).map(function (y) { return '<a href="#cat-' + esc(y.id) + '" class="' + (c && c.id === y.id ? 'on' : '') + '">' + esc(catName(y)) + '</a>'; }).join('') + '</div>' : '');
   var bn = '';
   if (c || d) { // phone: section banner under the back button (hidden on desktop)
-    var bx = c || d, bi = (CAT.depts || []).indexOf(d), bcs = c ? [c] : catsIn(d.id), bk = nIn(function (p) { return c ? categoryIncludes(c, p) : inDept(p, d.id); });
+    var bx = c || d, bi = (CAT.depts || []).indexOf(d), bcs = c ? [c] : catsIn(d.id), bk = nIn(function (p) { return c ? p.cat === c.id : inDept(p, d.id); });
     bn = '<div class="dbn" style="--dc:' + DEPC[(bi < 0 ? 0 : bi) % DEPC.length] + '"><span class="dbn-ic">' + ic(bx.icon || (d && d.icon) || 'package') + '</span><div class="dbn-t">' + (c && d ? '<small>' + esc(catName(d)) + '</small>' : '<small>' + (LANG === 'ar' ? 'قسم' : 'Department') + '</small>') + '<b>' + esc(catName(bx)) + '</b><em>' + (c ? '' : bcs.length + ' ' + t('cats') + ' · ') + bk + ' ' + t('products') + '</em></div>' + (bcs[0] && bcs[0].img ? '<span class="dbn-ph"><img src="' + esc(coverImg(bcs[0].img)) + '" alt="" loading="lazy"></span>' : '') + '</div>';
   }
   return '<div class="wrap"><div class="phead' + (bn ? ' has-bn' : '') + '"><nav class="crumbs">' + cr + '</nav><h1 id="shopTitle"></h1>' + bn + '</div>' + (c && PKG_CAT[c.id] ? pkgBar(PKG_CAT[c.id]) : '') + '<div class="shop"><aside class="side"><h4>' + t('shopCats') + '</h4>' + side + '</aside><div>' + chips +
@@ -5055,11 +5066,12 @@ function ltype(p) {
 }
 /* boxes section: kind of box x maker. The sheet's «النوع» column holds the kind; an empty cell is worked out from the name. A maker that is not listed goes to «ماركات تانية» */
 var BXK = [['علب مفاتيح وماجيك', 'Switch & magic boxes', 'layout-grid'], ['بواطات حيطة', 'Wall junction boxes', 'package'], ['بواطات مواسير PVC', 'Conduit boxes', 'plus'], ['بواطات سقف وسبوت', 'Ceiling & spot boxes', 'lightbulb'], ['بواطات ووتر بروف', 'Waterproof boxes', 'shield-check'], ['بواطات صاعد', 'Riser boxes', 'rows-3'], ['علب أرضية', 'Floor boxes', 'grid-2x2'], ['أغطية وإكسسوارات', 'Lids & accessories', 'drill']], BXS = [['مصطفى محمود', 'Mostafa Mahmoud'], ['نيو إيجا', 'New Ega'], ['علاء الدين', 'Alaa Eldin'], ['بيت الهندسة', 'Engineering Home'], ['سيجا إم', 'Sega M'], ['شنايدر', 'Schneider'], ['ماركات تانية', 'Other makers']];
+BXS.push(['Smart EI','Smart EI']);
 function btype(p) {
   var n = p.name.ar, k = BXK.map(function (x) { return x[0]; }).indexOf(String(p.type || '').trim()), b = String(p.brand || '');
   if (k < 0) k = /^غطا|حلقة|وصلة/.test(n) ? 7 : /أرضية/.test(n) ? 6 : /صاعد/.test(n) ? 5 : /ماء|مياه|IP\d\d|ووتر/i.test(n) ? 4 : /سقف|سبوت/.test(n) ? 3 : /PVC.*مم/.test(n) ? 2 : /^علب/.test(n) ? 0 : 1;
   var z = [/مصطف[ىي] محمود|mostafa/i, /نيو [إا]يجا|new ega/i, /علاء الدين|alaa/i, /بيت الهندسة|engineering home/i, /سيجا|sega/i, /شنايدر|schneider/i].findIndex(function (r) { return r.test(b); });
-  return { k: k, s: z < 0 ? 6 : z };
+  return { k: k, s: b === 'Smart EI' ? BXS.length - 1 : z < 0 ? 6 : z };
 }
 /* sections divided by maker first, then by kind (Ahmed, 2026-12-28): breakers, panels, hoses, switches. Kind = sheet column «النوع», or worked out from the name.
    maker: [Arabic, English, icon, brand or name]; kind: [Arabic, English, name]; the last maker and the last kind take whatever is left */
@@ -5068,7 +5080,7 @@ var MKK = {
     S: [['ليكدج (تسريب أرضي)', 'Earth leakage', /ليكدج|تسريب|RCBO|RCCB/i, 5], ['حماية وتحويل وملحقات', 'Protection, changeover & accessories', /حماية (ال)?(جهد|محرك)|تحويل|سكينة|MPCB|كونتاكت/i, 6], ['قاطع عمومي MCCB', 'Moulded case (MCCB)', /^(?!.*منتشر).*(عمومي|MCCB|مولدد)/i, 4], ['أوتوماتيك رباعي', '4 poles', /رباعي/, 3], ['أوتوماتيك ثلاثي (3 فاز)', '3 poles', /ثلاثي|3 فاز|3p/i, 2], ['أوتوماتيك ثنائي', '2 poles', /ثنائي|زوجي|2 فاز/, 1], ['أوتوماتيك أحادي (1 فاز)', '1 pole', /./, 0]] },
   panels: { K: [['شنايدر', 'Schneider', 'layout-grid', /schneider|شنايدر/i], ['السويدي', 'Elsewedy', 'layout-grid', /elsewedy|السويدي/i], ['بيتا إلكتريك', 'Beta Electric', 'layout-grid', /beta|بيتا/i], ['إيه بي بي', 'ABB', 'layout-grid', /abb/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['لوحات عداد', 'Meter boards', /عداد/, 3], ['إكسسوارات لوحات', 'Panel accessories', /^بارات|^مروحة|معلومات/, 4], ['صناديق وكبائن كنترول', 'Control boxes & enclosures', /spacial|thalassa|panelset|كنترول|بولي كربون|\d+ ?[*x×] ?\d+/i, 2], ['لوحات ضد المياه', 'Waterproof boards', /مياه|IP ?6\d|كيادرا/i, 1], ['لوحات توزيع', 'Distribution boards', /./, 0]] },
-  conduits: { K: [['مصطفى محمود', 'Mostafa Mahmoud', 'cable', /مصطف[ىي] محمود|mou?stafa/i], ['بيت الهندسة', 'Engineering Home', 'cable', /بيت الهندسة/], ['الوسام', 'El Wesam', 'cable', /الوسام/], ['مواسير EMT ومعدن', 'EMT & metal', 'cylinder', /./]],
+  conduits: { K: [['مصطفى محمود', 'Mostafa Mahmoud', 'cable', /مصطف[ىي] محمود|mou?stafa/i], ['بيت الهندسة', 'Engineering Home', 'cable', /بيت الهندسة/], ['الوسام', 'El Wesam', 'cable', /الوسام/], ['Smart EI','Smart EI','cable',/Smart EI/i], ['مواسير EMT ومعدن', 'EMT & metal', 'cylinder', /./]],
     S: [['جلاندات فليكسبل', 'Flexible glands', /^جلاند/, 4], ['خراطيم مقاومة للحريق', 'Fire-resistant hoses', /خرطوم.*مقاوم/, 1], ['خراطيم كهرباء', 'Electrical hoses', /خرطوم/, 0], ['فليكسبل حراري مقاوم للحريق', 'Fire-resistant flexible', /حراري/, 3], ['فليكسبل بلاستيك', 'Plastic flexible', /^(?!.*معدن).*فلي?كسبل/, 2], ['مواسير EMT وإكسسواراتها', 'EMT pipes & fittings', /./, 5]] },
   // cameras (Ahmed, 2026-12-29): the whole Hikvision and Dahua range, each maker on its own, then the kind of device
   cameras: { K: [['هيكفيجن', 'Hikvision', 'cctv', /hikvision|هيكفيجن|hiksemi/i], ['داهوا', 'Dahua', 'cctv', /dahua|داهوا/i], ['ماركات تانية', 'Other makers', 'package', /./]],
@@ -5078,6 +5090,7 @@ var MKK = {
 };
 var MKS = Object.keys(MKK).forEach(function (c) { MKK[c].R = MKK[c].S; MKK[c].S = MKK[c].S.slice().sort(function (a, b) { return a[3] - b[3]; }); });
 function mkt(p) {
+  if (p.cat === 'conduits' && p.brand === 'Smart EI') return {k:MKK.conduits.K.findIndex(function (x) { return x[0] === 'Smart EI'; }), s:/فليكسبل/.test(p.name.ar) ? 2 : /مقاوم/.test(p.name.ar) ? 1 : 0};
   var M = MKK[p.cat], b = (p.brand || '') + ' ' + p.name.ar, n = p.name.ar, ty = String(p.type || '').trim(), z = M.S.map(function (x) { return x[0]; }).indexOf(ty);
   return { k: M.K.findIndex(function (x) { return x[3].test(b); }), s: z < 0 ? M.R.filter(function (x) { return x[2].test(n); })[0][3] : z };
 }
@@ -5085,11 +5098,7 @@ function mkt(p) {
 function mkz(p) { var n = p.name.ar, f = function (r) { var m = r.exec(n); return m ? +m[1] : 0; }; return p.cat === 'breakers' ? f(/([\d.]+) (?:كيلو|ك )/) * 1e4 + f(/(\d+) [أا]مبير/) : p.cat === 'panels' ? f(/(\d+) خط/) : p.cat === 'conduits' ? f(/(\d+) مم/) : p.cat === 'cameras' ? (/4K/.test(n) && !/جهاز/.test(n) ? 8 : f(/(\d+) ?(?:ميجا|قناة|بورت|MP)/)) * 1e6 + (p.price ? Math.min(p.price, 9e5) : 99e7) : 0; }
 function lxOf(cat) { return MKK[cat] ? { K: MKK[cat].K, S: MKK[cat].S, f: mkt, all: ['كل الأنواع', 'All kinds'] } : cat === 'boxes' ? { K: BXK, S: BXS, f: btype, all: ['كل الماركات', 'All makers'] } : { K: LTK, S: LTS, f: ltype, all: ['كل الأشكال', 'All styles'] }; }
 function ptype(p) {
-  if (p.cat === 'sei-power' || p.cat === 'sei-rough') {
-    var types = ['المواسير والخراطيم','العلب والبواطات','الإكسسوارات','الأدابتور والأفيز','أسلاك','كابلات','سوست الثني'];
-    var ix = types.indexOf(p.type);
-    return { ar:p.type, en:['Conduits','Boxes','Accessories','Adaptors & saddles','Wires','Cables','Bending springs'][ix] || p.type, o:ix };
-  }
+  if (p.brand === 'Smart EI' && (p.cat === 'pvc' || p.cat === 'cables')) return { ar:'Smart EI', en:'Smart EI', o:99 };
   if (MKK[p.cat]) { var mt = mkt(p), mm = MKK[p.cat].K[mt.k]; PTIC[mm[0]] = mm[2]; return { ar: mm[0], en: mm[1], o: mt.k }; }
   if (p.cat === 'boxes') { var bt = btype(p), bk1 = BXK[bt.k]; PTIC[bk1[0]] = bk1[2]; return { ar: bk1[0], en: bk1[1], o: bt.k }; }
   if (p.cat === 'chandeliers') { var lt = ltype(p), lk = LTK[lt.k], ls = LTS[lt.s]; PTIC[lk[0] + ' ' + ls[0]] = lk[2]; return { ar: lk[0] + ' ' + ls[0], en: lk[1] + ', ' + ls[1].toLowerCase(), o: lt.k + lt.s / 10 }; }
@@ -5119,9 +5128,9 @@ function ptype(p) {
   for (var i = 0; i < PTYPES.length; i++) if (PTYPES[i][0].test(n)) return { ar: PTYPES[i][1], en: PTYPES[i][2], o: PTORD[PTYPES[i][1]] != null ? PTORD[PTYPES[i][1]] : i };
   return { ar: 'منتجات أخرى', en: 'Other products', o: 999 };
 }
-function groupedRows(list, classify) {
+function groupedRows(list) {
   var g = [], at = {};
-  list.forEach(function (p) { var ty = (classify || ptype)(p), k = ty.ar; if (!(k in at)) { at[k] = g.length; g.push({ t: ty, items: [] }); } g[at[k]].items.push(p); });
+  list.forEach(function (p) { var ty = ptype(p), k = ty.ar; if (!(k in at)) { at[k] = g.length; g.push({ t: ty, items: [] }); } g[at[k]].items.push(p); });
   /* PVC section: inside each group, kind by kind and small sizes first */
   g.forEach(function (x) { if (x.items[0].cat !== 'pvc') return; var mm = function (p) { return +((/(\d+) مم/.exec(p.name.ar) || [])[1] || 999); }, kd = {}; x.items.forEach(function (p) { var k = p.name.ar.replace(/\d+ مم.*/, ''); if (!(k in kd)) kd[k] = Object.keys(kd).length; p._k = kd[k]; }); if (x.t.ar === 'مواسير رمادي') x.items.forEach(function (p) { p._k = 0; }); x.items.sort(function (a, b) { return a._k - b._k || mm(a) - mm(b); }); });
   g.forEach(function (x) { if (!/^(trays|pvctrunk)$/.test(x.items[0].cat)) return; var kd = {}, plas = /^ترنك بلاستيك/.test(x.t.ar), sz = function (p) { var m = /(\d+)×(\d+)/.exec(p.name.ar), w = /(\d+) (?:لـ|مم)/.exec(p.name.ar); return m ? (plas ? m[1] * 1000 + +m[2] : m[2] * 10000 + +m[1]) : w ? +w[1] : 0; };
@@ -5147,7 +5156,7 @@ function wcInfo(p) {
   var cable = /كابل/.test(n.replace(/للكابلات/g, '')) || cores > 1;
   return { bo: bo, cable: cable ? 1 : 0, cores: cores, size: size == null ? 999 : size, col: col, flex: /مرن|شعر/.test(n) ? 1 : 0, n: n };
 }
-function isWC(p) { var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
+function isWC(p) { if (p.brand === 'Smart EI') return false; var c = catOf(p.cat); return !!(c && /أسلاك وكابلات/.test(catName(c)) && !/كوس|سرفيل|ترمنال/.test((p.name && p.name.ar) || '')); }
 /* wires: every size starts its own row with a small title, all its colours after it */
 function wireRows(arr) { return arr.map(function (p) { return card(p); }).join(''); }
 function wireOrder(list) {
@@ -5208,22 +5217,9 @@ function ltRows(l, all, cat) {
   return groupedRows(l).map(function (g) { var tot = all.filter(function (p) { return ptype(p).ar === g.t.ar; }).length; return '<h3 class="lgh"><span>' + esc(LANG === 'ar' ? g.t.ar : g.t.en) + '</span><small>' + tot + '</small></h3>' + wireRows(g.items); }).join(''); }
 // he did not find it: one tap sends us the word he searched for, from his own WhatsApp
 function askWa() { return '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink((LANG === 'ar' ? 'السلام عليكم، بدوّر على: ' : 'Hello, I am looking for: ') + ST.q)) + '">' + ic('message-circle') + t('qAsk') + '</a>'; }
-function categoryIncludes(c, p) {
-  return p.cat === c.id || (c.id === 'sei-power' && p.cat === 'sei-rough' && /^sei-plast-/.test(p.id));
-}
-function seiGroup(p) {
-  if (p.cat !== 'sei-rough') return ptype(p);
-  var name = p.name.ar;
-  if (/^علبة/.test(name)) return {ar:'علب الدفن', en:'Flush boxes', o:0};
-  if (/^مواسير/.test(name)) return {ar:'مواسير PVC', en:'PVC pipes', o:-4};
-  if (/^خرطوم عادي/.test(name)) return {ar:'خراطيم عادية', en:'Standard conduits', o:-3};
-  if (/^خرطوم مقاوم/.test(name)) return {ar:'خراطيم مقاومة', en:'Flame retardant conduits', o:-2};
-  if (/^خرطوم فليكسبل/.test(name)) return {ar:'فليكسبل', en:'Flexible conduits', o:-1};
-  return ptype(p);
-}
 function fillShop(catId, deptId) {
   var c = catId ? catOf(catId) : null, d = !c && deptId ? deptOf(deptId) : null, g = $('shopGrid'); if (!g) return;
-  var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || categoryIncludes(c, p)) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
+  var list = CAT.products.filter(function (p) { return !noPh(p) && (!c || p.cat === c.id) && (!d || inDept(p, d.id)) && matches(p, ST.q) && (!ST.inStock || p.stock); });
   // brands of what is on screen: a chip row to narrow down (Elsewedy / Schneider / ABB ...); the choice resets when the section changes
   var key = (catId || '') + '|' + (deptId || '') + '|' + ST.q; if (ST.bkey !== key) { ST.bkey = key; ST.brand = ''; ST.ptype = ''; ST.lim = 48; if (/^(chandeliers|wiring)$/.test(catId) && LTGO) ST.ptype = LTGO; } LTGO = '';
   var brands = []; list.forEach(function (p) { var bb = bnd(p.brand); if (bb && brands.indexOf(bb) < 0) brands.push(bb); });
@@ -5234,13 +5230,12 @@ function fillShop(catId, deptId) {
   $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (c ? catName(c) : d ? catName(d) : t('all'));
   $('shopN').textContent = list.length + ' ' + t('results'); if (ST.q) visFind(ST.q, list.length);
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
-  var classify = c && c.id === 'sei-power' ? seiGroup : ptype;
-  var grp = c && !ST.q ? groupedRows(list, classify) : [], tiles = '';
+  var grp = c && !ST.q ? groupedRows(list) : [], tiles = '';
   if (c && LXC.test(c.id) && grp.length > 1) { var lv = ltView(list, c.id); tiles = lv.tiles; list = lv.list; if (c.id !== 'chandeliers' && ST.sort === 'featured') list = [].concat.apply([], groupedRows(list).map(function (x) { return x.items; })); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   else if (grp.length > 1) {
     if (ST.ptype && !grp.some(function (x) { return x.t.ar === ST.ptype; })) ST.ptype = '';
     tiles = '<div class="ptiles" role="tablist"><button type="button" role="tab" data-ptype="" class="pt' + (!ST.ptype ? ' on' : '') + '" style="--i:0"><span class="pt-ic">' + ic('layout-grid') + '</span><b>' + (LANG === 'ar' ? 'الكل' : 'All') + '</b><small>' + list.length + '</small></button>' + grp.map(function (x, i) { return '<button type="button" role="tab" data-ptype="' + esc(x.t.ar) + '" class="pt' + (ST.ptype === x.t.ar ? ' on' : '') + '" style="--i:' + (i + 1) + '"><span class="pt-ic">' + ic(PTIC[x.t.ar] || 'package') + '</span><b>' + esc(LANG === 'ar' ? x.t.ar : x.t.en) + '</b><small>' + x.items.length + '</small></button>'; }).join('') + '</div>';
-    if (ST.ptype) { list = list.filter(function (p) { return classify(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
+    if (ST.ptype) { list = list.filter(function (p) { return ptype(p).ar === ST.ptype; }); shown = list.slice(0, ST.lim); more = list.length - shown.length; $('shopN').textContent = list.length + ' ' + t('results'); }
   } else ST.ptype = '';
   bar = (c && c.id === 'cables' && !ST.q && !ST.ptype ? wcalcHtml() : '') + tiles + bar;
   g.innerHTML = list.length ? bar + '<div class="pgrid three d-' + DENS + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>';
@@ -5956,6 +5951,7 @@ function baSlider(before, after) { return '<div class="ba" style="--p:50%"><img 
 
 function route(o) {
   if (location.hash === '#cat-pendants' || location.hash === '#cat-sconces') { LTGO = location.hash === '#cat-pendants' ? 'دلايات|' : 'أباليك|'; location.replace('#cat-chandeliers'); return; } // now inside the chandeliers section
+  if (location.hash === '#cat-sei-power' || location.hash === '#cat-sei-rough') { location.replace(location.hash === '#cat-sei-power' ? '#cat-cables' : '#d-rough'); return; }
   if (location.hash === '#cat-osa') { LTGO = 'أوسا|'; location.replace('#cat-wiring'); return; } // OSA is a maker inside «مفاتيح وبرايز» (Ahmed, 2026-12-29)
   if (location.hash === '#cat-smart-knx') { location.replace('#cat-smart'); return; } // the section moved into Smart Home
   o = o || {};
@@ -6034,7 +6030,7 @@ function csPane(o) {
   var rp = heroPics(o.x.id), art = rp.length >= 2 ? '<span class="cs-pics">' + rp.map(function (u) { return '<i><img src="' + esc(u) + '" alt="" loading="lazy" decoding="async"></i>'; }).join('') + '</span>' : '<img src="' + esc(o.x.img ? img(libImg(o.x.img)) : coverImg((first && first.img) || '')) + '" alt="" loading="lazy">';
   var hero = '<a class="cs-hero' + (rp.length >= 2 ? ' stk d-' + esc(o.x.id) : '') + '" href="#d-' + esc(o.x.id) + '">' + art + '<span class="cs-hero-t"><small>' + (LANG === 'ar' ? 'تصفح كل' : 'Browse all') + '</small><b>' + esc(catName(o.x)) + '</b><em>' + n + ' ' + t('products') + '</em></span><span class="cs-go">' + (LANG === 'ar' ? 'تصفح المنتجات' : 'Browse products') + '</span></a>';
   return hero + '<div class="cs-tiles">' + o.cats.map(function (y, i) {
-    var k = nIn(function (p) { return categoryIncludes(y, p); });
+    var k = nIn(function (p) { return p.cat === y.id; });
     return '<a class="cs-tile" href="#cat-' + esc(y.id) + '" style="--i:' + i + '"><span class="cs-ph"><img src="' + esc(coverImg(y.img)) + '" alt="" loading="lazy"></span><span class="cs-tx"><b>' + esc(catName(y)) + '</b><small>' + k + ' ' + t('products') + '</small></span></a>';
   }).join('') + '</div>';
 }
@@ -6412,7 +6408,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715368', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715369', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

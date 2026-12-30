@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715402"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715403"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4461,16 +4461,47 @@ function card(p) {
   return '<article class="pc">' + (ADMIN.on ? '<button class="pc-edit" type="button" data-edit="' + esc(p.id) + '">' + ic('pencil') + t('edit') + '</button>' : '') +
     '<div class="pc-acts"><a class="qv" href="#p-' + esc(p.id) + '" aria-label="' + esc(t('qv')) + '" title="' + esc(t('qv')) + '">' + ic('eye') + '</a></div>' +
     '<a class="pc-im' + (/^total-/.test(p.id) ? ' plate total-plate' : '') + '" href="#p-' + esc(p.id) + '"><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="' + esc(L(p.name)) + '" loading="' + (CARDN++ < 6 ? 'eager" fetchpriority="high' : 'lazy') + '" decoding="async">' +
-    '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
+    '<span class="badges">' + (disc ? '<span class="badge">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + (!p.stock && !p.quoteOnly ? '<span class="badge out">' + t('out') + '</span>' : '') + '</span></a>' +
     '<div class="pc-b"><span class="pc-cat">' + esc(catName(c)) + '</span><a class="pc-name" href="#p-' + esc(p.id) + '">' + esc(L(p.name)) + '</a>' + (LANG === 'ar' && useFor(p) ? '<span class="pc-for">' + esc(useFor(p)) + '</span>' : '') + '<span class="pc-rt" data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span><span class="pc-unit">' + esc(L(p.unit)) + '</span>' +
     '<div class="pc-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + cur(p) + '</span>' + (disc ? '<s>' + fmt(p.old) + '</s>' : '') : '<span class="ask">' + t('askPrice') + '</span>') + '</div>' +
     (p.stock ? '<span class="pc-st">' + ic('check') + t('inS') + '</span>' : '') +
-    '<div class="pc-ft">' + (buyable(p) ? qBox(p.id, 'card') : (p.price && !p.usd) || !p.stock ? '<button class="pc-add" type="button" disabled aria-label="' + esc(t('out')) + '">' + ic('circle-alert') + '<span class="pc-al">' + t('out') + '</span></button>' : '<a class="pc-add" href="' + waLink(p.price ? (LANG === 'ar' ? 'أريد طلب: ' : 'I would like to order: ') + L(p.name) + ' (' + fmt(p.price) + ' ' + cur(p) + ')' : (LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener" aria-label="' + esc(p.price ? t('orderWa') : t('askBtn')) + '">' + ic('message-circle') + '<span class="pc-al">' + (p.price ? t('orderWa') : t('askBtn')) + '</span></a>') +
+    '<div class="pc-ft">' + (buyable(p) ? qBox(p.id, 'card') : (p.price && !p.usd) || (!p.stock && !p.quoteOnly) ? '<button class="pc-add" type="button" disabled aria-label="' + esc(t('out')) + '">' + ic('circle-alert') + '<span class="pc-al">' + t('out') + '</span></button>' : '<a class="pc-add" href="' + waLink(p.price ? (LANG === 'ar' ? 'أريد طلب: ' : 'I would like to order: ') + L(p.name) + ' (' + fmt(p.price) + ' ' + cur(p) + ')' : (LANG === 'ar' ? 'أريد معرفة سعر: ' : 'Price request: ') + L(p.name)) + '" target="_blank" rel="noopener" aria-label="' + esc(p.price ? t('orderWa') : t('askBtn')) + '">' + ic('message-circle') + '<span class="pc-al">' + (p.price ? t('orderWa') : t('askBtn')) + '</span></a>') +
     '<button type="button" class="pc-fav' + (isFav(p.id) ? ' on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + isFav(p.id) + '" aria-label="' + esc(t('fav')) + '" title="' + esc(t('fav')) + '">' + ic('heart') + '</button></div></div></article>';
 }
 
 /* ---------- shell ---------- */
+// Quote-only models for the catalog preview. Reconcile after each sheet refresh.
+function addCatalogModels() {
+  var models = [
+    ["Honeywell","Morley-IAS DXc1","لوحة إنذار حريق معنونة بحلقة واحدة","Single-loop addressable fire panel","714-001-115","لوحات","https://ibcegypt.com/wp-content/uploads/2026/09/714-001-115-1.jpg"],
+    ["Notifier","FSP-951","كاشف دخان ضوئي معنون","Addressable photoelectric smoke detector","Plug-in • FSP-951 Series","كواشف","https://s7d1.scene7.com/is/image/Honeywell65/hbt-Fire-P1907256-primaryimage"],
+    ["Simplex","4099-9006","كاسر إنذار يدوي معنون مزدوج الحركة","Dual-action addressable manual station","IDNet • Push / Pull","كواسر","https://thefirealarmsupplier.com/cdn/shop/files/simplex-pull-stations-default-title-simplex-4099-9006-addressable-double-action-manual-station-32672262226144.jpg?v=1793777411"],
+    ["Hochiki","CHQ-DIM2(SCI)","موديول مراقبة بمدخلين وعازل قصر","Dual input module with short-circuit isolator","ESP • 2 inputs","موديولات","https://www.inbuilduk.com/cdn/shop/files/CHQ-DIM2_SCI__7.jpg?crop=center&height=1200&v=1718795496&width=1200"],
+    ["Apollo","55000-600APO","كاشف دخان ضوئي معنون من سلسلة XP95","XP95 addressable optical smoke detector","XP95 • Light scatter","كواشف","https://jemsystems.co.uk/cdn/shop/files/apollo-smoke-detectors-default-title-apollo-55000-600apo-xp95-optical-smoke-detector-55000-600apo-63957719613813.jpg?v=1766067709"],
+    ["GST","I-9403","سارينة إنذار معنونة بفلاشر ضوئي","Intelligent sounder strobe","Addressable • LED","سارينات","https://jemsystems.co.uk/cdn/shop/files/GSTI-9403.png?v=1779308794"],
+    ["C-TEC","CFP702-4","لوحة إنذار حريق تقليدية بمنطقتين","Two-zone conventional fire alarm panel","CFP Standard • 2 zones","لوحات","https://c-tec.com/wp-content/uploads/2015/01/p_1_4_4_144-CFP-Standard-2-Zone-Conventional-Fire-Alarm-Panel.jpg"],
+    ["Bosch","MS 400","قاعدة قياسية لتركيب كاشف الحريق","Standard fire detector base","MS 400 • Base only","إكسسوارات","https://aeliyamarine.com/cdn/shop/files/bosch_ms_400-64761_7_1200x1200.jpg?v=1712867359"],
+    ["JBL","Control 418C/T","سماعة سقف ثنائية الاتجاه 8 بوصة","8-inch two-way ceiling loudspeaker","70V / 100V • 8 Ω","سماعات","https://adn.harmanpro.com/productattachment/13483/product_attachment/x_large-24cc8037d3df134bdcd5c0ec924535d0.webp"],
+    ["JBL","Control 426LP","سماعة سقف قليلة العمق 6.5 بوصة","Low-profile coaxial ceiling loudspeaker","6.5″ • 110°","سماعات","https://adn.harmanpro.com/productattachment/12927/product_attachment/x_large-c65096f36e8f29d4227d050fc51af3e7.webp"],
+    ["JBL","PRX918XLF","صب ووفر نشط 18 بوصة","18-inch powered subwoofer","PRX900 • 18″","سماعات","https://adn.harmanpro.com/productattachment/11082/product_attachment/x_large-b23cf935c83d809e8d1294d935cc564d.webp"],
+    ["Electro-Voice","EVERSE 8","سماعة محمولة ببطارية قابلة للشحن وبلوتوث","Battery-powered Bluetooth loudspeaker","8″ • 100° × 100°","سماعات","https://guitarshopegypt.com/cdn/shop/files/27653.jpg?v=1791917253"],
+    ["Crown","XLS 2502","أمبليفاير قدرة ثنائي القناة بمعالجة رقمية","Two-channel power amplifier with DSP","DriveCore 2 • Class D","أمبليفايرات","https://adn.harmanpro.com/product_attachments/product_attachments/2428_1728943001/XLS_DriveCore_2_2502_Front_x_large.webp"],
+    ["Crown","CDi 4|600","أمبليفاير 4 قنوات بقدرة 600 وات لكل قناة","Four-channel installation amplifier","4 × 600 W • Analog inputs","أمبليفايرات","https://adn.harmanpro.com/product_attachments/product_attachments/6060_1728939532/Crown_CDi_DriveCore_4600_Front_x_large.webp"],
+    ["Bose Professional","PowerShareX PSX2404D","أمبليفاير ذكي 4 قنوات بقدرة إجمالية 2400 وات","Four-channel smart amplifier","2400 W total • Dante","أمبليفايرات","https://assets.boseprofessional.com/m/2f4c145451569b35/original/PSX_2404D_I-Studio_FrontRightFacing-png.png"]
+  ];
+  if (!deptOf('fire')) CAT.depts.push({id:'fire', ar:'إنذار الحريق', en:'Fire Alarm', icon:'siren', img:models[0][6]});
+  models.forEach(function (r) {
+    var brand = r[0], model = r[1], sound = r[5] === 'سماعات' || r[5] === 'أمبليفايرات';
+    var cat = sound ? 'sound' : 'fire-' + brand.toLowerCase();
+    var id = (sound ? 'snd-' + brand : cat).toLowerCase().replace(/ /g, '-') + '-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+    if (!sound && !catOf(cat)) CAT.cats.push({id:cat, dept:'fire', ar:brand, en:brand, icon:'siren', img:r[6]});
+    if (CAT.products.some(function (p) { return p.id === id; })) return;
+    var name = {ar:brand+' '+model+' – '+r[2], en:brand+' '+model+' '+r[3]};
+    CAT.products.push({id:id, cat:cat, img:r[6], name:name, price:0, old:0, unit:{ar:'قطعة',en:'piece'}, stock:false, quoteOnly:true, featured:false, specs:[model,r[4]], desc:{ar:r[2]+' • '+r[4],en:r[3]+' • '+r[4]}, brand:brand, type:r[5]});
+  });
+}
 function shell() {
+  addCatalogModels();
   var aiT = $('aiQ') ? $('aiQ').value : '';
   var app = $('app'); app.dir = LANG === 'ar' ? 'rtl' : 'ltr'; app.lang = LANG;
   document.documentElement.lang = LANG; document.documentElement.dir = app.dir;
@@ -5627,9 +5658,9 @@ function vProduct(id) {
     '<div class="pd-i"><a class="cat-l" href="#cat-' + esc(p.cat) + '">' + ic(c ? c.icon : 'package') + esc(catName(c)) + '</a><h1>' + esc(L(p.name)) + '</h1>' +
     '<a class="pd-rt" href="#revBox" data-revjump><span data-rs="' + esc(p.id) + '">' + rtLine(p.id) + '</span></a>' +
     '<div class="pd-pr">' + (p.price ? '<span class="price">' + fmt(p.price) + '</span><span class="cur">' + cur(p) + '</span>' : '<span class="ask">' + t('askPrice') + '</span>') + (disc ? '<s>' + fmt(p.old) + '</s><span class="save">' + (LANG === 'ar' ? t('off') + ' ' + disc + '%' : disc + '% ' + t('off')) + '</span>' : '') + '<span class="unit">' + t('unitL') + ': ' + esc(L(p.unit)) + '</span></div>' +
-    '<span class="stock' + (p.stock ? '' : ' no') + '">' + (p.stock ? t('inS') : t('out')) + '</span>' +
+    '<span class="stock' + (p.stock ? '' : ' no') + '">' + (p.quoteOnly ? A2('السعر والتوفر عند الاستفسار','Contact us for price and availability') : p.stock ? t('inS') : t('out')) + '</span>' +
     '<p class="desc">' + esc(L(p.desc)) + '</p>' + ((p.specs || []).length ? '<div><h3 style="font-size:.95rem;margin-bottom:8px">' + t('specs') + '</h3><ul class="specs">' + p.specs.map(function (s) { return '<li class="ltr">' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
-    '<div class="buy">' + (buyable(p) ? qBox(p.id, 'pd') : p.usd ? '' : '<button class="btn primary" type="button" disabled>' + ic('shopping-cart') + (p.stock ? t('add') : t('out')) + '</button>') +
+    '<div class="buy">' + (buyable(p) ? qBox(p.id, 'pd') : p.usd || p.quoteOnly ? '' : '<button class="btn primary" type="button" disabled>' + ic('shopping-cart') + (p.stock ? t('add') : t('out')) + '</button>') +
     '<a class="btn wa" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('orderWa') + '</a></div>' +
     instBox(p) +
     '<div class="assure"><span>' + ic('wrench') + t('as1') + '</span><span>' + ic('package') + t('as2') + '</span><span>' + ic('shield-check') + t('as3') + '</span></div></div></div>' +
@@ -6778,7 +6809,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715402', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715403', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

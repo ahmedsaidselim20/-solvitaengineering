@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715427"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715428"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4408,11 +4408,23 @@ function coverImg(v) { if (v === seiLogo && v) return v; var s = img(libImg(v));
 // desktop: departments with more than 6 sections go on two rows that both fill the full width (e.g. 11 = 6 on top + 5 below, wider)
 /* phones only (up to 860px): small tiles made for a phone, one swipeable row per department. Desktop keeps .depts as it is */
 var MXT = ''; // the department open on the phone's home page
+// nine cards at most in every department of the phone's home page, three rows of three, only these (Ahmed, 2027-01-01): a new section never comes here by itself, it is found under «كل منتجات …» and in the sections menu. After the ninth name = stand-ins when one of the nine is hidden
+var MX9 = {
+  light: 'track chandeliers outdoor led profile frames strips~strip strips~hose strips~driver strips',
+  power: 'cables breakers panels wiring control fans plugs power~battery power~backup earthing power energy~energy-other energy',
+  rough: 'pvc conduits boxes trays pvctrunk fixings terminals~insulation terminals~connection terminals~wire-accessories terminals',
+  low: 'lcables cameras alarm access sound smart smart-sonoff smart-avatto smart-tuya',
+  tools: 'tools-drills tools-hammers tools-hand-kits tools-meters tools-pliers tools-hand-drivers tools-electric-hand tools-bits tools-measure tools-wrenches tools-cutters tools-battery'
+};
+function mxNine(id, cs) {
+  var all = id === 'tools' ? cs : homeCategoryTiles(cs), w = MX9[id] ? MX9[id].split(' ') : null;
+  return (w ? w.map(function (x) { return all.find(function (c) { return c.id === x; }); }).filter(Boolean) : all).slice(0, 9);
+}
 function mxHome() {
   var ds = (CAT.depts || []).filter(function (d) { return catsIn(d.id).length; }), k = Math.max(0, ds.map(function (d) { return d.id; }).indexOf(MXT)), lone = loneCats();
   if (!ds.length && !lone.length) return '<div class="mx-all"></div>';
   return '<div class="mx-all">' + (ds.length ? '<div class="mx-t' + (ds.length > 4 ? ' mx-many' : '') + '" role="tablist" style="--n:' + ds.length + ';--k:' + k + '"><i></i>' + ds.map(function (d, i) { return '<button type="button" role="tab" data-mxt="' + esc(d.id) + '" aria-selected="' + (i === k) + '">' + esc(catName(d)) + '</button>'; }).join('') + '</div>' : '') +
-    ds.map(function (d, i) { var cs = catsIn(d.id); return '<div class="mx" role="tabpanel" data-mxp="' + esc(d.id) + '"' + (i === k ? '' : ' hidden') + '><div class="mx-r mx-r-balanced">' + (d.id === 'tools' ? toolsHomePicks(cs, 6) : homeCategoryTiles(cs)).map(mxTile).join('') + '</div>' + deptAllCard(d, cs) + '</div>'; }).join('') +
+    ds.map(function (d, i) { var cs = catsIn(d.id); return '<div class="mx" role="tabpanel" data-mxp="' + esc(d.id) + '"' + (i === k ? '' : ' hidden') + '><div class="mx-r mx-r-balanced">' + mxNine(d.id, cs).map(mxTile).join('') + '</div>' + deptAllCard(d, cs) + '</div>'; }).join('') +
     (lone.length ? '<div class="mx"><div class="mx-r">' + lone.map(mxTile).join('') + '</div></div>' : '') + '</div>';
 }
 function mxShow(id) {
@@ -7071,7 +7083,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715427', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715428', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

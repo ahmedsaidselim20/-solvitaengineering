@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715415"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715416"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4438,6 +4438,12 @@ function smartCoverRank(p, id) {
   if (!/تاتش|لمس|touch|TX[ -]?Gen[ -]?2|av-(?:zb|wf)-(?:flat|conc)/i.test(v) || !/مفتاح|switch/i.test(v) || /ثرموستات|thermostat|ستائر|ستارة|curtain|water heater|سخان|fan switch|dimmer|ديمر/i.test(v)) return -100;
   return 100 + (/T6|TX[ -]?Gen[ -]?2|av-flat-3|av-zb-flat-3|av-wf-flat-3|ZMS-206US/i.test(v) ? 35 : 0) + (/US(?:\b|-)|120mm|120[ -]?3|vertical|طول/i.test(v) ? 20 : 0) + (/black|أسود|زجاج|glass/i.test(v) ? 8 : 0);
 }
+function toolCoverRank(p, id) {
+  if (!/^tools-/.test(id)) return 0;
+  var v = [p.name && p.name.ar, p.name && p.name.en].join(' ');
+  var patterns = {'tools-hand-drivers':/طقم مفكات|screwdriver set/i,'tools-wrenches':/طقم مفاتيح|ألنكيه|allen key set|wrench set|spanner set/i,'tools-hand-kits':/شنطة|حقيبة|tool bag|tool box/i,'tools-cutters':/كاتر|utility knife|cutter knife/i,'tools-meters':/ملتيميتر|multimeter|clamp meter|كلامب/i,'tools-measure':/متر قياس|tape measure|laser level|ميزان ليزر/i};
+  return patterns[id] && patterns[id].test(v) ? 30 : 0;
+}
 function mxTileProductPhotos(c) {
   var hg = homeGroupOf(c.id), id = hg ? hg.parent : c.id, out = [], seen = {};
   CAT.products.forEach(function (p) {
@@ -4447,9 +4453,11 @@ function mxTileProductPhotos(c) {
     var h = cyrb(u), baked = PM_OK[h], local = !/^https:\/\//.test(u) || /^https:\/\/(www\.)?solvitaengineering\.(com|vercel\.app)\/(img|p)\//.test(u);
     var src = baked ? '/p/' + h + '.webp' + (PM_RV[h] ? '?r=2' : '') : pcut(u);
     if (!src || /^\/p\/no-/.test(src) || seen[src]) return;
-    seen[src] = 1; out.push({ src: src, rank: smartCoverRank(p, id) + (baked ? 8 : local ? 4 : 0) + (p.featured ? 2 : 0) + (p.stock ? 1 : 0) });
+    seen[src] = 1; out.push({ src: src, rank: smartCoverRank(p, id) + toolCoverRank(p, id) + (baked ? 8 : local ? 4 : 0) + (p.featured ? 2 : 0) + (p.stock ? 1 : 0) });
   });
-  return out.sort(function (a, b) { return b.rank - a.rank; }).slice(0, 4).map(function (x) { return x.src; });
+  var photos = out.sort(function (a, b) { return b.rank - a.rank; }).slice(0, 4).map(function (x) { return x.src; });
+  if (id === 'smart-avatto') photos.unshift('img/cat/av-flat-3-bk.webp');
+  return photos;
 }
 function mxTile(c) {
   var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = c.homePhoto || (brand ? csPhoto(c) : c.dept === 'tools' ? (mxTileProductPhotos(c)[0] || mxImg(c)) : mxImg(c));
@@ -5123,10 +5131,10 @@ function homePicks() {
   pick(function (p) { return /^smart/.test(p.cat) && /قفل.*ذكي|smart.*lock|fingerprint.*lock/i.test(info(p)); }, 3500);
   pick(function (p) { return p.cat === 'chandeliers' && /كريستال|crystal|نجفة|chandelier/i.test(info(p)); }, 3000);
   pick(function (p) { return /^smart/.test(p.cat) && /تاتش|لمس|touch/i.test(info(p)) && /مفتاح|switch/i.test(info(p)) && !/thermostat|ثرموستات|ستائر|curtain|سخان/i.test(info(p)); }, 1200);
-  pick(function (p) { return p.cat === 'cameras' && /PTZ|PT |ColorVu|4K|8MP|متحركة|عدستين/i.test(info(p)); }, 2000);
-  pick(function (p) { return p.cat === 'track' && /ماجنتك|magnetic/i.test(info(p)); }, 700);
+  pick(function (p) { return p.cat === 'cameras' && /كاميرا|camera/i.test(info(p)) && /PTZ|PT |ColorVu|4K|8MP|متحركة|عدستين/i.test(info(p)) && !/مسجل|جهاز تسجيل|recorder|XVR|NVR|DVR/i.test(info(p)); }, 2000);
+  pick(function (p) { return p.cat === 'track' && /ماجنتك|magnetic/i.test(info(p)) && /سبوت|spot|كشاف|linear|light/i.test(info(p)) && !/محول|ترانس|باور|adapter|driver|power supply|connector|وصلة/i.test(info(p)); }, 700);
   pick(function (p) { return p.cat === 'outdoor' && /garden|wall|حديقة|أبليك|ابليك/i.test(info(p)); }, 700);
-  pick(function (p) { return /intercom|access/.test(p.cat) && /video|فيديو|بصمة|fingerprint/i.test(info(p)); }, 1800);
+  pick(function (p) { return /intercom|access/.test(p.cat) && /video|فيديو|انتركم|إنتركم|intercom/i.test(info(p)); }, 1800);
   String(SET.homeP || '').split(/[\s,،]+/).forEach(function (id) { if (id) add(prod(id)); });
   f.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }).forEach(function (p) { if (!out.some(function (q) { return q.cat === p.cat; })) add(p); }); f.forEach(add); return out;
 }
@@ -6945,7 +6953,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715415', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715416', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715416"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715417"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5122,6 +5122,17 @@ function needBand() {
 }
 // «منتجات مقترحة»: Ahmed's own list (settings tab, «منتجات الصفحة الرئيسية», one code per line), at most 8. Only products that can be bought now: photo, stock, pound price.
 // Gaps are filled with priced products from sections not shown yet, never above 15,000 (a new visitor used to see 65,000 EGP screens and «price on request» first)
+function previousHomePicks() {
+  var ok = function (p) { return p && buyable(p) && !noPh(p); }, out = [], add = function (p) { if (ok(p) && out.indexOf(p) < 0 && out.length < 8) out.push(p); }, f = CAT.products.filter(function (p) { return ok(p) && p.price >= 100 && p.price <= 15000; });
+  // Ahmed's preferred shop-window products: touch switches and smart control panels first.
+  var info = function (p) { return [p.id, p.brand, p.name && p.name.ar, p.name && p.name.en].join(' '); };
+  var touch = function (p) { return /تاتش|لمس|touch|TX[ -]?Gen[ -]?2/i.test(info(p)) && /مفتاح|switch/i.test(info(p)) && !/شاشة|screen|control panel/i.test(info(p)); };
+  var panel = function (p) { return /شاشة|touchscreen|control panel/i.test(info(p)); };
+  [/sonoff|سونوف/i, /moes|مويس/i].forEach(function (brand) { add(f.find(function (p) { return brand.test(info(p)) && touch(p); })); });
+  add(f.find(function (p) { return /zemismart|زيمي سمارت/i.test(info(p)) && panel(p); }) || f.find(function (p) { return /moes|tuya/i.test(info(p)) && panel(p); }));
+  String(SET.homeP || '').split(/[\s,،]+/).forEach(function (id) { if (id) add(prod(id)); });
+  f.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }).forEach(function (p) { if (!out.some(function (q) { return q.cat === p.cat; })) add(p); }); f.forEach(add); return out;
+}
 function homePicks() {
   var ok = function (p) { return p && buyable(p) && !noPh(p); }, out = [], add = function (p) { if (ok(p) && out.indexOf(p) < 0 && out.length < 8) out.push(p); }, f = CAT.products.filter(function (p) { return ok(p) && p.price >= 100 && p.price <= 15000; });
   // Ahmed's premium storefront selection: a varied mix from available photographed products.
@@ -5136,7 +5147,16 @@ function homePicks() {
   pick(function (p) { return p.cat === 'outdoor' && /garden|wall|حديقة|أبليك|ابليك/i.test(info(p)); }, 700);
   pick(function (p) { return /intercom|access/.test(p.cat) && /video|فيديو|انتركم|إنتركم|intercom/i.test(info(p)); }, 1800);
   String(SET.homeP || '').split(/[\s,،]+/).forEach(function (id) { if (id) add(prod(id)); });
-  f.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }).forEach(function (p) { if (!out.some(function (q) { return q.cat === p.cat; })) add(p); }); f.forEach(add); return out;
+  f.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }).forEach(function (p) { if (!out.some(function (q) { return q.cat === p.cat; })) add(p); }); f.forEach(add);
+  // Restore only the three requested recommendation slots from the previous selection.
+  var prev = previousHomePicks(), keep = out.filter(function (p, i) { return i < 4 || i > 6; });
+  var prior = prev.slice(4, 7).concat(prev.filter(function (p, i) { return i < 4 || i > 6; }));
+  [4, 5, 6].forEach(function (i) {
+    if (i >= out.length) return;
+    var p = prior.find(function (p) { return keep.indexOf(p) < 0 && out.slice(4, i).indexOf(p) < 0; });
+    if (p) out[i] = p;
+  });
+  return out;
 }
 function vHome() {
   // one full row, never a gap: only products whose card really shows (noPh), the 4th from a section not shown yet
@@ -6953,7 +6973,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715416', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715417', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

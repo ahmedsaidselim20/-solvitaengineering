@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715410"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715411"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4363,7 +4363,7 @@ function mxHome() {
   var ds = (CAT.depts || []).filter(function (d) { return catsIn(d.id).length; }), k = Math.max(0, ds.map(function (d) { return d.id; }).indexOf(MXT)), lone = loneCats();
   if (!ds.length && !lone.length) return '<div class="mx-all"></div>';
   return '<div class="mx-all">' + (ds.length ? '<div class="mx-t' + (ds.length > 4 ? ' mx-many' : '') + '" role="tablist" style="--n:' + ds.length + ';--k:' + k + '"><i></i>' + ds.map(function (d, i) { return '<button type="button" role="tab" data-mxt="' + esc(d.id) + '" aria-selected="' + (i === k) + '">' + esc(catName(d)) + '</button>'; }).join('') + '</div>' : '') +
-    ds.map(function (d, i) { var cs = catsIn(d.id); return '<div class="mx" role="tabpanel" data-mxp="' + esc(d.id) + '"' + (i === k ? '' : ' hidden') + '><div class="mx-r mx-r-balanced">' + homeCategoryTiles(cs).map(mxTile).join('') + '</div>' + deptAllCard(d, cs) + '</div>'; }).join('') +
+    ds.map(function (d, i) { var cs = catsIn(d.id); return '<div class="mx" role="tabpanel" data-mxp="' + esc(d.id) + '"' + (i === k ? '' : ' hidden') + '><div class="mx-r mx-r-balanced">' + (d.id === 'tools' ? homeCategoryTiles(cs).slice(0, 9) : homeCategoryTiles(cs)).map(mxTile).join('') + '</div>' + deptAllCard(d, cs) + '</div>'; }).join('') +
     (lone.length ? '<div class="mx"><div class="mx-r">' + lone.map(mxTile).join('') + '</div></div>' : '') + '</div>';
 }
 function mxShow(id) {
@@ -4434,7 +4434,33 @@ function homeCategoryTiles(cs) {
     });
   }));
 }
-function mxTile(c) { return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(c.homePhoto || mxImg(c)) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(c.homeCount != null ? c.homeCount : nIn(function (p) { return p.cat === c.id; })) + '</small></a>'; }
+function mxTileProductPhotos(c) {
+  var hg = homeGroupOf(c.id), id = hg ? hg.parent : c.id, out = [], seen = {};
+  CAT.products.forEach(function (p) {
+    if (p.cat !== id || hg && homeGroupKey(p) !== hg.group || !p.img || noPh(p)) return;
+    var u = thumb(img(p.img));
+    if (!u || /logo|placeholder|no[-_]?photo/i.test(u) || /^data:/.test(u)) return;
+    var h = cyrb(u), baked = PM_OK[h], local = !/^https:\/\//.test(u) || /^https:\/\/(www\.)?solvitaengineering\.(com|vercel\.app)\/(img|p)\//.test(u);
+    var src = baked ? '/p/' + h + '.webp' + (PM_RV[h] ? '?r=2' : '') : pcut(u);
+    if (!src || /^\/p\/no-/.test(src) || seen[src]) return;
+    seen[src] = 1; out.push({ src: src, rank: (baked ? 8 : local ? 4 : 0) + (p.featured ? 2 : 0) + (p.stock ? 1 : 0) });
+  });
+  return out.sort(function (a, b) { return b.rank - a.rank; }).slice(0, 4).map(function (x) { return x.src; });
+}
+function mxTile(c) {
+  var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = c.homePhoto || (brand ? csPhoto(c) : mxImg(c));
+  if (!src || /^\/p\/no-/.test(src)) src = mxTileProductPhotos(c)[0] || src;
+  return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(src) + '" data-mx-cat="' + esc(c.id) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(c.homeCount != null ? c.homeCount : nIn(function (p) { return p.cat === c.id; })) + '</small></a>';
+}
+function mxRetryPhoto(im) {
+  var id = im.getAttribute('data-mx-cat'); if (!id) return false;
+  if (!im._mxPhotos) {
+    var c = homeGroupOf(id) || catOf(id); if (!c) return false;
+    im._mxPhotos = mxTileProductPhotos(c).filter(function (u) { return u !== im.getAttribute('src'); });
+  }
+  if (!im._mxPhotos.length) return false;
+  im.src = im._mxPhotos.shift(); return true;
+}
 function deptAllCard(d, cs) {
   var src = d.id === 'tools' ? 'img/total-covers/electrician/electrician-all.webp' : /^(light|power|rough|low)$/.test(d.id) ? 'img/cat/m3-allw-' + d.id + '.webp' : mxImg(cs[0]);
   return '<a class="dept-all-card" href="#d-' + esc(d.id) + '"><img class="dept-all-img" src="' + esc(src) + '" alt="" loading="lazy"><b><span>' + A2('كل منتجات ', 'All: ') + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</b><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></a>';
@@ -6905,7 +6931,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715410', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715411', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -8964,7 +8990,7 @@ document.addEventListener('submit', function (ev) {
   document.addEventListener('load', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && !im.getAttribute('data-fb') && im.closest && im.closest(SEL)) handle(im); }, true);
   var FB = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0b1a33"/><path transform="translate(60 60) scale(.4)" d="M128 62H86a24 24 0 0 0 0 48h28a10 10 0 0 1 0 20H72" fill="none" stroke="#f2c14e" stroke-width="14" stroke-linecap="round" opacity=".85"/></svg>');
   document.addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && /\/api\/pcut\?|\/p\/[a-z0-9-]+\.webp/.test(im.getAttribute('src') || '')) { var card = im.closest('.pc'); if (card) { card.style.display = 'none'; return; } var pd = im.closest('.pd-im'); if (pd) { pd.style.display = 'none'; return; } }
-    if (!im || im.tagName !== 'IMG' || im.getAttribute('data-fb')) return; im.setAttribute('data-fb', '1'); im.alt = ''; im.classList.add('fb-ph', 'ph-ok'); im.src = FB; }, true);
+    if (!im || im.tagName !== 'IMG' || im.getAttribute('data-fb')) return; if (mxRetryPhoto(im)) return; im.setAttribute('data-fb', '1'); im.alt = ''; im.classList.add('fb-ph', 'ph-ok'); im.src = FB; }, true);
   var mq = function (q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
   if (!mq('(hover:hover) and (pointer:fine)') || mq('(prefers-reduced-motion: reduce)')) return;
   var cur = null;

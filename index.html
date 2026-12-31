@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715412"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715413"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3272,6 +3272,14 @@ html body .pgrid .pc-b > .pc-ft{grid-row:7;grid-column:1 / -1;align-self:end}
 }
 /* product photo: plain square, no curved bottom (Ahmed 2026-12-12) */
 html body .pgrid .pc-im,html body .pgrid.three .pc-im,html body .pc .pc-im.plate{border-radius:0!important}
+/* Mobile product cards: one fixed square photo area regardless of photo source. */
+@media (max-width:760px){
+ html body .pgrid:not(:has(>.lgh)){grid-auto-rows:1fr}
+ html body .pgrid .pc > .pc-im,html body .pgrid .pc > .pc-im.plate{box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;min-width:0!important;padding:0!important;position:relative!important;display:block!important;overflow:hidden}
+ html body .pgrid .pc > .pc-im > img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;margin:0!important}
+ html body .pgrid .pc > .pc-im:not(.plate) > img{padding:4px;box-sizing:border-box}
+ html body .pgrid .pc > .pc-b{min-height:168px}
+}
 /* home section tiles v4 (phone, Ahmed picked option 4): dark tile with a gold glow, photo in a white circle with a gold ring, name + count centred */
 @media (max-width:760px){
  html body #view .depts .shelf .ctile{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding:8px 5px 10px!important;background:radial-gradient(120% 80% at 50% 0%,rgba(242,193,78,.22),transparent 60%),#111318!important;border:1px solid rgba(242,193,78,.3)!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 14px 26px -18px rgba(0,0,0,.9)!important;transition:transform .2s,border-color .2s!important}
@@ -6924,7 +6932,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715412', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715413', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

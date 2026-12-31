@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715414"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715415"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3486,6 +3486,7 @@ html body #view .sf-rail.sf-expanded .ptiles,html body #view .sf-rail.sf-expande
 @media(max-width:760px){#view .sf-tools{gap:7px}#view .sf-search{padding:0 9px}#view .sf-search input{font-size:16px}#view #shopBrandSlot{flex-basis:42%}#view .sf-brand{font-size:.82rem;padding:0 6px}#view .sf-rail{padding:8px 8px 0}html body #view .sf-rail .ptiles .pt{height:38px!important;padding:0 9px!important;gap:6px!important}html body #view .sf-rail .ptiles .pt b{font-size:.86rem!important}}
 /* TOTAL filter and photos: the existing full-width filter look, scoped to the tools department. */
 .dept .tools-shelf+.tools-shelf{margin-block-start:10px}
+@media(min-width:861px) and (max-width:999px){.depts .dept .tools-shelf>.ctile:nth-child(n+7){display:none!important}}
 #view .tools-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:9px;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 #view .toolmain-choice{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:58px;padding:8px 10px;border:1px solid var(--line-2);border-radius:12px;text-decoration:none;background:var(--surface);color:var(--ink);text-align:center;transition:background .18s,border-color .18s}
 #view .toolmain-icon{display:grid;place-items:center;flex:0 0 28px;color:var(--amber)}
@@ -4360,7 +4361,7 @@ function mxHome() {
   var ds = (CAT.depts || []).filter(function (d) { return catsIn(d.id).length; }), k = Math.max(0, ds.map(function (d) { return d.id; }).indexOf(MXT)), lone = loneCats();
   if (!ds.length && !lone.length) return '<div class="mx-all"></div>';
   return '<div class="mx-all">' + (ds.length ? '<div class="mx-t' + (ds.length > 4 ? ' mx-many' : '') + '" role="tablist" style="--n:' + ds.length + ';--k:' + k + '"><i></i>' + ds.map(function (d, i) { return '<button type="button" role="tab" data-mxt="' + esc(d.id) + '" aria-selected="' + (i === k) + '">' + esc(catName(d)) + '</button>'; }).join('') + '</div>' : '') +
-    ds.map(function (d, i) { var cs = catsIn(d.id); return '<div class="mx" role="tabpanel" data-mxp="' + esc(d.id) + '"' + (i === k ? '' : ' hidden') + '><div class="mx-r mx-r-balanced">' + (d.id === 'tools' ? homeCategoryTiles(cs).slice(0, 9) : homeCategoryTiles(cs)).map(mxTile).join('') + '</div>' + deptAllCard(d, cs) + '</div>'; }).join('') +
+    ds.map(function (d, i) { var cs = catsIn(d.id); return '<div class="mx" role="tabpanel" data-mxp="' + esc(d.id) + '"' + (i === k ? '' : ' hidden') + '><div class="mx-r mx-r-balanced">' + (d.id === 'tools' ? toolsHomePicks(cs, 6) : homeCategoryTiles(cs)).map(mxTile).join('') + '</div>' + deptAllCard(d, cs) + '</div>'; }).join('') +
     (lone.length ? '<div class="mx"><div class="mx-r">' + lone.map(mxTile).join('') + '</div></div>' : '') + '</div>';
 }
 function mxShow(id) {
@@ -4431,6 +4432,12 @@ function homeCategoryTiles(cs) {
     });
   }));
 }
+function smartCoverRank(p, id) {
+  if (!/^smart-(sonoff|avatto|tuya)$/.test(id)) return 0;
+  var v = [p.id, p.name && p.name.ar, p.name && p.name.en, p.type].join(' ');
+  if (!/تاتش|لمس|touch|TX[ -]?Gen[ -]?2|av-(?:zb|wf)-(?:flat|conc)/i.test(v) || !/مفتاح|switch/i.test(v) || /ثرموستات|thermostat|ستائر|ستارة|curtain|water heater|سخان|fan switch|dimmer|ديمر/i.test(v)) return -100;
+  return 100 + (/T6|TX[ -]?Gen[ -]?2|av-flat-3|av-zb-flat-3|av-wf-flat-3|ZMS-206US/i.test(v) ? 35 : 0) + (/US(?:\b|-)|120mm|120[ -]?3|vertical|طول/i.test(v) ? 20 : 0) + (/black|أسود|زجاج|glass/i.test(v) ? 8 : 0);
+}
 function mxTileProductPhotos(c) {
   var hg = homeGroupOf(c.id), id = hg ? hg.parent : c.id, out = [], seen = {};
   CAT.products.forEach(function (p) {
@@ -4440,12 +4447,12 @@ function mxTileProductPhotos(c) {
     var h = cyrb(u), baked = PM_OK[h], local = !/^https:\/\//.test(u) || /^https:\/\/(www\.)?solvitaengineering\.(com|vercel\.app)\/(img|p)\//.test(u);
     var src = baked ? '/p/' + h + '.webp' + (PM_RV[h] ? '?r=2' : '') : pcut(u);
     if (!src || /^\/p\/no-/.test(src) || seen[src]) return;
-    seen[src] = 1; out.push({ src: src, rank: (baked ? 8 : local ? 4 : 0) + (p.featured ? 2 : 0) + (p.stock ? 1 : 0) });
+    seen[src] = 1; out.push({ src: src, rank: smartCoverRank(p, id) + (baked ? 8 : local ? 4 : 0) + (p.featured ? 2 : 0) + (p.stock ? 1 : 0) });
   });
   return out.sort(function (a, b) { return b.rank - a.rank; }).slice(0, 4).map(function (x) { return x.src; });
 }
 function mxTile(c) {
-  var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = c.homePhoto || (brand ? csPhoto(c) : mxImg(c));
+  var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = c.homePhoto || (brand ? csPhoto(c) : c.dept === 'tools' ? (mxTileProductPhotos(c)[0] || mxImg(c)) : mxImg(c));
   if (!src || /^\/p\/no-/.test(src)) src = mxTileProductPhotos(c)[0] || src;
   return '<a class="mx-c" href="#cat-' + esc(c.id) + '"><span class="mx-i"><img src="' + esc(src) + '" data-mx-cat="' + esc(c.id) + '" alt="" loading="lazy"></span><b>' + esc(catName(c)) + '</b><small>' + nProd(c.homeCount != null ? c.homeCount : nIn(function (p) { return p.cat === c.id; })) + '</small></a>';
 }
@@ -4462,17 +4469,19 @@ function deptAllCard(d, cs) {
   var src = d.id === 'tools' ? 'img/total-covers/electrician/electrician-all.webp' : /^(light|power|rough|low)$/.test(d.id) ? 'img/cat/m3-allw-' + d.id + '.webp' : mxImg(cs[0]);
   return '<a class="dept-all-card" href="#d-' + esc(d.id) + '"><img class="dept-all-img" src="' + esc(src) + '" alt="" loading="lazy"><b><span>' + A2('كل منتجات ', 'All: ') + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</b><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></a>';
 }
+function toolsHomePicks(cs, max) {
+  var order = ['tools-drills','tools-hammers','tools-electric-hand','tools-pliers','tools-hand-drivers','tools-meters','tools-bits','tools-wrenches','tools-measure','tools-battery','tools-hand-kits','tools-cutters'];
+  var out = order.map(function (id) { return cs.find(function (c) { return c.id === id; }); }).filter(Boolean);
+  cs.forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); });
+  return out.slice(0, max);
+}
 function shelfFill(cs, d) {
-  if (d && d.id === 'tools' && cs.length > 12) {
-    var nr = Math.ceil(cs.length / 6), base = Math.floor(cs.length / nr), extra = cs.length % nr, from = 0, blocks = [];
-    for (var i=0;i<nr;i++) { var take = base + (i<extra ? 1 : 0); blocks.push('<div class="shelf tools-shelf" style="--c:' + take + '">' + cs.slice(from,from+take).map(ctile).join('') + '</div>'); from += take; }
-    return blocks.join('');
-  }
+  if (d && d.id === 'tools') return '<div class="shelf tools-shelf" style="--c:6">' + toolsHomePicks(cs, 12).map(ctile).join('') + '</div>';
   if (cs.length === 7) return '<div class="shelf" style="--c:7">' + cs.map(ctile).join('') + '</div>';
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
   return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
 }
-function ctile(c) { var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = brand ? (mxTileProductPhotos(c)[0] || csPhoto(c)) : mxImg(c); return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(src) + '"' + (brand ? ' data-mx-cat="' + esc(c.id) + '"' : '') + ' alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></div></a>'; }
+function ctile(c) { var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = brand || c.dept === 'tools' ? (mxTileProductPhotos(c)[0] || mxImg(c)) : mxImg(c); return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(src) + '"' + (brand || c.dept === 'tools' ? ' data-mx-cat="' + esc(c.id) + '"' : '') + ' alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
 // one globe button: shows the other language and switches to it (no flags)
@@ -5107,12 +5116,17 @@ function needBand() {
 // Gaps are filled with priced products from sections not shown yet, never above 15,000 (a new visitor used to see 65,000 EGP screens and «price on request» first)
 function homePicks() {
   var ok = function (p) { return p && buyable(p) && !noPh(p); }, out = [], add = function (p) { if (ok(p) && out.indexOf(p) < 0 && out.length < 8) out.push(p); }, f = CAT.products.filter(function (p) { return ok(p) && p.price >= 100 && p.price <= 15000; });
-  // Ahmed's preferred shop-window products: touch switches and smart control panels first.
+  // Ahmed's premium storefront selection: a varied mix from available photographed products.
   var info = function (p) { return [p.id, p.brand, p.name && p.name.ar, p.name && p.name.en].join(' '); };
-  var touch = function (p) { return /تاتش|لمس|touch|TX[ -]?Gen[ -]?2/i.test(info(p)) && /مفتاح|switch/i.test(info(p)) && !/شاشة|screen|control panel/i.test(info(p)); };
-  var panel = function (p) { return /شاشة|touchscreen|control panel/i.test(info(p)); };
-  [/sonoff|سونوف/i, /moes|مويس/i].forEach(function (brand) { add(f.find(function (p) { return brand.test(info(p)) && touch(p); })); });
-  add(f.find(function (p) { return /zemismart|زيمي سمارت/i.test(info(p)) && panel(p); }) || f.find(function (p) { return /moes|tuya/i.test(info(p)) && panel(p); }));
+  var pick = function (fn, floor) { var pool = f.filter(function (p) { return out.indexOf(p) < 0 && p.price >= floor && fn(p); }); pool.sort(function (a,b) { return (b.featured ? 2 : 0) - (a.featured ? 2 : 0) || b.price - a.price; }); add(pool[0]); };
+  pick(function (p) { return /^smart/.test(p.cat) && /شاشة تحكم|control panel|touchscreen|NSPanel/i.test(info(p)) && !/ثرموستات|thermostat|coupler|كوبلر/i.test(info(p)); }, 3500);
+  pick(function (p) { return /^smart/.test(p.cat) && /قفل.*ذكي|smart.*lock|fingerprint.*lock/i.test(info(p)); }, 3500);
+  pick(function (p) { return p.cat === 'chandeliers' && /كريستال|crystal|نجفة|chandelier/i.test(info(p)); }, 3000);
+  pick(function (p) { return /^smart/.test(p.cat) && /تاتش|لمس|touch/i.test(info(p)) && /مفتاح|switch/i.test(info(p)) && !/thermostat|ثرموستات|ستائر|curtain|سخان/i.test(info(p)); }, 1200);
+  pick(function (p) { return p.cat === 'cameras' && /PTZ|PT |ColorVu|4K|8MP|متحركة|عدستين/i.test(info(p)); }, 2000);
+  pick(function (p) { return p.cat === 'track' && /ماجنتك|magnetic/i.test(info(p)); }, 700);
+  pick(function (p) { return p.cat === 'outdoor' && /garden|wall|حديقة|أبليك|ابليك/i.test(info(p)); }, 700);
+  pick(function (p) { return /intercom|access/.test(p.cat) && /video|فيديو|بصمة|fingerprint/i.test(info(p)); }, 1800);
   String(SET.homeP || '').split(/[\s,،]+/).forEach(function (id) { if (id) add(prod(id)); });
   f.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); }).forEach(function (p) { if (!out.some(function (q) { return q.cat === p.cat; })) add(p); }); f.forEach(add); return out;
 }
@@ -6538,6 +6552,7 @@ function csPhoto(y) {
   if (y.dept !== 'low') return coverImg(y.img);
   if (/^(access|sound|smart)$/.test(y.id)) return 'img/cat/m3-' + y.id + '.webp';
   if (!/sonoff|سونوف|avatto|tuya|تويا/i.test([y.id, y.ar, y.en].join(' '))) return coverImg(y.img);
+  var ranked = mxTileProductPhotos(y); if (ranked.length) return ranked[0];
   var cover = img(libImg(y.img)), best = '', score = -1;
   CAT.products.forEach(function (p) {
     if (p.cat !== y.id || !p.img || noPh(p)) return;
@@ -6930,7 +6945,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715414', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715415', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

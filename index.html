@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715429"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715430"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2519,22 +2519,35 @@ html body #view .sector{align-items:center;text-align:center}.sector p{text-wrap
 
 /* assistant button stays at the right; the category sidebar ends just above it */
 @media (min-width:981px){.side{max-height:calc(100vh - 96px - 88px)}}
+#shopTitle>i{font-style:normal}#shopTitle>small{display:none}
 /* section pages on computers (Ahmed, 2027-01-01): the empty place beside the title is used, search, filters and products start at the top; the path and the title stand over the list of sections */
 @media (min-width:981px){
 #view .wrap:has(>.shop){display:grid;grid-template-columns:clamp(270px,19vw,330px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px;align-items:start;padding-top:22px}
 #view .wrap:has(>.shop)>*{grid-column:1/-1}
 #view .wrap>.shop,#view .wrap:has(>.shop)>.led-shop-head{display:contents}
 #view .wrap:has(>.shop) .phead{grid-area:1/1;min-width:0;padding:0 0 14px}
-#view .wrap:has(>.shop) .phead h1{margin:0;font-size:clamp(1.4rem,1.75vw,2rem);text-wrap:balance}
+#view .wrap:has(>.shop) .phead h1{margin:0;padding:0 4px 12px;font-size:clamp(1.55rem,1.8vw,2.05rem);line-height:1.2;border-bottom:1px solid;border-image:linear-gradient(to left,rgba(224,172,43,.75),rgba(224,172,43,0)) 1}[dir=ltr] #view .wrap:has(>.shop) .phead h1{border-image:linear-gradient(to right,rgba(224,172,43,.75),rgba(224,172,43,0)) 1}
+#view .wrap:has(>.shop) .phead h1>span{display:block;height:1.55em;line-height:1.55em;white-space:nowrap;width:max-content;max-width:100%}
+#view .wrap:has(>.shop) .phead h1>span[style]{height:auto;line-height:calc(2.48rem + .6vw)}
+#view .wrap:has(>.shop) .phead h1>i{display:none}
+#view .wrap:has(>.shop) .phead h1>small{display:block;height:1.7rem;line-height:1.7rem;font-size:1rem;font-weight:600;color:var(--amber-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* a section chosen from the list: nothing moves, the products come in softly */
+@keyframes secIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes secFade{from{opacity:0}to{opacity:1}}
+#view .wrap.sec-in>.shop>.side+div{animation:secIn .5s cubic-bezier(.22,1,.36,1) both}
+#view .wrap.sec-in .phead h1>*,#view .wrap.sec-in .crumbs>:last-child{animation:secFade .5s ease both}
 /* the path (الرئيسية ‹ المتجر ‹ …): one clear plate as wide as the list of sections under it, same surface and edge, the open section in gold (Ahmed, 2027-01-01) */
-#view .wrap:has(>.shop) .crumbs{display:flex!important;width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 10px;gap:5px 1px!important;border-radius:16px;border:1px solid rgba(224,172,43,.34);background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:.92rem!important;line-height:1.5}
+#view .wrap:has(>.shop) .crumbs{display:flex!important;flex-wrap:nowrap;width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 10px;gap:5px 1px!important;border-radius:16px;border:1px solid rgba(224,172,43,.34);background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:.92rem!important;line-height:1.5}
 #view .wrap:has(>.shop) .crumbs a{padding:3px 5px;color:var(--ink);font-weight:600}
 #view .wrap:has(>.shop) .crumbs a:hover{color:var(--amber-ink)}
 #view .wrap:has(>.shop) .crumbs a:first-child{color:var(--ink)}
 #view .wrap:has(>.shop) .crumbs a:first-child::before{width:17px;height:17px;background:var(--amber-ink)}
 #view .wrap:has(>.shop) .crumbs .s::after{font-size:1.15rem;color:var(--amber-ink)}
-#view .wrap:has(>.shop) .crumbs>span:last-child:not(.s){padding:3px 9px;border-radius:999px;background:rgba(242,193,78,.15);color:var(--amber-ink);font-weight:700}
-#view .wrap>.shop>.side{grid-area:2/1}
+#view .wrap:has(>.shop) .crumbs>*{flex:none;white-space:nowrap}
+#view .wrap:has(>.shop) .crumbs>span:last-child:not(.s){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:3px 9px;border-radius:999px;background:rgba(242,193,78,.15);color:var(--amber-ink);font-weight:700}
+/* the path strip, the title and the list stand still together while the products move */
+#view .wrap:has(>.shop) .phead{grid-area:1/1/3/2;position:sticky;top:96px;z-index:2}
+#view .wrap>.shop>.side{grid-area:1/1/3/2;margin-top:var(--ph,167px);top:calc(96px + var(--ph,167px));max-height:calc(100vh - 96px - var(--ph,167px) - 22px)}
 #view .wrap>.shop>.side+div{grid-area:1/2/3/3;min-width:0;padding-bottom:40px}
 #view .wrap:has(>.shop) .pkb{grid-area:1/2;margin:0;min-height:68px;position:relative;z-index:1}
 #view .wrap:has(>.shop):has(.pkb)>.shop>.side+div{padding-top:84px}
@@ -4394,6 +4407,7 @@ function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 var IMGMAP = {};
 function img(src) { var s = String(src || '').trim();
   if (/^img\/sas-(?:flat|mcb|led)\/[\w.-]+\.webp$/i.test(s)) return s + '?v=' + BUILD;
+  var hx = /hanimex\.net\/web\/image\/product\.image\/(5214|5290)\//.exec(s); if (hx) return 'img/lamps/spot-ph-' + (hx[1] === '5214' ? 'double' : 'set3') + '.webp'; // the maker's own lamps on white: one stood on purple, the other was a carton (Ahmed, 2027-01-01)
   if (s.indexOf('lib:') === 0) { var nm = s.slice(4); s = IMGMAP[nm] || (CAT.lib || {})[nm] || ''; } var dm = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if (dm) s = 'https://lh3.googleusercontent.com/d/' + dm[1] + '=w1600'; s = s.replace(/(img\.zid\.store\/img\/fit=scale-down,)width=\d+,height=\d+/, '$1width=1000,height=1000'); return /^(https:\/\/|\/_blob\/|img\/|data:image\/|[\w-]+\.(?:webp|png|jpe?g)$)/.test(s) ? s : ''; }
 function $(id) { return document.getElementById(id); }
 function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
@@ -5731,6 +5745,13 @@ function toolDeptRail(c, d, group) {
   var html = '<div class="ptiles" role="navigation" style="--tool-cols:' + cols + '" aria-label="' + A2('أنواع العِدّة','Tool categories') + '">' + cs.map(tile).join('') + '</div>';
   return head + sfRail(html, A2('التصنيفات الفرعية','Subcategories'), 'tools-dept', cs.length).replace('class="sf-rail"', 'class="sf-rail tools-dept-rail"');
 }
+// the title of a section page (Ahmed, 2027-01-01): the name on one line, made smaller only when it is too long, and under it the rest of the name and the number of products (computers)
+function shopHead(name, n) {
+  var h = $('shopTitle'), m = ST.q ? null : /^(.+?)\s+[–—-]\s+(.+)$/.exec(name); if (!h) return;
+  h.innerHTML = '<span>' + esc(m ? m[1] : name) + '</span>' + (m ? '<i> – ' + esc(m[2]) + '</i>' : '') + '<small>' + (m ? esc(m[2]) + ' · ' : '') + nProd(n) + '</small>';
+  var f = h.firstChild, pd = h.closest('.phead'), wr = h.closest('.wrap'); f.style.fontSize = ''; if (innerWidth > 980 && f.scrollWidth > h.clientWidth + 1) f.style.fontSize = Math.max(.5, Math.floor(98 * h.clientWidth / f.scrollWidth) / 100) + 'em';
+  if (pd && wr && innerWidth > 980) wr.style.setProperty('--ph', Math.ceil(pd.getBoundingClientRect().height) + 'px');
+}
 function fillShop(catId, deptId) {
   var hg = homeGroupOf(catId), rawCat = catId; if (hg) catId = hg.parent;
   var rawDept = deptId, toolGroup = toolGroupFromDept(deptId); if (toolGroup) deptId = 'tools';
@@ -5756,7 +5777,7 @@ function fillShop(catId, deptId) {
   if (catId === 'alarm' && ST.sort === 'featured') list.sort(function (a, b) { return Number(!!b.quoteOnly) - Number(!!a.quoteOnly); });
   var bar = '', brandSlot = $('shopBrandSlot'), brandControl = function () { return brands.length > 1 ? '<select class="sf-brand" id="shopBrand" aria-label="' + A2('الماركة', 'Brand') + '"><option value="">' + t('allBrands') + '</option>' + brands.sort(function (a, b) { return a.localeCompare(b, LANG === 'ar' ? 'ar' : 'en'); }).map(function (b) { return '<option value="' + esc(b) + '"' + (ST.brand === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '</select>' : ''; };
   var shown = list.slice(0, ST.lim), more = list.length - shown.length;
-  $('shopTitle').textContent = ST.q ? t('searchFor') + ' "' + ST.q + '"' : (hg ? catName(hg) : c ? catName(c) : toolGroup ? toolGroupName(toolGroup) : d ? catName(d) : t('all'));
+  shopHead(ST.q ? t('searchFor') + ' "' + ST.q + '"' : (hg ? catName(hg) : c ? catName(c) : toolGroup ? toolGroupName(toolGroup) : d ? catName(d) : t('all')), list.length);
   $('shopN').textContent = list.length + ' ' + t('results'); if (ST.q) visFind(ST.q, list.length);
   // type tiles: the section opens on everything; a tile narrows it to one type (KNX, screens, touch switches...)
   var grp = c ? groupedRows(list) : [], tiles = '';
@@ -7091,7 +7112,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715429', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715430', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -7536,7 +7557,7 @@ window.addEventListener('hashchange', function () {
   if ($('layer').innerHTML) closeLayer();
   plSave(); var ix = plIx(), was = PL.m[ix]; PL.ix = ix; PL.h = location.hash; PL.y = 0; if (was && was.h !== PL.h) was = null;
   var hold=TOOLSCROLL; TOOLSCROLL=null;
-  if(hold && hold.h===PL.h){var tok=++TOPTOK;USERSCR=false;route({keep:true,quiet:true});var restore=function(){if(tok!==TOPTOK||USERSCR||location.hash!==hold.h)return;var side=document.querySelector('#view .side');if(side)side.scrollTop=hold.sy;window.scrollTo({top:hold.y,behavior:'instant'});PL.y=window.scrollY;};restore();requestAnimationFrame(restore);return;}
+  if(hold && hold.h===PL.h){var tok=++TOPTOK;USERSCR=false;route({keep:true,quiet:true});if(hold.soft){$('view').classList.remove('view-in');var wr=document.querySelector('#view .wrap');if(wr)wr.classList.add('sec-in');}var restore=function(){if(tok!==TOPTOK||USERSCR||location.hash!==hold.h)return;var side=document.querySelector('#view .side');if(side)side.scrollTop=hold.sy;window.scrollTo({top:hold.y,behavior:'instant'});PL.y=window.scrollY;};restore();requestAnimationFrame(restore);return;}
   if (!was) { route(); return; }
   if (was.k !== undefined && /^#(shop|cat-|d-)/.test(PL.h)) { ST.q = was.q || ''; ST.bkey = was.k; ST.brand = was.b || ''; ST.ptype = was.t || ''; ST.wsize = was.ws || ''; ST.lim = was.l || 48; if ($('q')) $('q').value = ST.q; }
   route({ keep: true }); PL.y = was.y; var tok = ++TOPTOK; USERSCR = false;
@@ -9171,7 +9192,9 @@ document.addEventListener('click', function (e) {
   var h = a.getAttribute('href'); if (!h || h === location.hash) return;
   if (!/^#(d-|cat-|shop)/.test(h) || !/^#(d-|cat-|shop)/.test(location.hash || '')) return;
   e.preventDefault();
-  if(isToolsView(location.hash)&&isToolsView(h)){var side=document.querySelector('#view .side');TOOLSCROLL={h:h,y:window.scrollY,sy:side?side.scrollTop:0};}
+  var side=document.querySelector('#view .side'),mn=side&&side.nextElementSibling,still=innerWidth>980&&mn&&side.contains(a);
+  if(still){TOOLSCROLL={h:h,y:Math.min(window.scrollY,Math.max(0,Math.round(mn.getBoundingClientRect().top+window.scrollY-96))),sy:side.scrollTop,soft:1};} // (Ahmed, 2027-01-01)
+  else if(isToolsView(location.hash)&&isToolsView(h)){TOOLSCROLL={h:h,y:window.scrollY,sy:side?side.scrollTop:0};}
   location.replace(h);
 });
 Object.assign(T, {

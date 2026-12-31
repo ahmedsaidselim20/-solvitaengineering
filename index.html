@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715424"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715425"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3355,6 +3355,25 @@ html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspe
 .mx-c b{display:flex;align-items:center;justify-content:center;flex:1;min-height:2.85em;padding:5px 6px 0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:.88rem;font-weight:700;line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
 .mx-c small{display:block;align-self:center;max-width:calc(100% - 12px);margin-top:5px;padding:0 4px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:.76rem;font-weight:600;line-height:1.45;color:#91620d;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:374px){.mx-c b{font-size:.81rem}.mx-c small{font-size:.72rem;padding:0 4px}.mx-t button{font-size:.8rem}}.mx-c:active{border-color:#f2c14e}.mx-c:focus-visible{outline:2px solid var(--amber);outline-offset:3px}}
+/* the department bar on phones answers the finger (Ahmed, 2026-12-31): the gold thumb follows it along the bar, a light glows under it, a soft shine passes by itself. Same look and size as before, no bounce */
+@keyframes mxSweep{0%,58%{transform:translateX(130%) skewX(-18deg)}88%,100%{transform:translateX(-560%) skewX(-18deg)}}
+@keyframes mxHit{0%{box-shadow:0 0 0 0 rgba(247,212,119,.65),0 4px 12px -5px rgba(243,197,88,.45)}100%{box-shadow:0 0 0 13px rgba(247,212,119,0),0 4px 12px -5px rgba(243,197,88,.45)}}
+@media (max-width:860px){
+.mx-t{touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:background .3s,box-shadow .3s}
+.mx-t::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle 95px at var(--x,50%) 50%,rgba(247,212,119,.5),rgba(247,212,119,.14) 55%,transparent);opacity:0;transition:opacity .35s;pointer-events:none}
+.mx-t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%) no-repeat;background-size:22% 100%;background-position:130% 0;mix-blend-mode:soft-light;pointer-events:none;z-index:2;animation:mxPass 6s ease-in-out infinite}
+.mx-t i{overflow:hidden;will-change:transform}
+.mx-t i::after{content:"";position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(130%) skewX(-18deg);animation:mxSweep 6s ease-in-out infinite}
+.mx-t button{transition:color .22s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.mx-t.go i{animation:mxHit .7s ease-out}
+.mx-t.dn{box-shadow:inset 0 0 0 1px rgba(242,193,78,.55),0 8px 26px -12px rgba(242,193,78,.6)}
+.mx-t.dn::before{opacity:1}
+.mx-t.dn i{transition:transform .14s ease-out,box-shadow .25s,filter .25s;box-shadow:0 0 0 1px rgba(255,240,200,.75),0 6px 24px -2px rgba(247,205,100,.85);filter:brightness(1.07)}
+.mx-t.dn button[aria-selected=true]:not(.hv){color:var(--muted)}
+.mx-t.dn button.hv{color:#14213d;font-weight:700;transform:scale(1.09)}
+}
+@keyframes mxPass{0%,58%{background-position:130% 0}92%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.mx-t::after,.mx-t i::after{display:none}.mx-t.go i{animation:none}.mx-t.dn button.hv{transform:none}}
 @media (min-width:861px) and (max-width:1100px){#featured .pc:nth-child(n+7){display:none!important}}
 /* narrow phones: a five-digit price must not go under the cart button */
 @media (max-width:411px){html body .pgrid .pc-pr .price,html body .pgrid.three .pc-pr .price{font-size:.98rem!important;letter-spacing:0!important}}
@@ -4385,13 +4404,33 @@ function mxHome() {
 function mxShow(id) {
   if (!id || id === MXT) return; var bs = [].slice.call(document.querySelectorAll('[data-mxt]')), at = function (f) { return bs.findIndex(f); }, was = at(function (b) { return b.getAttribute('aria-selected') === 'true'; }), now = at(function (b) { return b.getAttribute('data-mxt') === id; }); if (now < 0) return; MXT = id; if (was === now) return;
   mxPics();
-  document.querySelectorAll('[data-mxt]').forEach(function (b, i) { var on = b.getAttribute('data-mxt') === id; b.setAttribute('aria-selected', on); if (on) b.parentNode.style.setProperty('--k', i); });
+  document.querySelectorAll('[data-mxt]').forEach(function (b, i) { var on = b.getAttribute('data-mxt') === id; b.setAttribute('aria-selected', on); if (on) b.parentNode.style.setProperty('--k', i); }); var br = bs[now].parentNode; br.classList.remove('go'); void br.offsetWidth; br.classList.add('go');
   document.querySelectorAll('[data-mxp]').forEach(function (p) { p.hidden = p.getAttribute('data-mxp') !== MXT; });
 }
 // the pictures of the closed departments are fetched when he comes near the block, so no card glides in empty
 function mxPics() { document.querySelectorAll('.mx[hidden] img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; }); }
 document.addEventListener('touchstart', function () { var m = document.querySelector('.mx-t'), y = m && m.getBoundingClientRect().top; if (m && y > -innerHeight && y < innerHeight) mxPics(); }, { passive: true });
 document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-mxt]'); if (b) mxShow(b.getAttribute('data-mxt')); });
+// a finger on the bar of departments: the gold thumb goes with it, the department opens when he lifts it (a scroll up or down cancels)
+(function () {
+  var m = null, bs = [], x0 = 0, y0 = 0, mv = false, at = -1;
+  function go(x) {
+    var r = m.getBoundingClientRect(), w = (r.width - 8) / bs.length, k = (document.documentElement.dir === 'ltr' ? x - r.left : r.right - x) - 4, n = bs.length - 1;
+    m.style.setProperty('--x', (x - r.left) + 'px'); at = Math.max(0, Math.min(n, Math.floor(k / w)));
+    m.style.setProperty('--k', mv ? Math.max(0, Math.min(n, k / w - .5)).toFixed(3) : at); bs.forEach(function (b, i) { b.classList.toggle('hv', i === at); });
+  }
+  function off(pick) {
+    if (!m) return; var bar = m, k = bs.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }), b = pick && bs[at]; m = null;
+    bar.classList.remove('dn'); bs.forEach(function (q) { q.classList.remove('hv'); }); bar.style.setProperty('--k', b ? at : Math.max(0, k)); if (b) mxShow(b.getAttribute('data-mxt'));
+  }
+  document.addEventListener('touchstart', function (e) {
+    var q = e.touches.length === 1 && e.target.closest('.mx-t'); if (!q) return off(false);
+    m = q; bs = [].slice.call(q.querySelectorAll('[data-mxt]')); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; mv = false; q.classList.remove('go'); q.classList.add('dn'); go(x0);
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) { if (!m) return; var x = e.touches[0].clientX, dy = Math.abs(e.touches[0].clientY - y0); if (!mv && dy > 9 && dy > Math.abs(x - x0)) return off(false); if (Math.abs(x - x0) > 6) mv = true; go(x); }, { passive: true });
+  document.addEventListener('touchend', function (e) { if (!m) return; if (e.cancelable) e.preventDefault(); off(true); }, { passive: false });
+  document.addEventListener('touchcancel', function () { off(false); }, { passive: true });
+})();
 // a sideways swipe over the cards opens the next or previous department (not from the screen's edge: that is the phone's own "back")
 (function () {
   var x = 0, y = 0, on = false;
@@ -7011,7 +7050,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715424', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715425', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

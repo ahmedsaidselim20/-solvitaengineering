@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715419"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715420"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4495,7 +4495,7 @@ function mxRetryPhoto(im) {
 }
 function deptAllCard(d, cs) {
   var src = d.id === 'tools' ? 'img/total-covers/electrician/electrician-all.webp' : /^(light|power|rough|low)$/.test(d.id) ? 'img/cat/m3-allw-' + d.id + '.webp' : mxImg(cs[0]);
-  return '<a class="dept-all-card" href="#d-' + esc(d.id) + '"><img class="dept-all-img" src="' + esc(src) + '" alt="" loading="lazy"><b><span>' + A2('كل منتجات ', 'All: ') + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</b><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></a>';
+  return '<a class="dept-all-card" href="#d-' + esc(d.id) + '"><picture style="display:contents">' + (d.id === 'light' ? '<source media="(min-width:861px)" srcset="img/cat/m3-allx-light.webp">' : '') + '<img class="dept-all-img" src="' + esc(src) + '" alt="" loading="lazy"></picture><b><span>' + A2('كل منتجات ', 'All: ') + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</b><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></a>';
 }
 function toolsHomePicks(cs, max) {
   var order = ['tools-drills','tools-hammers','tools-electric-hand','tools-pliers','tools-hand-drivers','tools-meters','tools-bits','tools-wrenches','tools-measure','tools-battery','tools-hand-kits','tools-cutters'];
@@ -7010,7 +7010,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715419', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715420', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

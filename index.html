@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715407"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715408"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -6443,12 +6443,28 @@ function heroPics(did) {
   for (var k = 1; k <= n; k++) out.push('dept/' + did + '-' + k + '.webp?v=7');
   return out;
 }
+// In the phone's category sheet, use real product photos for the six requested low-current tiles.
+function csPhoto(y) {
+  if (y.dept !== 'low') return coverImg(y.img);
+  if (/^(access|sound|smart)$/.test(y.id)) return 'img/cat/m3-' + y.id + '.webp';
+  if (!/sonoff|سونوف|avatto|tuya|تويا/i.test([y.id, y.ar, y.en].join(' '))) return coverImg(y.img);
+  var cover = img(libImg(y.img)), best = '', score = -1;
+  CAT.products.forEach(function (p) {
+    if (p.cat !== y.id || !p.img || noPh(p)) return;
+    var u = thumb(img(p.img));
+    if (!u || u === cover || /logo|placeholder|no[-_]?photo/i.test(u) || /^data:/.test(u)) return;
+    var h = cyrb(u), baked = PM_OK[h], local = !/^https:\/\//.test(u) || /^https:\/\/(www\.)?solvitaengineering\.(com|vercel\.app)\/(img|p)\//.test(u);
+    var rank = (baked ? 8 : local ? 4 : 0) + (p.featured ? 2 : 0) + (p.stock ? 1 : 0);
+    if (rank > score) { score = rank; best = baked ? '/p/' + h + '.webp' + (PM_RV[h] ? '?r=2' : '') : pcut(u); }
+  });
+  return best || coverImg(y.img);
+}
 function csPane(o) {
   var n = nIn(function (p) { return inDept(p, o.x.id); });
   var head = '<div class="cs-heading"><div class="cs-heading-name"><span class="cs-heading-icon">' + ic(o.x.icon || 'package') + '</span><div><h3>' + esc(catName(o.x)) + '</h3><small>' + n + ' ' + t('products') + '</small></div></div><a class="cs-heading-all" href="#d-' + esc(o.x.id) + '">' + A2('عرض الكل', 'View all') + '</a></div>';
   return head + '<div class="cs-tiles">' + o.cats.map(function (y, i) {
     var k = nIn(function (p) { return p.cat === y.id; });
-    return '<a class="cs-tile" href="#cat-' + esc(y.id) + '" style="--i:' + i + '"><span class="cs-ph"><img src="' + esc(coverImg(y.img)) + '" alt="" loading="lazy"></span><span class="cs-tx"><b>' + esc(catName(y)) + '</b><small>' + k + ' ' + t('products') + '</small></span></a>';
+    return '<a class="cs-tile" href="#cat-' + esc(y.id) + '" style="--i:' + i + '"><span class="cs-ph"><img src="' + esc(csPhoto(y)) + '" alt="" loading="lazy"></span><span class="cs-tx"><b>' + esc(catName(y)) + '</b><small>' + k + ' ' + t('products') + '</small></span></a>';
   }).join('') + '</div>';
 }
 function openCats() {
@@ -6822,7 +6838,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715407', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715408', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

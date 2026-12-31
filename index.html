@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715413"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715414"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -3272,14 +3272,12 @@ html body .pgrid .pc-b > .pc-ft{grid-row:7;grid-column:1 / -1;align-self:end}
 }
 /* product photo: plain square, no curved bottom (Ahmed 2026-12-12) */
 html body .pgrid .pc-im,html body .pgrid.three .pc-im,html body .pc .pc-im.plate{border-radius:0!important}
-/* Mobile product cards: one fixed square photo area regardless of photo source. */
-@media (max-width:760px){
+/* Product cards: one fixed square photo area regardless of photo source. */
  html body .pgrid:not(:has(>.lgh)){grid-auto-rows:1fr}
- html body .pgrid .pc > .pc-im,html body .pgrid .pc > .pc-im.plate{box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;min-width:0!important;padding:0!important;position:relative!important;display:block!important;overflow:hidden}
+ html body .pgrid .pc > .pc-im,html body .pgrid .pc > .pc-im.plate{box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;min-width:0!important;padding:0!important;position:relative!important;display:block!important;overflow:hidden;background:#fff!important;border:0!important}
  html body .pgrid .pc > .pc-im > img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;margin:0!important}
  html body .pgrid .pc > .pc-im:not(.plate) > img{padding:4px;box-sizing:border-box}
- html body .pgrid .pc > .pc-b{min-height:168px}
-}
+@media (max-width:760px){html body .pgrid .pc > .pc-b{min-height:168px}}
 /* home section tiles v4 (phone, Ahmed picked option 4): dark tile with a gold glow, photo in a white circle with a gold ring, name + count centred */
 @media (max-width:760px){
  html body #view .depts .shelf .ctile{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;padding:8px 5px 10px!important;background:radial-gradient(120% 80% at 50% 0%,rgba(242,193,78,.22),transparent 60%),#111318!important;border:1px solid rgba(242,193,78,.3)!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 14px 26px -18px rgba(0,0,0,.9)!important;transition:transform .2s,border-color .2s!important}
@@ -4474,7 +4472,7 @@ function shelfFill(cs, d) {
   var n = cs.length, top = n <= 6 ? n : Math.ceil(n / 2), bot = n - top, cols = n <= 6 || top === bot ? top : top * bot;
   return '<div class="shelf" style="--c:' + cols + '">' + cs.map(function (c, i) { var h = ctile(c); return cols === top ? h : h.replace('<a class="ctile"', '<a class="ctile" style="--s:' + (i < top ? bot : top) + '"'); }).join('') + '</div>';
 }
-function ctile(c) { return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(mxImg(c)) + '" alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></div></a>'; }
+function ctile(c) { var brand = c.dept === 'low' && /sonoff|سونوف|avatto|tuya|تويا/i.test([c.id, c.ar, c.en].join(' ')), src = brand ? (mxTileProductPhotos(c)[0] || csPhoto(c)) : mxImg(c); return '<a class="ctile" href="#cat-' + esc(c.id) + '"><div class="im"><img src="' + esc(src) + '"' + (brand ? ' data-mx-cat="' + esc(c.id) + '"' : '') + ' alt="" loading="lazy"></div><div class="tx"><h4>' + esc(catName(c)) + '</h4><small>' + nProd(nIn(function (p) { return p.cat === c.id; })) + '</small></div></a>'; }
 var FLAG_EG = '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#CE1126" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#000" d="M0 13.33h30V20H0z"/><path fill="#C09300" d="M15 7.5l1.7 1.1v2.6L15 12.5l-1.7-1.3V8.6z"/></svg>';
 var FLAG_UK = '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>';
 // one globe button: shows the other language and switches to it (no flags)
@@ -6932,7 +6930,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715413', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715414', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

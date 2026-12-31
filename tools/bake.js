@@ -22,8 +22,8 @@ async function sheet(name) { const r = await fetch('https://docs.google.com/spre
 // the page's own functions decide which links go through the white plate, so the list here can never drift from the page
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const grab = re => { const m = re.exec(html); if (!m) throw new Error('missing in index.html: ' + re); return m[0]; };
-const code = [/^var PCUT_V = \d+;/m, /^function cyrb\(.*$/m, /^var PM_OK = .*$/m, /^function pcutApi\(.*$/m, /^function img\(.*$/m, /^function thumb\(.*$/m, /^function libImg\(.*$/m, /^function pcut\(.*$/m].map(grab).join('\n');
-const ctx = { IMGMAP: {}, CAT: { lib: {} }, window: {}, String, encodeURIComponent, Math, RegExp }; vm.createContext(ctx); vm.runInContext(code, ctx);
+const code = [/^var PCUT_V = \d+;/m, /^function cyrb\(.*$/m, /^var PM_OK = .*$/m, /^function pcutApi\(.*$/m, /^function img\([\s\S]*?(?=^function )/m, /^function thumb\(.*$/m, /^function libImg\(.*$/m, /^function pcut\(.*$/m].map(grab).join('\n');
+const ctx = { BUILD: '', IMGMAP: {}, CAT: { lib: {} }, window: {}, String, encodeURIComponent, Math, RegExp }; vm.createContext(ctx); vm.runInContext(code, ctx);
 const api = o => { const m = /^\/api\/pcut\?v=\d+&u=(.+)$/.exec(o); return m ? decodeURIComponent(m[1]) : null; };
 function links(src) { const out = new Set(), s = ctx.img(ctx.libImg(src));
   for (const o of [ctx.pcut(ctx.thumb(s)), ctx.pcut(s)]) { const u = api(o); if (u && OK.test(u)) out.add(u); }

@@ -171,6 +171,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - Phones: the last card «كل منتجات …» is a light card like the others with a group picture (`m3-all-<dept>.webp`, wide `m3-allw-<dept>.webp`); no dark empty card (Ahmed, 2026-12-28).
 
+- Icons of his pages in the footer, phones and computers (Ahmed, 2027-01-01): `footSoc()` / `SOCI`. Links: shop sheet, tab «السوشيال ميديا» (sheetId 86), read through four formula rows in `settings`; no link, or a link to another site = no icon. WhatsApp = the shop's own number.
 - Foot of the page on phones: everything in the middle (Ahmed, 2026-12-29, i715353); computers keep their columns. Since i715354 the written parts of the home page too (section titles with their button under them, the lighting design card, «ما احتياجك», the big project); since i715355 the company data, contact lines and the map card as well; product cards stay as they are.
 - Kinds bar inside every section (`.ptiles`, `.chips.lsty`; Ahmed, 2026-12-29, i715333): computers show ALL kinds on as many rows as needed (one line used to hide two thirds of them), phones have two rows that slide sideways, 44px high; quiet plates, gold only on the chosen one. CSS block «kinds bar inside every section», last in the file.
 

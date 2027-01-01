@@ -146,6 +146,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/ask", "destination": "/go/ask.html" },
+    { "source": "/fix", "destination": "/go/fix.html" },
     {
       "source": "/data.json",
       "destination": "/api/folder?data=1"
@@ -218,16 +220,6 @@
     {
       "source": "/app",
       "destination": "/?app=1",
-      "permanent": false
-    },
-    {
-      "source": "/fix",
-      "destination": "/#fix",
-      "permanent": false
-    },
-    {
-      "source": "/ask",
-      "destination": "/#ask",
       "permanent": false
     },
     {

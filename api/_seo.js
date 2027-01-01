@@ -71,7 +71,7 @@ const BACK = '<script src="/back.js"></script><a class="bkb" href="/"><svg viewB
 function page(d, o) {
   const url = SITE + o.path;
   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(o.title) + '</title><meta name="description" content="' + esc(o.desc) + '">' + (o.noindex ? '<meta name="robots" content="noindex">' : '<link rel="canonical" href="' + url + '">') +
-    '<meta property="og:type" content="' + (o.type || 'website') + '"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.desc) + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + esc(abs(o.image)) + '">' + (!o.image || /^\/img\/fb\//.test(o.image) ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' : '') + '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#060d1a">' +
+    '<meta property="og:type" content="' + (o.type || 'website') + '"><meta property="og:site_name" content="سولفيتا الهندسية"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.desc) + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + esc(abs(o.image)) + '">' + (!o.image || /^\/img\/(fb|wa-card)/.test(o.image) ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">' : '') + '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#060d1a">' +
     '<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&display=swap"><style>' + CSS + '</style>' + (o.ld || []).map(ld).join('') + '</head><body>' +
     '<script>try{var q=new URLSearchParams(location.search),r=document.referrer,s=q.get("s")||q.get("utm_source")||(q.get("fbclid")?"fb":q.get("gclid")?"google":"")||(/google\\./.test(r)?"google":/facebook|fb\\./.test(r)?"fb":/instagram/.test(r)?"ig":/tiktok/.test(r)?"tt":"");if(s)sessionStorage.setItem("solvita-src",s.slice(0,20))}catch(e){}</script>' + // where he came from is kept for the shop page (visits log)
     '<header><div class="w"><a class="lg" href="/"><img src="/icon-192.png" alt="" width="42" height="42">سولفيتا الهندسية</a><a class="bt" href="/#shop">افتح المتجر</a></div></header><main class="w">' + (o.app ? '' : BACK) + o.body + '</main>' +
@@ -141,7 +141,7 @@ function about(d) {
 }
 function catalog(d) {
   const tr = [['الرئيسية', '/'], ['كل الأقسام', '/catalog']], ds = d.depts.concat([{ id: '', ar: 'أقسام أخرى' }]);
-  return page(d, { app: '#shop', path: '/catalog', title: 'كل أقسام المتجر: كهرباء وإضاءة وتيار خفيف | سولفيتا الهندسية', desc: 'أسعار ' + d.products.length + ' منتج كهرباء وإضاءة وتأسيس وكاميرات ومنزل ذكي في مصر، مع التوريد والتركيب من سولفيتا الهندسية.', ld: [crumbLd(tr)],
+  return page(d, { app: '#shop', image: '/img/wa-card-catalog1.jpg', path: '/catalog', title: 'كل أقسام المتجر: كهرباء وإضاءة وتيار خفيف | سولفيتا الهندسية', desc: 'أسعار ' + d.products.length + ' منتج كهرباء وإضاءة وتأسيس وكاميرات ومنزل ذكي في مصر، مع التوريد والتركيب من سولفيتا الهندسية.', ld: [crumbLd(tr)],
     body: crumbs(tr) + '<h1>كل أقسام المتجر</h1><p class="in">' + d.products.length + ' منتج بأسعار محدّثة، مع التوريد والتركيب.</p>' + ds.map(x => { const l = d.cats.filter(c => (d.depts.some(y => y.id === c.dept) ? c.dept : '') === x.id); return l.length ? '<h2>' + esc(x.ar) + '</h2><ul class="ct">' + l.map(c => '<li><a href="' + curl(c) + '"><b>' + esc(c.ar) + '</b><small>' + c.n + ' منتج</small></a></li>').join('') + '</ul>' : ''; }).join('') + ((d.svcs || []).length ? svcLinks(d.svcs).replace('عايزنا نركّب؟', 'خدمات التركيب والصيانة') : '') });
 }
 function sitemap(d) {
@@ -151,12 +151,13 @@ function sitemap(d) {
 // Product list for Meta Commerce Manager (WhatsApp Business catalogue): /whatsapp-catalog.csv, read by Meta on a schedule, so prices follow the sheet.
 // Ahmed (2026-12-27): only good-looking products, because WhatsApp shows any six of them on his profile. The list is hand-picked from the photos:
 // api/_wa-pick.json, best first. Pound prices, available and shown products only. Meta takes JPG/PNG only: /wa-photo/<code>.jpg = the shop's photo on white.
-const WAMAX = 500, WAPICK = require('./_wa-pick.json');
+// Ahmed (2027-01-01): ONLY the mixed products of WATOP, everything else off his WhatsApp catalogue. api/_wa-pick.json is the older long list, not used now
+const WAMAX = 500;
 // the first six show on his WhatsApp profile (Ahmed, 2026-12-29: one of each kind, wires, sockets, LED...). WhatsApp sorts by the item's code, so these get 01-, 02-... in front in the feed
 const WA6 = ['ecol-t-2-5-r', 'gvs-s10-black', 'ls-cu240w', 'kd-K1000011750851331', 'hik-ds-2de7a432iw-aeb-t5', 'smart-lock-1']; // the six on his WhatsApp profile, own pictures in img/wa (Ahmed, 2027-01-01); a changed picture needs a new file name
 const WATOP = [...WA6, 'hz-w-817985', 'ls-220-240w', 'kd-K1090011760661001', 'hik-ds-2ce10dv0t-lps', 'hz-b-054337', 'hz-trk-spot30-white', 'ls-h-d-b-r', 'la-1100977', 'moes-614843', 'hz-w-064321', 'ecol-t-4-bl', 'hz-cyl-spot-12w', 'ls-il240w', 'la-1100984', 'av-zb-flat-1-w', 'ecol-t-3-e'];
 const waId = id => { const i = WATOP.indexOf(id); return i < 0 ? id : ('0' + (i + 1)).slice(-2) + '-' + id; };
-const waPick = d => WATOP.concat(WAPICK.filter(x => !WATOP.includes(x))).map(id => d.by[id]).filter(p => p && p.price && !p.usd && p.stock && p.big).slice(0, WAMAX);
+const waPick = d => WATOP.map(id => d.by[id]).filter(p => p && p.price && !p.usd && p.stock && p.big).slice(0, WAMAX);
 function waFeed(d) {
   const q = v => '"' + String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/"/g, '""') + '"';
   const rows = waPick(d).map(p => { const c = d.cat[p.cat];

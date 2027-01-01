@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715447"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715448"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1506,8 +1506,7 @@ img.fb-ph{object-fit:contain!important;background:linear-gradient(160deg,#0e1f3d
 .dx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:var(--navy);color:var(--navy-ink);border:1px solid var(--navy-line);box-shadow:var(--shadow-lg)}
 .dx-im{position:relative;min-height:380px}
 .dx-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dx-im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.dx-im video.on{opacity:1}
-.dx-tag{z-index:1;position:absolute;top:16px;inset-inline-start:16px;display:inline-flex;gap:7px;align-items:center;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 .82rem var(--f-display);direction:ltr}
+.dx-tag{position:absolute;top:16px;inset-inline-start:16px;display:inline-flex;gap:7px;align-items:center;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 .82rem var(--f-display);direction:ltr}
 .dx-tag .ico{width:16px;height:16px;color:var(--amber)}
 .dx-tx{padding:40px 42px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .dx-k{color:var(--amber);font:700 .86rem var(--f-display);letter-spacing:.04em}
@@ -1924,6 +1923,7 @@ html[data-fam="lt"] .q-card .qline button,html[data-fam="lt"] .q-card .qline .qn
 .phead+.pjx,.phead+.chips{margin-top:14px!important}
 .pjx{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(14px,2vw,24px);border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);margin-bottom:16px}
 .pjx-m{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:#081222;cursor:pointer;font:inherit}
+.pjx-l{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.pjx-l .pjx-m{aspect-ratio:704/376}
 .pjx-m img,.pjx-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pjx-m video{opacity:0;transition:opacity .5s}.pjx-m video.on{opacity:1}
 .pjx-play{position:absolute;inset-block-end:14px;inset-inline-end:14px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(6,14,28,.78);color:#fff;font-weight:700;font-size:.9rem;transition:background .2s,color .2s}
@@ -1956,7 +1956,7 @@ html[data-fam="lt"] .q-card .qline button,html[data-fam="lt"] .q-card .qline .qn
 .pjx-s b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,14,28,.62);color:#fff;font-size:1.15rem}
 .pjx-a{margin-top:22px}
 .pjx-m:focus-visible,.pjx-s button:focus-visible,.pv button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media (max-width:760px){.pjx{grid-template-columns:1fr;gap:16px}.pjx-t{padding:0 4px 6px}.pjx-a .btn{width:100%;justify-content:center}.pjx-s{max-width:none}}
+@media (max-width:760px){.pjx,.pjx-l{grid-template-columns:1fr;gap:16px}.pjx-t{padding:0 4px 6px}.pjx-a .btn{width:100%;justify-content:center}.pjx-s{max-width:none}}
 .pv{position:absolute;inset:4vh max(4vw,calc(50vw - 560px));display:grid;grid-template-columns:minmax(0,1fr) 340px;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-lg)}
 .pv-x{position:absolute;top:12px;inset-inline-start:12px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:rgba(6,14,28,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
 .pv-l{position:relative;min-width:0;min-height:0;background:#04080f}
@@ -3131,7 +3131,7 @@ body.iv-cap>div>img{display:inline!important} /* html2canvas measures the text b
  html body #view #labor-home .ctile small{font-size:.64rem!important}
 
  /* DIALux */
- html body #view .dx-im,html body #view .dx-im img,html body #view .dx-im video{height:150px!important}
+ html body #view .dx-im,html body #view .dx-im img{height:150px!important}
  html body #view .dx-tx{padding:16px!important}
  html body #view .dx-tx h2,html body #view .dx-tx h3{font-size:1.2rem!important}
  html body #view .dx-tx p{font-size:.8rem!important;line-height:1.6!important;margin-bottom:10px!important}
@@ -3383,7 +3383,7 @@ html body .cs .cs-tx b,html body .cs .cs-tx small{text-align:center!important;wi
 /* DIALux band: photo spans the full card width on phones */
 @media (max-width:860px){
  html body #view #dialux .dx-im{width:100%!important;height:auto!important;aspect-ratio:16/9!important;justify-self:stretch!important}
- html body #view #dialux .dx-im img,html body #view #dialux .dx-im video{width:100%!important;height:100%!important;object-fit:cover!important}
+ html body #view #dialux .dx-im img{width:100%!important;height:100%!important;object-fit:cover!important}
 }
 /* service page hero: a real photo fills its side, rounded */
 html body .sys-hero img.photo{max-width:none!important;width:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:18px!important;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
@@ -5037,11 +5037,12 @@ function pjCard(p) {
   return '<button type="button" class="pj" data-pj="' + i + '" data-pjt="' + esc(p.type || '') + '"><span class="pj-tags">' + (p.type ? '<i>' + esc(p.type) + '</i>' : '') + pjCounts(m) + '</span>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(L(p.name)) + '" loading="lazy">' : '<span class="ph">' + ic('image') + '</span>') + (hasV ? '<span class="pj-play">' + ic('play-f') + '</span>' : '') + '<span class="cap"><b>' + esc(L(p.name)) + '</b>' + (p.place ? '<small>' + ic('map-pin') + esc(p.place) + '</small>' : '') + '</span></button>';
 }
 // our own rendered advert is a banner, never a card among the works: full video -> the banner's files (-w computers, -m phones)
+var PJ_LAND = { 'img/proj/dialux-design.mp4': 1 }; // wide films: the big project gets a wide frame, nothing is cut at the sides
 var PJ_AD = { 'img/proj/villa-3d.mp4': 'img/proj/villa-ad' };
 function pjAd(p) { return PJ_AD[ownFile((p.videos || [])[0] || '')] || ''; }
 function pjBan(p) {
   var i = projList().indexOf(p), b = pjAd(p), ph = window.matchMedia && matchMedia('(max-width:760px)').matches;
-  return '<article class="pjad"><button type="button" class="pjad-m" data-pj="' + i + '" aria-label="' + esc(A2('شغّل فيديو ', 'Play video: ') + L(p.name)) + '"><picture><source media="(max-width:760px)" srcset="' + b + '-m.webp"><img src="' + b + '-w3.webp" alt="" loading="lazy"></picture><video data-prev="' + b + (ph ? '-m' : '-w3') + '.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button>' +
+  return '<article class="pjad"><button type="button" class="pjad-m" data-pj="' + i + '" aria-label="' + esc(A2('شغّل فيديو ', 'Play video: ') + L(p.name)) + '"><picture><source media="(max-width:760px)" srcset="' + b + '-m.webp"><img src="' + b + '-w4.webp" alt="" loading="lazy"></picture><video data-prev="' + b + (ph ? '-m' : '-w4') + '.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button>' +
     '<div class="pjad-b"><h3>' + esc(L(p.name)) + '</h3><div class="pjad-a"><a class="btn wa" href="' + pjAsk(p) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز شغل زي ده', 'I want work like this') + '</a><button type="button" class="pjad-p" data-pj="' + i + '">' + ic('play-f') + A2('شغّل الفيديو', 'Play video') + '</button></div></div></article>';
 }
 function pjAsk(p) { if (pjAd(p)) return waLink(A2('السلام عليكم، شفت إعلان «' + L(p.name) + '» على الموقع وعايز أنوّر بيتي بالشكل ده.', 'Hello, I saw the advert "' + L(p.name) + '" on your site and would like my home lit like this.')); return waLink(A2('السلام عليكم، شفت مشروع «' + L(p.name) + '» على الموقع وعايز أنفّذ حاجة زيه.', 'Hello, I saw "' + L(p.name) + '" on your site and would like something similar.')); }
@@ -5049,7 +5050,7 @@ function pjAsk(p) { if (pjAd(p)) return waLink(A2('السلام عليكم، ش�
 function pjFeat(p) {
   var i = projList().indexOf(p), m = pjMedia(p), cover = pjCover(p, m), v = m.filter(function (x) { return x.v; })[0], own = v ? ownFile(v.v) : '', prev = /^img\/proj\/.+\.mp4$/.test(own) ? own.replace(/\.mp4$/, '-p.mp4') : '';
   var ph = m.map(function (x, k) { return [x, k]; }).filter(function (x) { return x[0].i; }), show = ph.slice(0, 4), left = ph.length - show.length;
-  return '<article class="pjx" data-pjt="' + esc(p.type || '') + '"><button type="button" class="pjx-m" data-pj="' + i + '" aria-label="' + esc((v ? A2('شغّل فيديو ', 'Play video: ') : '') + L(p.name)) + '">' + (cover ? '<img src="' + esc(cover) + '" alt="" loading="lazy">' : '') + (prev ? '<video data-prev="' + esc(prev) + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') + (v ? '<span class="pjx-play">' + ic('play-f') + A2('شغّل الفيديو', 'Play video') + '</span>' : '') + '</button>' +
+  return '<article class="pjx' + (PJ_LAND[own] ? ' pjx-l' : '') + '" data-pjt="' + esc(p.type || '') + '"><button type="button" class="pjx-m" data-pj="' + i + '" aria-label="' + esc((v ? A2('شغّل فيديو ', 'Play video: ') : '') + L(p.name)) + '">' + (cover ? '<img src="' + esc(cover) + '" alt="" loading="lazy">' : '') + (prev ? '<video data-prev="' + esc(prev) + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') + (v ? '<span class="pjx-play">' + ic('play-f') + A2('شغّل الفيديو', 'Play video') + '</span>' : '') + '</button>' +
     '<div class="pjx-t">' + (p.type ? '<span class="pjx-k">' + esc(p.type) + '</span>' : '') + '<h3>' + esc(L(p.name)) + '</h3>' + (p.place || p.year ? '<p class="pjx-pl">' + (p.place ? ic('map-pin') + esc(p.place) : '') + (p.year ? '<span>' + esc(p.year) + '</span>' : '') + '</p>' : '') + (L(p.desc) ? '<p class="pjx-d">' + esc(L(p.desc)) + '</p>' : '') +
     (show.length > 1 ? '<div class="pjx-s">' + show.map(function (x, n) { return '<button type="button" data-pj="' + i + '" data-pjk="' + x[1] + '" aria-label="' + A2('صورة ', 'Photo ') + (n + 1) + '"><img src="' + esc(x[0].th) + '" alt="" loading="lazy">' + (n === show.length - 1 && left > 0 ? '<b dir="ltr">+' + left + '</b>' : '') + '</button>'; }).join('') + '</div>' : '') +
     '<div class="pjx-a"><a class="btn wa" href="' + pjAsk(p) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز شغل زي ده', 'I want work like this') + '</a></div></div></article>';
@@ -5060,8 +5061,8 @@ function pjBlock(id) { var all = projList(), ads = all.filter(pjAd), pj = all.fi
 var PREV_OK = 'IntersectionObserver' in window && !(navigator.connection && navigator.connection.saveData) && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var PREV_IO = PREV_OK ? new IntersectionObserver(function (es) { es.forEach(function (en) { var v = en.target; if (en.isIntersecting) { if (!v.src) { v.muted = true; v.onplaying = function () { v.classList.add('on'); }; v.src = v.getAttribute('data-prev'); } var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause(); }); }, { threshold: 0.35 }) : null;
 if (PREV_IO) try { new MutationObserver(function () { document.querySelectorAll('video[data-prev]:not([data-on])').forEach(function (v) { v.setAttribute('data-on', '1'); PREV_IO.observe(v); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
-/* the villa advert, and his own DIALux evo video: resting the mouse on it starts it by itself from the beginning, dark first and then the lights come on room after room (Ahmed, 2027-01-01) */
-document.addEventListener('mouseover', function (e) { var a = e.target && e.target.closest && e.target.closest('.pjad,.dx-im'), v; if (!a || a.contains(e.relatedTarget) || !(v = a.querySelector('video[data-prev]'))) return; if (!v.src) { v.muted = true; v.onplaying = function () { v.classList.add('on'); }; v.src = v.getAttribute('data-prev'); } try { v.currentTime = 0; } catch (x) {} var q = v.play(); if (q && q.catch) q.catch(function () {}); });
+/* the villa advert and the big project: resting the mouse on it starts it by itself from the beginning, dark first and then the lights come on room after room (Ahmed, 2027-01-01) */
+document.addEventListener('mouseover', function (e) { var a = e.target && e.target.closest && e.target.closest('.pjad,.pjx-m'), v; if (!a || a.contains(e.relatedTarget) || !(v = a.querySelector('video[data-prev]'))) return; if (!v.src) { v.muted = true; v.onplaying = function () { v.classList.add('on'); }; v.src = v.getAttribute('data-prev'); } try { v.currentTime = 0; } catch (x) {} var q = v.play(); if (q && q.catch) q.catch(function () {}); });
 function ctaBand() { return '<div class="lcta"><div><h3>' + t('ctaH') + '</h3><p>' + t('ctaP') + '</p></div><a class="btn amber" href="#contact">' + ic('clipboard-list') + t('survey') + '</a></div>'; }
 function vLabor() {
   var list = CAT.services || [];
@@ -5292,7 +5293,7 @@ function trustStrip() {
 }
 function dxBand() {
   var f = ['dxF1', 'dxF2', 'dxF3', 'dxF4'];
-  return '<section class="sec tight" id="dialux"><div class="wrap"><div class="dx"><div class="dx-im"><img src="img/proj/dialux-1.webp" alt="' + esc(t('dxAlt')) + '" loading="lazy" width="1280" height="684"><video data-prev="img/proj/dialux-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="dx-tag">' + ic('lightbulb') + 'DIALux evo</span></div><div class="dx-tx"><span class="dx-k">' + t('dxK') + '</span><h2>' + t('dxH') + '</h2><p>' + t('dxP') + '</p><ul>' + f.map(function (k) { return '<li>' + ic('check') + t(k) + '</li>'; }).join('') + '</ul><div class="dx-b"><a class="btn amber" href="' + waLink(t('dxMsg')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('dxB1') + '</a><a class="btn line" href="#lighting">' + t('dxB2') + ic('arrow-right', 'fwd') + '</a></div></div></div></div></section>';
+  return '<section class="sec tight" id="dialux"><div class="wrap"><div class="dx"><div class="dx-im"><img src="img/band-light1.webp" alt="' + esc(t('dxAlt')) + '" loading="lazy" width="1600" height="960"></div><div class="dx-tx"><span class="dx-k">' + t('dxK') + '</span><h2>' + t('dxH') + '</h2><p>' + t('dxP') + '</p><ul>' + f.map(function (k) { return '<li>' + ic('check') + t(k) + '</li>'; }).join('') + '</ul><div class="dx-b"><a class="btn amber" href="' + waLink(t('dxMsg')) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('dxB1') + '</a><a class="btn line" href="#lighting">' + t('dxB2') + ic('arrow-right', 'fwd') + '</a></div></div></div></div></section>';
 }
 Object.assign(T, { needH: ['ما احتياجك؟', 'What do you need?'], needP: ['اختار اللي محتاجه ونوريك الحل المناسب وإيه اللي بنجهزه لك.', 'Pick what you need and we show the right solution and what we prepare for you.'], needSee: ['استعرض القسم', 'Browse'], needAsk: ['اطلب معاينة', 'Request a survey'], needGet: ['اللي بنجهزه لك', 'What we prepare'] });
 function pickNeed(i) {
@@ -7297,7 +7298,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715447', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715448', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

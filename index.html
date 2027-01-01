@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715436"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715437"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1849,6 +1849,21 @@ body.ai-on .ai-fab{display:none}
 .ai-p .tx{flex:1;min-width:0;display:grid;gap:2px}
 .ai-p .tx a{font-weight:600;font-size:.86rem;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ai-p .tx small{color:var(--amber-ink,var(--amber));font-weight:700}
+.ai-p .tx small s{color:var(--muted);font-weight:500;margin-inline-start:4px}.ai-p .tx small i{font-style:normal;font-size:.7rem;background:#D9363E;color:#fff;border-radius:99px;padding:1px 7px;margin-inline-start:6px;white-space:nowrap}
+.ai-m.bot .b:has(.ai-ps),.ai-m.bot .b:has(.ai-kit),.ai-m.bot .b:has(.ai-ord){flex:1;min-width:0;max-width:none}
+.ai-ps .im{width:64px;height:64px}
+.ai-sh{font-size:.8rem;color:var(--muted);font-weight:700}
+.ai-gos{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ai-go{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 13px;border-radius:99px;border:1px solid var(--amber);background:transparent;color:var(--ink);font:600 .82rem var(--f-body,inherit);cursor:pointer}
+.ai-go .ico{width:16px;height:16px;color:var(--amber-ink,var(--amber))}
+.ai-go.hot,.ai-kit button{background:linear-gradient(135deg,#F6C453,#E39A12);color:#1b1405;border:0}.ai-go.hot .ico,.ai-kit button .ico{color:inherit}
+.ai-kit{margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--amber);background:var(--surface);color:var(--ink)}
+.ai-kit>b{display:flex;align-items:center;gap:7px;font-size:.9rem}.ai-kit .ico{width:17px;height:17px}
+.ai-kit ul{list-style:none;margin:8px 0;padding:0}.ai-kit li,.ai-kit .t{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;line-height:1.5;padding:6px 0;border-top:1px solid var(--line)}
+.ai-kit em{font-style:normal;font-weight:700;white-space:nowrap}.ai-kit .t b{color:var(--amber-ink,var(--amber));white-space:nowrap}
+.ai-kit button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;border-radius:12px;font:700 .9rem var(--f-body,inherit);cursor:pointer}
+.ai-ord{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.ai-ord .ico{width:20px;height:20px;flex:none;color:var(--amber-ink,var(--amber))}.ai-ord span{flex:1;min-width:0;display:grid}.ai-ord b{font-size:.82rem}.ai-ord small{font-size:.78rem;color:var(--muted)}.ai-ord u{font-size:.78rem;font-weight:700;text-decoration:none;color:var(--amber-ink,var(--amber))}
 .ai-add{width:38px;height:38px;flex:none;border-radius:10px;border:0;display:grid;place-items:center;background:var(--amber);color:var(--on-amber,#1b1405);cursor:pointer}
 .ai-add .ico{width:18px;height:18px}
 .ai-svcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -6813,8 +6828,12 @@ function aiMemLoad() {
 function aiName() {
   var p = FB.prof || {}, u = FB.user, n = [u && p.name, u && u.displayName, AI.name, AI.mem && AI.mem.name, CF.name].filter(function (x) { return x && !/[@\d]/.test(x); })[0] || '';
   var w = String(n).replace(/[^A-Za-z\u00C0-\u024F\u0621-\u064A\s'-]/g, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
+  if (LANG === 'ar' && AINAMES[w[0].toLowerCase()]) return AINAMES[w[0].toLowerCase()];
   return (w.length > 1 && /^(عبد|أبو|ابو|أم|ام|abd|abdel|abdul|abu|abo|el|al)$/i.test(w[0]) ? w[0] + ' ' + w[1] : w[0]).slice(0, 24);
 }
+// Google accounts write the name in Latin letters: the usual names in Arabic ones
+var AINAMES = {}; 'ahmed ahmad=أحمد|mohamed mohammed muhammad mohammad mohamad=محمد|mahmoud mahmood=محمود|mostafa mustafa moustafa=مصطفى|ali aly=علي|omar omer=عمر|amr=عمرو|youssef yousef yusuf yousif=يوسف|ibrahim ebrahim=إبراهيم|khaled khalid=خالد|hassan hasan=حسن|hussein hussien hossam=حسين|tarek tariq=طارق|karim kareem=كريم|sherif=شريف|walid waleed=وليد|ayman=أيمن|ashraf=أشرف|hany hani=هاني|ramy rami=رامي|samir=سمير|said saeed sayed=سعيد|osama=أسامة|islam=إسلام|ziad zeyad=زياد|adel=عادل|magdy=مجدي|emad=عماد|essam=عصام|yasser=ياسر|tamer=تامر|wael=وائل|mina=مينا|george=جورج|peter=بيتر|marwan=مروان|hamza=حمزة|abdallah abdullah=عبدالله|abdelrahman abdulrahman=عبدالرحمن|sara sarah=سارة|mona=منى|fatma fatima=فاطمة|nour noor=نور|aya=آية|mariam maryam=مريم|heba=هبة|dina=دينا|yasmin yasmine=ياسمين|noha=نهى|rania=رانيا|salma=سلمى|amira=أميرة|eman iman=إيمان|menna=منة|nada=ندى|hana=هنا'.split('|').forEach(function (x) { var a = x.split('='); a[0].split(' ').forEach(function (k) { AINAMES[k] = a[1]; }); });
+AINAMES.hossam = 'حسام'; AINAMES.sayed = 'سيد';
 function aiMemText() {
   var m = AI.mem; if (!m) return '';
   var when = m.updated && m.updated.seconds ? new Date(m.updated.seconds * 1000).toISOString().slice(0, 10) : '';
@@ -6858,44 +6877,130 @@ function aiAsked(x) {
   });
   return out;
 }
+function aiHeads(said) {
+  var head = {}; (said || []).some(function (m) { return aiNorm(m.content).split(' ').some(function (w0) {
+    var wide = AIHEAD.filter(function (x) { return x[0].test(w0) && !(x[2] && x[2].test(aiNorm(m.content))); })[0]; if (wide) { wide[1].split(' ').forEach(function (c) { if (catOf(c)) head[c] = 1; }); return true; }
+    var a = Object.keys(aiAsked(w0)); CAT.cats.forEach(function (c) { var n = aiWords(c.ar + ' ' + c.en); if (a.some(function (w) { return n.indexOf(w) >= 0; })) head[c.id] = 1; }); return Object.keys(head).length; }); });
+  return head;
+}
 function aiCatalog() {
-  var line = function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : '') + (p.brand ? ' [' + p.brand + (bnd(p.brand) !== p.brand ? ' / ' + bnd(p.brand) : '') + ']' : ''), catName(catOf(p.cat)), (p.price || 0) + (p.usd ? ' USD' : ''), p.unit.ar, p.stock ? 'yes' : 'no'].join(' | '); };
+  var line = function (p) { return [p.id, p.name.ar + (p.name.en && p.name.en !== p.name.ar ? ' / ' + p.name.en : '') + (p.brand ? ' [' + p.brand + (bnd(p.brand) !== p.brand ? ' / ' + bnd(p.brand) : '') + ']' : ''), catName(catOf(p.cat)), (p.price || 0) + (p.usd ? ' USD' : ''), p.unit.ar, p.stock ? 'yes' : 'no'].join(' | ') + (aiOff(p) ? ' | OFFER: was ' + p.old + ', now ' + p.price : ''); };
   if (!AIW || AIW.src !== CAT.products) {
     AIW = { src: CAT.products, df: {}, rows: CAT.products.filter(function (p) { return !noPh(p); }).map(function (p) { var c = catOf(p.cat), n = {}, m = {}; aiWords(p.name.ar + ' ' + p.name.en).forEach(function (w) { n[w] = 1; }); aiWords((p.brand || '') + ' ' + bnd(p.brand) + ' ' + (c ? c.ar + ' ' + c.en : '') + ' ' + (p.type || '')).forEach(function (w) { if (!n[w]) m[w] = 1; }); return { p: p, n: n, m: m }; }) };
     AIW.rows.forEach(function (r) { Object.keys(r.n).concat(Object.keys(r.m)).forEach(function (w) { AIW.df[w] = (AIW.df[w] || 0) + 1; }); });
   }
   var N = AIW.rows.length, said = AI.msgs.filter(function (m) { return m.role === 'user'; }).slice(-4).reverse(), want = {};
   said.forEach(function (m, i) { var a = aiAsked(m.content), k = [1, .45, .25, .15][i]; Object.keys(a).forEach(function (w) { want[w] = Math.max(want[w] || 0, a[w] * k); }); });
+  // the first word that names a section leads: «كاميرات خارجية» is about cameras, not about outdoor lights
+  var head = aiHeads(said);
   var ws = Object.keys(want).filter(function (w) { return AIW.df[w]; }), hit = AIW.rows.map(function (r, i) {
     var s = 0; ws.forEach(function (w) { var g = want[w] * Math.log(1 + N / AIW.df[w]) * (/^[\d.]+$/.test(w) ? .6 : 1); if (r.n[w]) s += g; else if (r.m[w] && !/^[\d.]+$/.test(w)) s += g * .6; });
-    return { r: r, s: s, i: i };
+    return { r: r, s: head[r.p.cat] ? s * 3 : s, i: i };
   }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
   var out = [], seen = {}, len = 0, put = function (p, max) { if (seen[p.id]) return; var l = line(p); if (len + l.length > max) return; seen[p.id] = 1; out.push(l); len += l.length + 1; };
   AI.msgs.slice(-6).forEach(function (m) { (m.products || []).forEach(function (id) { var p = prod(id); if (p) put(p, 1500); }); }); // what was already suggested
   // every asked-for thing gets its share, so «wire and profile» does not come back as wires only
+  var hs = Object.keys(head);
+  if (hs.length > 3) hs.forEach(function (c) { var n = 0, add = function (p) { if (n < 8 && p.cat === c && !seen[p.id] && buyable(p)) { n++; put(p, 13000); } }; hit.forEach(function (x) { add(x.r.p); }); var step = 0; AIW.rows.forEach(function (r) { if (r.p.cat === c && step++ % 5 === 0) add(r.p); }); });
+  else hit.slice(0, 45).forEach(function (x) { if (head[x.r.p.cat]) put(x.r.p, 7000); });
   ws.slice().sort(function (a, b) { return want[b] - want[a]; }).slice(0, 8).forEach(function (w) { if (/^[\d.]+$/.test(w)) return; hit.filter(function (x) { return x.r.n[w] || x.r.m[w]; }).slice(0, 14).forEach(function (x) { put(x.r.p, 11000); }); });
   hit.slice(0, 160).forEach(function (x) { put(x.r.p, 13000); });
-  var per = {}; AIW.rows.forEach(function (r) { var c = r.p.cat; per[c] = (per[c] || 0) + 1; if (per[c] <= 2) put(r.p, 15500); });
-  var secs = CAT.cats.filter(function (c) { return per[c.id]; }).map(function (c) { return catName(c) + ' (' + per[c.id] + ')'; }).join('، ');
+  // what completes the thing asked for, from the sections that go with it
+  var top = {}; hit.slice(0, 24).forEach(function (x) { top[x.r.p.cat] = (top[x.r.p.cat] || 0) + x.s; });
+  Object.keys(top).sort(function (a, b) { return top[b] - top[a]; }).slice(0, 2).forEach(function (c) { (AIWITH[c] || AIWITH[c.split('-')[0]] || []).forEach(function (w) { var n = 0; AIW.rows.forEach(function (r) { if (n < 3 && r.p.cat === w[0] && buyable(r.p) && (!w[1] || w[1].test(r.p.name.ar + ' ' + r.p.type))) { n++; put(r.p, 15500); } }); }); });
+  AIW.rows.filter(function (r) { return aiOff(r.p); }).slice(0, 12).forEach(function (r) { put(r.p, 17000); });
+  var per = {}; AIW.rows.forEach(function (r) { var c = r.p.cat; per[c] = (per[c] || 0) + 1; if (per[c] <= 2) put(r.p, 17000); });
+  var secs = CAT.cats.filter(function (c) { return per[c.id]; }).map(function (c) { return 'cat-' + c.id + ' = ' + catName(c) + ' (' + per[c.id] + ')'; }).join('، ');
   return 'ALL SECTIONS OF THE SHOP (number of products): ' + secs + '\nPRODUCTS THAT FIT THE QUESTION (' + out.length + ' of ' + N + '):\n' + out.join('\n');
 }
+function aiOff(p) { return !!(p && p.price && p.old > p.price); }
+var AIWITH = {
+  cameras: [['cameras', /DVR|NVR|تسجيل/], ['lcables', /RG|كوكس|CAT ?6/i], ['cameras', /PoE|سويتش/i], ['cameras', /هارد|باور|محول/]], smart: [['smart', /هب|جيت ?واي|hub|gateway/i], ['smart', /حساس/], ['smart', /قفل|كالون/], ['smart', /ستار/]],
+  track: [['track', /مجرى|ريل/], ['strips', /محول|باور|درايفر/], ['wiring', /مفتاح/]], chandeliers: [['led-bulbs'], ['wiring', /مفتاح/], ['strips', /شريط/]], frames: [['led-bulbs'], ['led'], ['wiring', /مفتاح/]], strips: [['strips', /محول|باور|درايفر/], ['profile'], ['strips', /ريموت|كنترول|دايمر/]], profile: [['strips', /شريط/], ['strips', /محول|باور/]],
+  led: [['wiring', /مفتاح/], ['cables'], ['frames']], lighting: [['wiring', /مفتاح/], ['led-bulbs']], outdoor: [['cables'], ['boxes', /ماء|IP/i], ['breakers']], cables: [['conduits'], ['boxes'], ['breakers'], ['terminals', /شريط|ترامل/]], conduits: [['boxes'], ['cables'], ['terminals']], pvc: [['boxes'], ['cables'], ['pvc', /كوع|جلبة|قفيز/]], boxes: [['pvc'], ['wiring'], ['cables']],
+  wiring: [['boxes', /ماجيك|7×/], ['cables'], ['smart', /مفتاح/]], breakers: [['panels'], ['cables'], ['breakers', /ليكدج|تسريب|RCCB/i]], panels: [['breakers'], ['cables'], ['terminals']], alarm: [['alarm', /حساس|كاشف/], ['alarm', /سرينة|جرس/], ['lcables']], access: [['access', /مغناط|كالون|قفل/], ['access', /كارت|زرار/], ['smart', /قفل/]], sound: [['sound', /سماعة/], ['sound', /مكبر|أمبل|مكسر/], ['lcables']],
+  lcables: [['lcables', /لقمة|فيشة|باتش/], ['cameras', /سويتش/]], trays: [['fixings'], ['cables']], pvctrunk: [['fixings'], ['pvctrunk', /كوع|زاوية/]], fixings: [['tools-bits'], ['tools-drills']], terminals: [['tools-electric-hand'], ['cables']], tools: [['tools-electric-hand'], ['tools-bits'], ['tools-meters']], power: [['breakers'], ['cables']], control: [['breakers'], ['panels']], earthing: [['cables'], ['earthing']]
+};
+/* what the assistant knows about the site itself: its pages, rules, offers, packages, where the customer stands, his cart and his own orders */
+// wide words: the sections they really mean
+var AIHEAD = [[/^(وال|ال|ل|لل)?(اضاءه|اناره|انوار|نور)$/, 'chandeliers track frames strips profile led led-bulbs', /خارجي|حديقه|جنينه|واجه/], [/^(وال|ال|ل|لل)?(تاسيس|اساس)$|^(وال|ال|ل)?كهربا(ء|ئي)?$/, 'cables pvc conduits boxes panels breakers wiring terminals', /لوحه|فيشه|شاحن/]];
+var AIPG = { cart: ['السلة وإتمام الطلب', 'Cart and checkout', '', 'shopping-cart'], track: ['تابع طلبك وفاتورتك', 'Your orders and invoices', '#track', 'receipt-text'], shop: ['كل المنتجات', 'All products', '#shop', 'store'], cams: ['صمّم نظام كاميراتك', 'Build your CCTV system', '#cams', 'cctv'], calc: ['جهّز شقتك', 'Wire your flat', '#calc', 'house-plug'],
+  'pkg-cctv': ['باقات الكاميرات', 'CCTV packages', '#packages', 'cctv'], 'pkg-smart': ['باقات المنزل الذكي', 'Smart home packages', '#packages', 'house-plug'], 'pkg-access': ['باقات الإنتركم والبصمة', 'Access packages', '#packages', 'fingerprint'], 'pkg-light': ['باقات الإضاءة', 'Lighting packages', '#packages', 'lightbulb'],
+  fix: ['احجز صيانة سريعة', 'Book a quick repair', '#fix', 'wrench'], labor: ['التركيب والتنفيذ', 'Installation services', '#labor', 'hard-hat'], projects: ['مشروعاتنا', 'Our projects', '#projects', 'building-2'], account: ['حسابي وتسجيل الدخول', 'My account', '#account', 'user-round'], reviews: ['آراء العملاء', 'Reviews', '#reviews', 'star'],
+  'policy-shipping': ['الشحن والتوصيل', 'Shipping', '#policy-shipping', 'car'], 'policy-returns': ['الاستبدال والاسترجاع', 'Returns', '#policy-returns', 'rotate-ccw'], 'policy-warranty': ['الضمان', 'Warranty', '#policy-warranty', 'shield-check'], 'policy-payment': ['طرق الدفع', 'Payment', '#policy-payment', 'credit-card'] };
+var AIORD = {};
+function aiSite() {
+  var h = decodeURIComponent(location.hash.slice(1)), p = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, c = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : null, its = cartItems(), sh = SHIP && SHIP.p || {}, l = [];
+  l.push('PAGES (key = what it is): ' + Object.keys(AIPG).map(function (k) { return k + ' = ' + AIPG[k][0]; }).join('، '));
+  l.push('THE CUSTOMER IS NOW ON: ' + (p ? 'the page of product ' + p.id + ' (' + p.name.ar + (p.price ? ', ' + p.price + ' EGP' : '') + ')' : c ? 'the section ' + catName(c) : AIPG[h] ? AIPG[h][0] : 'the home page or another page'));
+  l.push('CART NOW: ' + (its.length ? its.map(function (x) { return x.q + ' x ' + x.p.name.ar + ' (' + x.p.id + ', ' + x.p.price + ')'; }).slice(0, 25).join('؛ ') + '. Total ' + cartTotal() + ' EGP before delivery.' : 'empty'));
+  l.push('SIGNED IN: ' + (FB.user ? 'yes' : 'no'));
+  var mine = myOrders().slice(0, 4); if (FB.user) l.push('HIS OWN ORDERS: ' + (mine.length ? mine.map(function (o) { var i = AIORD[o.no]; return o.no + ' | ' + o.d.toISOString().slice(0, 10) + ' | total ' + (i && i.total || o.total) + ' EGP' + (i && typeof i.step === 'number' ? ' | stage: ' + (isFix(o.link) ? fixStepName(i.step) : ordStepName(i.step)) + ' | paid: ' + (i.paid || 0) : '') + ' | ' + (o.items || []).map(function (x) { return x.name + ' x' + x.qty; }).slice(0, 5).join('، '); }).join('\n') : 'none'));
+  var of = offerBar() ? String(SET.offer).trim() : ''; l.push('OFFER OF THE WEEK: ' + (of || 'none'));
+  l.push('PRODUCTS ON OFFER NOW: ' + (CAT.products.filter(function (x) { return aiOff(x) && !noPh(x); }).slice(0, 12).map(function (x) { return x.id + ' ' + x.name.ar + ' (' + x.old + ' -> ' + x.price + ')'; }).join('؛ ') || 'none'));
+  l.push('READY PACKAGES (sum of today\'s prices, installation apart): ' + BUNDLES.filter(function (b) { return bundleItems(b).length; }).map(function (b) { return 'bnd-' + b.id + ' (page pkg-' + b.sys + '): ' + b.name[0] + ' = ' + bundleBase(b) + ' EGP, inside: ' + bundleItems(b).map(function (x) { return x.q + ' x ' + x.p.name.ar; }).join(' + '); }).join('\n'));
+  l.push('PAYMENT WAYS ON OFFER: ' + payOpts().map(function (x) { return x[1]; }).join('، '));
+  l.push('DELIVERY PRICES (EGP, normal parcels; large or heavy things and a governorate not in the list = agreed on WhatsApp): ' + Object.keys(sh).map(function (g) { return g + ' ' + sh[g]; }).join('، '));
+  l.push('QUICK REPAIR AT HOME (EGP, hours and areas): ' + (function (o) { return Object.keys(o).map(function (k) { return k + ' = ' + o[k]; }); })(fixCfg()).join('، '));
+  POL.forEach(function (x) { if (/^(shipping|returns|warranty)$/.test(x[0])) l.push(x[1] + ': ' + x[3].slice(0, 4).join(' ')); });
+  return l.join('\n');
+}
+// the stage of his own orders, asked for only when he talks about them
+function aiOrders(text) {
+  var l = myOrders().slice(0, 4); if (!FB.user || !l.length || !/طلب|اوردر|أوردر|فاتور|دفع|ادفع|مدفوع|باقي|وصل|شحن|order|invoice|pay|deliver/i.test(text)) return Promise.resolve();
+  return Promise.race([Promise.all(l.map(function (o) { return ordInfo(o.no, String(o.link || '').split('/')[5] || '').then(function (j) { if (typeof j.step === 'number') AIORD[o.no] = j; }).catch(function () {}); })), new Promise(function (ok) { setTimeout(ok, 3500); })]);
+}
+// the model sometimes writes the code with other letters or spaces around it
+function aiPid(x) { x = String(x || '').trim(); var p = prod(x) || prod(x.toLowerCase()); return p && !p.svc && !p.ship && !noPh(p) ? p.id : ''; }
+function aiIds(a, not) { var out = []; (a || []).forEach(function (x) { var i = aiPid(x); if (i && out.indexOf(i) < 0 && (not || []).indexOf(i) < 0) out.push(i); }); return out; }
+function aiBnd(x) { x = String(x || '').trim(); return BUNDLES.filter(function (b) { return 'bnd-' + b.id === x && bundleItems(b).length; })[0] || null; }
+function aiOk(k) { return !!AIPG[k] || (/^cat-/.test(k) && !!catOf(k.slice(4))); }
+// he named a section but no product: show what fits his words in that section
+function aiGuess(links, q) {
+  if (/عرض|عروض|خصم|offer|discount/i.test(q)) return CAT.products.filter(function (p) { return aiOff(p) && !noPh(p) && p.stock; }).slice(0, 3).map(function (p) { return p.id; });
+  var c = (links || []).filter(function (k) { return /^cat-/.test(k); }).map(function (k) { return k.slice(4); }).concat(Object.keys(aiHeads([{ content: q }]))), a = AIW ? aiAsked(q) : {}, ws = Object.keys(a); if (!c.length || !AIW) return [];
+  return AIW.rows.filter(function (r) { return c.indexOf(r.p.cat) >= 0 && r.p.stock; }).map(function (r, i) { var s = r.p.price ? .1 : 0; ws.forEach(function (w) { if (r.n[w]) s += a[w] * 2; else if (r.m[w]) s += a[w]; }); return { p: r.p, s: s, i: i }; }).sort(function (x, y) { return y.s - x.s || x.i - y.i; }).slice(0, 3).map(function (x) { return x.p.id; });
+}
+function aiLinks(m) {
+  return (m.links || []).filter(aiOk).map(function (k) {
+    if (k === 'cart') return '<button type="button" class="ai-go hot" data-aicart>' + ic('shopping-cart') + A(AIPG.cart) + '</button>';
+    var c = /^cat-/.test(k) ? catOf(k.slice(4)) : null; return '<a class="ai-go" href="' + (c ? '#' + esc(k) : AIPG[k][2]) + '"' + (/^pkg-/.test(k) ? ' data-aipkg="' + k.slice(4) + '"' : '') + ' data-aiclose>' + ic(c ? 'layout-grid' : AIPG[k][3]) + (c ? A2('كل ', 'All ') + esc(catName(c)) : A(AIPG[k])) + '</a>';
+  }).join('');
+}
+function aiKit(m, i) { // a ready order: lines with quantities, added to the cart only when he presses
+  var l = (m.cart || []).map(function (x) { return { p: prod(x.id), q: x.q }; }).filter(function (x) { return buyable(x.p); }); if (!l.length) return '';
+  return '<div class="ai-kit"><b>' + ic('receipt-text') + A2('طلبك المقترح', 'Your suggested order') + '</b><ul>' + l.map(function (x) { return '<li><span>' + x.q + ' × ' + esc(L(x.p.name)) + '</span><em>' + fmt(x.p.price * x.q) + '</em></li>'; }).join('') + '</ul><div class="t"><span>' + A2('الإجمالي قبل الشحن', 'Total before delivery') + '</span><b>' + fmt(l.reduce(function (s, x) { return s + x.p.price * x.q; }, 0)) + ' ' + t('egp') + '</b></div>' +
+    (m.added ? '<button type="button" data-aicart>' + ic('check') + A2('اتضافوا، كمّل الطلب والدفع', 'Added, continue to checkout') + '</button>' : '<button type="button" data-aikit="' + i + '">' + ic('shopping-cart') + A2('ضيفهم للسلة وكمّل الطلب', 'Add to cart and check out') + '</button>') + '</div>';
+}
+function aiOrd(no) {
+  var o = myOrders().filter(function (x) { return x.no === no; })[0], i = AIORD[no]; if (!o || !o.link) return '';
+  return '<a class="ai-ord" href="#' + esc(o.link) + '" data-aiclose>' + ic('receipt-text') + '<span><b><bdi dir="ltr">' + esc(no) + '</bdi></b><small>' + (i && typeof i.step === 'number' ? (isFix(o.link) ? fixStepName(i.step) : ordStepName(i.step)) + ' · ' : '') + fmt(i && i.total || o.total) + ' ' + t('egp') + '</small></span><u>' + A2('الفاتورة والدفع', 'Invoice and payment') + '</u></a>';
+}
+document.addEventListener('click', function (ev) {
+  var e = ev.target.closest ? ev.target : null; if (!e) return; var k = e.closest('[data-aikit]'), g = e.closest('[data-aipkg]');
+  if (g) PKG.sel = g.getAttribute('data-aipkg');
+  if (k) { var m = AI.msgs[+k.getAttribute('data-aikit')]; if (!m || m.added) return; (m.cart || []).forEach(function (x) { addToCart(x.id, x.q); }); m.added = true; aiSave(); aiClose(); openCart(); }
+  else if (e.closest('[data-aicart]')) { aiClose(); openCart(); }
+});
 function aiServices() { return (CAT.services || []).map(function (x) { return [x.id, L(x.name), x.price || 0, L(x.unit)].join(' | '); }).join('\n'); }
 function aiText(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
 function aiMini(id) {
   var p = prod(id); if (!p) return '';
-  return '<div class="ai-p"><a class="im" href="#p-' + esc(p.id) + '" data-aiclose><img src="' + esc(img(p.img)) + '" alt="" loading="lazy"></a><div class="tx"><a href="#p-' + esc(p.id) + '" data-aiclose>' + esc(L(p.name)) + '</a><small>' + (p.price ? fmt(p.price) + ' ' + cur(p) : t('askPrice')) + '</small></div>' +
+  return '<div class="ai-p"><a class="im" href="#p-' + esc(p.id) + '" data-aiclose><img src="' + esc(pcut(thumb(img(p.img)))) + '" alt="" loading="lazy"></a><div class="tx"><a href="#p-' + esc(p.id) + '" data-aiclose>' + esc(L(p.name)) + '</a><small>' + (p.price ? fmt(p.price) + ' ' + cur(p) + (aiOff(p) ? ' <s>' + fmt(p.old) + '</s><i>' + A2('خصم ', '-') + Math.round((1 - p.price / p.old) * 100) + '%</i>' : '') : t('askPrice')) + '</small></div>' +
     (buyable(p) ? qBox(p.id, 'mini') : '') + '</div>';
 }
 function aiSvc(id) { var x = (CAT.services || []).filter(function (v) { return v.id === id || 'svc-' + v.id === id || v.id === 'svc-' + id; })[0]; return x ? '<a class="ai-svc" href="#labor" data-aiclose>' + ic('hard-hat') + esc(L(x.name)) + '</a>' : ''; }
-function aiMsgHtml(m) {
+function aiMsgHtml(m, i) {
   if (m.role === 'user') return '<div class="ai-m me"><div class="b">' + aiText(m.content) + '</div></div>';
   return '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(m.content) +
     ((m.products || []).length ? '<div class="ai-ps">' + m.products.map(aiMini).join('') + '</div>' : '') +
+    ((m.more || []).length ? '<div class="ai-ps"><b class="ai-sh">' + A2('بيكمّل معاه', 'Goes well with it') + '</b>' + m.more.map(aiMini).join('') + '</div>' : '') + aiKit(m, i) + (m.orders || []).map(aiOrd).join('') +
+    ((m.links || []).length ? '<div class="ai-gos">' + aiLinks(m) + '</div>' : '') +
     ((m.services || []).length ? '<div class="ai-svcs">' + m.services.map(aiSvc).join('') + '</div>' : '') + (aiOwner() || !m.content ? '' : '<div class="ai-fb"><button type="button" data-aifb="up" class="' + (m.fb === 'up' ? 'on' : '') + '" aria-label="👍">👍</button><button type="button" data-aifb="down" class="' + (m.fb === 'down' ? 'on' : '') + '" aria-label="👎">👎</button></div>') + '</div></div>';
 }
 function aiChips() {
   var last = AI.msgs.length ? AI.msgs[AI.msgs.length - 1] : null;
-  var chips = !AI.msgs.length ? (aiOwner() ? [t('aiO1'), t('aiO2'), t('aiO3'), t('aiO4')] : [t('aiC1'), t('aiC2'), t('aiC3'), t('aiC4')]) : (last && last.role === 'assistant' ? last.chips || [] : []);
+  var chips = !AI.msgs.length ? (aiOwner() ? [t('aiO1'), t('aiO2'), t('aiO3'), t('aiO4')] : [t('aiC1'), t('aiC2'), t('aiC3'), t('aiC5'), t('aiC6'), t('aiC4')]) : (last && last.role === 'assistant' ? last.chips || [] : []);
   return chips.length && !AI.busy ? '<div class="ai-chips">' + chips.map(function (c) { return '<button type="button" data-aichip>' + esc(c) + '</button>'; }).join('') + '</div>' : '';
 }
 function aiWaText() {
@@ -6912,13 +7017,14 @@ function aiRender() {
   var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(own ? t('aiOwnHello') : t(AI.mem ? 'aiBack' : 'aiHello').replace('{n}', function () { var n = aiName(); return n ? (LANG === 'ar' ? ' يا ' : ' ') + n : ''; })) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
     (AI.busy ? (AI.live ? '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(AI.live) + '</div></div>' : '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>') : '') + aiChips();
   var list = box.querySelector('.ai-list');
-  if (list) { list.innerHTML = body; list.scrollTop = list.scrollHeight; var wa = box.querySelector('.ai-wa'); if (wa) wa.href = waLink(aiWaText()); return; }
+  if (list) { list.innerHTML = body; list.scrollTop = list.scrollHeight; if (!AI.busy) aiTop(list); var wa = box.querySelector('.ai-wa'); if (wa) wa.href = waLink(aiWaText()); return; }
   box.innerHTML = '<div class="ai-panel" role="dialog" aria-label="' + esc(t('aiName')) + '"><div class="ai-h"><span class="av">' + ic('sparkles') + '</span><div><b>' + t(own ? 'aiOwnName' : 'aiName') + '</b><small>' + t(own ? 'aiOwnSub' : 'aiSub') + '</small></div><button class="icon-btn" type="button" data-aix aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
     '<div class="ai-list">' + body + '</div>' +
     '<a class="ai-wa" href="' + waLink(aiWaText()) + '" target="_blank" rel="noopener">' + ic('message-circle') + t('aiWa') + '</a>' +
     '<form class="ai-in" id="aiForm"><textarea id="aiQ" rows="1" maxlength="600" placeholder="' + esc(t('aiPh')) + '"></textarea><button class="btn amber" type="submit" aria-label="' + esc(t('aiSend')) + '">' + ic('send') + '</button></form></div>';
-  var l2 = box.querySelector('.ai-list'); l2.scrollTop = l2.scrollHeight;
+  var l2 = box.querySelector('.ai-list'); l2.scrollTop = l2.scrollHeight; if (!AI.busy) aiTop(l2);
 }
+function aiTop(l) { var u = l.querySelectorAll('.ai-m.me'), e = u[u.length - 1]; if (e) l.scrollTop = Math.min(l.scrollTop, l.scrollTop + e.getBoundingClientRect().top - l.getBoundingClientRect().top - 8); }
 function aiOpen() { document.body.classList.add('ai-on'); var b0 = $('aiBox'); if (b0) b0.innerHTML = ''; aiRender(); if (aiOwner() && !AI.msgs.length && !AI.busy) aiAsk(t('aiOwnStart')); setTimeout(function () { var q = $('aiQ'); if (q && matchMedia('(hover:hover)').matches) q.focus(); }, 60); }
 function aiClose() { document.body.classList.remove('ai-on'); var b = $('aiBox'); if (b) b.innerHTML = ''; }
 function aiOwner() { return typeof isAdmin === 'function' && isAdmin(); }
@@ -6944,7 +7050,13 @@ function aiAsk(text) {
     AI.busy = false; AI.live = '';
     if (!j || j.error) AI.msgs.push({ role: 'assistant', content: t(j && j.error === 'not_configured' ? 'aiSoon' : j && j.error === 'busy' ? 'aiBusy' : 'aiErr'), local: true });
     else {
-      AI.msgs.push({ role: 'assistant', content: j.reply || '', products: (j.products || []).filter(prod), services: j.services || [], chips: j.chips || [] });
+      var ps = aiIds(j.products), lk = (j.links || []).filter(aiOk), kit = [];
+      (j.cart || []).forEach(function (x) { var q = Math.min(500, Math.max(1, Math.round(+(x && x.qty) || 1))), b = aiBnd(x && x.id), put = function (id, n) { var h = kit.filter(function (k) { return k.id === id; })[0]; if (h) h.q += n; else if (id) kit.push({ id: id, q: n }); }; if (b) bundleItems(b).forEach(function (i) { put(i.p.id, i.q * q); }); else put(aiPid(x && x.id), q); });
+      (j.products || []).forEach(function (x) { var b = aiBnd(x); if (b && lk.indexOf('pkg-' + b.sys) < 0) lk.push('pkg-' + b.sys); });
+      var ords = (j.orders || []).filter(function (n) { return myOrders().some(function (o) { return o.no === n; }); }), pays = !own && /طلبي|طلباتي|الطلب بتاعي|اوردري|الاوردر بتاعي|فاتور|ادفع|أدفع|الدفع|my order|invoice|pay/i.test(text);
+      if (pays && !kit.length) { if (cartItems().length && lk.indexOf('cart') < 0) lk.unshift('cart'); else if (!ords.length) { if (FB.user && myOrders().length) ords = [myOrders()[0].no]; else if (/طلبي|طلباتي|بتاعي|فاتور|my order|invoice/i.test(text) && lk.indexOf('track') < 0) lk.unshift('track'); } }
+      if (!own && !pays && ps.length < 2 && !kit.length && !ords.length) aiGuess(lk, text).forEach(function (x) { if (ps.indexOf(x) < 0 && ps.length < 3) ps.push(x); });
+      AI.msgs.push({ role: 'assistant', content: j.reply || '', products: kit.length ? [] : ps, more: aiIds(j.more, ps.concat(kit.map(function (x) { return x.id; }))), cart: kit, links: lk, orders: ords, services: j.services || [], chips: j.chips || [] });
       if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true; if (j.name) AI.name = j.name;
     }
     aiSave(); aiRender();
@@ -6952,7 +7064,7 @@ function aiAsk(text) {
   };
   var ask = function () {
   if (AI !== mine) return;
-  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact, name: own ? '' : aiName() };
+  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact, name: own ? '' : aiName(), site: own ? '' : aiSite() };
   if (own) { body.owner = true; body.stats = aiStats(); } else if (AI.mem) body.memory = aiMemText();
   fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
     var ct = r.headers.get('content-type') || '';
@@ -6973,7 +7085,7 @@ function aiAsk(text) {
     return pump();
   }).catch(function () { finish(AI.live ? { reply: AI.live } : { error: 'ai' }); });
   };
-  var t0 = Date.now(); (function w() { if (SHEET_DONE || Date.now() - t0 > 7000) ask(); else setTimeout(w, 150); })(); // a first visit: wait for the live product list, else it would answer from the small built-in one
+  var t0 = Date.now(); (function w() { if (SHEET_DONE || Date.now() - t0 > 7000) (own ? Promise.resolve() : aiOrders(text)).then(ask, ask); else setTimeout(w, 150); })(); // a first visit: wait for the live product list, else it would answer from the small built-in one
 }
 document.addEventListener('click', function (ev) {
   if (ev.target.closest('[data-ai]')) { if (document.body.classList.contains('ai-on')) aiClose(); else aiOpen(); return; }
@@ -7006,7 +7118,7 @@ Object.assign(T, {
   aiO1: ['منتجات جديدة أضيفها', 'New products to add'], aiO2: ['باقات تزود قيمة الطلب', 'Bundles that raise order value'], aiO3: ['إيه الناقص في الموقع؟', 'What is the site missing?'], aiO4: ['باقات مصنعيات وتسعيرها', 'Service packages and pricing'],
   aiName: ['مساعد سولفيتا الذكي', 'Solvita smart assistant'], aiFab: ['اسأل المساعد', 'Ask the assistant'], aiSub: ['بيساعدك تختار المنتجات والمصنعيات', 'Helps you choose products and installation'],
   aiHello: ['أهلاً بيك{n} في سولفيتا 👋\nقولي محتاج إيه، وأنا أساعدك تختار المنتجات والمصنعيات المناسبة لمكانك.', 'Welcome{n} to Solvita 👋\nTell me what you need and I will help you pick the right products and installation.'],
-  aiC1: ['عايز أركّب كاميرات مراقبة', 'I want security cameras'], aiC2: ['محتاج إضاءة لصالة وريسبشن', 'Lighting for a living room'], aiC3: ['إيه اللي محتاجه لتأسيس كهرباء شقة؟', 'What do I need to wire a flat?'], aiC4: ['عايز عرض سعر ومعاينة', 'I want a quote and a site survey'],
+  aiC1: ['عايز أركّب كاميرات مراقبة', 'I want security cameras'], aiC2: ['محتاج إضاءة لصالة وريسبشن', 'Lighting for a living room'], aiC3: ['إيه اللي محتاجه لتأسيس كهرباء شقة؟', 'What do I need to wire a flat?'], aiC4: ['عايز عرض سعر ومعاينة', 'I want a quote and a site survey'], aiC5: ['إيه العروض الموجودة؟', 'What is on offer?'], aiC6: ['ساعدني أعمل أوردر وأدفع', 'Help me order and pay'],
   aiPh: ['اكتب سؤالك هنا...', 'Type your question...'], aiSend: ['إرسال', 'Send'], aiWa: ['كمّل مع المهندس على واتساب', 'Continue with the engineer on WhatsApp'],
   aiSoon: ['المساعد الذكي لسه بيتجهز. لحد ما يشتغل، كلّم المهندس على واتساب من الزرار اللي تحت وهيرد عليك.', 'The assistant is being set up. Meanwhile, tap the WhatsApp button below and the engineer will reply.'],
   aiBusy: ['في ضغط دلوقتي، جرّب تاني بعد دقيقة أو كلّمنا على واتساب.', 'Busy right now, try again in a minute or message us on WhatsApp.'], aiErr: ['حصلت مشكلة في الاتصال، جرّب تاني أو كلّمنا على واتساب.', 'Connection problem, try again or message us on WhatsApp.'],
@@ -7140,7 +7252,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715436', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715437', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

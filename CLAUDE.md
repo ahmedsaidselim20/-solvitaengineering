@@ -67,6 +67,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
   or video in the sheet or in its Drive folder; Ahmed only drops files in the folder and it appears by itself. Never add photos of another project as filler.
 - «فولدر الصور» takes one or more folder links (space separated). The row «لقطات من شغلنا» reads Ahmed's two drop folders: videos `19SCOcFEy0CERzcPVRl1HfCHJiRy9wfmP`, photos `1pPZpHwqqKYsbMSEZCkyQyhOxWF2IlbwC`; whatever he drops there goes live by itself.
 - Works stand SIDE BY SIDE as equal cards, never one big above the other (Ahmed, 2027-01-01, i715451): `pjShow()`, `.pjrow`, two in a row on phones, up to four on computers, each card = `pjFeat`; SMALL on computers (Ahmed, same day, i715452: «صغر شكل الكروت»): film on top and the words UNDER it, never beside it (he turned that down, i715453), four places in a row; `openProject(i, k)` is the swipe viewer. All media of a project: `pjMedia(p)`.
+- The kinds bar over the works has an effect on computers (Ahmed, 2027-01-02, i715465): gold glides to the chosen kind, a light passes over it, the cards rise (`pjGlide()`); phones unchanged.
 - Finished montages are hosted in `img/proj/`: `<name>.mp4` (720x1280, silent, ends with solvitaengineering.com), `<name>-p.mp4` (short 480p preview, required),
   `<name>.webp` (poster, required). Put the full https link in «فيديو». If the same video is also in the Drive folder, add its id to `PJ_SKIP`.
 - Client names go in «العميل» only when Ahmed says so.

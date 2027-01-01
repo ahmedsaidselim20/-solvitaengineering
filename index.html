@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715464"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715465"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2362,6 +2362,15 @@ html[data-fam="dk"] .chips.sub a.on{color:#f8d98f}
 .chips.pj-f button.on{background:var(--amber);color:var(--on-amber,#111);border-color:transparent}
 .chips.pj-f small{opacity:.7}
 @media (min-width:761px){.chips.pj-f{flex-wrap:wrap;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}.chips.pj-f button{flex:1 1 auto;min-height:46px;padding:0 14px;white-space:nowrap;text-align:center}} /* the works' filter fills the line (Ahmed, 2027-01-01: «خلي دا بطول السطر») */
+/* effect on that bar, computers only (Ahmed, 2027-01-02: «عايز تاثير»): the gold glides to the chosen kind, a light passes over it, the cards rise one after another (pjGlide) */
+@media (min-width:761px){.chips.pj-f{position:relative}.chips.pj-f button{position:relative;z-index:1;overflow:hidden;transition:color .35s,border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.chips.pj-f button.on{background:linear-gradient(180deg,#f8d67c,var(--amber) 55%,#e3ab35);box-shadow:0 8px 22px -10px rgba(242,193,78,.75)}.chips.pj-f button.on.mv{background:none;box-shadow:none}
+.chips.pj-f button::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+.chips.pj-f button.on::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:pjSh 5.5s ease-in-out 1s infinite}.chips.pj-f button:active{transform:scale(.97)}
+.pj-th{position:absolute;z-index:0;border-radius:999px;background:linear-gradient(180deg,#f8d67c,var(--amber) 55%,#e3ab35);box-shadow:0 8px 22px -10px rgba(242,193,78,.75);pointer-events:none}}
+@media (min-width:761px) and (hover:hover){.chips.pj-f button:not(.on):hover{border-color:var(--amber);transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(242,193,78,.8)}.chips.pj-f button:not(.on):hover::after{transform:translateX(300%) skewX(-18deg);transition:transform .8s ease}}
+@keyframes pjSh{0%,70%{transform:translateX(-130%) skewX(-18deg)}92%,100%{transform:translateX(300%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.chips.pj-f button::after{display:none}}
 .pj-chip{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:var(--surface-2);font-size:.8rem}
 
 /* ---------- phone only (≤760px): home section cards, section banner, steady touch ---------- */
@@ -7374,7 +7383,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715464', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715465', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -8212,10 +8221,20 @@ function leadsCsv() {
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-pjtype]'); if (!b) return;
+  var was = b.parentNode.querySelector('.on');
   var v = b.getAttribute('data-pjtype'); document.querySelectorAll('[data-pjtype]').forEach(function (x) { x.classList.toggle('on', x === b); });
   document.querySelectorAll('.pjgrid .pj,.pjx').forEach(function (x) { x.style.display = !v || x.getAttribute('data-pjt') === v ? '' : 'none'; });
   document.querySelectorAll('.pjrow').forEach(function (r) { var c = [].filter.call(r.children, function (x) { return x.style.display !== 'none'; }); c.forEach(function (x, i) { x.style.cssText = pjSpot(i, c.length); }); });
+  if (was !== b) pjGlide(was, b);
 });
+// the works' filter on computers: gold glides from the old kind to the new one, then the cards rise
+function pjGlide(a, b) {
+  if (!b.animate || !matchMedia('(min-width:761px)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var bar = b.parentNode, old = bar.querySelector('.pj-th'), at = function (x) { return { left: x.offsetLeft + 'px', top: x.offsetTop + 'px', width: x.offsetWidth + 'px', height: x.offsetHeight + 'px' }; };
+  if (old) old.remove(); bar.querySelectorAll('.mv').forEach(function (x) { x.classList.remove('mv'); });
+  if (a) { var s = document.createElement('i'); s.className = 'pj-th'; bar.appendChild(s); b.classList.add('mv'); Object.assign(s.style, at(b)); s.animate([at(a), at(b)], { duration: 480, easing: 'cubic-bezier(.3,.75,.2,1)' }).onfinish = function () { if (s.parentNode) { s.remove(); b.classList.remove('mv'); } }; }
+  [].filter.call(document.querySelectorAll('.pjrow > .pjx'), function (x) { return x.style.display !== 'none'; }).slice(0, 12).forEach(function (x, i) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 60 + i * 55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); });
+}
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-brand],[data-more]'); if (!b || !$('shopGrid')) return;
   e.preventDefault(); if (b.hasAttribute('data-more')) ST.lim += toolShopStep(); else { ST.brand = b.getAttribute('data-brand'); if (location.hash === '#cat-alarm') ST.ptype = ''; ST.lim = toolShopStep(); }

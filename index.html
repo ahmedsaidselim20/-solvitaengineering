@@ -1858,7 +1858,7 @@ body.ai-on .ai-fab{display:none}
 .ai-p .tx a{font-weight:600;font-size:.86rem;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ai-p .tx small{color:var(--amber-ink,var(--amber));font-weight:700}
 .ai-p .tx small s{color:var(--muted);font-weight:500;margin-inline-start:4px}.ai-p .tx small i{font-style:normal;font-size:.7rem;background:#D9363E;color:#fff;border-radius:99px;padding:1px 7px;margin-inline-start:6px;white-space:nowrap}
-.ai-m.bot .b:has(.ai-ps),.ai-m.bot .b:has(.ai-kit),.ai-m.bot .b:has(.ai-ord){flex:1;min-width:0;max-width:none}
+.ai-m.bot .b:has(.ai-ps),.ai-m.bot .b:has(.ai-ws),.ai-m.bot .b:has(.ai-kit),.ai-m.bot .b:has(.ai-ord){flex:1;min-width:0;max-width:none}
 .ai-ps .im{width:64px;height:64px}
 .ai-sh{font-size:.8rem;color:var(--muted);font-weight:700}
 .ai-gos{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -1870,6 +1870,12 @@ body.ai-on .ai-fab{display:none}
 .ai-kit ul{list-style:none;margin:8px 0;padding:0}.ai-kit li,.ai-kit .t{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;line-height:1.5;padding:6px 0;border-top:1px solid var(--line)}
 .ai-kit em{font-style:normal;font-weight:700;white-space:nowrap}.ai-kit .t b{color:var(--amber-ink,var(--amber));white-space:nowrap}
 .ai-kit button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;border-radius:12px;font:700 .9rem var(--f-body,inherit);cursor:pointer}
+.ai-ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.ai-ws.one{grid-template-columns:1fr}
+.ai-w{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:#081222;color:#fff;cursor:pointer;font:inherit;text-align:start}.ai-ws.one .ai-w{aspect-ratio:16/11}
+.ai-w img,.ai-w video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ai-w video{opacity:0;transition:opacity .5s}.ai-w video.on{opacity:1}
+.ai-w span{position:absolute;inset:auto 0 0;display:grid;gap:3px;padding:34px 11px 10px;background:linear-gradient(transparent,rgba(4,10,22,.92))}.ai-w b{font-size:.82rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ai-w small{display:flex;align-items:center;gap:5px;font-size:.76rem;font-weight:700;color:var(--amber)}.ai-w small .ico{width:13px;height:13px}
+.ai-w:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+body.ai-on #layer>.layer:has(.pv){z-index:70}
 .ai-ord{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .ai-ord .ico{width:20px;height:20px;flex:none;color:var(--amber-ink,var(--amber))}.ai-ord span{flex:1;min-width:0;display:grid}.ai-ord b{font-size:.82rem}.ai-ord small{font-size:.78rem;color:var(--muted)}.ai-ord u{font-size:.78rem;font-weight:700;text-decoration:none;color:var(--amber-ink,var(--amber))}
 .ai-add{width:38px;height:38px;flex:none;border-radius:10px;border:0;display:grid;place-items:center;background:var(--amber);color:var(--on-amber,#1b1405);cursor:pointer}
@@ -7061,9 +7067,13 @@ var AIPG = { cart: ['السلة وإتمام الطلب', 'Cart and checkout', '
   'policy-shipping': ['الشحن والتوصيل', 'Shipping', '#policy-shipping', 'car'], 'policy-returns': ['الاستبدال والاسترجاع', 'Returns', '#policy-returns', 'rotate-ccw'], 'policy-warranty': ['الضمان', 'Warranty', '#policy-warranty', 'shield-check'], 'policy-payment': ['طرق الدفع', 'Payment', '#policy-payment', 'credit-card'] };
 var AIORD = {};
 function aiSite() {
-  var h = decodeURIComponent(location.hash.slice(1)), p = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, c = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : null, its = cartItems(), sh = SHIP && SHIP.p || {}, l = [];
+  var h = decodeURIComponent(location.hash.slice(1)), p = h.indexOf('p-') === 0 ? prod(h.slice(2)) : null, c = h.indexOf('cat-') === 0 ? catOf(h.slice(4)) : null, its = cartItems(), wn = AI.wk || {}, sh = SHIP && SHIP.p || {}, l = [];
   l.push('PAGES (key = what it is): ' + Object.keys(AIPG).map(function (k) { return k + ' = ' + AIPG[k][0]; }).join('، '));
   l.push('THE CUSTOMER IS NOW ON: ' + (p ? 'the page of product ' + p.id + ' (' + p.name.ar + (p.price ? ', ' + p.price + ' EGP' : '') + ')' : c ? 'the section ' + catName(c) : AIPG[h] ? AIPG[h][0] : 'the home page or another page'));
+  if (p) l.push('DETAILS OF THAT PRODUCT: ' + [p.brand, L(p.desc), (p.specs || []).join('، ')].filter(Boolean).join(' | ').slice(0, 600));
+  l.push('THE COMPANY: main activity electrical engineering design and shop drawings (تصميم هندسي كهربائي ورسومات تنفيذية), with supply, installation, low current, smart home and cameras. Address: ' + T.addr2[0] + '. Open every day except Friday, 8 in the morning to 12 at night. Phone and WhatsApp: ' + PHONE);
+  l.push('OUR WORKS WITH A FILM ON THE SITE (real works, page key projects): ' + aiWks().map(function (w) { return w.p.name.ar.trim() + (w.p.place ? ' (' + w.p.place + ')' : '') + ': ' + w.p.desc.ar; }).join('؛ ').slice(0, 2600));
+  l.push('FILMS THE PAGE IS SHOWING UNDER THIS ANSWER: ' + ((wn.ks || []).map(aiWk).filter(Boolean).map(function (w) { return w.p.name.ar.trim() + ': ' + w.p.desc.ar; }).join('؛ ') || (wn.none ? 'none, and there is no film of this kind of work yet' : 'none')));
   l.push('CART NOW: ' + (its.length ? its.map(function (x) { return x.q + ' x ' + x.p.name.ar + ' (' + x.p.id + ', ' + x.p.price + ')'; }).slice(0, 25).join('؛ ') + '. Total ' + cartTotal() + ' EGP before delivery.' : 'empty'));
   l.push('SIGNED IN: ' + (FB.user ? 'yes' : 'no'));
   var mine = myOrders().slice(0, 4); if (FB.user) l.push('HIS OWN ORDERS: ' + (mine.length ? mine.map(function (o) { var i = AIORD[o.no]; return o.no + ' | ' + o.d.toISOString().slice(0, 10) + ' | total ' + (i && i.total || o.total) + ' EGP' + (i && typeof i.step === 'number' ? ' | stage: ' + (isFix(o.link) ? fixStepName(i.step) : ordStepName(i.step)) + ' | paid: ' + (i.paid || 0) : '') + ' | ' + (o.items || []).map(function (x) { return x.name + ' x' + x.qty; }).slice(0, 5).join('، '); }).join('\n') : 'none'));
@@ -7080,6 +7090,41 @@ function aiSite() {
 function aiOrders(text) {
   var l = myOrders().slice(0, 4); if (!FB.user || !l.length || !/طلب|اوردر|أوردر|فاتور|دفع|ادفع|مدفوع|باقي|وصل|شحن|order|invoice|pay|deliver/i.test(text)) return Promise.resolve();
   return Promise.race([Promise.all(l.map(function (o) { return ordInfo(o.no, String(o.link || '').split('/')[5] || '').then(function (j) { if (typeof j.step === 'number') AIORD[o.no] = j; }).catch(function () {}); })), new Promise(function (ok) { setTimeout(ok, 3500); })]);
+}
+/* films of our own works, shown inside the chat by what he asks for (Ahmed, 2027-01-02). Only works that stand on the site and have a film; the drawn advert is never shown as a work.
+   Each line: what he may ask, what the work must be about, the section of the shop that goes with it, its installation service. An empty second part = we have no film of it yet: nothing else is shown in its place */
+var AIWK = [
+  [/كامير|مراقبه|cctv|camera/, '', 'cameras', 'cctv'], [/سمارت|ذكي|ذكيه|smart|knx/, '', 'smart', 'smart'], [/انذار|حريق|alarm/, '', 'alarm', 'fire'], [/انتركم|بصمه|اكسيس|intercom/, '', 'access', 'low'], [/ارضي|صواعق|earthing/, '', 'earthing', 'earth'],
+  [/نجف|ثري|دلاي|ابليك|اباليك|chandelier|pendant/, /نجف|دلاي/, 'chandeliers', 'chand'], [/حديق|حدائق|جنين|لاند ?سكيب|مسبح|سباحه|ممرات|فيلا|garden|landscape|pool/, /لاند سكيب|سباحه|خارجيه/, 'outdoor', 'spot'],
+  [/تصميم|دايلكس|dialux|design/, /تصميم|dialux/, 'track', ''], [/بروفيل|تراك|سبوت|ليد|مخفي|profile|track|strip/, /بروفيل|مخفيه/, 'profile', 'spot'],
+  [/تراي|ترنك|tray/, /تراي/, 'trays', ''], [/لوحه|لوحات|قاطع|قواطع|panel|board/, /لوحات/, 'panels', 'panel'], [/سحب|كابل|سلك|اسلاك|cable|wire/, /سحب|كابلات/, 'cables', 'wiring'],
+  [/مصنع|مصانع|صناعي|طلمبات|محطه|factory|industrial/, /مصنع|طلمبات/, 'panels', 'panel'], [/مدرسه|مدارس|جامعه|school/, /school/, 'trays', 'finish'], [/بنك|بنوك|شركه|شركات|مكتب|مقر|فرع|محل|معرض|اداري|bank|office|shop fit|branch/, /فرع|بنك/, 'led', 'finish'],
+  [/اضاءه|اناره|نور|light/, /اضاءه|نجف|سكيب/, 'chandeliers', 'spot'], [/تشطيب|finish/, /تشطيب/, 'wiring', 'finish'], [/تاسيس|مواسير|خراطيم|خرسانه|كهربا|first fix|conduit/, /تاسيس/, 'pvc', 'wiring'],
+  [/شقه|شقق|بيت|ريسبشن|صاله|flat|home/, /داخليه|نجف|حوائط/, 'chandeliers', 'finish']
+];
+function aiWks() { return projList().map(function (p, i) { var v = pjAd(p) ? null : pjMedia(p).filter(function (x) { return x.v; })[0]; if (!v) return null; var own = ownFile(v.v), b = (/^img\/proj\/(.+)\.mp4$/.exec(own) || [])[1]; return { k: 'w-' + (b || String(p.folder || '').slice(0, 12) || i), i: i, p: p, v: v, prev: b ? 'img/proj/' + b + '-p.mp4' : '', t: aiNorm(p.name.ar + ' ' + p.name.en + ' ' + p.type + ' ' + L(p.desc)) }; }).filter(Boolean); }
+function aiWk(k) { return aiWks().filter(function (w) { return w.k === k; })[0]; }
+// he asks for work to be done, or to see what was done (not only for a product or a price)
+var AIWQ = /(^| )(ال|من )?شغل|اعمالك|اعمالكم|سابقه|مشروع|مشاريع|تنفيذ|تنفذ|نفذت|تركيب|تركب|يركب|اركب|نركب|تشطيب|تاسيس|فيديو|فيديوهات|صور من|فنيين|مصنعيه|مصنعيات|مقاول|تصميم|your work|projects?\b|portfolio|install|finishing|video/;
+function aiWorks(text) {
+  var q = aiNorm(text), all = aiWks(), out = { ks: [], sec: '', svc: '', none: false }; if (!all.length || !AIWQ.test(q)) return out;
+  var seen = {}; AI.msgs.forEach(function (m) { (m.works || []).forEach(function (k) { seen[k] = 1; }); });
+  var hit = AIWK.filter(function (r) { return r[0].test(q); }), first = hit[0];
+  if (!first && !/(^| )(ال|من )?شغل|اعمالك|اعمالكم|سابقه|مشاريع|فيديو|your work|projects?\b|portfolio|video/.test(q)) return out;
+  if (!first) { // «وريني تاني» goes on with the same kind
+    var last = AI.msgs.filter(function (m) { return m.wsec; }).slice(-1)[0]; if (last && /تاني|كمان|غيره|غيرها|more|another/.test(q)) first = AIWK.filter(function (r) { return r[2] === last.wsec; })[0]; }
+  if (first) { out.sec = first[2]; out.svc = first[3]; if (!first[1]) { out.none = true; return out; } }
+  var ws = q.split(' ').map(aiStem).filter(function (x) { return x.length > 2 && AISTOP.indexOf(' ' + x + ' ') < 0; });
+  var fit = all.map(function (w, n) { var s = 0; (first ? [first].concat(hit.slice(1)) : []).forEach(function (r, i) { if (r[1] && r[1].test(w.t)) s += i ? 1 : 4; }); if (first) ws.forEach(function (x) { if (w.t.indexOf(x) >= 0) s += .6; }); return { w: w, s: first ? s : 1, n: n }; }).filter(function (x) { return x.s >= (first ? 4 : 1); });
+  var fresh = fit.filter(function (x) { return !seen[x.w.k]; }); if (fresh.length) fit = fresh;
+  fit.sort(function (a, b) { return b.s - a.s || a.n - b.n; });
+  // a general question: two different kinds of work
+  if (!first) { var ty = {}; var mix = fit.filter(function (x) { if (ty[x.w.p.type]) return false; return ty[x.w.p.type] = 1; }); if (mix.length > 1) fit = mix; }
+  out.ks = fit.slice(0, 2).map(function (x) { return x.w.k; }); out.none = !out.ks.length; return out;
+}
+function aiWorksHtml(ks) {
+  var l = (ks || []).map(aiWk).filter(Boolean); if (!l.length) return '';
+  return '<div class="ai-ws' + (l.length === 1 ? ' one' : '') + '">' + l.map(function (w) { return '<button type="button" class="ai-w" data-pj="' + w.i + '" aria-label="' + esc(A2('شغّل فيديو ', 'Play video: ') + L(w.p.name)) + '"><img src="' + esc(pjCover(w.p, pjMedia(w.p))) + '" alt="">' + (w.prev ? '<video data-prev="' + esc(w.prev) + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') + '<span><small>' + ic('play-f') + A2('من شغلنا', 'Our work') + '</small><b>' + esc(L(w.p.name).trim()) + '</b></span></button>'; }).join('') + '</div>';
 }
 // the model sometimes writes the code with other letters or spaces around it
 function aiPid(x) { x = String(x || '').trim(); var p = prod(x) || prod(x.toLowerCase()); return p && !p.svc && !p.ship && !noPh(p) ? p.id : ''; }
@@ -7123,7 +7168,7 @@ function aiMini(id) {
 function aiSvc(id) { var x = (CAT.services || []).filter(function (v) { return v.id === id || 'svc-' + v.id === id || v.id === 'svc-' + id; })[0]; return x ? '<a class="ai-svc" href="#labor" data-aiclose>' + ic('hard-hat') + esc(L(x.name)) + '</a>' : ''; }
 function aiMsgHtml(m, i) {
   if (m.role === 'user') return '<div class="ai-m me"><div class="b">' + aiText(m.content) + '</div></div>';
-  return '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(m.content) +
+  return '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(m.content) + aiWorksHtml(m.works) +
     ((m.products || []).length ? '<div class="ai-ps">' + m.products.map(aiMini).join('') + '</div>' : '') +
     ((m.more || []).length ? '<div class="ai-ps"><b class="ai-sh">' + A2('بيكمّل معاه', 'Goes well with it') + '</b>' + m.more.map(aiMini).join('') + '</div>' : '') + aiKit(m, i) + (m.orders || []).map(aiOrd).join('') +
     ((m.links || []).length ? '<div class="ai-gos">' + aiLinks(m) + '</div>' : '') +
@@ -7131,7 +7176,7 @@ function aiMsgHtml(m, i) {
 }
 function aiChips() {
   var last = AI.msgs.length ? AI.msgs[AI.msgs.length - 1] : null;
-  var chips = !AI.msgs.length ? (aiOwner() ? [t('aiO1'), t('aiO2'), t('aiO3'), t('aiO4')] : [t('aiC1'), t('aiC2'), t('aiC3'), t('aiC5'), t('aiC6'), t('aiC4')]) : (last && last.role === 'assistant' ? last.chips || [] : []);
+  var chips = !AI.msgs.length ? (aiOwner() ? [t('aiO1'), t('aiO2'), t('aiO3'), t('aiO4')] : [t('aiC7'), t('aiC1'), t('aiC2'), t('aiC3'), t('aiC5'), t('aiC6'), t('aiC4')]) : (last && last.role === 'assistant' ? last.chips || [] : []);
   return chips.length && !AI.busy ? '<div class="ai-chips">' + chips.map(function (c) { return '<button type="button" data-aichip>' + esc(c) + '</button>'; }).join('') + '</div>' : '';
 }
 function aiWaText() {
@@ -7146,7 +7191,7 @@ function aiRender() {
   box.setAttribute('data-own', String(aiOwner()));
   var own = aiOwner();
   var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(own ? t('aiOwnHello') : t(AI.mem ? 'aiBack' : 'aiHello').replace('{n}', function () { var n = aiName(); return n ? (LANG === 'ar' ? ' يا ' : ' ') + n : ''; })) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
-    (AI.busy ? (AI.live ? '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(AI.live) + '</div></div>' : '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>') : '') + aiChips();
+    (AI.busy ? (AI.live ? '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(AI.live) + '</div></div>' : '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>') + (AI.wk && AI.wk.ks.length ? '<div class="ai-m bot ai-wl"><span class="av" style="visibility:hidden"></span><div class="b">' + aiWorksHtml(AI.wk.ks) + '</div></div>' : '') : '') + aiChips();
   var list = box.querySelector('.ai-list');
   if (list) { list.innerHTML = body; list.scrollTop = list.scrollHeight; if (!AI.busy) aiTop(list); var wa = box.querySelector('.ai-wa'); if (wa) wa.href = waLink(aiWaText()); return; }
   box.innerHTML = '<div class="ai-panel" role="dialog" aria-label="' + esc(t('aiName')) + '"><div class="ai-h"><span class="av">' + ic('sparkles') + '</span><div><b>' + t(own ? 'aiOwnName' : 'aiName') + '</b><small>' + t(own ? 'aiOwnSub' : 'aiSub') + '</small></div><button class="icon-btn" type="button" data-aix aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div>' +
@@ -7171,7 +7216,7 @@ function aiLive(txt) { var b = document.querySelector('#aiBox .ai-live .b'); if 
 function aiAsk(text) {
   text = String(text || '').trim().slice(0, 600); if (!text || AI.busy) return;
   var own = aiOwner(), mine = AI;
-  AI.msgs.push({ role: 'user', content: text }); AI.busy = true; AI.live = ''; aiSave(); aiRender();
+  AI.wk = own ? null : aiWorks(text); AI.msgs.push({ role: 'user', content: text }); AI.busy = true; AI.live = ''; aiSave(); aiRender();
   var company = { phone: PHONE, pay: [SET.instapay ? 'InstaPay ' + SET.instapay : '', SET.wallet ? 'Vodafone Cash ' + SET.wallet : '', yes(SET.cod) ? (LANG === 'ar' ? 'الدفع عند الاستلام' : 'cash on delivery') : ''].filter(Boolean).join(', ') || 'InstaPay' };
   var p = FB.prof || {}, contact = FB.user ? [p.name || (FB.user.displayName || ''), p.phone || '', FB.user.email || ''].filter(Boolean).join(' - ') : '';
   var tries = 0, finish = function (j) {
@@ -7187,7 +7232,9 @@ function aiAsk(text) {
       var ords = (j.orders || []).filter(function (n) { return myOrders().some(function (o) { return o.no === n; }); }), pays = !own && /طلبي|طلباتي|الطلب بتاعي|اوردري|الاوردر بتاعي|فاتور|ادفع|أدفع|الدفع|my order|invoice|pay/i.test(text);
       if (pays && !kit.length) { if (cartItems().length && lk.indexOf('cart') < 0) lk.unshift('cart'); else if (!ords.length) { if (FB.user && myOrders().length) ords = [myOrders()[0].no]; else if (/طلبي|طلباتي|بتاعي|فاتور|my order|invoice/i.test(text) && lk.indexOf('track') < 0) lk.unshift('track'); } }
       if (!own && !pays && ps.length < 2 && !kit.length && !ords.length) aiGuess(lk, text).forEach(function (x) { if (ps.indexOf(x) < 0 && ps.length < 3) ps.push(x); });
-      AI.msgs.push({ role: 'assistant', content: j.reply || '', products: kit.length ? [] : ps, more: aiIds(j.more, ps.concat(kit.map(function (x) { return x.id; }))), cart: kit, links: lk, orders: ords, services: j.services || [], chips: j.chips || [] });
+      var wk = AI.wk && !kit.length && !pays ? AI.wk : { ks: [], sec: '' };
+      if (wk.ks.length || wk.none) { if (wk.sec && catOf(wk.sec) && !lk.some(function (k) { return /^cat-/.test(k); })) lk.push('cat-' + wk.sec); if (wk.ks.length && lk.indexOf('projects') < 0) lk.push('projects'); if (wk.svc && !(j.services || []).length && aiSvc(wk.svc)) j.services = [wk.svc]; }
+      AI.msgs.push({ role: 'assistant', works: wk.ks, wsec: wk.ks.length ? wk.sec : '', content: j.reply || '', products: kit.length ? [] : ps, more: aiIds(j.more, ps.concat(kit.map(function (x) { return x.id; }))), cart: kit, links: lk, orders: ords, services: j.services || [], chips: j.chips || [] });
       if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true; if (j.name) AI.name = j.name;
     }
     aiSave(); aiRender();
@@ -7227,7 +7274,7 @@ document.addEventListener('click', function (ev) {
 document.addEventListener('submit', function (ev) { if (ev.target.id !== 'aiForm') return; ev.preventDefault(); var q = $('aiQ'); aiAsk(q.value); q.value = ''; });
 document.addEventListener('keydown', function (ev) {
   if (ev.target && ev.target.id === 'aiQ' && ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); var q = ev.target; aiAsk(q.value); q.value = ''; }
-  if (ev.key === 'Escape' && document.body.classList.contains('ai-on')) aiClose();
+  if (ev.key === 'Escape' && document.body.classList.contains('ai-on') && !document.querySelector('#layer .pv')) aiClose();
 });
 Object.assign(T, {
   aiBack: ['أهلاً بيك تاني{n} 👋\nمبسوطين إنك رجعتلنا. قولي محتاج إيه النهارده؟', 'Welcome back{n} 👋\nGood to see you again. What do you need today?'],
@@ -7249,7 +7296,7 @@ Object.assign(T, {
   aiO1: ['منتجات جديدة أضيفها', 'New products to add'], aiO2: ['باقات تزود قيمة الطلب', 'Bundles that raise order value'], aiO3: ['إيه الناقص في الموقع؟', 'What is the site missing?'], aiO4: ['باقات مصنعيات وتسعيرها', 'Service packages and pricing'],
   aiName: ['مساعد سولفيتا الذكي', 'Solvita smart assistant'], aiFab: ['اسأل المساعد', 'Ask the assistant'], aiSub: ['بيساعدك تختار المنتجات والمصنعيات', 'Helps you choose products and installation'],
   aiHello: ['أهلاً بيك{n} في سولفيتا 👋\nقولي محتاج إيه، وأنا أساعدك تختار المنتجات والمصنعيات المناسبة لمكانك.', 'Welcome{n} to Solvita 👋\nTell me what you need and I will help you pick the right products and installation.'],
-  aiC1: ['عايز أركّب كاميرات مراقبة', 'I want security cameras'], aiC2: ['محتاج إضاءة لصالة وريسبشن', 'Lighting for a living room'], aiC3: ['إيه اللي محتاجه لتأسيس كهرباء شقة؟', 'What do I need to wire a flat?'], aiC4: ['عايز عرض سعر ومعاينة', 'I want a quote and a site survey'], aiC5: ['إيه العروض الموجودة؟', 'What is on offer?'], aiC6: ['ساعدني أعمل أوردر وأدفع', 'Help me order and pay'],
+  aiC1: ['عايز أركّب كاميرات مراقبة', 'I want security cameras'], aiC2: ['محتاج إضاءة لصالة وريسبشن', 'Lighting for a living room'], aiC3: ['إيه اللي محتاجه لتأسيس كهرباء شقة؟', 'What do I need to wire a flat?'], aiC4: ['عايز عرض سعر ومعاينة', 'I want a quote and a site survey'], aiC5: ['إيه العروض الموجودة؟', 'What is on offer?'], aiC6: ['ساعدني أعمل أوردر وأدفع', 'Help me order and pay'], aiC7: ['وريني فيديوهات من شغلكم', 'Show me videos of your work'],
   aiPh: ['اكتب سؤالك هنا...', 'Type your question...'], aiSend: ['إرسال', 'Send'], aiWa: ['كمّل مع المهندس على واتساب', 'Continue with the engineer on WhatsApp'],
   aiSoon: ['المساعد الذكي لسه بيتجهز. لحد ما يشتغل، كلّم المهندس على واتساب من الزرار اللي تحت وهيرد عليك.', 'The assistant is being set up. Meanwhile, tap the WhatsApp button below and the engineer will reply.'],
   aiBusy: ['في ضغط دلوقتي، جرّب تاني بعد دقيقة أو كلّمنا على واتساب.', 'Busy right now, try again in a minute or message us on WhatsApp.'], aiErr: ['حصلت مشكلة في الاتصال، جرّب تاني أو كلّمنا على واتساب.', 'Connection problem, try again or message us on WhatsApp.'],
@@ -7608,7 +7655,7 @@ function layWatch() {
 }
 window.addEventListener('popstate', function (e) {
   if (LAY.on && !(e.state && e.state.lay)) {
-    if (document.body.classList.contains('ai-on')) aiClose(); else if (document.querySelector('#catSheet:not(.out)')) closeCats(); else if ($('ivSee')) ivSeeX(); else if (document.querySelector('#ordPanel [data-ordbk]')) openCart(); else closeLayer();
+    if (document.body.classList.contains('ai-on') && document.querySelector('#layer .pv')) closeLayer(); else if (document.body.classList.contains('ai-on')) aiClose(); else if (document.querySelector('#catSheet:not(.out)')) closeCats(); else if ($('ivSee')) ivSeeX(); else if (document.querySelector('#ordPanel [data-ordbk]')) openCart(); else closeLayer();
     LAY.on = layOpen(); if (LAY.on) history.pushState({ lay: 1, ix: plIx() }, ''); return;
   }
   if (!LAY.on && e.state && e.state.lay) setTimeout(function () { if (!layOpen() && history.state && history.state.lay) history.back(); }, 60);

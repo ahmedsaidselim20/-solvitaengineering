@@ -413,6 +413,10 @@ module.exports = async (req, res) => {
       const r = await Promise.allSettled((await orders.owners()).map(x => send(x, sub, html, 'Solvita-check.pdf', receipt(['Site check', new Date().toISOString().slice(0, 16), 'www.solvitaengineering.com'])))); return r.some(x => x.status === 'fulfilled') ? res.end('{"sent":true}') : fail(502, 'mail');
     } catch (e) { console.error('guard', e.message); return fail(502, 'guard'); }
   }
+  if (b && b.kind === 'social') { // the workflow `social`: posts to his own pages, only rows he marked «نعم» (api/_social.js)
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#so', 60)) return fail(429, 'busy');
+    try { if (!await require('./_guard.js').ok(b.token, 'social')) return fail(403, 'social'); const so = require('./_social.js')(orders, require('./photos.js').list), f = { next: so.next, post: so.post, failed: so.failed, check: so.check }[b.op]; return f ? res.end(JSON.stringify(await f(b))) : fail(400, 'op'); } catch (e) { console.error('social', e.message, e.say || ''); return fail(502, e.message === 'nokey' ? 'nokey' : 'social'); }
+  }
   if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta|boq|prod)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }

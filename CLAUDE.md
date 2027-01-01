@@ -282,6 +282,13 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - 2026-12-29: he asked for Facebook pictures like a shop's advert (products on lit podiums, one set per section, then a strip of products). He got 9 sections x 6 pictures (1080x1350): navy stage with a gold ring rendered in Blender, no invented discounts. The strip that slides under a post on Facebook is part of paid adverts / Shops; free = several photos in one post. No link in those posts (the 8 of December are used).
 
+## Posting to his pages from a sheet (Ahmed, 2027-01-01, i715463)
+- He drops photos and films in the Drive folder «📣 للنشر على الفيس والسوشيال» (`15J04izzZzmSr0n3O6qWg3w6M1LmFov-t`, inside «لينك فيديو»); each becomes a row of the tab «النشر» (sheetId 90) in his PRIVATE sheet. He writes the text, chooses فيسبوك / انستجرام / تيك توك, and «نعم» in «انشر». Nothing goes out without that «نعم».
+- Workflow `social` (`tools/social.js`: fetch, logo, end card; files wait in the branch `media`, which does not deploy) → `kind:'social'` in `api/invoice.js` (proved by GitHub's signed token, `_guard.ok(token, 'social')`) → `api/_social.js` → Buffer (free plan: 3 channels). Key: «إعدادات خاصة» B10, expires 1 January 2028; never in chat, repo or the workflow.
+- Only pages named Solvita are ever used (his login also runs «Al-Saeed Technology»). A row goes out once: hidden column K is written BEFORE sending; to send again he makes a new row. TikTok gets the film WITHOUT the logo (its rules forbid programs to add one).
+- The logo on films (he wanted a professional one, same day): `tools/social/` (`logo.png`, `line.png`, `end-*.jpg`): our mark, SOLVITA in Cinzel, no box behind it, 2.2 s end card.
+- GitHub starts timers late: each run looks again every five minutes for most of an hour, and a post may wait some hours.
+
 ## Google Play app (started 2026-12-26)
 - The app is the live site in a Trusted Web Activity: package `com.solvitaengineering.app` (can never change after the first upload). Settings: `tools/android/twa-manifest.json`; the GitHub workflow `android-app` builds the UNSIGNED bundle and commits it as `tools/android/out/unsigned.aab` (the workspace cannot download workflow artifacts); it is signed (jarsigner, alias `solvita`) in the workspace with the upload key. The key and its password were given to Ahmed as a file: never in the repo or in chat.
 - Site changes reach the app at once; a new bundle is needed only for name, icon, colours or Android version (raise `appVersionCode`).

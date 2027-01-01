@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715435"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715436"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -4583,8 +4583,9 @@ function mxTileProductPhotos(c) {
 var M4 = ' access alarm boxes breakers cables cameras chandeliers conduits control earthing energy energy-energy-other energy-meter fans fixings frames lcables led outdoor panels plugs power power-backup power-battery profile pvc pvctrunk smart sound strips-driver strips-hose terminals terminals-connection terminals-insulation terminals-wire-accessories tools-battery tools-bits tools-cutters tools-drills tools-electric-hand tools-hammers tools-hand-drivers tools-hand-kits tools-measure tools-meters tools-pliers tools-wrenches track trays wiring ';
 var M4N = {'lighting-philips': '9247/image_512', 'lighting-ecolite': '3969&width=596', 'lighting-eglo': 'g?v=1696335629', 'led-bulbs': 'g?v=1742850139'}; // sections added on 2026-12-31: the end of the picture link in the sheet it stands in for
 // the same products set out again: one in the middle behind, two in front at one height, nothing hidden (Ahmed, 2027-01-01). A changed picture needs a new file name
-var M5 = /^img\/cat\/m[34]-(track|chandeliers|outdoor|led|profile|lighting-philips|frames|strips|cables|breakers|panels|wiring|pvctrunk|cameras|alarm|access|sound|lcables)\d?\.webp$/;
-function secImg(c, src) { return String(secPic(c, src) || '').replace(M5, 'img/cat/m5-$1.webp'); }
+var M5 = /^img\/cat\/m[34]-(track|chandeliers|outdoor|led|profile|lighting-philips|frames|strips|cables|breakers|panels|wiring|pvctrunk)\d?\.webp$/;
+var M6 = /^img\/cat\/m[34]-(cameras|alarm|access|sound|lcables|boxes|fixings)\d?\.webp$/; // side by side on one line (Ahmed, 2027-01-01)
+function secImg(c, src) { return String(secPic(c, src) || '').replace(M5, 'img/cat/m5-$1.webp').replace(M6, 'img/cat/m6-$1.webp'); }
 function secPic(c, src) {
   if (M4N[c.id]) return String(c.img || '').slice(-14) === M4N[c.id] ? 'img/cat/m4-' + c.id + '.webp' : src;
   var k = String(c.id).replace('~', '-'), b = catOf(String(c.id).split('~')[0]) || c;
@@ -4607,8 +4608,8 @@ function mxRetryPhoto(im) {
   im.src = im._mxPhotos.shift(); return true;
 }
 function deptAllCard(d, cs) {
-  var src = /^(light|power|rough|low|tools)$/.test(d.id) ? 'img/cat/' + (d.id === 'power' ? 'm5' : 'm3') + '-allm-' + d.id + '.webp' : mxImg(cs[0]);
-  return '<a class="dept-all-card" href="#d-' + esc(d.id) + '"><picture style="display:contents">' + (/^(light|power|rough|low|tools)$/.test(d.id) ? '<source media="(min-width:861px)" srcset="img/cat/' + (d.id === 'power' ? 'm5-allx' : d.id === 'low' ? 'm3-allx2' : 'm3-allx') + '-' + d.id + '.webp">' : '') + '<img class="dept-all-img" src="' + esc(src) + '" alt="" loading="lazy"></picture><b><span>' + A2('كل منتجات ', 'All: ') + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</b><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></a>';
+  var src = /^(light|power|rough|low|tools)$/.test(d.id) ? 'img/cat/' + (/power|rough/.test(d.id) ? 'm5' : 'm3') + '-allm-' + d.id + '.webp' : mxImg(cs[0]);
+  return '<a class="dept-all-card" href="#d-' + esc(d.id) + '"><picture style="display:contents">' + (/^(light|power|rough|low|tools)$/.test(d.id) ? '<source media="(min-width:861px)" srcset="img/cat/' + (/power|rough/.test(d.id) ? 'm5-allx' : d.id === 'low' ? 'm3-allx2' : 'm3-allx') + '-' + d.id + '.webp">' : '') + '<img class="dept-all-img" src="' + esc(src) + '" alt="" loading="lazy"></picture><b><span>' + A2('كل منتجات ', 'All: ') + esc(catName(d)) + '</span>' + ic('arrow-right', 'fwd') + '</b><small>' + nProd(nIn(function (p) { return inDept(p, d.id); })) + '</small></a>';
 }
 function toolsHomePicks(cs, max) {
   var order = ['tools-drills','tools-hammers','tools-electric-hand','tools-pliers','tools-hand-drivers','tools-meters','tools-bits','tools-wrenches','tools-measure','tools-battery','tools-hand-kits','tools-cutters'];
@@ -6800,13 +6801,19 @@ try { sessionStorage.removeItem('solvita-ai'); } catch (e) {}
 function aiWho() { return FB && FB.user ? 'u:' + FB.user.uid : 'guest'; }
 function aiLoad(who) { try { var o = JSON.parse(sessionStorage.getItem('solvita-ai:' + who) || 'null'); if (o && Array.isArray(o.msgs)) { o.who = who; o.busy = false; return o; } } catch (e) {} return { who: who, msgs: [], notified: false, leadSent: false, summary: '', busy: false }; }
 var AI = aiLoad('guest');
-function aiSave() { if (AI.who !== aiWho()) return; try { sessionStorage.setItem('solvita-ai:' + AI.who, JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary, lid: AI.lid || '', lead: !!AI.lead })); } catch (e) {} }
+function aiSave() { if (AI.who !== aiWho()) return; try { sessionStorage.setItem('solvita-ai:' + AI.who, JSON.stringify({ msgs: AI.msgs.slice(-30), notified: AI.notified, leadSent: AI.leadSent, summary: AI.summary, lid: AI.lid || '', lead: !!AI.lead, name: AI.name || '' })); } catch (e) {} }
 function aiWipe() { try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('solvita-ai:') === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
 /* returning signed-in customers: a short memory of their earlier chats, kept in their own account (users/{uid}/memory/ai) */
 function aiMemLoad() {
   var u = FB.user; AI.mem = null; if (!u || !FB.db || aiOwner()) return;
   var mine = AI;
   FB.db.collection('users').doc(u.uid).collection('memory').doc('ai').get().then(function (d) { if (AI === mine && d.exists) { AI.mem = d.data(); if (!AI.msgs.length && document.body.classList.contains('ai-on')) aiRender(); } }).catch(function () {});
+}
+/* the customer's first name, to talk to him by it (Ahmed, 2027-01-01): his account, what he typed in the cart, or what he told the assistant */
+function aiName() {
+  var p = FB.prof || {}, u = FB.user, n = [u && p.name, u && u.displayName, AI.name, AI.mem && AI.mem.name, CF.name].filter(function (x) { return x && !/[@\d]/.test(x); })[0] || '';
+  var w = String(n).replace(/[^A-Za-z\u00C0-\u024F\u0621-\u064A\s'-]/g, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
+  return (w.length > 1 && /^(عبد|أبو|ابو|أم|ام|abd|abdel|abdul|abu|abo|el|al)$/i.test(w[0]) ? w[0] + ' ' + w[1] : w[0]).slice(0, 24);
 }
 function aiMemText() {
   var m = AI.mem; if (!m) return '';
@@ -6902,7 +6909,7 @@ function aiRender() {
   if (box.firstChild && box.getAttribute('data-own') !== String(aiOwner())) box.innerHTML = '';
   box.setAttribute('data-own', String(aiOwner()));
   var own = aiOwner();
-  var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(own ? t('aiOwnHello') : AI.mem ? t('aiBack').replace('{n}', AI.mem.name ? ' ' + AI.mem.name.split(' ')[0] : '') : t('aiHello')) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
+  var body = '<div class="ai-m bot"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(own ? t('aiOwnHello') : t(AI.mem ? 'aiBack' : 'aiHello').replace('{n}', function () { var n = aiName(); return n ? (LANG === 'ar' ? ' يا ' : ' ') + n : ''; })) + '</div></div>' + AI.msgs.map(aiMsgHtml).join('') +
     (AI.busy ? (AI.live ? '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b">' + aiText(AI.live) + '</div></div>' : '<div class="ai-m bot ai-live"><span class="av">' + ic('sparkles') + '</span><div class="b typing"><i></i><i></i><i></i></div></div>') : '') + aiChips();
   var list = box.querySelector('.ai-list');
   if (list) { list.innerHTML = body; list.scrollTop = list.scrollHeight; var wa = box.querySelector('.ai-wa'); if (wa) wa.href = waLink(aiWaText()); return; }
@@ -6930,20 +6937,22 @@ function aiAsk(text) {
   AI.msgs.push({ role: 'user', content: text }); AI.busy = true; AI.live = ''; aiSave(); aiRender();
   var company = { phone: PHONE, pay: [SET.instapay ? 'InstaPay ' + SET.instapay : '', SET.wallet ? 'Vodafone Cash ' + SET.wallet : '', yes(SET.cod) ? (LANG === 'ar' ? 'الدفع عند الاستلام' : 'cash on delivery') : ''].filter(Boolean).join(', ') || 'InstaPay' };
   var p = FB.prof || {}, contact = FB.user ? [p.name || (FB.user.displayName || ''), p.phone || '', FB.user.email || ''].filter(Boolean).join(' - ') : '';
-  var finish = function (j) {
+  var tries = 0, finish = function (j) {
     if (AI !== mine) return;
+    // a short failure is not the customer's business: ask again by itself, twice, before saying anything
+    if ((!j || (j.error && !/^(not_configured|origin|bad)$/.test(j.error))) && !AI.live && tries < 2) { tries++; if (j && j.error === 'ai') AI.notified = true; setTimeout(ask, (j && j.error === 'busy' ? 5000 : 1200) * tries); return; }
     AI.busy = false; AI.live = '';
     if (!j || j.error) AI.msgs.push({ role: 'assistant', content: t(j && j.error === 'not_configured' ? 'aiSoon' : j && j.error === 'busy' ? 'aiBusy' : 'aiErr'), local: true });
     else {
       AI.msgs.push({ role: 'assistant', content: j.reply || '', products: (j.products || []).filter(prod), services: j.services || [], chips: j.chips || [] });
-      if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true;
+      if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true; if (j.name) AI.name = j.name;
     }
     aiSave(); aiRender();
     if (j && !j.error) { aiLog(); aiMemSave(); if (j.missing) aiMissing(j.missing); }
   };
   var ask = function () {
   if (AI !== mine) return;
-  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact };
+  var body = { lang: LANG, messages: AI.msgs.filter(function (m) { return !m.local; }).map(function (m) { return { role: m.role, content: m.content }; }), catalog: aiCatalog(), services: aiServices(), company: company, notified: AI.notified, leadSent: AI.leadSent, contact: contact, name: own ? '' : aiName() };
   if (own) { body.owner = true; body.stats = aiStats(); } else if (AI.mem) body.memory = aiMemText();
   fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
     var ct = r.headers.get('content-type') || '';
@@ -6996,7 +7005,7 @@ Object.assign(T, {
   aiOwnStart: ['اديني أهم اقتراحاتك النهارده لتطوير الموقع والمبيعات', 'Give me your top ideas today to grow the site and sales'],
   aiO1: ['منتجات جديدة أضيفها', 'New products to add'], aiO2: ['باقات تزود قيمة الطلب', 'Bundles that raise order value'], aiO3: ['إيه الناقص في الموقع؟', 'What is the site missing?'], aiO4: ['باقات مصنعيات وتسعيرها', 'Service packages and pricing'],
   aiName: ['مساعد سولفيتا الذكي', 'Solvita smart assistant'], aiFab: ['اسأل المساعد', 'Ask the assistant'], aiSub: ['بيساعدك تختار المنتجات والمصنعيات', 'Helps you choose products and installation'],
-  aiHello: ['أهلاً بيك في سولفيتا 👋\nقولي محتاج إيه، وأنا أساعدك تختار المنتجات والمصنعيات المناسبة لمكانك.', 'Welcome to Solvita 👋\nTell me what you need and I will help you pick the right products and installation.'],
+  aiHello: ['أهلاً بيك{n} في سولفيتا 👋\nقولي محتاج إيه، وأنا أساعدك تختار المنتجات والمصنعيات المناسبة لمكانك.', 'Welcome{n} to Solvita 👋\nTell me what you need and I will help you pick the right products and installation.'],
   aiC1: ['عايز أركّب كاميرات مراقبة', 'I want security cameras'], aiC2: ['محتاج إضاءة لصالة وريسبشن', 'Lighting for a living room'], aiC3: ['إيه اللي محتاجه لتأسيس كهرباء شقة؟', 'What do I need to wire a flat?'], aiC4: ['عايز عرض سعر ومعاينة', 'I want a quote and a site survey'],
   aiPh: ['اكتب سؤالك هنا...', 'Type your question...'], aiSend: ['إرسال', 'Send'], aiWa: ['كمّل مع المهندس على واتساب', 'Continue with the engineer on WhatsApp'],
   aiSoon: ['المساعد الذكي لسه بيتجهز. لحد ما يشتغل، كلّم المهندس على واتساب من الزرار اللي تحت وهيرد عليك.', 'The assistant is being set up. Meanwhile, tap the WhatsApp button below and the engineer will reply.'],
@@ -7131,7 +7140,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715435', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715436', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

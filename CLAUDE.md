@@ -11,6 +11,11 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 
 - Since i715358 (Ahmed, 2026-12-29: no assistant may change what he did not ask for): rules for every assistant are in `AGENTS.md`. Before a push run `node tools/check.js` (must say OK). The commit message of what he approved ends with a line `Ahmed-OK: <his words>`: it makes the tag `ok-<build>` (workflow `check`), which the button `restore` (`tools/back.js`) goes back to; a commit on `main` without the line is mailed to him by `guard`. Never write the line without his yes.
 
+## Vercel allowance (Ahmed, 2027-01-01: the site must never stop because the limit ran out)
+- Free plan: 100 deployments a day, and monthly traffic and computing limits; above those Vercel can pause the whole site. On 2026-12-30 there were about 105 pushes.
+- Only `main` deploys (`git.deploymentEnabled` in `vercel.json`): branches make no preview. Test locally, gather several changes, publish once.
+- After every change to `img()` or another function named in `NAMES` (`api/_seo.js`), run `node tools/seo-test.js` with a row that uses it: on 2026-12-31 a new variable (`BUILD`) took down all search pages and the WhatsApp feed, and every failed visit computed everything again. The same function is read by `tools/bake.js`.
+
 ## CSS class names
 - `ph-p`, `ph-w`, `ph-d`, `ph-t`, `ph-ok` belong to the product PHOTOS (set by script on every `<img>`). The computer payment box used `.ph-p` too (i715270) and pushed every product photo down, on phones and computers, until i715278: the box is now `.phub` and its rules are all `.phub .ph-…`. Before adding a short class name, search the file for it, and look at a product page before pushing.
 

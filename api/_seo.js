@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { CATS: TX, SVCS } = require('./_seo-text.js');
 const SITE = 'https://www.solvitaengineering.com', SHEET = '1X4tybgTtOdA-kGg8yx6ZNBifGWAkURikYz5AVCo8aAk', GID = '717566397';
-const NAMES = ['parseCSV', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'BUILD', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'BXK', 'btype', 'MKK', 'MKS', 'mkt', 'mkz', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
+const NAMES = ['parseCSV', 'seiPlasticPhotos', 'seiCatalogItems', 'seiCatalogRows', 'num', 'yes', 'no', 'HMAP', 'catMatch', 'sheetProducts', 'CMAP', 'hIdx', 'cellOf', 'sheetCats', 'IMGMAP', 'BUILD', 'img', 'libImg', 'catOf', 'LANG', 'ADMIN', 'L', 'catName', 'PCUT_V', 'cyrb', 'PM_OK', 'pcutApi', 'pcut', 'thumb', 'noPh', 'SKX', 'PTYPES', 'PTORD', 'LTK', 'ltype', 'BXK', 'btype', 'MKK', 'MKS', 'mkt', 'mkz', 'ptype', 'useFor', 'groupedRows', 'PTIC', 'BRAND_AR', 'bnd', 'WCOL', 'wcInfo', 'isWC', 'wireOrder', 'sorted', 'deptOf'];
 let CODE = null;
 function code() {
   if (CODE) return CODE;
@@ -15,7 +15,7 @@ function code() {
   const parts = [];
   NAMES.forEach(n => {
     if (start[n] == null) { if (/^(sorted|SKX|PTORD|useFor)$/.test(n)) return; throw new Error('seo: ' + n + ' not found in index.html'); }
-    let j = start[n] + 1; while (j < lines.length && /^(\s|[}\])]|$)/.test(lines[j])) j++;
+    let j = start[n] + 1; while (j < lines.length && /^(\s|[}\])]|\["|$)/.test(lines[j])) j++;
     parts.push(lines.slice(start[n], j).join('\n'));
   });
   const cat = html.match(/<script type="application\/json" id="catalog">([\s\S]*?)<\/script>/)[1];

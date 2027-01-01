@@ -70,7 +70,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - Finished montages are hosted in `img/proj/`: `<name>.mp4` (720x1280, silent, ends with solvitaengineering.com), `<name>-p.mp4` (short 480p preview, required),
   `<name>.webp` (poster, required). Put the full https link in «فيديو». If the same video is also in the Drive folder, add its id to `PJ_SKIP`.
 - Client names go in «العميل» only when Ahmed says so.
-- «فيلا منوّرة بالكامل (تصميم 3D)» (Ahmed, 2027-01-01, he wants it in this section until he has real videos): our own rendered advert, `img/proj/villa-3d.mp4`. It is NOT a project they carried out: its name, type and description must keep saying it is a 3D design. Its copy in the videos drop folder is skipped (`PJ_SKIP`), so «لقطات من شغلنا» shows only real work and stays out of sight while the folder is empty.
+- «نوّر فيلتك من جوه وبره» (Ahmed, 2027-01-01, i715444: «خليها بملء السطر كإعلان متكتبش 3d»): our own rendered advert, `img/proj/villa-3d.mp4`, now a banner that fills the line (`pjBan()`, `PJ_AD`, `.pjad`): `villa-ad-w` (computers, four scenes side by side) and `villa-ad-m` (phones), cut without the text burnt into the video. It is NOT a project they carried out: it stands alone without the heading «من أعمالنا», never as a card among real works, and its words stay an advert's, never «نفّذنا». Its copy in the videos drop folder is skipped (`PJ_SKIP`), so «لقطات من شغلنا» shows only real work and stays out of sight while the folder is empty.
 
 ## Works ribbon (شريط أعمالنا, added 2026-12-24)
 - Home page, under the trust strip: `worksStrip()`. The list is Ahmed's own, in the settings tab, row «أعمالنا», one per line: `name | place | English name | English place`

@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715459"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715460"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -1931,16 +1931,17 @@ html[data-fam="lt"] .q-card .qline button,html[data-fam="lt"] .q-card .qline .qn
 .pjx-play .ico{width:16px;height:16px}
 .pjx-m:hover .pjx-play{background:var(--amber);color:var(--on-amber,#111)}
 .pjx-t{min-width:0;text-align:start}
-.pjrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-bottom:16px}
+/* every work = one card size, whatever is written in it and however many there are: rows equal the tallest, a short last row stands in the middle (--c4 / --c2 from pjSpot) */
+.pjrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;margin-bottom:16px}.pjrow>.pjx{grid-column:var(--c4,auto)/span 2}
 .pjrow .pjx,.pjrow .pjx-l{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.3,1),border-color .3s,box-shadow .3s}
 .pjrow .pjx .pjx-m{aspect-ratio:16/9;border-radius:0}.pjrow .pjx-m img,.pjrow .pjx-m video{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.3,1)}
-.pjrow .pjx-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:18px 20px 20px}.pjrow .pjx-t h3{font-size:1.3rem;margin:10px 0 6px}.pjrow .pjx-s{display:none}.pjrow .pjx-pl{margin-bottom:8px}.pjrow .pjx-a{margin-top:auto;padding-top:16px;width:100%}.pjrow .pjx-a .btn{width:100%;justify-content:center}
+.pjrow .pjx-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:18px 20px 20px}.pjrow .pjx-t h3{font-size:1.3rem;margin:10px 0 6px}.pjrow .pjx-s{display:none}.pjrow .pjx-t h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pjrow .pjx-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.pjrow .pjx-pl{order:1;margin:auto 0 0;padding-top:8px}.pjrow .pjx-pl~.pjx-a{margin-top:0}.pjrow .pjx-a{order:2;margin-top:auto;padding-top:16px;width:100%}.pjrow .pjx-a .btn{width:100%;justify-content:center}
 @media (hover:hover){.pjrow .pjx:hover{transform:translateY(-5px);border-color:rgba(246,196,83,.6);box-shadow:0 22px 44px -24px rgba(246,196,83,.55)}.pjrow .pjx:hover .pjx-m img,.pjrow .pjx:hover .pjx-m video{transform:scale(1.04)}}
 /* computers, small cards (Ahmed, 2027-01-01: «صغر شكل الكروت», «الوصف تحت مش في الجنب»): film on top, words under it, four places in a row, filled from the heading's side */
-@media (min-width:1001px){.pjrow{grid-template-columns:repeat(4,minmax(0,1fr))}.pjrow.mix{grid-template-columns:repeat(12,minmax(0,1fr))}.pjrow.mix>.pjx{grid-column:span 3}.pjrow.x3>.pjx:nth-last-child(-n+3),.pjrow.x6>.pjx:nth-last-child(-n+6),.pjrow.x9>.pjx:nth-last-child(-n+9),.pjrow.x5>.pjx{grid-column:span 4}.pjrow.x5>.pjx:nth-last-child(-n+2){grid-column:span 6}
-.pjrow .pjx-t{padding:16px 18px}.pjrow .pjx-t h3{font-size:1.12rem;margin:8px 0 4px}.pjrow .pjx-pl{font-size:.86rem;margin-bottom:4px}.pjrow .pjx-d{font-size:.86rem;line-height:1.75}.pjrow .pjx-k{font-size:.74rem;padding:3px 10px}.pjrow .pjx-a{padding-top:12px}.pjrow .pjx-a .btn{min-height:40px;font-size:.9rem}.pjrow .pjx-play{padding:7px 12px;font-size:.78rem;inset-block-end:10px;inset-inline-end:10px}}
-@media (max-width:1000px) and (min-width:761px){.pjrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.pjrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pjrow>.pjx:last-child:nth-child(odd){grid-column:1/-1}.pjrow .pjx .pjx-m{aspect-ratio:1}.pjrow>.pjx:last-child:nth-child(odd) .pjx-m{aspect-ratio:16/10}.pjrow .pjx-t{align-items:center;padding:12px 10px}.pjrow .pjx-t h3{font-size:.95rem;line-height:1.5;margin:8px 0 4px}.pjrow .pjx-k{font-size:.72rem;padding:3px 10px}.pjrow .pjx-pl{font-size:.78rem;margin-bottom:0;flex-wrap:nowrap;gap:4px}.pjrow .pjx-pl .ico{width:14px;height:14px;flex:none}.pjrow .pjx-d{display:none}.pjrow .pjx-a{padding-top:12px}.pjrow .pjx-a .btn{min-height:44px;padding:0 6px;font-size:.84rem;white-space:nowrap}.pjrow .pjx-play{padding:8px 11px;font-size:.76rem;inset-block-end:9px;inset-inline-end:9px}}
+@media (min-width:1001px){
+.pjrow .pjx-t{padding:16px 18px}.pjrow .pjx-t h3{font-size:1.12rem;margin:8px 0 4px}.pjrow .pjx-pl{font-size:.86rem}.pjrow .pjx-d{font-size:.86rem;line-height:1.75}.pjrow .pjx-k{font-size:.74rem;padding:3px 10px}.pjrow .pjx-a{padding-top:12px}.pjrow .pjx-a .btn{min-height:40px;font-size:.9rem}.pjrow .pjx-play{padding:7px 12px;font-size:.78rem;inset-block-end:10px;inset-inline-end:10px}}
+@media (max-width:1000px){.pjrow{grid-template-columns:repeat(4,minmax(0,1fr))}.pjrow>.pjx{grid-column:var(--c2,auto)/span 2}}
+@media (max-width:760px){.pjrow{gap:10px}.pjrow .pjx .pjx-m{aspect-ratio:1}.pjrow .pjx-t{align-items:center;padding:12px 10px}.pjrow .pjx-t h3{font-size:.95rem;line-height:1.5;margin:8px 0 4px}.pjrow .pjx-k{font-size:.72rem;padding:3px 10px}.pjrow .pjx-pl{font-size:.78rem;margin-bottom:0;flex-wrap:nowrap;gap:4px}.pjrow .pjx-pl .ico{width:14px;height:14px;flex:none}.pjrow .pjx-d{display:none}.pjrow .pjx-a{padding-top:12px}.pjrow .pjx-a .btn{min-height:44px;padding:0 6px;font-size:.84rem;white-space:nowrap}.pjrow .pjx-play{padding:8px 11px;font-size:.76rem;inset-block-end:9px;inset-inline-end:9px}}
 @media (prefers-reduced-motion:reduce){.pjrow .pjx,.pjrow .pjx:hover,.pjrow .pjx-m img,.pjrow .pjx-m video{transform:none!important}}
 /* advert banner: fills the line, the scenes carry it, one title and two buttons on the picture */
 .pjad{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid rgba(246,196,83,.38);background:#081222;margin-bottom:16px;box-shadow:0 18px 50px -24px rgba(246,196,83,.35)}
@@ -5088,9 +5089,11 @@ function pjFeat(p) {
     '<div class="pjx-a"><a class="btn wa" href="' + pjAsk(p) + '" target="_blank" rel="noopener">' + ic('message-circle') + A2('عايز شغل زي ده', 'I want work like this') + '</a></div></div></article>';
 }
 /* works stand side by side as equal cards (Ahmed, 2027-01-01: «في كروت جنب بعض مش فوق بعض»): two in a row on phones, up to four on computers */
+// where the first card of a short last row starts, so that the row stands in the middle: four in a row on computers, two on phones
+function pjSpot(i, n) { return (n % 4 && i === n - n % 4 ? '--c4:' + (5 - n % 4) + ';' : '') + (n % 2 && i === n - 1 ? '--c2:2;' : ''); }
 function pjShow(pj, max) {
   var ads = pj.filter(pjAd), w = pj.filter(function (p) { return !pjAd(p); }).slice(0, max || undefined), n = w.length;
-  return (n ? '<div class="pjrow n' + Math.min(n, 4) + (n > 4 && n % 4 ? (n === 5 ? ' mix x5' : ' mix x' + [0, 9, 6, 3][n % 4]) : '') + '" style="--n:' + Math.min(n, 4) + '">' + w.map(pjFeat).join('') + '</div>' : '') + ads.map(pjBan).join('');
+  return (n ? '<div class="pjrow">' + w.map(function (p, i) { return pjFeat(p).replace('<article ', '<article style="' + pjSpot(i, n) + '" '); }).join('') + '</div>' : '') + ads.map(pjBan).join('');
 }
 function pjBlock(id) { var all = projList(), ads = all.filter(pjAd), pj = all.filter(function (p) { return !pjAd(p); }); return (pj.length ? '<section class="sec tight"' + (id ? ' id="' + id + '"' : '') + '>' + (id ? '<div class="wrap">' : '') + '<div class="sh"><div><h2>' + t('projH') + '</h2><p>' + t('projP') + '</p></div>' + (pj.length > 4 ? '<a class="more" href="#projects">' + t('seeProj') + '</a>' : '') + '</div>' + pjShow(pj, 4) + (id ? '</div>' : '') + '</section>' : '') + (ads.length ? '<section class="sec tight"' + (id && !pj.length ? ' id="' + id + '"' : '') + '>' + (id ? '<div class="wrap">' : '') + ads.map(pjBan).join('') + (id ? '</div>' : '') + '</section>' : ''); }
 /* previews load and play only while on screen, never with data saver or reduced motion */
@@ -7371,7 +7374,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715459', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715460', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
@@ -8211,6 +8214,7 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-pjtype]'); if (!b) return;
   var v = b.getAttribute('data-pjtype'); document.querySelectorAll('[data-pjtype]').forEach(function (x) { x.classList.toggle('on', x === b); });
   document.querySelectorAll('.pjgrid .pj,.pjx').forEach(function (x) { x.style.display = !v || x.getAttribute('data-pjt') === v ? '' : 'none'; });
+  document.querySelectorAll('.pjrow').forEach(function (r) { var c = [].filter.call(r.children, function (x) { return x.style.display !== 'none'; }); c.forEach(function (x, i) { x.style.cssText = pjSpot(i, c.length); }); });
 });
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-brand],[data-more]'); if (!b || !$('shopGrid')) return;

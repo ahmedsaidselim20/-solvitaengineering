@@ -14,14 +14,14 @@ async function tab(n) {
   }
 }
 async function load() {
-  if (LAST && Date.now() - AT < 45000) return LAST;
+  if (LAST && Date.now() - AT < 110000) return LAST;
   BUSY = BUSY || Promise.all(TABS.map(tab)).then(l => { const o = {}; TABS.forEach((n, i) => { o[n] = l[i]; }); LAST = o; AT = Date.now(); return o; }).finally(() => { BUSY = null; });
   try { return await BUSY; } catch (e) { if (LAST && Date.now() - AT < 36e5) return LAST; throw e; }
 }
 module.exports = async (req, res) => {
   try {
     const o = await load(); res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); res.setHeader('CDN-Cache-Control', 'public, s-maxage=45, stale-while-revalidate=86400, stale-if-error=86400'); const t = JSON.stringify(o), tag = 'W/"' + require('crypto').createHash('sha1').update(t).digest('base64url').slice(0, 20) + '"'; res.setHeader('ETag', tag);
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); res.setHeader('CDN-Cache-Control', 'public, s-maxage=120, stale-while-revalidate=86400, stale-if-error=86400'); const t = JSON.stringify(o), tag = 'W/"' + require('crypto').createHash('sha1').update(t).digest('base64url').slice(0, 20) + '"'; res.setHeader('ETag', tag);
     if (String(req.headers['if-none-match'] || '') === tag) { res.statusCode = 304; return res.end(); } res.end(t);
   } catch (e) { console.error('data', e.message); res.statusCode = 502; res.setHeader('Cache-Control', 'no-store'); res.end('{}'); }
 };

@@ -224,7 +224,7 @@ async function refundsIn(quick, twice) {
 async function linesOf(o) { try { if (o.data) return o.data; const [l, g] = await Promise.all([orders.lines(o.no), orders.goods().catch(() => new Map())]), by = {}; g.forEach((v, id) => { if (!by[v.name.slice(0, 160)] || v.ok) by[v.name.slice(0, 160)] = id; }); return l.length ? { items: l.map(x => ({ id: by[x.name.slice(0, 160)] || '', b: x.name, u: '', q: x.qty, p: x.price })), disc: o.disc, dp: false, vat: false } : null; } catch (e) { return null; } }
 // GitHub runs its timers only every few hours, so visits to the shop move the price round on as well: one step, at most every 5 minutes
 let MK_T = 0;
-async function marketTick() { if (Date.now() - MK_T < 300000) return; MK_T = Date.now(); try { await require('./_market.js').step(); } catch (e) { console.error('market', e.message); } }
+async function marketTick() { if (Date.now() - MK_T < 1800000) return; MK_T = Date.now(); try { await require('./_market.js').step(); } catch (e) { console.error('market', e.message); } }
 async function bossDo(b) {
   if (b.kind === 'prices') return { n: await require('./_market.js').apply() }; // the prices he ticked in «الأسعار والمكسب», now
   if (b.kind === 'boq') return require('./_boq.js').run(b); // estimates: his costs and profits, private sheet only

@@ -35,15 +35,27 @@ function services(t) {
 }
 function build(pcsv, ccsv, scsv) {
   const box = vm.createContext({}); vm.runInContext(code(), box, { timeout: 8000 });
-  const d = JSON.parse(box.build(pcsv, ccsv)); d.by = {}; d.products.forEach(p => { d.by[p.id] = p; }); d.cat = {}; d.cats = d.cats.filter(c => c.n); d.cats.forEach(c => { d.cat[c.id] = c; }); d.svcs = services(scsv); return d;
+  const d = JSON.parse(box.build(pcsv, ccsv)); d.svcs = services(scsv); return index(d);
 }
+// the quick look-up tables; they are not in the ready file
+function index(d) {
+  d.by = {}; d.products.forEach(p => { d.by[p.id] = p; }); d.cat = {}; d.cats = d.cats.filter(c => c.n); d.cats.forEach(c => { d.cat[c.id] = c; }); return d;
+}
+const pack = d => JSON.stringify({ depts: d.depts, cats: d.cats, products: d.products, svcs: d.svcs });
 let DATA = null, AT = 0, BUSY = null;
 async function csv(u) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' } }); const t = r.ok ? await r.text() : ''; if (t.length < 50 || /<(html|!doctype)/i.test(t.slice(0, 300))) throw new Error('sheet ' + r.status); return t; }
 function load() {
-  if (DATA && Date.now() - AT < 600000) return Promise.resolve(DATA);
-  const base = 'https://docs.google.com/spreadsheets/d/' + SHEET;
-  BUSY = BUSY || Promise.all([csv(base + '/export?format=csv&gid=' + GID), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=categories'), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=services').catch(() => '')]).then(r => { const d = build(r[0], r[1], r[2]); if (d.products.length < 50) throw new Error('few products'); DATA = d; AT = Date.now(); BUSY = null; return d; }).catch(e => { BUSY = null; if (DATA) return DATA; throw e; });
+  if (DATA && Date.now() - AT < 1800000) return Promise.resolve(DATA);
+  BUSY = BUSY || ready().catch(e => { console.error('seo ready', e.message); return fresh(); }).then(d => { DATA = d; AT = Date.now(); BUSY = null; return d; }).catch(e => { BUSY = null; if (DATA) return DATA; throw e; });
   return BUSY;
+}
+// made by the workflow `seo` every few hours (tools/seo-data.js): reading it costs Vercel almost nothing, working it out costs about a second each time
+const READY = 'https://raw.githubusercontent.com/ahmedsaidselim20/-solvitaengineering/seo-data/seo.json';
+async function ready() { const r = await fetch(READY, { signal: AbortSignal.timeout(3500) }); if (!r.ok) throw new Error('ready ' + r.status); const d = await r.json(); if (!d || !d.products || d.products.length < 1000) throw new Error('ready few'); return index(d); }
+// worked out from the sheet itself
+function fresh() {
+  const base = 'https://docs.google.com/spreadsheets/d/' + SHEET;
+  return Promise.all([csv(base + '/export?format=csv&gid=' + GID), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=categories'), csv(base + '/gviz/tq?tqx=out:csv&headers=1&sheet=services').catch(() => '')]).then(r => { const d = build(r[0], r[1], r[2]); if (d.products.length < 50) throw new Error('few products'); return d; });
 }
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -194,9 +206,9 @@ async function handler(req, res) {
       if (!b) { res.statusCode = 404; return res.end(); } res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000'); return res.end(b); }
     const out = xml ? sitemap(d) : kind === 'product' ? product(d, id) : kind === 'category' ? category(d, id) : kind === 'service' ? service(d, id) : kind === 'about' ? about(d) : catalog(d);
     res.setHeader('Content-Type', (xml ? 'application/xml' : 'text/html') + '; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=604800');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
     if (!out) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300'); return res.end(page(d, { path: '/catalog', noindex: true, title: 'الصفحة مش موجودة | سولفيتا الهندسية', desc: 'المنتج ده مش متاح حاليًا.', body: '<h1 style="margin-top:44px">المنتج ده مش متاح حاليًا</h1><p class="in">ممكن يكون اتشال أو اسمه اتغيّر. شوف الأقسام أو اسألنا على واتساب.</p><div class="cta"><a class="bt" href="/catalog">كل الأقسام</a><a class="bt g" href="' + esc(wa('السلام عليكم، بدوّر على منتج')) + '">اسأل على واتساب</a></div>' })); }
     res.end(out);
   } catch (e) { console.error('seo', e && e.message); if (kind === 'product' && id) return productFallback(res, id); res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end('الموقع مشغول، جرّب بعد دقايق. ' + SITE); }
 }
-module.exports = { handler, waPick, waFeed, toJpg, build, product, category, service, about, catalog, sitemap };
+module.exports = { handler, fresh, pack, index, waPick, waFeed, toJpg, build, product, category, service, about, catalog, sitemap };

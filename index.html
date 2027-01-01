@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715434"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715435"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -2525,9 +2525,12 @@ html body #view .sector{align-items:center;text-align:center}.sector p{text-wrap
 #view .wrap:has(>.shop){display:grid;grid-template-columns:clamp(270px,19vw,330px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px;align-items:start;padding-top:22px}
 #view .wrap:has(>.shop)>*{grid-column:1/-1}
 #view .wrap>.shop,#view .wrap:has(>.shop)>.led-shop-head{display:contents}
-#view .wrap:has(>.shop) .phead{grid-area:1/1;min-width:0;padding:0 0 14px}
-#view .wrap:has(>.shop) .phead h1{margin:0;padding:0 4px 10px;font-family:"Solvita Naskh","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:clamp(1.25rem,1.3vw,1.5rem);line-height:1.2;border-bottom:1px solid;border-image:linear-gradient(to left,rgba(224,172,43,.75),rgba(224,172,43,0)) 1}[dir=ltr] #view .wrap:has(>.shop) .phead h1{border-image:linear-gradient(to right,rgba(224,172,43,.75),rgba(224,172,43,0)) 1}
-#view .wrap:has(>.shop) .phead h1>span{display:block;height:2.3rem;line-height:2.3rem;white-space:nowrap;width:max-content;max-width:100%}
+/* path, title and count on ONE card of the same make as the list under it, everything in the middle (Ahmed, 2027-01-01) */
+#view .wrap:has(>.shop) .phead{grid-area:1/1;min-width:0;padding:10px 14px 28px;text-align:center}
+#view .wrap:has(>.shop) .phead::before{content:"";position:absolute;inset:0 0 14px;z-index:-1;border-radius:18px;border:1px solid rgba(224,172,43,.28);background:linear-gradient(180deg,rgba(224,172,43,.07),rgba(224,172,43,0) 62%),var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.14)}
+#view .wrap:has(>.shop) .phead h1{margin:0;padding:10px 0 0;font-family:"Solvita Naskh","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:clamp(1.3rem,1.38vw,1.6rem);line-height:1.2;border-top:1px solid;border-image:linear-gradient(to left,rgba(224,172,43,0),rgba(224,172,43,.6) 50%,rgba(224,172,43,0)) 1}
+#view .wrap:has(>.shop) .phead h1 bdi{font-family:"IBM Plex Sans",sans-serif;font-size:.8em;font-weight:500;letter-spacing:.09em}
+#view .wrap:has(>.shop) .phead h1>span{display:block;height:2.3rem;line-height:2.3rem;white-space:nowrap;width:max-content;max-width:100%;margin:0 auto}
 #view .wrap:has(>.shop) .phead h1>i{display:none}
 #view .wrap:has(>.shop) .phead h1>small{display:block;height:1.6rem;line-height:1.6rem;font-size:.92rem;font-weight:600;color:var(--amber-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* a section chosen from the list: nothing moves, the products come in softly */
@@ -2536,7 +2539,7 @@ html body #view .sector{align-items:center;text-align:center}.sector p{text-wrap
 #view .wrap.sec-in>.shop>.side+div{animation:secIn .5s cubic-bezier(.22,1,.36,1) both}
 #view .wrap.sec-in .phead h1>*,#view .wrap.sec-in .crumbs>:last-child{animation:secFade .5s ease both}
 /* the path (الرئيسية ‹ المتجر ‹ …): one clear plate as wide as the list of sections under it, same surface and edge, the open section in gold (Ahmed, 2027-01-01) */
-#view .wrap:has(>.shop) .crumbs{display:flex!important;flex-wrap:nowrap;width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 10px;gap:5px 1px!important;border-radius:16px;border:1px solid rgba(224,172,43,.34);background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.14);font-size:.92rem!important;line-height:1.5}
+#view .wrap:has(>.shop) .crumbs{display:flex!important;flex-wrap:nowrap;justify-content:center;width:100%;box-sizing:border-box;margin:0;padding:0 0 9px;gap:5px 3px!important;border:0;border-radius:0;background:none;box-shadow:none;font-size:.86rem!important;line-height:1.5}
 #view .wrap:has(>.shop) .crumbs a{padding:3px 5px;color:var(--ink);font-weight:600}
 #view .wrap:has(>.shop) .crumbs a:hover{color:var(--amber-ink)}
 #view .wrap:has(>.shop) .crumbs a:first-child{color:var(--ink)}
@@ -5750,7 +5753,8 @@ function toolDeptRail(c, d, group) {
 // the title of a section page (Ahmed, 2027-01-01): the name on one line, made smaller only when it is too long, and under it the rest of the name and the number of products (computers)
 function shopHead(name, n) {
   var h = $('shopTitle'), m = ST.q ? null : /^(.+?)\s+[–—-]\s+(.+)$/.exec(name); if (!h) return;
-  h.innerHTML = '<span>' + esc(m ? m[1] : name) + '</span>' + (m ? '<i> – ' + esc(m[2]) + '</i>' : '') + '<small>' + (m ? esc(m[2]) + ' · ' : '') + nProd(n) + '</small>';
+  var tt = String(m ? m[1] : name).split(/([A-Za-z][A-Za-z0-9&+.\- ]*[A-Za-z0-9]|[A-Za-z])/).map(function (x, i) { return i % 2 ? '<bdi>' + esc(x) + '</bdi>' : esc(x); }).join('');
+  h.innerHTML = '<span>' + tt + '</span>' + (m ? '<i> – ' + esc(m[2]) + '</i>' : '') + '<small>' + (m ? esc(m[2]) + ' · ' : '') + nProd(n) + '</small>';
   var f = h.firstChild, pd = h.closest('.phead'), wr = h.closest('.wrap'); f.style.fontSize = ''; if (innerWidth > 980 && f.scrollWidth > h.clientWidth + 1) f.style.fontSize = Math.max(.5, Math.floor(98 * h.clientWidth / f.scrollWidth) / 100) + 'em';
   if (pd && wr && innerWidth > 980) wr.style.setProperty('--ph', Math.ceil(pd.getBoundingClientRect().height) + 'px');
 }
@@ -7114,7 +7118,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715434', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715435', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

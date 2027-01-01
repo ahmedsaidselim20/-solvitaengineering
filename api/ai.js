@@ -19,9 +19,14 @@ function tooMany(ip) {
 }
 function clip(s, n) { return String(s == null ? '' : s).slice(0, n); }
 
-const FORMAT = 'OUTPUT FORMAT (strict): first write only the message text for the reader (plain text, you may use **bold** and short lines, no JSON, no code). Then on a new line write ' + SEP + ' and right after it one JSON object: {"products": [up to 4 product ids from the catalogue], "services": [up to 2 service ids], "chips": [up to 3 short follow-up replies the reader might tap, in the reader\'s language], "summary": string, "lead": boolean, "missing": string}. Nothing after the JSON.';
+const FORMAT = 'OUTPUT FORMAT (strict): first write only the message text for the reader (plain text, you may use **bold** and short lines, no JSON, no code). Then on a new line write ' + SEP + ' and right after it one JSON object: {"products": [up to 4 product ids from the catalogue], "services": [up to 2 service ids], "chips": [up to 3 short follow-up replies the reader might tap, in the reader\'s language], "summary": string, "lead": boolean, "missing": string, "name": string}. "name" is the reader\'s own first name only if they told it in this chat, otherwise an empty string. Nothing after the JSON.';
 
-function customerPrompt(lang, catalog, services, company, memory) {
+// a first name to talk to: letters only, so nothing else can slip into the instructions
+function firstName(s) {
+  const w = clip(s, 60).replace(/[^\p{L}\s'-]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
+  return clip(w.length > 1 && /^(عبد|أبو|ابو|أم|ام|abd|abdel|abdul|abu|abo|el|al)$/i.test(w[0]) ? w[0] + ' ' + w[1] : w[0], 24);
+}
+function customerPrompt(lang, catalog, services, company, memory, name) {
   const ar = lang !== 'en';
   return [
     'You are the online sales assistant of Solvita Engineering (سولفيتا الهندسية), an Egyptian company that supplies and installs electrical, lighting, low-current (CCTV, data, alarm, access, sound, smart home) and rough-in materials, and does the installation work (المصنعيات) with its own technicians.',
@@ -31,6 +36,8 @@ function customerPrompt(lang, catalog, services, company, memory) {
     'Your job: understand the need, recommend the right items from the catalogue and the matching installation service, and suggest sensible complementary items (cameras -> recorder, hard disk, cable, power supply, installation; lighting track -> rail, spots, installation). Show the value of buying from Solvita: supply plus installation by its own technicians, one place for everything, site survey, WhatsApp follow-up. Be persuasive but honest: never push things they do not need, never invent products, prices, stock, discounts, delivery times, warranties or guarantees (do not mention a warranty unless the catalogue says so).',
     'Use ONLY products and services listed below, by their id. Prices are in EGP unless marked USD; price 0 means price on request. If something is not listed, say the engineer will quote it on WhatsApp.',
     'When the need is clear, invite the customer to tap the WhatsApp button to continue with the engineer, or to book a site survey (معاينة). Payment: ' + clip(company.pay, 200) + '. Phone/WhatsApp: ' + clip(company.phone, 40) + '.',
+    name ? 'The customer\'s first name is ' + name + '. Talk to them by name, the way a polite Egyptian salesman does (Arabic: «يا ' + name + '», written in Arabic letters when you write Arabic; no title such as أستاذ or مدام, you do not know it): once in a reply, in its first line, and not in every single reply if the chat is long.'
+         : 'You do not know the customer\'s name. If they told it in the chat, use it («يا» + first name) once in a reply. If not, and you have not asked before in this chat, end your first reply by asking kindly for their name (أتشرف بالاسم؟), after answering what they asked; never ask twice and never hold back an answer for it.',
     'Never ask for passwords, card numbers or national ID. Name and area are optional.',
     'The catalogue below starts with ALL SECTIONS of the shop, then only the products that fit this question, not the whole shop. Check sizes and colours exactly: 3 mm is not 2.5 mm. If the section exists but the exact item is not in the products below, say we have that section, and that the engineer will confirm the exact item and price on WhatsApp; never say we do not sell it.',
     'You cannot see orders, invoices or payments. For the stage of an order send them to https://www.solvitaengineering.com/#track . For money paid, refunds, changes to an invoice, complaints, delivery dates or a special price, do not promise or calculate anything: say Eng. Ahmed will answer personally on WhatsApp.',
@@ -65,7 +72,7 @@ async function openStream(key, sys, contents, MODELS) {
     for (const think of level ? [level, null] : [null]) {
       const gen = { temperature: 0.6, maxOutputTokens: 1400 };
       if (think) gen.thinkingConfig = { thinkingLevel: think };
-      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 5000);
+      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 8000);
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':streamGenerateContent?alt=sse', {
           method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
@@ -129,7 +136,7 @@ module.exports = async (req, res) => {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return fail(400, 'bad');
   const owner = !!b.owner;
   const catalog = clip(b.catalog, 20000), services = clip(b.services, 3000);
-  const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {}, clip(b.memory, 1200));
+  const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {}, clip(b.memory, 1200), firstName(b.name));
 
   // the first customer message: tell the owner right away, in parallel with the answer
   const first = !owner && msgs.filter(m => m.role === 'user').length === 1 && !b.notified;
@@ -181,7 +188,7 @@ module.exports = async (req, res) => {
     products: (Array.isArray(tail.products) ? tail.products : []).map(x => clip(x, 60)).slice(0, 4),
     services: (Array.isArray(tail.services) ? tail.services : []).map(x => clip(x, 60)).slice(0, 2),
     chips: (Array.isArray(tail.chips) ? tail.chips : []).map(x => clip(x, 60)).filter(Boolean).slice(0, 3),
-    summary: owner ? '' : clip(tail.summary, 400), lead: !owner && !!tail.lead, missing: owner ? '' : clip(tail.missing, 200)
+    summary: owner ? '' : clip(tail.summary, 400), lead: !owner && !!tail.lead, missing: owner ? '' : clip(tail.missing, 200), name: owner ? '' : firstName(tail.name)
   };
   ans.trace = TRACE.concat(['open ' + (T1 - T0) + 'ms', 'first text ' + (TF ? TF - T0 : -1) + 'ms', 'all ' + (Date.now() - T0) + 'ms']);
   if (hello) ans.notified = await hello;

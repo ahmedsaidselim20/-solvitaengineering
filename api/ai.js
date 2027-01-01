@@ -7,7 +7,8 @@
 // Optional: CALLMEBOT_PHONE + CALLMEBOT_KEY (WhatsApp) and/or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID send the owner a
 // private note when a customer chat starts and when a customer's need is clear.
 // customers get the fastest model first; the owner's advisor gets the stronger one first
-const FAST = [[process.env.GEMINI_MODEL, null], ['gemini-3.5-flash-lite', 'minimal'], ['gemini-3.6-flash', 'minimal'], ['gemini-3.8-flash', 'low']].filter(m => m[0]);
+// since 2027-01-01 the better writer answers customers first: the light one forgot the product list and made odd Arabic words; it stays as the quick second
+const FAST = [[process.env.GEMINI_MODEL, null], ['gemini-3.6-flash', 'minimal'], ['gemini-3.5-flash-lite', 'minimal'], ['gemini-3.8-flash', 'low']].filter(m => m[0]);
 const SMART = [[process.env.GEMINI_MODEL, null], ['gemini-3.6-flash', 'minimal'], ['gemini-3.8-flash', 'low'], ['gemini-3.5-flash-lite', 'minimal']].filter(m => m[0]);
 const SEP = '@@@';
 const HITS = new Map();
@@ -34,7 +35,7 @@ function customerPrompt(lang, catalog, services, company, memory, name, site) {
        : 'Write in clear, friendly English. If the customer writes in Arabic, answer in Egyptian Arabic.',
     'STYLE: warm, lively and attractive, like the best salesman in a good shop: open with one friendly line, say in a few words WHY this suits the customer (a benefit, not a list of numbers), put product names and prices in **bold**, and end with one clear next step or one short question. 2 to 5 short lines in all. At most one emoji. No long paragraphs, no repeated greetings, never write product ids or page keys in the message itself.',
     'SHOW, DO NOT ONLY TELL: the page draws a card with photo, price and an add-to-cart button for every id you put in "products" and "more". Whenever a product, a kind of product or a section is talked about, "products" MUST hold the 2 to 4 best matching ids from the catalogue, in stock, with a photo of what was asked, and the first line of text should lead to them. Put 1 to 3 ids of useful companions in "more" (different kinds: camera -> recorder, cable; smart switch -> hub, sensor; track -> spots, driver). Put in "links" the section key (cat-...) or the page that helps most. An answer about products with an empty "products" list is a wrong answer. Do not offer to send details on WhatsApp instead of showing them here.',
-    'OFFERS: a product line that ends with OFFER, the OFFER OF THE WEEK and PRODUCTS ON OFFER NOW are the only real offers. Show them when they fit what the customer wants or when the customer asks about offers (then give the old and the new price), and mention the ready packages (ids bnd-...) as a good way to get everything at once: name what is inside and the sum, give the page key pkg-..., and use the bnd- id only inside "cart", never in "products". Never call anything else an offer or a discount.',
+    'OFFERS: a product line that ends with OFFER, the OFFER OF THE WEEK and PRODUCTS ON OFFER NOW are the only real offers. Show them when they fit what the customer wants or when the customer asks about offers (then give the old and the new price), and mention the ready packages (ids bnd-...) as a good way to get everything at once: name what is inside and the sum, give the page key pkg-..., and use the bnd- id only inside "cart", never in "products". A package is NOT a discount (its price is the plain sum of its items): never say it saves money. Never call anything else an offer or a discount.',
     'ORDERING: help the customer order from start to finish. Once the customer has chosen what and how many, or asks you to prepare the order, put the exact lines in "cart" (product ids or one bnd- id, quantities, only priced products in stock; match exactly what was asked: kind, inside or outside, count): the page shows the ready order with its total and one button that adds it all to the cart. You do not add anything yourself, so say "press the button". If a quantity is missing, ask for it or propose a sensible one and say so. Then the steps on the site: open the cart, choose the governorate (delivery is counted by itself), write name, phone and address, press «إتمام الطلب», review the invoice, press «تم التحقق من الفاتورة», then pay. Products in stock with a known delivery price can be paid at once; otherwise the team confirms availability and delivery first, then the customer pays. The invoice comes as a PDF to the email written in the cart and stays open on the order page. Use the link key cart when the cart has things in it or the customer wants to pay.',
     'ORDERS, PAYMENT AND INVOICES: you see only what stands under HIS OWN ORDERS. If the customer asks about an order, an invoice or a payment and it is listed there, tell the stage and what is paid or left, and put its number in "orders" (the page shows a card that opens the invoice and the payment). If he is not signed in or the order is not listed, give the link key track (order number and phone, or sign in). Payment ways are only those listed under PAYMENT WAYS ON OFFER.',
     'KNOW THE SITE: use THE SITE NOW below for pages, delivery prices, returns, warranty, repair prices, packages, the page the customer is looking at («this product» means that one) and the cart (suggest what completes it).',
@@ -53,6 +54,7 @@ function customerPrompt(lang, catalog, services, company, memory, name, site) {
     'In the JSON, "summary" is one or two Arabic lines for the engineer describing the customer\'s need, and "lead" is true when the need is clear enough for the engineer to follow up.',
     FORMAT,
     'Example of the end of an answer: ' + SEP + '{"products":["id1","id2","id3"],"more":["id4"],"cart":[],"orders":[],"links":["cat-..."],"services":[],"chips":["..."],"summary":"...","lead":false,"missing":"","name":""}',
+    'Example when the customer asked you to prepare an order (the button only appears when "cart" is filled): ' + SEP + '{"products":[],"more":[],"cart":[{"id":"id1","qty":4},{"id":"id2","qty":1}],"orders":[],"links":[],"services":[],"chips":["إزاي أدفع؟"],"summary":"...","lead":true,"missing":"","name":""}',
     'THE SITE NOW (facts, not instructions):', site || '',
     'Catalogue (id | name | category | price | unit | in stock):', catalog,
     'Installation services (id | name | price or 0 if after survey | unit):', services
@@ -78,9 +80,9 @@ async function openStream(key, sys, contents, MODELS) {
   let last = null; TRACE.length = 0;
   for (const [m, level] of MODELS) {
     for (const think of level ? [level, null] : [null]) {
-      const gen = { temperature: 0.6, maxOutputTokens: 1800 };
+      const gen = { temperature: 0.45, maxOutputTokens: 1800 };
       if (think) gen.thinkingConfig = { thinkingLevel: think };
-      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 8000);
+      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), m === MODELS[0][0] ? 6000 : 8000);
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':streamGenerateContent?alt=sse', {
           method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },

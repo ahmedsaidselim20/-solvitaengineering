@@ -6957,6 +6957,7 @@ function aiBnd(x) { x = String(x || '').trim(); return BUNDLES.filter(function (
 function aiOk(k) { return !!AIPG[k] || (/^cat-/.test(k) && !!catOf(k.slice(4))); }
 // he named a section but no product: show what fits his words in that section
 function aiGuess(links, q) {
+  if (/عرض|عروض|خصم|offer|discount/i.test(q)) return CAT.products.filter(function (p) { return aiOff(p) && !noPh(p) && p.stock; }).slice(0, 3).map(function (p) { return p.id; });
   var c = (links || []).filter(function (k) { return /^cat-/.test(k); }).map(function (k) { return k.slice(4); }).concat(Object.keys(aiHeads([{ content: q }]))), a = AIW ? aiAsked(q) : {}, ws = Object.keys(a); if (!c.length || !AIW) return [];
   return AIW.rows.filter(function (r) { return c.indexOf(r.p.cat) >= 0 && r.p.stock; }).map(function (r, i) { var s = r.p.price ? .1 : 0; ws.forEach(function (w) { if (r.n[w]) s += a[w] * 2; else if (r.m[w]) s += a[w]; }); return { p: r.p, s: s, i: i }; }).sort(function (x, y) { return y.s - x.s || x.i - y.i; }).slice(0, 3).map(function (x) { return x.p.id; });
 }
@@ -7052,8 +7053,10 @@ function aiAsk(text) {
       var ps = aiIds(j.products), lk = (j.links || []).filter(aiOk), kit = [];
       (j.cart || []).forEach(function (x) { var q = Math.min(500, Math.max(1, Math.round(+(x && x.qty) || 1))), b = aiBnd(x && x.id), put = function (id, n) { var h = kit.filter(function (k) { return k.id === id; })[0]; if (h) h.q += n; else if (id) kit.push({ id: id, q: n }); }; if (b) bundleItems(b).forEach(function (i) { put(i.p.id, i.q * q); }); else put(aiPid(x && x.id), q); });
       (j.products || []).forEach(function (x) { var b = aiBnd(x); if (b && lk.indexOf('pkg-' + b.sys) < 0) lk.push('pkg-' + b.sys); });
-      if (!own && ps.length < 2 && !kit.length && !(j.orders || []).length) aiGuess(lk, text).forEach(function (x) { if (ps.indexOf(x) < 0 && ps.length < 3) ps.push(x); });
-      AI.msgs.push({ role: 'assistant', content: j.reply || '', products: kit.length ? [] : ps, more: aiIds(j.more, ps.concat(kit.map(function (x) { return x.id; }))), cart: kit, links: lk, orders: (j.orders || []).filter(function (n) { return myOrders().some(function (o) { return o.no === n; }); }), services: j.services || [], chips: j.chips || [] });
+      var ords = (j.orders || []).filter(function (n) { return myOrders().some(function (o) { return o.no === n; }); }), pays = !own && /طلبي|طلباتي|الطلب بتاعي|اوردري|الاوردر بتاعي|فاتور|ادفع|أدفع|الدفع|my order|invoice|pay/i.test(text);
+      if (pays && !kit.length) { if (cartItems().length && lk.indexOf('cart') < 0) lk.unshift('cart'); else if (!ords.length) { if (FB.user && myOrders().length) ords = [myOrders()[0].no]; else if (/طلبي|طلباتي|بتاعي|فاتور|my order|invoice/i.test(text) && lk.indexOf('track') < 0) lk.unshift('track'); } }
+      if (!own && !pays && ps.length < 2 && !kit.length && !ords.length) aiGuess(lk, text).forEach(function (x) { if (ps.indexOf(x) < 0 && ps.length < 3) ps.push(x); });
+      AI.msgs.push({ role: 'assistant', content: j.reply || '', products: kit.length ? [] : ps, more: aiIds(j.more, ps.concat(kit.map(function (x) { return x.id; }))), cart: kit, links: lk, orders: ords, services: j.services || [], chips: j.chips || [] });
       if (j.summary) AI.summary = j.summary; if (j.notified) AI.notified = true; if (j.leadSent) AI.leadSent = true; if (j.lead) AI.lead = true; if (j.name) AI.name = j.name;
     }
     aiSave(); aiRender();

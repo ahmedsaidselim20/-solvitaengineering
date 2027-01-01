@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715453"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715454"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -232,6 +232,7 @@ section[id]{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
 .pc-im img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
 .pc:hover .pc-im img{transform:scale(1.04)}
 .badges{position:absolute;top:10px;inset-inline-start:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pc-sg .badges{z-index:4}.badge.sg{background:rgba(8,18,34,.86)!important;color:#f6d27a!important;border:1px solid rgba(242,193,78,.55)}
 .badge{font:700 .72rem/1 var(--f-display);padding:6px 8px;border-radius:7px;background:var(--amber);color:var(--on-amber)}
 .badge.out{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 .pc-b{display:flex;flex-direction:column;gap:5px;padding:12px 14px 14px;flex:1}
@@ -5867,6 +5868,42 @@ function shopHead(name, n) {
   var f = h.firstChild, pd = h.closest('.phead'), wr = h.closest('.wrap'); f.style.fontSize = ''; if (innerWidth > 980 && f.scrollWidth > h.clientWidth + 1) f.style.fontSize = Math.max(.5, Math.floor(98 * h.clientWidth / f.scrollWidth) / 100) + 'em';
   if (pd && wr && innerWidth > 980) wr.style.setProperty('--ph', Math.ceil(pd.getBoundingClientRect().height) + 'px');
 }
+/* no empty place in a section (Ahmed, 2027-01-01: «في القسم ميكنش في مكان فاضي»): the last row of every group is completed. While more products wait behind «عرض المزيد»
+   the next ones fill it; otherwise products that complete this section (AIWITH), marked «مقترح ليك». Worked out again when the number of columns changes */
+var GAP = null, GAPC = 0;
+function gapFill() {
+  var h = $('shopGrid'), g = h && h.querySelector('.pgrid'); if (!g || !GAP) return;
+  g.querySelectorAll('.pc-sg,.pc-nx').forEach(function (x) { x.remove(); });
+  var n = GAPC = getComputedStyle(g).gridTemplateColumns.split(' ').length, more = GAP.more; if (n < 2) return;
+  var used = {}, seenT = {}, nx = GAP.shown.length, runs = [], run = null, idOf = function (el) { var a = el.querySelector('.pc-im'); return a ? a.getAttribute('href').slice(3) : ''; };
+  GAP.list.forEach(function (p) { used[p.id] = 1; });
+  [].forEach.call(g.children, function (el) { if (!el.classList.contains('pc')) { run = null; return; } if (!run) runs.push(run = []); run.push(el); });
+  var fit = function (p) { return p && !used[p.id] && !p.svc && p.stock && p.price && buyable(p) && !noPh(p); }, pool = null;
+  var pick = function () {
+    if (!pool) {
+      var w = typeof AIWITH === 'object' && (AIWITH[GAP.cat] || (GAP.dept === 'tools' ? AIWITH.tools : null)) || [], lists = [CAT.products.filter(function (p) { return p.cat === GAP.cat && fit(p); })];
+      w.forEach(function (x) { lists.push(CAT.products.filter(function (p) { return p.cat === x[0] && fit(p) && (!x[1] || x[1].test(p.name.ar)); })); });
+      lists.push(CAT.products.filter(function (p) { return p.cat !== GAP.cat && GAP.dept && inDept(p, GAP.dept) && fit(p); }), []);
+      if (!lists.some(function (l) { return l.length > 8; })) lists.push((typeof homePicks === 'function' ? homePicks() : []).filter(fit));
+      pool = lists.filter(function (l) { return l.length; }).map(function (l) { return { l: l, i: 0 }; }); pool.at = 0;
+    }
+    /* one from each list in turn, a kind not shown yet first */
+    for (var k = 0; k < pool.length; k++) {
+      var q = pool[pool.at++ % pool.length], best = null, t;
+      for (var m = 0; m < q.l.length; m++) { var p = q.l[m]; if (used[p.id]) continue; if (!best) best = p; t = p.cat + '|' + (ptype(p).ar || ''); if (!seenT[t]) { best = p; break; } }
+      if (best) { used[best.id] = 1; seenT[best.cat + '|' + (ptype(best).ar || '')] = 1; return best; }
+    }
+    return null;
+  };
+  runs.forEach(function (cells, ri) {
+    var need = (n - cells.length % n) % n, html = '', last = ri === runs.length - 1, lp = last && more > 0 ? prod(idOf(cells[cells.length - 1])) : null, heads = !!g.querySelector('h3');
+    while (need > 0 && lp && nx < GAP.list.length) { var p = GAP.list[nx]; if (heads && ptype(p).ar !== ptype(lp).ar) break; nx++; more--; var c1 = card(p); if (c1) { html += c1.replace('class="pc"', 'class="pc pc-nx"'); need--; } }
+    while (need > 0) { var s1 = pick(); if (!s1) break; var c2 = card(s1); if (!c2) continue; html += c2.replace('class="pc"', 'class="pc pc-sg"').replace('<span class="badges">', '<span class="badges"><span class="badge sg">' + A2('مقترح ليك', 'Suggested') + '</span>'); need--; }
+    if (html) cells[cells.length - 1].insertAdjacentHTML('afterend', html);
+  });
+  var b = h.querySelector('[data-more]'); if (b) { b.textContent = t('showMore') + ' (' + more + ')'; b.parentNode.style.display = more > 0 ? '' : 'none'; }
+}
+window.addEventListener('resize', function () { var g = document.querySelector('#shopGrid .pgrid'); if (g && GAPC && getComputedStyle(g).gridTemplateColumns.split(' ').length !== GAPC) gapFill(); });
 function fillShop(catId, deptId) {
   var hg = homeGroupOf(catId), rawCat = catId; if (hg) catId = hg.parent;
   var rawDept = deptId, toolGroup = toolGroupFromDept(deptId); if (toolGroup) deptId = 'tools';
@@ -5908,6 +5945,7 @@ function fillShop(catId, deptId) {
   if (wc) { list = wc.list; shown=list.slice(0,ST.lim); more=list.length-shown.length; $('shopN').textContent=list.length + ' ' + t('results'); }
   bar = alarmBrands + toolDeptRail(c, d, toolGroup) + tiles + (wc ? wc.html + wireCalcFold() : '') + bar;
   g.innerHTML = bar + (list.length ? '<div class="pgrid three d-' + DENS + (toolScope?' tools-fast-grid':'') + '">' + (c && LXC.test(c.id) && ST.sort === 'featured' && !ST.q && !(lv && lv.maker) ? ltRows(shown, list, c.id) : wireRows(shown)) + '</div>' + (more > 0 ? '<div class="more-row"><button class="btn line" type="button" data-more>' + t('showMore') + ' (' + more + ')</button></div>' : '') + (ST.q ? '<p class="q-help">' + t('qHelp') + askWa() + '</p>' : '') : '<div class="empty">' + ic('search') + '<h3>' + t('noRes') + '</h3><p>' + t(ST.q ? 'noResQ' : 'noResP') + '</p>' + (ST.q ? askWa() + '<button class="btn line sm" type="button" data-clearq>' + t('clear') + '</button>' : '') + '</div>');
+  GAP = { list: list, shown: shown, more: more, cat: c ? c.id : '', dept: c ? c.dept : d ? d.id : '' }; gapFill();
 }
 var PQ = 1;
 
@@ -7279,7 +7317,7 @@ function loadReviews() {
 }
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('[data-fav]'); if (b) { ev.preventDefault(); toggleFav(b.getAttribute('data-fav')); return; }
-  var dn = ev.target.closest('[data-dens]'); if (dn) { DENS = dn.getAttribute('data-dens'); try { localStorage.setItem('solvita-dens', DENS); } catch (e) {} document.querySelectorAll('[data-dens]').forEach(function (x) { x.classList.toggle('on', x === dn); }); document.querySelectorAll('.pgrid.three').forEach(function (g) { g.classList.remove('d-l', 'd-m', 's-s', 'd-s'); g.classList.add('d-' + DENS); }); return; }
+  var dn = ev.target.closest('[data-dens]'); if (dn) { DENS = dn.getAttribute('data-dens'); try { localStorage.setItem('solvita-dens', DENS); } catch (e) {} document.querySelectorAll('[data-dens]').forEach(function (x) { x.classList.toggle('on', x === dn); }); document.querySelectorAll('.pgrid.three').forEach(function (g) { g.classList.remove('d-l', 'd-m', 's-s', 'd-s'); g.classList.add('d-' + DENS); }); gapFill(); return; }
   var st = ev.target.closest('[data-star]'); if (st) { var f = st.closest('form'), v = +st.getAttribute('data-star'); f.setAttribute('data-v', v); f.querySelectorAll('[data-star]').forEach(function (x) { var n = +x.getAttribute('data-star'); x.classList.toggle('on', n <= v); x.setAttribute('aria-checked', n === v); }); return; }
   var jm = ev.target.closest('[data-revjump]'); if (jm) { ev.preventDefault(); var bx = $('revBox'); if (bx) bx.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   var dl = ev.target.closest('[data-revdel]'); if (dl && FB.db) {
@@ -7332,7 +7370,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715453', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715454', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -23,6 +23,9 @@ const b = (/var BUILD = '([^']+)'/.exec(html) || [])[1]; need(b && html.includes
 [['01032330331', 'رقم الشركة'], ['msvalidate.01', 'توثيق Bing'], ['terms.html', 'رابط الشروط'], ['refund-policy.html', 'رابط الاسترجاع']].forEach(x => need(html.includes(x[0]) || (x[0] === '01032330331' && /1032330331/.test(html)), x[1] + ' اتشال'));
 need(/BOSS\.includes\(who\)/.test(read('api/invoice.js')) && /BOSS\.includes\(who\)/.test(read('api/_prods.js')), 'حماية صفحات صاحب الموقع اتشالت'); need(/needPay/.test(read('api/_orders.js')), 'قاعدة «الدفع قبل التجهيز» اتشالت');
 ['X-Frame-Options', 'Content-Security-Policy', '/data.json', '/ph/:id.webp'].forEach(x => need(read('vercel.json').includes(x), 'vercel.json ناقص: ' + x));
+// 4b. the pages for Google and the WhatsApp feed are made from index.html's own functions: build them once from the last copy of the sheet (on 2026-12-31 two new names took them all down)
+try { const q = require('../api/_seo.js'), w = JSON.parse(read('sheet-backup.json')), d = q.build(w.products, w.categories, w.services); need(d.products.length > 1000 && (q.waFeed(d).match(/\n/g) || []).length > 20 && (q.sitemap(d).match(/<loc>/g) || []).length > 1000, 'صفحات جوجل وملف الواتساب طالعين ناقصين (api/_seo.js)'); }
+catch (e) { bad.push('صفحات جوجل وملف الواتساب هتقع: ' + e.message + '. لو دالة أو متغير جديد في index.html، ضيف اسمه في NAMES في api/_seo.js'); }
 // 5. no secret in a public place
 const SEC = [/-----BEGIN (RSA |EC )?PRIVATE KEY-----\s*\\?n?[A-Za-z0-9+/]{40}/, /\bsk_(live|test)_[A-Za-z0-9]{10,}/, /\bgh[pousr]_[A-Za-z0-9]{30,}/, /\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{12,}/, /\bxkeysib-[a-f0-9]{30,}/]; text.forEach(f => { const t = read(f); if (SEC.some(x => x.test(t))) bad.push('فيه مفتاح سري مكتوب في ' + f + '. امسحه وغيّر المفتاح فورًا'); });
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); } console.log('OK ' + b);

@@ -14,7 +14,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 ## Vercel allowance (Ahmed, 2027-01-01: the site must never stop because the limit ran out)
 - Free plan: 100 deployments a day, and monthly traffic and computing limits; above those Vercel can pause the whole site. On 2026-12-30 there were about 105 pushes.
 - Only `main` deploys (`git.deploymentEnabled` in `vercel.json`): branches make no preview. Test locally, gather several changes, publish once.
-- After every change to `img()` or another function named in `NAMES` (`api/_seo.js`), run `node tools/seo-test.js` with a row that uses it: on 2026-12-31 a new variable (`BUILD`) took down all search pages and the WhatsApp feed, and every failed visit computed everything again. The same function is read by `tools/bake.js`.
+- A new name used by `img()`, `sheetProducts()` or another function in `NAMES` (`api/_seo.js`) must be added there: on 2026-12-31 `BUILD` and `seiCatalogRows` were missing, all search pages and the WhatsApp feed were down, and every failed visit computed everything again. `tools/check.js` builds them from `sheet-backup.json` since 2027-01-01 and refuses such a change. The same function is read by `tools/bake.js`.
 
 ## CSS class names
 - `ph-p`, `ph-w`, `ph-d`, `ph-t`, `ph-ok` belong to the product PHOTOS (set by script on every `<img>`). The computer payment box used `.ph-p` too (i715270) and pushed every product photo down, on phones and computers, until i715278: the box is now `.phub` and its rules are all `.phub .ph-…`. Before adding a short class name, search the file for it, and look at a product page before pushing.

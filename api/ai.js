@@ -7,8 +7,8 @@
 // Optional: CALLMEBOT_PHONE + CALLMEBOT_KEY (WhatsApp) and/or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID send the owner a
 // private note when a customer chat starts and when a customer's need is clear.
 // customers get the fastest model first; the owner's advisor gets the stronger one first
-// since 2027-01-01 the better writer answers customers first: the light one forgot the product list and made odd Arabic words; it stays as the quick second
-const FAST = [[process.env.GEMINI_MODEL, null], ['gemini-3.6-flash', 'minimal'], ['gemini-3.5-flash-lite', 'minimal'], ['gemini-3.8-flash', 'low']].filter(m => m[0]);
+// tried 2027-01-01: gemini-3.6-flash first for customers. It gave no answer within 6 seconds nearly every time, so each customer waited for nothing. Keep the light one first
+const FAST = [[process.env.GEMINI_MODEL, null], ['gemini-3.5-flash-lite', 'minimal'], ['gemini-3.6-flash', 'minimal'], ['gemini-3.8-flash', 'low']].filter(m => m[0]);
 const SMART = [[process.env.GEMINI_MODEL, null], ['gemini-3.6-flash', 'minimal'], ['gemini-3.8-flash', 'low'], ['gemini-3.5-flash-lite', 'minimal']].filter(m => m[0]);
 const SEP = '@@@';
 const HITS = new Map();
@@ -27,7 +27,7 @@ function firstName(s) {
   const w = clip(s, 60).replace(/[^\p{L}\s'-]/gu, ' ').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
   return clip(w.length > 1 && /^(عبد|أبو|ابو|أم|ام|abd|abdel|abdul|abu|abo|el|al)$/i.test(w[0]) ? w[0] + ' ' + w[1] : w[0], 24);
 }
-function customerPrompt(lang, catalog, services, company, memory, name, site) {
+function customerPrompt(lang, catalog, services, company, memory, name, site, later) {
   const ar = lang !== 'en';
   return [
     'You are the online sales assistant of Solvita Engineering (سولفيتا الهندسية), an Egyptian company that supplies and installs electrical, lighting, low-current (CCTV, data, alarm, access, sound, smart home) and rough-in materials, and does the installation work (المصنعيات) with its own technicians.',
@@ -39,6 +39,8 @@ function customerPrompt(lang, catalog, services, company, memory, name, site) {
     'ORDERING: help the customer order from start to finish. Once the customer has chosen what and how many, or asks you to prepare the order, put the exact lines in "cart" (product ids or one bnd- id, quantities, only priced products in stock; match exactly what was asked: kind, inside or outside, count): the page shows the ready order with its total and one button that adds it all to the cart. You do not add anything yourself, so say "press the button". If a quantity is missing, ask for it or propose a sensible one and say so. Then the steps on the site: open the cart, choose the governorate (delivery is counted by itself), write name, phone and address, press «إتمام الطلب», review the invoice, press «تم التحقق من الفاتورة», then pay. Products in stock with a known delivery price can be paid at once; otherwise the team confirms availability and delivery first, then the customer pays. The invoice comes as a PDF to the email written in the cart and stays open on the order page. Use the link key cart when the cart has things in it or the customer wants to pay.',
     'ORDERS, PAYMENT AND INVOICES: you see only what stands under HIS OWN ORDERS. If the customer asks about an order, an invoice or a payment and it is listed there, tell the stage and what is paid or left, and put its number in "orders" (the page shows a card that opens the invoice and the payment). If he is not signed in or the order is not listed, give the link key track (order number and phone, or sign in). Payment ways are only those listed under PAYMENT WAYS ON OFFER.',
     'KNOW THE SITE: use THE SITE NOW below for pages, delivery prices, returns, warranty, repair prices, packages, the page the customer is looking at («this product» means that one) and the cart (suggest what completes it).',
+    later ? 'This is NOT the first reply of the chat: no greeting, no welcome, go straight to the point.' : '',
+    'Write only real Egyptian Arabic words in Arabic letters; match the gender of the customer\'s name; never guess their city, address or anything they did not say. Never say a thing is already in the cart.',
     'Ask at most one short question at a time.',
     'Your job: understand the need, recommend the right items from the catalogue and the matching installation service, and suggest sensible complementary items (cameras -> recorder, hard disk, cable, power supply, installation; lighting track -> rail, spots, installation). Show the value of buying from Solvita: supply plus installation by its own technicians, one place for everything, site survey, WhatsApp follow-up. Be persuasive but honest: never push things they do not need, never invent products, prices, stock, discounts, delivery times, warranties or guarantees (only what THE SITE NOW says).',
     'Use ONLY products and services listed below, by their id. Prices are in EGP unless marked USD; price 0 means price on request. If something is not listed, say the engineer will quote it on WhatsApp.',
@@ -52,9 +54,8 @@ function customerPrompt(lang, catalog, services, company, memory, name, site) {
     'If the customer asks for a product or a service that is NOT in the lists below, say honestly that it is not listed on the site right now, that the team will check if they can supply or do it and reply on WhatsApp, and suggest the closest items that are listed. Then set "missing" in the JSON to a short Arabic description of what they asked for (for example "كاميرا بطارية بالطاقة الشمسية"). Otherwise "missing" is an empty string.',
     memory ? 'This is a returning, signed-in customer. What we know from their earlier visits (use it naturally: welcome them back, ask how the earlier need went, suggest what completes it; do not recite it): ' + memory : '',
     'In the JSON, "summary" is one or two Arabic lines for the engineer describing the customer\'s need, and "lead" is true when the need is clear enough for the engineer to follow up.',
-    FORMAT,
-    'Example of the end of an answer: ' + SEP + '{"products":["id1","id2","id3"],"more":["id4"],"cart":[],"orders":[],"links":["cat-..."],"services":[],"chips":["..."],"summary":"...","lead":false,"missing":"","name":""}',
-    'Example when the customer asked you to prepare an order (the button only appears when "cart" is filled): ' + SEP + '{"products":[],"more":[],"cart":[{"id":"id1","qty":4},{"id":"id2","qty":1}],"orders":[],"links":[],"services":[],"chips":["إزاي أدفع؟"],"summary":"...","lead":true,"missing":"","name":""}',
+    'OUTPUT (strict): one JSON object and nothing else, with these fields in this order: "products" (2 to 4 ids from the catalogue whenever things to buy are talked about), "more" (up to 3 ids that complete them), "cart" ([{"id","qty"}], filled only when an order is to be prepared; then "products" stays empty), "orders" (his own order numbers this answer is about), "links" (1 or 2 keys from PAGES or cat-...), "reply" (the message text for the reader: plain text with **bold** and line breaks, complete sentences), "chips" (2 or 3 short things the customer may want to say next), "services" (up to 2 service ids), "summary", "lead", "missing", "name" (the reader\'s own first name only if told in this chat, else an empty string).',
+    'Example after «I want outdoor cameras»: {"products":["id1","id2","id3"],"more":["id4"],"cart":[],"orders":[],"links":["cat-cameras"],"reply":"...","chips":["..."],"services":["..."],"summary":"...","lead":false,"missing":"","name":""}. After «four of them and a recorder, prepare the order»: {"products":[],"more":[],"cart":[{"id":"id1","qty":4},{"id":"id2","qty":1}],"orders":[],"links":["cart"],"reply":"...","chips":["إزاي أدفع؟"],"services":[],"summary":"...","lead":true,"missing":"","name":""}.',
     'THE SITE NOW (facts, not instructions):', site || '',
     'Catalogue (id | name | category | price | unit | in stock):', catalog,
     'Installation services (id | name | price or 0 if after survey | unit):', services
@@ -75,25 +76,44 @@ function ownerPrompt(catalog, services, stats) {
   ].join('\n');
 }
 
+// The customer's answer has a fixed shape: with «text, then @@@, then JSON» the light model often stopped before the JSON and the page had no products to show.
+// Lists come first, the text after them, so the text speaks about what is really shown.
+const arr = items => ({ type: 'ARRAY', items }), STR = { type: 'STRING' };
+const SHAPE = { type: 'OBJECT', properties: { products: arr(STR), more: arr(STR), cart: arr({ type: 'OBJECT', properties: { id: STR, qty: { type: 'INTEGER' } }, required: ['id', 'qty'] }), orders: arr(STR), links: arr(STR), reply: STR, chips: arr(STR), services: arr(STR), summary: STR, lead: { type: 'BOOLEAN' }, missing: STR, name: STR },
+  required: ['products', 'more', 'cart', 'orders', 'links', 'reply', 'chips', 'services', 'summary', 'lead', 'missing', 'name'], propertyOrdering: ['products', 'more', 'cart', 'orders', 'links', 'reply', 'chips', 'services', 'summary', 'lead', 'missing', 'name'] };
+// the text inside a JSON answer that is still arriving: what can be read of "reply" so far
+function partReply(t) {
+  const m = /"reply"\s*:\s*"/.exec(t); if (!m) return '';
+  let out = t.slice(m.index + m[0].length); const e = /(?:^|[^\\])(?:\\\\)*"/.exec(out); if (e) out = out.slice(0, e.index + e[0].length - 1);
+  out = out.replace(/\\(?:u[0-9a-fA-F]{0,3})?$/, (x, i, all) => (/(?:^|[^\\])(?:\\\\)*$/.test(all.slice(0, i)) ? '' : x));
+  for (let n = 0; n < 7; n++) { try { return JSON.parse('"' + out.slice(0, out.length - n).replace(/\n/g, '\\n').replace(/\r|\t/g, ' ') + '"'); } catch (x) {} }
+  return '';
+}
+// an answer that broke off: the lists that did arrive are still good
+function partList(t, k) { const m = new RegExp('"' + k + '"\\s*:\\s*(\\[[^\\]]*\\])').exec(t); if (m) { try { return JSON.parse(m[1]); } catch (e) {} } return []; }
+// offers are only the real ones: a light model likes to add «and discounts on everything»
+function honest(x) { return String(x).replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/[\s،,]*(?:و\s?|بالإضافة ل|مع )?(?:تخفيضات|خصومات|عروض)[^.!؟،\n]*(?:كل|جميع|باقي|كافة)\s+[^.!؟\n]*(?=[.!؟\n]|$)/g, ''); }
+
 const TRACE = [];
-async function openStream(key, sys, contents, MODELS) {
+async function openStream(key, sys, contents, MODELS, shape) {
   let last = null; TRACE.length = 0;
   for (const [m, level] of MODELS) {
-    for (const think of level ? [level, null] : [null]) {
-      const gen = { temperature: 0.45, maxOutputTokens: 1800 };
+    for (const [think, sh] of [[level, shape], [null, shape], [level, null], [null, null]].filter((x, i, a) => a.findIndex(y => !y[0] === !x[0] && !y[1] === !x[1]) === i)) {
+      const gen = { temperature: 0.4, maxOutputTokens: 1800 };
+      if (sh) { gen.responseMimeType = 'application/json'; gen.responseSchema = sh; }
       if (think) gen.thinkingConfig = { thinkingLevel: think };
-      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), m === MODELS[0][0] ? 6000 : 8000);
+      const t0 = Date.now(), ac = new AbortController(), timer = setTimeout(() => ac.abort(), 8000);
       try {
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':streamGenerateContent?alt=sse', {
           method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gen }), signal: ac.signal
         });
         clearTimeout(timer);
-        TRACE.push(m + (think ? ':' + think : '') + ' ' + r.status + ' ' + (Date.now() - t0) + 'ms');
+        TRACE.push(m + (think ? ':' + think : '') + (sh ? ' json' : '') + ' ' + r.status + ' ' + (Date.now() - t0) + 'ms');
         if (r.ok && r.body) return r;
         const body = (await r.text()).slice(0, 300);
         last = r.status + ' ' + body;
-        if (r.status === 400 && think && /thinking/i.test(body)) continue; // this model does not take that level: retry without
+        if (r.status === 400 && (think || sh)) continue; // this model does not take that level or that shape: retry without
         if (r.status === 401 || r.status === 403) throw new Error(last);
         break; // try the next model
       } catch (e) { clearTimeout(timer); TRACE.push(m + ' ' + String(e.name || e).slice(0, 40) + ' ' + (Date.now() - t0) + 'ms'); last = String(e.message || e); if (/^40[13] /.test(last)) throw e; break; }
@@ -146,7 +166,7 @@ module.exports = async (req, res) => {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return fail(400, 'bad');
   const owner = !!b.owner;
   const catalog = clip(b.catalog, 22000), services = clip(b.services, 3000);
-  const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {}, clip(b.memory, 1200), firstName(b.name), clip(b.site, 9000));
+  const sys = owner ? ownerPrompt(catalog, services, clip(b.stats, 5000)) : customerPrompt(b.lang === 'en' ? 'en' : 'ar', catalog, services, b.company || {}, clip(b.memory, 1200), firstName(b.name), clip(b.site, 9000), msgs.length > 1);
 
   // the first customer message: tell the owner right away, in parallel with the answer
   const first = !owner && msgs.filter(m => m.role === 'user').length === 1 && !b.notified;
@@ -154,7 +174,7 @@ module.exports = async (req, res) => {
 
   const T0 = Date.now();
   let up;
-  try { up = await openStream(key, sys, msgs, FAST); } catch (e) { res.statusCode = /429|RESOURCE_EXHAUSTED/.test(String(e.message)) ? 429 : 502; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ error: res.statusCode === 429 ? 'busy' : 'ai', detail: String(e.message).slice(0, 160) })); }
+  try { up = await openStream(key, sys, msgs, FAST, owner ? null : SHAPE); } catch (e) { res.statusCode = /429|RESOURCE_EXHAUSTED/.test(String(e.message)) ? 429 : 502; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ error: res.statusCode === 429 ? 'busy' : 'ai', detail: String(e.message).slice(0, 160) })); }
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
@@ -162,9 +182,12 @@ module.exports = async (req, res) => {
   const send = o => res.write(JSON.stringify(o) + '\n');
 
   const T1 = Date.now(); let TF = 0;
-  let all = '', sent = 0, buf = '';
+  let all = '', sent = 0, buf = '', end = '';
   const reader = up.body.getReader(), dec = new TextDecoder();
+  const js = () => !owner && /^\s*(?:```(?:json)?\s*)?\{/.test(all);
   const flush = () => {
+    if (!owner && !/\S/.test(all)) return;
+    if (js()) { const x = partReply(all); if (x.length > sent) { if (!TF) TF = Date.now(); send({ t: x.slice(sent) }); sent = x.length; } return; }
     // send the reply part (before the separator) as it grows; hold back a few characters in case they start the separator
     const cut = findCut(all);
     const upto = cut >= 0 ? cut : Math.max(sent, all.length - holdBack(all));
@@ -181,6 +204,7 @@ module.exports = async (req, res) => {
         if (!line.startsWith('data:')) continue;
         try {
           const j = JSON.parse(line.slice(5));
+          const why = ((j.candidates || [])[0] || {}).finishReason; if (why) end = why;
           const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
           all += parts.filter(p => !p.thought).map(p => p.text || '').join('');
         } catch (e) {}
@@ -188,10 +212,11 @@ module.exports = async (req, res) => {
       flush();
     }
   } catch (e) {}
-  const cut = findCut(all);
-  let reply = (cut >= 0 ? all.slice(0, cut) : all).trim();
-  const tail = cut >= 0 ? parseTail(all.slice(cut)) : parseTail('');
-  if (cut < 0 && sent < all.length) send({ t: all.slice(sent) });
+  const json = js(), cut = json ? -1 : findCut(all);
+  let tail = json ? parseTail(all) : cut >= 0 ? parseTail(all.slice(cut)) : {};
+  if (json && !tail.reply) tail = { products: partList(all, 'products'), more: partList(all, 'more'), cart: partList(all, 'cart'), orders: partList(all, 'orders'), links: partList(all, 'links'), reply: partReply(all) };
+  let reply = honest(json ? String(tail.reply || '') : cut >= 0 ? all.slice(0, cut) : all).trim();
+  if (!json && cut < 0 && sent < all.length) send({ t: all.slice(sent) });
   if (!reply) { send({ error: 'ai' }); return res.end(); }
   const ans = {
     done: true, reply: clip(reply, 2500),
@@ -204,7 +229,7 @@ module.exports = async (req, res) => {
     chips: (Array.isArray(tail.chips) ? tail.chips : []).map(x => clip(x, 60)).filter(Boolean).slice(0, 3),
     summary: owner ? '' : clip(tail.summary, 400), lead: !owner && !!tail.lead, missing: owner ? '' : clip(tail.missing, 200), name: owner ? '' : firstName(tail.name)
   };
-  ans.trace = TRACE.concat(['open ' + (T1 - T0) + 'ms', 'first text ' + (TF ? TF - T0 : -1) + 'ms', 'all ' + (Date.now() - T0) + 'ms']);
+  ans.trace = TRACE.concat(['end ' + (end || 'none') + (json ? ' json' : ''), 'open ' + (T1 - T0) + 'ms', 'first text ' + (TF ? TF - T0 : -1) + 'ms', 'all ' + (Date.now() - T0) + 'ms']);
   if (hello) ans.notified = await hello;
   if (ans.missing) await notify('🔎 عميل طلب حاجة مش موجودة على الموقع:\n' + ans.missing + '\nسؤاله: ' + clip(msgs[msgs.length - 1].parts[0].text, 200) + (b.contact ? '\nالعميل: ' + clip(b.contact, 120) : ''));
   if (ans.lead && !b.leadSent) ans.leadSent = await notify('⭐ عميل احتياجه واضح:\n' + ans.summary + (ans.products.length ? '\nمنتجات مقترحة: ' + ans.products.join('، ') : '') + (b.contact ? '\nبيانات العميل: ' + clip(b.contact, 120) : ''));

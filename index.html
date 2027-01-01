@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715445"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715446"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -5618,7 +5618,8 @@ function btype(p) {
 var MKK = {
   breakers: { K: [['شنايدر', 'Schneider', 'zap', /schneider|شنايدر/i], ['سيمنس', 'Siemens', 'zap', /siemens/i], ['هيميل', 'Himel', 'zap', /himel/i], ['إيه بي بي', 'ABB', 'zap', /abb/i], ['هاجر', 'Hager', 'zap', /hager/i], ['هيو', 'HUYU', 'zap', /huyu/i], ['هيونداي', 'Hyundai', 'zap', /hyundai/i], ['ساس', 'SAS', 'zap', /\bSAS\b/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['ليكدج (تسريب أرضي)', 'Earth leakage', /ليكدج|تسريب|RCBO|RCCB/i, 5], ['حماية وتحويل وملحقات', 'Protection, changeover & accessories', /حماية (ال)?(جهد|محرك)|تحويل|سكينة|MPCB|كونتاكت/i, 6], ['قاطع عمومي MCCB', 'Moulded case (MCCB)', /^(?!.*منتشر).*(عمومي|MCCB|مولدد)/i, 4], ['أوتوماتيك رباعي', '4 poles', /رباعي/, 3], ['أوتوماتيك ثلاثي (3 فاز)', '3 poles', /ثلاثي|3 فاز|3p/i, 2], ['أوتوماتيك ثنائي', '2 poles', /ثنائي|زوجي|2 فاز/, 1], ['أوتوماتيك أحادي (1 فاز)', '1 pole', /./, 0]] },
-  panels: { K: [['شنايدر', 'Schneider', 'layout-grid', /schneider|شنايدر/i], ['السويدي', 'Elsewedy', 'layout-grid', /elsewedy|السويدي/i], ['بيتا إلكتريك', 'Beta Electric', 'layout-grid', /beta|بيتا/i], ['إيه بي بي', 'ABB', 'layout-grid', /abb/i], ['ماركات تانية', 'Other makers', 'package', /./]],
+  // panels (Ahmed, 2027-01-01): plastic boards on their own whatever the maker, then each maker on its own
+  panels: { K: [['لوحات بلاستيك', 'Plastic boards', 'layout-grid', /بلاستيك|بولي ?كربون|\bABS\b|كيادرا|kaedra|ميرفا|mureva|Thalassa PLS|فينوس|HUX50|EXEB3H/i], ['شنايدر', 'Schneider', 'layout-grid', /schneider|شنايدر/i], ['السويدي', 'Elsewedy', 'layout-grid', /elsewedy|السويدي/i], ['بيتا إلكتريك', 'Beta Electric', 'layout-grid', /beta|بيتا/i], ['إيه بي بي', 'ABB', 'layout-grid', /abb/i], ['هاجر', 'Hager', 'layout-grid', /hager|هاجر/i], ['سيجا', 'Sega', 'layout-grid', /sega|سيجا/i], ['ماركات تانية', 'Other makers', 'package', /./]],
     S: [['لوحات عداد', 'Meter boards', /عداد/, 3], ['إكسسوارات لوحات', 'Panel accessories', /^بارات|^مروحة|معلومات/, 4], ['صناديق وكبائن كنترول', 'Control boxes & enclosures', /spacial|thalassa|panelset|كنترول|بولي كربون|\d+ ?[*x×] ?\d+/i, 2], ['لوحات ضد المياه', 'Waterproof boards', /مياه|IP ?6\d|كيادرا/i, 1], ['لوحات توزيع', 'Distribution boards', /./, 0]] },
   conduits: { K: [['مصطفى محمود', 'Mostafa Mahmoud', 'cable', /مصطف[ىي] محمود|mou?stafa/i], ['بيت الهندسة', 'Engineering Home', 'cable', /بيت الهندسة/], ['الوسام', 'El Wesam', 'cable', /الوسام/], ['Smart EI','Smart EI','cable',/Smart EI/i], ['مواسير EMT ومعدن', 'EMT & metal', 'cylinder', /./]],
     S: [['جلاندات فليكسبل', 'Flexible glands', /^جلاند/, 4], ['خراطيم مقاومة للحريق', 'Fire-resistant hoses', /خرطوم.*مقاوم/, 1], ['خراطيم كهرباء', 'Electrical hoses', /خرطوم/, 0], ['فليكسبل حراري مقاوم للحريق', 'Fire-resistant flexible', /حراري/, 3], ['فليكسبل بلاستيك', 'Plastic flexible', /^(?!.*معدن).*فلي?كسبل/, 2], ['مواسير EMT وإكسسواراتها', 'EMT pipes & fittings', /./, 5]] },
@@ -5788,7 +5789,7 @@ function ltView(all, cat) {
   var primary = tile(-1, all.length, 'layout-grid', ar ? 'الكل' : 'All') + LTK.map(function (x, i) { return tile(i, all.filter(function (p) { return ltype(p).k === i; }).length, x[2], ar ? x[0] : x[1]); }).join('');
   var secondary = chip(-1, inK.length, ar ? X.all[0] : X.all[1]) + LTS.map(function (x, j) { return chip(j, inK.filter(function (p) { return ltype(p).s === j; }).length, ar ? x[0] : x[1]); }).join('');
   return { maker: MKK[cat] ? k >= 0 : cat === 'boxes' && z >= 0,
-    tiles: sfRail('<div class="ptiles" role="tablist">' + primary + '</div>', MKK[cat] ? A2('الماركات', 'Brands') : A2('نوع المنتج', 'Product type'), 'primary', (primary.match(/<button /g) || []).length) +
+    tiles: sfRail('<div class="ptiles" role="tablist">' + primary + '</div>', cat === 'panels' ? A2('البلاستيك والماركات', 'Plastic & brands') : MKK[cat] ? A2('الماركات', 'Brands') : A2('نوع المنتج', 'Product type'), 'primary', (primary.match(/<button /g) || []).length) +
       sfRail('<div class="chips brands lsty">' + secondary + '</div>', MKK[cat] ? A2('نوع المنتج', 'Product type') : cat === 'boxes' ? A2('الماركات', 'Brands') : A2('الشكل', 'Style'), 'secondary', (secondary.match(/<button /g) || []).length),
     list: inK.filter(function (p) { return z < 0 || ltype(p).s === z; }) };
 }
@@ -7289,7 +7290,7 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715445', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715446', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it

@@ -1,6 +1,6 @@
 // «اليوميات» (#days, Ahmed 2027-01-02): workers, attendance, advances and pay. Called only from bossDo() in invoice.js, after his sign-in is checked.
 // The book is the sheet of his older program «منظومة الأعمال» (same tabs, same columns, same sums), so both show the same numbers. Nothing is ever erased: a removed row gets a date in «محذوف (السلة)».
-const orders = require('./_orders.js'), crypto = require('crypto');
+const orders = require('./_orders.js'), crypto = require('crypto'), zlib = require('zlib');
 const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب', CARDS = 'صور البطاقات';
 const META = { created: 'تاريخ الإضافة', updated: 'آخر تعديل', deleted: 'محذوف (السلة)' };
 const T = {
@@ -42,8 +42,8 @@ const live = l => l.filter(r => !r.deleted);
 // what the page gets: short rows, no national ids or card photos
 const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B.set.mult,
   projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status), c: p.client, ph: p.phone, l: p.location, v: p.contractValue || 0, k: /مصنعي/.test(p.kind) ? 1 : 0 })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
-  att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: isT(a) ? 0 : a.factor || 0, k: isT(a) ? 1 : 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: isT(a) ? what(a) : a.notes })),
-  pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
+  att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: isT(a) ? 0 : a.factor || 0, k: isT(a) ? 1 : 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: isT(a) ? what(a) : a.notes, c: a.created })),
+  pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, c: a.created, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
   got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })),
   items: live(B.items.rows).map(a => ({ id: a.id, p: a.projectId, n: a.name, u: a.unit, g: a.price || 0, z: a.plan || 0 })),
   log: live(B.done.rows).filter(a => a.date && !a.itemId).map(a => ({ d: a.date, p: a.projectId, m: a.itemName, c: a.qty === '' ? null : a.qty })),
@@ -121,9 +121,11 @@ async function report(b) {
   const pc = N.filter(x => x.qty !== ''), d = { rep: 1, n: txt(p.name, 80), c: txt(p.client, 80), l: txt(p.location, 120), a: a < '2001' ? [...all, ...G].map(x => x.date).sort()[0] || z : a, b: z, at: now().slice(0, 16), v: p.contractValue || 0, work: s(W, 'total'), workP: s(W.filter(inn), 'total'), got: s(G, 'collected'), gotP: s(G.filter(inn), 'collected'), pct: pc.length ? pc[pc.length - 1].qty : null,
     items: its.map(id => { const i = B.items.rows.find(x => x.id === id) || {}, l = W.filter(x => x.itemId === id), t = l[l.length - 1] || {}; return [i.name || t.itemName || '', i.unit || t.unit || '', i.plan || 0, s(l.filter(inn), 'qty'), s(l, 'qty')]; }),
     days: [...new Set(all.filter(inn).map(x => x.date))].map(k => [k, W.filter(x => x.date === k).map(x => [x.itemName, x.unit, x.qty || 0, x.total || 0]), N.filter(x => x.date === k).map(x => x.itemName).join('\n'), (N.find(x => x.date === k && x.qty !== '') || { qty: null }).qty]), pay: G.filter(inn).map(x => [x.date, x.collected, txt(x.method, 20), txt(x.title, 80)]) };
-  if (!b.send) return { data: d }; if (JSON.stringify(d).length > 48000) return { data: d };
-  const key = newKey(); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, p.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
+  if (!b.send) return { data: d };
+  const key = newKey(); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, p.id, a, z, now(), pack(d)]] }) }); return { key, data: d };
 }
+// one cell holds 50,000 letters: years of work are squeezed first
+const pack = d => { const s = JSON.stringify(d); if (s.length < 45000) return s; const g = 'gz:' + zlib.gzipSync(s).toString('base64'); if (g.length > 49000) throw new Error('slip size'); return g; }, unpack = s => JSON.parse(/^gz:/.test(s) ? zlib.gunzipSync(Buffer.from(s.slice(3), 'base64')).toString() : s);
 const newKey = () => Array.from(crypto.randomBytes(24), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
 const col = async (t, a) => (await api('/values/' + encodeURIComponent(q(t, a)))).values || [], IMG = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]{200,}={0,2}$/;
 async function pics() { const o = {}; (await col(PICS, 'A2:B500')).forEach(r => { if (r[0] && IMG.test(r[1] || '')) o[r[0]] = r[1]; }); return { pics: o }; }
@@ -134,15 +136,16 @@ async function pic(b) { // his photo, 320 px, kept as text in the private sheet 
 }
 // a worker's account for a period, frozen as it was sent; he opens it with a secret key (kashf.html#<key>) for 120 days. No phone and nobody else's numbers in it.
 async function slip(b) {
-  const B = await book(), w = B.workers.rows.find(x => x.id === b.w), a = date(b.a), z = okDate(b.b); if (!w || !a || !z || a > z || (Date.parse(z) - Date.parse(a)) / 864e5 > 100) return { code: 400, err: 'bad' };
+  const B = await book(), w = B.workers.rows.find(x => x.id === b.w), a = date(b.a), z = okDate(b.b); if (!w || !a || !z || a > z) return { code: 400, err: 'bad' };
   const at = live(B.attendance.rows).filter(x => x.workerId === w.id && x.date), py = live(B.payments.rows).filter(x => x.workerId === w.id && x.date), s = (l, k) => r2(l.reduce((t, x) => t + (x[k] || 0), 0)), inn = x => x.date >= a && x.date <= z, old = x => x.date < a, by = (x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0, A = at.filter(inn).sort(by), P = py.filter(inn).sort(by), adv = P.filter(x => /سلف/.test(x.type));
-  const d = { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), t: txt(w.trade, 40), a, b: z, old: r2(s(at.filter(old), 'total') - s(py.filter(old), 'amount')), f: s(A.filter(x => !isT(x)), 'factor'), tr: A.filter(isT).length, work: s(A, 'total'), adv: s(adv, 'amount'), at: now().slice(0, 16),
-    days: A.map(x => [x.date, txt(x.projectName, 40) + (isT(x) && what(x) ? '، ' + txt(what(x), 40) : ''), isT(x) ? 0 : x.factor || 0, x.otHours || 0, x.transport || 0, x.deductions || 0, x.total || 0]), pay: P.map(x => [x.date, /سلف/.test(x.type) ? 1 : 0, x.amount || 0, txt(x.method, 20)]) }; d.paid = r2(s(P, 'amount') - d.adv); d.net = r2(d.old + d.work - d.adv - d.paid);
-  const key = newKey(); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, w.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
+  const lg = {}; live(B.done.rows).forEach(x => { if (!x.itemId && x.itemName) lg[x.date + x.projectId] = x.itemName; }); // what the site did that day, when he has no note of his own
+  const d = { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), t: txt(w.trade, 40), a: a < '2001' ? [...A, ...P].map(x => x.date).sort()[0] || z : a, b: z, since: [...at].sort(by).map(x => x.date)[0] || '', old: r2(s(at.filter(old), 'total') - s(py.filter(old), 'amount')), f: s(A.filter(x => !isT(x)), 'factor'), tr: A.filter(isT).length, work: s(A, 'total'), adv: s(adv, 'amount'), at: now().slice(0, 16),
+    days: A.map(x => [x.date, txt(x.projectName, 40) + (isT(x) && what(x) ? '، ' + txt(what(x), 40) : ''), isT(x) ? 0 : x.factor || 0, x.otHours || 0, x.transport || 0, x.deductions || 0, x.total || 0, isT(x) ? '' : txt(x.notes || lg[x.date + x.projectId], 160)]), pay: P.map(x => [x.date, /سلف/.test(x.type) ? 1 : 0, x.amount || 0, txt(x.method, 20)]) }; d.paid = r2(s(P, 'amount') - d.adv); d.net = r2(d.old + d.work - d.adv - d.paid);
+  const key = newKey(); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, w.id, a, z, now(), pack(d)]] }) }); return { key, data: d };
 }
 async function open(key) {
   if (!/^[a-z2-9]{24}$/.test(key)) return null; const i = (await col(SLIPS, 'A2:A20000')).findIndex(r => r[0] === key); if (i < 0) return null;
-  const r = (await col(SLIPS, 'A' + (i + 2) + ':F' + (i + 2)))[0] || []; if (Date.now() - Date.parse(String(r[4]).replace(' ', 'T') + 'Z') > 120 * 864e5) return null; return Object.assign(JSON.parse(r[5]), { pic: (await pics().catch(() => ({ pics: {} }))).pics[r[1]] || '' });
+  const r = (await col(SLIPS, 'A' + (i + 2) + ':F' + (i + 2)))[0] || []; if (Date.now() - Date.parse(String(r[4]).replace(' ', 'T') + 'Z') > 120 * 864e5) return null; return Object.assign(unpack(r[5]), { pic: (await pics().catch(() => ({ pics: {} }))).pics[r[1]] || '' });
 }
 // the account as a real PDF file (/k/<key>.pdf), made on his device; text in pieces of 45,000 letters from column G. Only the newest one of each worker is kept
 const KEY = /^[a-z2-9]{24}$/, CUT = 45000, cutUp = (s, n) => Array.from({ length: n }, (_, i) => s.slice(i * CUT, (i + 1) * CUT));

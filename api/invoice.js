@@ -326,6 +326,10 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');
     try { const no = String(req.query.inv); if (!req.query.k || !await orders.knows(no, String(req.query.k))) return res.end('{}'); return res.end(JSON.stringify(await orders.invoiceOf(no) || {})); } catch (e) { console.error('inv', e.message); return fail(502, 'inv'); }
   }
+  if (req.method === 'GET' && (req.query || {}).slip) { // a worker's own account (kashf.html), only with its secret key
+    res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex'); if (tooMany(ip0 + '#k', 40)) return fail(429, 'busy');
+    try { const d = await require('./_days.js').open(String(req.query.slip)); return d ? res.end(JSON.stringify(d)) : fail(404, 'none'); } catch (e) { console.error('slip', e.message); return fail(502, 'book'); }
+  }
   if (req.method === 'GET' && (req.query || {}).mail) {
     if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); // does the mail work: the Gmail script answers, the Resend key is accepted, the domain is verified; sends nothing
     const gm = await orders.mailer(), out = { gmail: false, key: false, domain: 'none', env: String(process.env.OWNER_EMAIL || '').replace(/^(.{3}).*?(.{3}@.*)$/, '$1…$2'), owners: (await orders.owners()).length };

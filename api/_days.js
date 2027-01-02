@@ -1,15 +1,16 @@
 // «اليوميات» (#days, Ahmed 2027-01-02): workers, attendance, advances and pay. Called only from bossDo() in invoice.js, after his sign-in is checked.
 // The book is the sheet of his older program «منظومة الأعمال» (same tabs, same columns, same sums), so both show the same numbers. Nothing is ever erased: a removed row gets a date in «محذوف (السلة)».
-const orders = require('./_orders.js');
-const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات';
+const orders = require('./_orders.js'), crypto = require('crypto');
+const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب';
 const META = { created: 'تاريخ الإضافة', updated: 'آخر تعديل', deleted: 'محذوف (السلة)' };
 const T = {
-  projects: ['المشروعات', { id: 'الكود', name: 'اسم المشروع / الشركة', status: 'حالة المشروع' }],
+  projects: ['المشروعات', { id: 'الكود', name: 'اسم المشروع / الشركة', client: 'العميل / المالك', phone: 'تليفون العميل', location: 'الموقع والعنوان', contractValue: 'قيمة العقد', startDate: 'تاريخ البدء', status: 'حالة المشروع' }],
   workers: ['العمالة', { id: 'الكود', name: 'الاسم', trade: 'المهنة / التخصص', wage: 'اليومية الأساسية', status: 'حالة العمل', phone: 'رقم الهاتف', startDate: 'تاريخ بدء العمل' }],
   attendance: ['اليوميات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', workerId: 'كود العامل', workerName: 'العامل', wage: 'اليومية', factor: 'نسبة الحضور', otHours: 'ساعات الإضافي', otPay: 'أجر الإضافي', transport: 'الانتقالات', deductions: 'الخصومات', total: 'مستحق اليوم', notes: 'بيان الأعمال والملاحظات' }],
-  payments: ['السلف والمدفوعات', { id: 'الكود', date: 'التاريخ', workerId: 'كود العامل', workerName: 'العامل', type: 'نوع المعاملة', amount: 'المبلغ', method: 'طريقة الصرف', notes: 'ملاحظات' }]
+  payments: ['السلف والمدفوعات', { id: 'الكود', date: 'التاريخ', workerId: 'كود العامل', workerName: 'العامل', type: 'نوع المعاملة', amount: 'المبلغ', method: 'طريقة الصرف', notes: 'ملاحظات' }],
+  claims: ['التحصيلات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', title: 'بيان الدفعة / رقم المستخلص', approved: 'القيمة المعتمدة', collected: 'المحصل', method: 'طريقة التحويل / المرجع', status: 'حالة السداد', paidDate: 'تاريخ الصرف الفعلي' }]
 };
-const NUM = ['wage', 'factor', 'otHours', 'otPay', 'transport', 'deductions', 'total', 'amount'];
+const NUM = ['wage', 'factor', 'otHours', 'otPay', 'transport', 'deductions', 'total', 'amount', 'contractValue', 'approved', 'collected'];
 const FAC = [0, 0.5, 1, 1.5, 2], TYPES = ['سلفة مؤقتة', 'دفعة قبض أسبوعي'], WAYS = ['نقداً كاش', 'إنستاباي', 'فودافون كاش', 'تحويل بنكي'], STS = ['نشط', 'إجازة', 'متوقف'];
 const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n), r2 = n => Math.round(n * 100) / 100;
 const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(orders.west(v == null ? '' : v)).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
@@ -29,22 +30,23 @@ async function book() {
   names.forEach((k, i) => {
     const head = (v[i][0] || []).map(h => String(h).trim()), cols = Object.assign({}, T[k][1], META), at = {};
     Object.keys(cols).forEach(c => { at[c] = head.indexOf(cols[c]); if (at[c] < 0) throw new Error('columns'); });
-    B[k] = { at, width: head.length, rows: v[i].slice(1).map((r, n) => { const o = { _n: n + 2, _r: r }; Object.keys(at).forEach(c => { const x = r[at[c]]; o[c] = NUM.includes(c) ? (x === '' || x == null ? '' : num(x)) : c === 'date' || c === 'startDate' ? date(x) : String(x == null ? '' : x).trim(); }); return o; }).filter(o => o.id) };
+    B[k] = { at, width: head.length, rows: v[i].slice(1).map((r, n) => { const o = { _n: n + 2, _r: r }; Object.keys(at).forEach(c => { const x = r[at[c]]; o[c] = NUM.includes(c) ? (x === '' || x == null ? '' : num(x)) : c === 'date' || c === 'startDate' || c === 'paidDate' ? date(x) : String(x == null ? '' : x).trim(); }); return o; }).filter(o => o.id) };
   });
   const s = {}; v[names.length].forEach(r => { if (r[2]) s[r[2]] = r[1]; }); B.set = { hours: num(s.hoursPerDay) || 8, mult: num(s.otMultiplier) || 1, week: s.weekStart === '' || s.weekStart == null ? 5 : num(s.weekStart) }; return B;
 }
 const live = l => l.filter(r => !r.deleted);
 // what the page gets: short rows, no national ids or card photos
 const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B.set.mult,
-  projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status) })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
+  projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status), c: p.client, ph: p.phone, l: p.location, v: p.contractValue || 0 })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
   att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: a.factor || 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: a.notes })),
-  pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })) });
+  pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
+  got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })) });
 async function save(b) {
   const ops = Array.isArray(b.ops) ? b.ops.slice(0, 80) : []; if (!ops.length) return { code: 400, err: 'bad' };
   const B = await book(), at = now(), touched = new Map(), fresh = [], log = [], bad = [];
   const find = (k, id) => B[k].rows.find(r => r.id === id), name = (k, id) => (find(k, id) || {}).name || '', f = n => num(n).toLocaleString('en-US');
   const bare = o => { const x = {}; Object.keys(o).forEach(k => { if (k[0] !== '_') x[k] = o[k]; }); return JSON.stringify(x); };
-  const sum = (k, r) => k === 'attendance' ? [r.date, r.workerName, r.projectName, 'حضور ' + (r.factor || 0), f(r.total) + ' ج'].join(' · ') : k === 'payments' ? [r.date, r.workerName, r.type, f(r.amount) + ' ج'].join(' · ') : r.name;
+  const sum = (k, r) => k === 'attendance' ? [r.date, r.workerName, r.projectName, 'حضور ' + (r.factor || 0), f(r.total) + ' ج'].join(' · ') : k === 'payments' ? [r.date, r.workerName, r.type, f(r.amount) + ' ج'].join(' · ') : k === 'claims' ? [r.date, r.projectName, r.title, 'محصل ' + f(r.collected) + ' ج'].join(' · ') : r.name;
   const put = (k, r, v, what) => { const old = r ? bare(r) : ''; if (!r) { r = { _new: 1, _r: [], created: at, deleted: '' }; B[k].rows.push(r); fresh.push([k, r]); } Object.assign(r, v, { updated: at }); if (!r._new) touched.set(r, k); log.push([at, what || (old ? 'تعديل' : 'إضافة'), T[k][0], r.id, sum(k, r) + ' (من صفحة اليوميات)', old, bare(r)]); return r; };
   const newId = p => p + '-' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 46656).toString(36).toUpperCase().padStart(3, '0');
   ops.forEach((o, i) => {
@@ -64,7 +66,16 @@ async function save(b) {
       const n = txt(o.n, 60), a = amt(o.g, 100000), r = find('workers', o.id); if (!/^W[A-Z0-9-]{3,26}$/.test(o.id || '') || !n || a == null || !STS.includes(o.s)) return no('bad');
       if (B.workers.rows.some(x => !x.deleted && x.id !== o.id && x.name === n)) return no('same');
       put('workers', r, Object.assign({ id: o.id, name: n, wage: a, trade: txt(o.t, 60), phone: txt(o.ph, 20), status: o.s }, r ? {} : { startDate: day() }));
-    } else if (o.do === 'project') { const n = txt(o.n, 80); if (!/^P-[A-Z0-9]{6,24}$/.test(o.id || '') || !n || find('projects', o.id)) return n ? undefined : no('bad'); if (B.projects.rows.some(x => !x.deleted && x.name === n)) return no('same'); put('projects', null, { id: o.id, name: n, status: 'نشط' }); }
+    } else if (o.do === 'project') { // a site and its client
+      const n = txt(o.n, 80), v = amt(o.v || 0, 1e9), r = find('projects', o.id); if (!/^P[A-Z0-9-]{3,26}$/.test(o.id || '') || !n || v == null) return no('bad'); if (B.projects.rows.some(x => !x.deleted && x.id !== o.id && x.name === n)) return no('same');
+      put('projects', r, Object.assign({ id: o.id, name: n, client: txt(o.c, 80), phone: txt(o.ph, 20), location: txt(o.l, 160), contractValue: v || '', status: o.off ? 'منتهي' : r && !/منتهي/.test(r.status) ? r.status : 'نشط' }, r ? {} : { startDate: day() }));
+    } else if (o.do === 'got') { // money received from a client
+      const d = okDate(o.d), p = find('projects', o.p), a = amt(o.a, 1e9); if (!/^C-[A-Z0-9]{8,24}$/.test(o.id || '') || !d || !p || !a || !WAYS.includes(o.h)) return no('bad'); if (find('claims', o.id)) return;
+      put('claims', null, { id: o.id, date: d, projectId: p.id, projectName: p.name, title: txt(o.m, 120) || 'دفعة من العميل', approved: a, collected: a, method: o.h, status: 'محصل بالكامل', paidDate: d });
+    } else if (o.do === 'ungot') { const r = find('claims', o.id); if (!r) return no('none'); if (!r.deleted) put('claims', r, { deleted: at }, 'نقل للسلة'); }
+    else if (o.do === 'del') { // only what nothing hangs on: with days or money recorded he is stopped / the site is closed instead, or the sums would lose their owner
+      const k = o.k === 'worker' ? 'workers' : o.k === 'project' ? 'projects' : '', r = k && find(k, o.id), c = k === 'workers' ? 'workerId' : 'projectId'; if (!r) return no('none'); if (['attendance', 'payments', 'claims'].some(t => B[t].rows.some(x => !x.deleted && x[c] === r.id))) return no('used'); if (!r.deleted) put(k, r, { deleted: at }, 'نقل للسلة');
+    }
     else no('bad');
   });
   const line = (k, r) => { const a = r._r.slice(); while (a.length < B[k].width) a.push(''); Object.keys(B[k].at).forEach(c => { if (r[c] !== undefined) a[B[k].at[c]] = r[c]; }); return a.map(x => x == null ? '' : x); };
@@ -73,4 +84,24 @@ async function save(b) {
   if (log.length) await api('/values/' + encodeURIComponent(q(LOG, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: log }) }).catch(e => console.error('days log', e.message));
   return Object.assign({ bad }, give(B));
 }
-module.exports = { run: async b => { try { return b.do === 'load' ? give(await book()) : b.do === 'save' ? await save(b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } }, date };
+const col = async (t, a) => (await api('/values/' + encodeURIComponent(q(t, a)))).values || [], IMG = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]{200,}={0,2}$/;
+async function pics() { const o = {}; (await col(PICS, 'A2:B500')).forEach(r => { if (r[0] && IMG.test(r[1] || '')) o[r[0]] = r[1]; }); return { pics: o }; }
+async function pic(b) { // his photo, 320 px, kept as text in the private sheet only
+  const w = String(b.w || ''), im = String(b.img || ''); if (!/^W[A-Z0-9-]{3,26}$/.test(w) || (im && (im.length > 48000 || !IMG.test(im)))) return { code: 400, err: 'bad' };
+  const i = (await col(PICS, 'A2:A500')).findIndex(r => r[0] === w), v = [[w, im, now()]];
+  if (i >= 0) await api('/values/' + encodeURIComponent(q(PICS, 'A' + (i + 2) + ':C' + (i + 2))) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: v }) }); else if (im) await api('/values/' + encodeURIComponent(q(PICS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: v }) }); return { ok: true };
+}
+// a worker's account for a period, frozen as it was sent; he opens it with a secret key (kashf.html#<key>) for 120 days. No phone and nobody else's numbers in it.
+async function slip(b) {
+  const B = await book(), w = B.workers.rows.find(x => x.id === b.w), a = date(b.a), z = okDate(b.b); if (!w || !a || !z || a > z || (Date.parse(z) - Date.parse(a)) / 864e5 > 100) return { code: 400, err: 'bad' };
+  const at = live(B.attendance.rows).filter(x => x.workerId === w.id && x.date), py = live(B.payments.rows).filter(x => x.workerId === w.id && x.date), s = (l, k) => r2(l.reduce((t, x) => t + (x[k] || 0), 0)), inn = x => x.date >= a && x.date <= z, old = x => x.date < a, by = (x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0, A = at.filter(inn).sort(by), P = py.filter(inn).sort(by), adv = P.filter(x => /سلف/.test(x.type));
+  const d = { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), t: txt(w.trade, 40), a, b: z, old: r2(s(at.filter(old), 'total') - s(py.filter(old), 'amount')), f: s(A, 'factor'), work: s(A, 'total'), adv: s(adv, 'amount'), at: now().slice(0, 16),
+    days: A.map(x => [x.date, txt(x.projectName, 40), x.factor || 0, x.otHours || 0, x.transport || 0, x.deductions || 0, x.total || 0]), pay: P.map(x => [x.date, /سلف/.test(x.type) ? 1 : 0, x.amount || 0, txt(x.method, 20)]) }; d.paid = r2(s(P, 'amount') - d.adv); d.net = r2(d.old + d.work - d.adv - d.paid);
+  const key = Array.from(crypto.randomBytes(24), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, w.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
+}
+async function open(key) {
+  if (!/^[a-z2-9]{24}$/.test(key)) return null; const i = (await col(SLIPS, 'A2:A20000')).findIndex(r => r[0] === key); if (i < 0) return null;
+  const r = (await col(SLIPS, 'A' + (i + 2) + ':F' + (i + 2)))[0] || []; if (Date.now() - Date.parse(String(r[4]).replace(' ', 'T') + 'Z') > 120 * 864e5) return null; return Object.assign(JSON.parse(r[5]), { pic: (await pics().catch(() => ({ pics: {} }))).pics[r[1]] || '' });
+}
+const DO = { load: async () => give(await book()), save, pics, pic, slip };
+module.exports = { open, date, run: async b => { try { return Object.prototype.hasOwnProperty.call(DO, b.do) ? await DO[b.do](b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } } };

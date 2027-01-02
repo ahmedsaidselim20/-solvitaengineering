@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), { execFile
 const R = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(R, f), 'utf8'), bad = [], need = (ok, t) => { if (!ok) bad.push(t); };
 const files = execFileSync('git', ['ls-files', '-z'], { cwd: R, encoding: 'utf8', maxBuffer: 1e8 }).split('\0').filter(Boolean), text = files.filter(f => /\.(js|html|json|md|yml|css|gs|txt|xml)$/.test(f) && fs.existsSync(path.join(R, f)));
 // 1. nothing missing
-['index.html', 'version.json', 'sw.js', 'boq.js', 'days.js', 'prods.js', 'back.js', 'terms.html', 'refund-policy.html', 'privacy.html', 'delete-account.html', '.well-known/assetlinks.json', 'vercel.json', 'favicon.ico', 'p/manifest.js', 'sheet-backup.json', 'AGENTS.md', 'CLAUDE.md', 'README.md',
+['index.html', 'version.json', 'sw.js', 'boq.js', 'days.js', 'slip.js', 'kashf.html', 'prods.js', 'back.js', 'terms.html', 'refund-policy.html', 'privacy.html', 'delete-account.html', '.well-known/assetlinks.json', 'vercel.json', 'favicon.ico', 'p/manifest.js', 'sheet-backup.json', 'AGENTS.md', 'CLAUDE.md', 'README.md',
   'api/invoice.js', 'api/_orders.js', 'api/_data.js', 'api/_seo.js', 'api/_xpay.js', 'api/_bosta.js', 'api/_market.js', 'api/_prods.js', 'api/_boq.js', 'api/_days.js', 'api/_guard.js', 'api/_net.js', 'tools/guard.js', '.github/workflows/guard.yml', '.github/workflows/backup.yml'].forEach(f => need(fs.existsSync(path.join(R, f)), 'ملف ناقص: ' + f));
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 const html = read('index.html');

@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كشف حسابك | سولفيتا الهندسية</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta property="og:title" content="كشف حسابك مع سولفيتا الهندسية"><meta property="og:description" content="افتحه تشوف أيام شغلك وحسابك، وتنزّله PDF"><meta property="og:image" content="https://www.solvitaengineering.com/icon-512.png"><link rel="icon" href="/favicon.ico">
+<style>body{margin:0;background:#fff;color:#1b2740;font:16px/1.6 Tahoma,Arial,sans-serif}#m{padding:70px 24px;text-align:center}#b{position:sticky;bottom:0;background:#fff;padding:12px 24px 18px;max-width:620px;margin:20px auto 0;box-sizing:border-box}#b button{width:100%;min-height:54px;border:0;border-radius:16px;background:#f2c14e;color:#1a1205;font:700 18px "Slip Naskh",Tahoma,sans-serif;cursor:pointer}#b button:disabled{opacity:.6}:focus-visible{outline:3px solid #0b1b33;outline-offset:3px}</style></head><body>
+<div id="v"><p id="m">جاري فتح كشف الحساب…</p></div><div id="b" hidden><button id="p" type="button">نزّله PDF</button></div><noscript>افتح الصفحة من متصفح الموبايل.</noscript>
+<script src="/slip.js"></script><script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, k = location.hash.slice(1), say = function (t) { $('v').innerHTML = '<p id="m"></p>'; $('m').textContent = t; };
+  window.addEventListener('hashchange', function () { location.reload(); });
+  if (!/^[a-z2-9]{24}$/.test(k)) return say('اللينك ناقص. افتحه من رسالة الواتساب نفسها.');
+  fetch('/api/invoice?slip=' + k, { cache: 'no-store' }).then(function (r) { if (r.status === 404) throw new Error('none'); if (!r.ok) throw new Error('net'); return r.json(); }).then(function (d) {
+    $('v').innerHTML = SolvitaSlip.view(d); $('b').hidden = false;
+    $('p').onclick = function () { var b = $('p'); b.disabled = true; b.textContent = 'بيتجهز…'; SolvitaSlip.blob(d).then(function (x) { SolvitaSlip.save(x, 'Solvita-' + d.b + '.pdf'); b.disabled = false; b.textContent = 'نزّله PDF'; }, function () { b.disabled = false; b.textContent = 'ماتجهزش، جرّب تاني'; }); };
+  }, function (e) { say(e.message === 'none' ? 'الكشف ده انتهى أو مش موجود. اطلب كشف جديد.' : 'الكشف مافتحش. راجع النت وافتحه تاني.'); });
+})();
+</script></body></html>

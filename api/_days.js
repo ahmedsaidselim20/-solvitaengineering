@@ -1,7 +1,7 @@
 // «اليوميات» (#days, Ahmed 2027-01-02): workers, attendance, advances and pay. Called only from bossDo() in invoice.js, after his sign-in is checked.
 // The book is the sheet of his older program «منظومة الأعمال» (same tabs, same columns, same sums), so both show the same numbers. Nothing is ever erased: a removed row gets a date in «محذوف (السلة)».
 const orders = require('./_orders.js'), crypto = require('crypto');
-const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب';
+const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب', CARDS = 'صور البطاقات';
 const META = { created: 'تاريخ الإضافة', updated: 'آخر تعديل', deleted: 'محذوف (السلة)' };
 const T = {
   projects: ['المشروعات', { id: 'الكود', name: 'اسم المشروع / الشركة', client: 'العميل / المالك', phone: 'تليفون العميل', location: 'الموقع والعنوان', contractValue: 'قيمة العقد', startDate: 'تاريخ البدء', status: 'حالة المشروع', kind: 'نوع التعاقد' }],
@@ -37,11 +37,12 @@ async function book() {
   });
   const s = {}; v[names.length].forEach(r => { if (r[2]) s[r[2]] = r[1]; }); B.set = { hours: num(s.hoursPerDay) || 8, mult: num(s.otMultiplier) || 1, week: s.weekStart === '' || s.weekStart == null ? 5 : num(s.weekStart) }; return B;
 }
+const TR = 'طريحة: ', isT = a => String(a.notes || '').startsWith(TR.trim()), what = a => String(a.notes || '').slice(TR.length - 1).trim(); // a job for a fixed amount instead of a day's wage: wage = its amount, factor 1 (so the older program adds it up right), the name after the word in the note
 const live = l => l.filter(r => !r.deleted);
 // what the page gets: short rows, no national ids or card photos
 const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B.set.mult,
   projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status), c: p.client, ph: p.phone, l: p.location, v: p.contractValue || 0, k: /مصنعي/.test(p.kind) ? 1 : 0 })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
-  att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: a.factor || 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: a.notes })),
+  att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: isT(a) ? 0 : a.factor || 0, k: isT(a) ? 1 : 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: isT(a) ? what(a) : a.notes })),
   pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
   got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })),
   items: live(B.items.rows).map(a => ({ id: a.id, p: a.projectId, n: a.name, u: a.unit, g: a.price || 0 })),
@@ -61,9 +62,10 @@ async function save(b) {
       const d = okDate(o.d), w = find('workers', o.w), p = find('projects', o.p), fa = Number(o.f); if (!d || !w || !p || !FAC.includes(fa)) return no('bad');
       const same = B.attendance.rows.filter(r => r.date === d && r.workerId === w.id && r.projectId === p.id), r = same.find(x => !x.deleted) || same.find(x => x._new);
       if (!fa) { live(same).forEach(x => put('attendance', x, { deleted: at }, 'نقل للسلة')); return; }
-      const wage = r && !r.deleted ? r.wage || 0 : w.wage || 0, h = o.o == null ? (r && !r.deleted && r.otHours) || 0 : amt(o.o, 24), tr = o.tr == null ? (r && !r.deleted && r.transport) || 0 : amt(o.tr, 100000), x = o.x == null ? (r && !r.deleted && r.deductions) || 0 : amt(o.x, 100000); if (h == null || tr == null || x == null) return no('bad');
+      const tk = o.k == null ? null : amt(o.k, 1000000); if (o.k != null && !tk) return no('bad');
+      const wage = tk || (r && !r.deleted && !isT(r) ? r.wage || 0 : w.wage || 0), h = tk ? 0 : o.o == null ? (r && !r.deleted && r.otHours) || 0 : amt(o.o, 24), tr = o.tr == null ? (r && !r.deleted && r.transport) || 0 : amt(o.tr, 100000), x = o.x == null ? (r && !r.deleted && r.deductions) || 0 : amt(o.x, 100000); if (h == null || tr == null || x == null) return no('bad');
       const ot = h ? r2(h * wage / B.set.hours * B.set.mult) : 0;
-      put('attendance', r, { id: (r && r.id) || newId('A'), date: d, projectId: p.id, projectName: p.name, workerId: w.id, workerName: w.name, wage, factor: fa, otHours: h || '', otPay: ot, transport: tr || '', deductions: x || '', total: r2(wage * fa + ot + tr - x), notes: o.m == null ? (r && r.notes) || '' : txt(o.m, 300), deleted: '' });
+      put('attendance', r, { id: (r && r.id) || newId('A'), date: d, projectId: p.id, projectName: p.name, workerId: w.id, workerName: w.name, wage, factor: fa, otHours: h || '', otPay: ot, transport: tr || '', deductions: x || '', total: r2(wage * fa + ot + tr - x), notes: tk ? TR + txt(o.m, 280) : o.m == null ? (r && r.notes) || '' : txt(o.m, 300), deleted: '' });
     } else if (o.do === 'pay') { // the page names the row, so a repeated press or a lost answer never records the money twice
       const d = okDate(o.d), w = find('workers', o.w), a = amt(o.a, 1000000); if (!/^M-[A-Z0-9]{8,24}$/.test(o.id || '') || !d || !w || !a || !WAYS.includes(o.h)) return no('bad'); if (find('payments', o.id)) return;
       put('payments', null, { id: o.id, date: d, workerId: w.id, workerName: w.name, type: TYPES[o.k === 'pay' ? 1 : 0], amount: a, method: o.h, notes: txt(o.m, 300) });
@@ -116,13 +118,37 @@ async function pic(b) { // his photo, 320 px, kept as text in the private sheet 
 async function slip(b) {
   const B = await book(), w = B.workers.rows.find(x => x.id === b.w), a = date(b.a), z = okDate(b.b); if (!w || !a || !z || a > z || (Date.parse(z) - Date.parse(a)) / 864e5 > 100) return { code: 400, err: 'bad' };
   const at = live(B.attendance.rows).filter(x => x.workerId === w.id && x.date), py = live(B.payments.rows).filter(x => x.workerId === w.id && x.date), s = (l, k) => r2(l.reduce((t, x) => t + (x[k] || 0), 0)), inn = x => x.date >= a && x.date <= z, old = x => x.date < a, by = (x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0, A = at.filter(inn).sort(by), P = py.filter(inn).sort(by), adv = P.filter(x => /سلف/.test(x.type));
-  const d = { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), t: txt(w.trade, 40), a, b: z, old: r2(s(at.filter(old), 'total') - s(py.filter(old), 'amount')), f: s(A, 'factor'), work: s(A, 'total'), adv: s(adv, 'amount'), at: now().slice(0, 16),
-    days: A.map(x => [x.date, txt(x.projectName, 40), x.factor || 0, x.otHours || 0, x.transport || 0, x.deductions || 0, x.total || 0]), pay: P.map(x => [x.date, /سلف/.test(x.type) ? 1 : 0, x.amount || 0, txt(x.method, 20)]) }; d.paid = r2(s(P, 'amount') - d.adv); d.net = r2(d.old + d.work - d.adv - d.paid);
+  const d = { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), t: txt(w.trade, 40), a, b: z, old: r2(s(at.filter(old), 'total') - s(py.filter(old), 'amount')), f: s(A.filter(x => !isT(x)), 'factor'), tr: A.filter(isT).length, work: s(A, 'total'), adv: s(adv, 'amount'), at: now().slice(0, 16),
+    days: A.map(x => [x.date, txt(x.projectName, 40) + (isT(x) && what(x) ? '، ' + txt(what(x), 40) : ''), isT(x) ? 0 : x.factor || 0, x.otHours || 0, x.transport || 0, x.deductions || 0, x.total || 0]), pay: P.map(x => [x.date, /سلف/.test(x.type) ? 1 : 0, x.amount || 0, txt(x.method, 20)]) }; d.paid = r2(s(P, 'amount') - d.adv); d.net = r2(d.old + d.work - d.adv - d.paid);
   const key = Array.from(crypto.randomBytes(24), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, w.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
 }
 async function open(key) {
   if (!/^[a-z2-9]{24}$/.test(key)) return null; const i = (await col(SLIPS, 'A2:A20000')).findIndex(r => r[0] === key); if (i < 0) return null;
   const r = (await col(SLIPS, 'A' + (i + 2) + ':F' + (i + 2)))[0] || []; if (Date.now() - Date.parse(String(r[4]).replace(' ', 'T') + 'Z') > 120 * 864e5) return null; return Object.assign(JSON.parse(r[5]), { pic: (await pics().catch(() => ({ pics: {} }))).pics[r[1]] || '' });
 }
-const DO = { load: async () => give(await book()), save, pics, pic, slip };
-module.exports = { open, date, run: async b => { try { return Object.prototype.hasOwnProperty.call(DO, b.do) ? await DO[b.do](b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } } };
+// the account as a real PDF file (/k/<key>.pdf), made on his device; text in pieces of 45,000 letters from column G. Only the newest one of each worker is kept
+const KEY = /^[a-z2-9]{24}$/, CUT = 45000, cutUp = (s, n) => Array.from({ length: n }, (_, i) => s.slice(i * CUT, (i + 1) * CUT));
+const putRange = (t, a, v) => api('/values/' + encodeURIComponent(q(t, a)) + '?valueInputOption=RAW', { method: 'PUT', body: JSON.stringify({ values: v }) });
+async function slipPdf(b) {
+  const f = String(b.pdf || ''); if (!KEY.test(b.key || '') || f.length > CUT * 20 || !/^JVBER[A-Za-z0-9+\/]+={0,2}$/.test(f)) return { code: 400, err: 'bad' };
+  const l = await col(SLIPS, 'A2:B20000'), i = l.findIndex(r => r[0] === b.key); if (i < 0) return { code: 404, err: 'none' };
+  const has = (await col(SLIPS, 'G2:G20000')), old = l.map((r, n) => n).filter(n => n !== i && l[n][1] === l[i][1] && (has[n] || [])[0]);
+  await putRange(SLIPS, 'G' + (i + 2) + ':Z' + (i + 2), [cutUp(f, 20)]); for (const n of old.slice(0, 5)) await putRange(SLIPS, 'G' + (n + 2) + ':Z' + (n + 2), [Array(20).fill('')]); return { ok: true };
+}
+async function openPdf(key) {
+  if (!KEY.test(key)) return null; const i = (await col(SLIPS, 'A2:A20000')).findIndex(r => r[0] === key); if (i < 0) return null;
+  const r = (await col(SLIPS, 'E' + (i + 2) + ':Z' + (i + 2)))[0] || []; if (Date.now() - Date.parse(String(r[0]).replace(' ', 'T') + 'Z') > 120 * 864e5) return null; const f = r.slice(2).join(''); return f ? Buffer.from(f, 'base64') : null;
+}
+// identity card photos, front and back, of a worker or a client: private sheet only, sent only when he opens that person, never in load()
+const WHO = /^[WP][A-Z0-9-]{3,26}$/;
+async function card(b) {
+  const id = String(b.id || ''), im = String(b.img || ''); if (!WHO.test(id) || !/^[fb]$/.test(b.side || '') || (im && (im.length > CUT * 4 || !IMG.test(im)))) return { code: 400, err: 'bad' };
+  const k = id + ':' + b.side, i = (await col(CARDS, 'A2:A2000')).findIndex(r => r[0] === k), v = [[k, now()].concat(cutUp(im, 4))];
+  if (i >= 0) await putRange(CARDS, 'A' + (i + 2) + ':F' + (i + 2), v); else if (im) await api('/values/' + encodeURIComponent(q(CARDS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: v }) }); return { ok: true };
+}
+async function cards(b) {
+  const id = String(b.id || ''), o = { f: '', b: '' }; if (!WHO.test(id)) return { code: 400, err: 'bad' }; const l = await col(CARDS, 'A2:A2000');
+  for (const s of ['f', 'b']) { const i = l.findIndex(r => r[0] === id + ':' + s); if (i >= 0) { const m = ((await col(CARDS, 'C' + (i + 2) + ':F' + (i + 2)))[0] || []).join(''); if (IMG.test(m)) o[s] = m; } } return o;
+}
+const DO = { load: async () => give(await book()), save, pics, pic, slip, slippdf: slipPdf, card, cards };
+module.exports = { open, openPdf, date, run: async b => { try { return Object.prototype.hasOwnProperty.call(DO, b.do) ? await DO[b.do](b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } } };

@@ -326,6 +326,12 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#i', 60)) return fail(429, 'busy');
     try { const no = String(req.query.inv); if (!req.query.k || !await orders.knows(no, String(req.query.k))) return res.end('{}'); return res.end(JSON.stringify(await orders.invoiceOf(no) || {})); } catch (e) { console.error('inv', e.message); return fail(502, 'inv'); }
   }
+  if (req.method === 'GET' && (req.query || {}).slippdf) { // /k/<key>.pdf: the same account as a real PDF file; not there any more = the page that draws it
+    res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex'); if (tooMany(ip0 + '#k', 40)) return fail(429, 'busy');
+    const k = String(req.query.slippdf).replace(/[^a-z2-9]/g, ''); let f = null; try { f = await require('./_days.js').openPdf(k); } catch (e) { console.error('slippdf', e.message); }
+    if (!f) { res.statusCode = 302; res.setHeader('Location', '/kashf.html#' + k); return res.end(); }
+    res.setHeader('Content-Type', 'application/pdf'); res.setHeader('Content-Disposition', 'inline; filename="Solvita.pdf"'); res.setHeader('Content-Length', f.length); return res.end(f);
+  }
   if (req.method === 'GET' && (req.query || {}).slip) { // a worker's own account (kashf.html), only with its secret key
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex'); if (tooMany(ip0 + '#k', 40)) return fail(429, 'busy');
     try { const d = await require('./_days.js').open(String(req.query.slip)); return d ? res.end(JSON.stringify(d)) : fail(404, 'none'); } catch (e) { console.error('slip', e.message); return fail(502, 'book'); }

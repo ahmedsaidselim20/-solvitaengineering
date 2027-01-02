@@ -9,11 +9,11 @@ const T = {
   attendance: ['اليوميات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', workerId: 'كود العامل', workerName: 'العامل', wage: 'اليومية', factor: 'نسبة الحضور', otHours: 'ساعات الإضافي', otPay: 'أجر الإضافي', transport: 'الانتقالات', deductions: 'الخصومات', total: 'مستحق اليوم', notes: 'بيان الأعمال والملاحظات' }],
   payments: ['السلف والمدفوعات', { id: 'الكود', date: 'التاريخ', workerId: 'كود العامل', workerName: 'العامل', type: 'نوع المعاملة', amount: 'المبلغ', method: 'طريقة الصرف', notes: 'ملاحظات' }],
   claims: ['التحصيلات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', title: 'بيان الدفعة / رقم المستخلص', approved: 'القيمة المعتمدة', collected: 'المحصل', method: 'طريقة التحويل / المرجع', status: 'حالة السداد', paidDate: 'تاريخ الصرف الفعلي' }],
-  items: ['بنود العملاء', { id: 'الكود', projectId: 'كود المشروع', projectName: 'المشروع', name: 'البند', unit: 'الوحدة', price: 'السعر' }],
+  items: ['بنود العملاء', { id: 'الكود', projectId: 'كود المشروع', projectName: 'المشروع', name: 'البند', unit: 'الوحدة', price: 'السعر', plan: 'الكمية المطلوبة' }],
   done: ['الشغل المنفذ', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', itemId: 'كود البند', itemName: 'البند', unit: 'الوحدة', qty: 'الكمية', price: 'السعر', total: 'الإجمالي' }],
   mats: ['الماتيريال', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', name: 'الصنف / البيان', cat: 'التصنيف', qty: 'الكمية', unit: 'الوحدة', price: 'سعر الوحدة', total: 'الإجمالي', method: 'طريقة الصرف', seller: 'المستلم / المورد', ok: 'الاعتماد', notes: 'ملاحظات' }]
 };
-const NUM = ['wage', 'factor', 'otHours', 'otPay', 'transport', 'deductions', 'total', 'amount', 'contractValue', 'approved', 'collected', 'qty', 'price'], UNITS = ['متر', 'متر مربع', 'عدد', 'نقطة', 'مقطوعية'];
+const NUM = ['wage', 'factor', 'otHours', 'otPay', 'transport', 'deductions', 'total', 'amount', 'contractValue', 'approved', 'collected', 'qty', 'price', 'plan'], UNITS = ['متر', 'متر مربع', 'عدد', 'نقطة', 'مقطوعية'];
 const FAC = [0, 0.5, 1, 1.5, 2], TYPES = ['سلفة مؤقتة', 'دفعة قبض أسبوعي'], WAYS = ['نقداً كاش', 'إنستاباي', 'فودافون كاش', 'تحويل بنكي'], STS = ['نشط', 'إجازة', 'متوقف'];
 const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n), r2 = n => Math.round(n * 100) / 100;
 const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(orders.west(v == null ? '' : v)).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
@@ -45,8 +45,9 @@ const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B
   att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: isT(a) ? 0 : a.factor || 0, k: isT(a) ? 1 : 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: isT(a) ? what(a) : a.notes })),
   pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
   got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })),
-  items: live(B.items.rows).map(a => ({ id: a.id, p: a.projectId, n: a.name, u: a.unit, g: a.price || 0 })),
-  done: live(B.done.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, i: a.itemId, n: a.itemName, u: a.unit, q: a.qty || 0, g: a.price || 0, t: a.total || 0 })),
+  items: live(B.items.rows).map(a => ({ id: a.id, p: a.projectId, n: a.name, u: a.unit, g: a.price || 0, z: a.plan || 0 })),
+  log: live(B.done.rows).filter(a => a.date && !a.itemId).map(a => ({ d: a.date, p: a.projectId, m: a.itemName, c: a.qty === '' ? null : a.qty })),
+  done: live(B.done.rows).filter(a => a.date && a.itemId).map(a => ({ d: a.date, p: a.projectId, i: a.itemId, n: a.itemName, u: a.unit, q: a.qty || 0, g: a.price || 0, t: a.total || 0 })),
   mats: live(B.mats.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, p: a.projectId, n: a.name, q: a.qty || 0, a: a.total || 0, s: a.seller, h: a.method })) });
 async function save(b) {
   const ops = Array.isArray(b.ops) ? b.ops.slice(0, 80) : []; if (!ops.length) return { code: 400, err: 'bad' };
@@ -84,7 +85,8 @@ async function save(b) {
     else if (o.do === 'item') { // a client's price per metre; work already written keeps its price unless he asks (re)
       const p = find('projects', o.p), n = txt(o.n, 80), a = amt(o.g, 1e7), r = find('items', o.id); if (!/^I-[A-Z0-9]{8,24}$/.test(o.id || '') || !p || !n || !a || !UNITS.includes(o.u) || (r && r.projectId !== p.id)) return no('bad');
       if (B.items.rows.some(x => !x.deleted && x.id !== o.id && x.projectId === p.id && x.name === n)) return no('same');
-      put('items', r, { id: o.id, projectId: p.id, projectName: p.name, name: n, unit: o.u, price: a });
+      const z = o.z == null ? (r && r.plan) || '' : amt(o.z, 1e7); if (z == null) return no('bad');
+      put('items', r, { id: o.id, projectId: p.id, projectName: p.name, name: n, unit: o.u, price: a, plan: z || '' });
       if (o.re) live(B.done.rows).filter(x => x.itemId === o.id).forEach(x => put('done', x, { itemName: n, unit: o.u, price: a, total: r2(x.qty * a) }));
     } else if (o.do === 'unitem') { const r = find('items', o.id); if (!r) return no('none'); if (!r.deleted) put('items', r, { deleted: at }, 'نقل للسلة'); }
     else if (o.do === 'work') { // what was finished of one item on one day; sent again = the same row
@@ -92,6 +94,10 @@ async function save(b) {
       const same = B.done.rows.filter(r => r.date === d && r.itemId === i1.id), r = same.find(x => !x.deleted) || same.find(x => x._new);
       if (!n) { live(same).forEach(x => put('done', x, { deleted: at }, 'نقل للسلة')); return; }
       const g = r && !r.deleted ? r.price || 0 : i1.price || 0; put('done', r, { id: (r && r.id) || newId('D'), date: d, projectId: p.id, projectName: p.name, itemId: i1.id, itemName: i1.name, unit: i1.unit, qty: n, price: g, total: r2(n * g), deleted: '' });
+    } else if (o.do === 'log') { // in his own words: what was done on this site that day, and how far the job is (%); kept with the finished work, without an item
+      const d = okDate(o.d), p = find('projects', o.p), m = String(o.m == null ? '' : o.m).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').trim().slice(0, 800), c = o.c == null || o.c === '' ? '' : amt(o.c, 100); if (!d || !p || c == null) return no('bad');
+      const same = B.done.rows.filter(r => r.date === d && r.projectId === p.id && !r.itemId), r = same.find(x => !x.deleted) || same.find(x => x._new); if (!m && c === '') { live(same).forEach(x => put('done', x, { deleted: at }, 'نقل للسلة')); return; }
+      put('done', r, { id: (r && r.id) || newId('N'), date: d, projectId: p.id, projectName: p.name, itemId: '', itemName: m, unit: c === '' ? '' : '%', qty: c, price: '', total: '', deleted: '' });
     } else if (o.do === 'mat') { // goods bought, charged to a site, or to Solvita itself (no site)
       const d = okDate(o.d), p = o.p ? find('projects', o.p) : { id: '', name: 'عام' }, n = txt(o.n, 120), a = amt(o.a, 1e8), c = amt(o.q || 1, 1e6); if (!/^X-[A-Z0-9]{8,24}$/.test(o.id || '') || !d || !p || !n || !a || !c || !WAYS.includes(o.h)) return no('bad'); if (find('mats', o.id)) return;
       put('mats', null, { id: o.id, date: d, projectId: p.id, projectName: p.name, name: n, cat: 'أخرى', qty: c, unit: 'عدد', price: r2(a / c), total: a, method: o.h, seller: txt(o.s, 80), ok: 'معتمد', notes: '' });
@@ -107,6 +113,18 @@ async function save(b) {
   if (log.length) await api('/values/' + encodeURIComponent(q(LOG, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: log }) }).catch(e => console.error('days log', e.message));
   return Object.assign({ bad }, give(B));
 }
+// a site's report for a period: what was done day by day, how far it is, money received. What the client may see only: never wages, goods or profit. `send` = frozen in «كشوف الحساب» with a secret key, like a worker's account
+async function report(b) {
+  const B = await book(), p = B.projects.rows.find(x => x.id === b.p), a = date(b.a), z = okDate(b.b); if (!p || p.deleted || !a || !z || a > z) return { code: 400, err: 'bad' };
+  const mine = l => live(l).filter(x => x.projectId === p.id && x.date && x.date <= z), inn = x => x.date >= a, s = (l, k) => r2(l.reduce((t, x) => t + (x[k] || 0), 0)), by = (x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0;
+  const all = mine(B.done.rows).sort(by), W = all.filter(x => x.itemId), N = all.filter(x => !x.itemId), G = mine(B.claims.rows).filter(x => x.collected > 0).sort(by), its = live(B.items.rows).filter(x => x.projectId === p.id).map(x => x.id); W.forEach(x => { if (!its.includes(x.itemId)) its.push(x.itemId); });
+  const pc = N.filter(x => x.qty !== ''), d = { rep: 1, n: txt(p.name, 80), c: txt(p.client, 80), l: txt(p.location, 120), a: a < '2001' ? [...all, ...G].map(x => x.date).sort()[0] || z : a, b: z, at: now().slice(0, 16), v: p.contractValue || 0, work: s(W, 'total'), workP: s(W.filter(inn), 'total'), got: s(G, 'collected'), gotP: s(G.filter(inn), 'collected'), pct: pc.length ? pc[pc.length - 1].qty : null,
+    items: its.map(id => { const i = B.items.rows.find(x => x.id === id) || {}, l = W.filter(x => x.itemId === id), t = l[l.length - 1] || {}; return [i.name || t.itemName || '', i.unit || t.unit || '', i.plan || 0, s(l.filter(inn), 'qty'), s(l, 'qty')]; }),
+    days: [...new Set(all.filter(inn).map(x => x.date))].map(k => [k, W.filter(x => x.date === k).map(x => [x.itemName, x.unit, x.qty || 0, x.total || 0]), N.filter(x => x.date === k).map(x => x.itemName).join('\n'), (N.find(x => x.date === k && x.qty !== '') || { qty: null }).qty]), pay: G.filter(inn).map(x => [x.date, x.collected, txt(x.method, 20), txt(x.title, 80)]) };
+  if (!b.send) return { data: d }; if (JSON.stringify(d).length > 48000) return { data: d };
+  const key = newKey(); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, p.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
+}
+const newKey = () => Array.from(crypto.randomBytes(24), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
 const col = async (t, a) => (await api('/values/' + encodeURIComponent(q(t, a)))).values || [], IMG = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]{200,}={0,2}$/;
 async function pics() { const o = {}; (await col(PICS, 'A2:B500')).forEach(r => { if (r[0] && IMG.test(r[1] || '')) o[r[0]] = r[1]; }); return { pics: o }; }
 async function pic(b) { // his photo, 320 px, kept as text in the private sheet only
@@ -120,7 +138,7 @@ async function slip(b) {
   const at = live(B.attendance.rows).filter(x => x.workerId === w.id && x.date), py = live(B.payments.rows).filter(x => x.workerId === w.id && x.date), s = (l, k) => r2(l.reduce((t, x) => t + (x[k] || 0), 0)), inn = x => x.date >= a && x.date <= z, old = x => x.date < a, by = (x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0, A = at.filter(inn).sort(by), P = py.filter(inn).sort(by), adv = P.filter(x => /سلف/.test(x.type));
   const d = { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), t: txt(w.trade, 40), a, b: z, old: r2(s(at.filter(old), 'total') - s(py.filter(old), 'amount')), f: s(A.filter(x => !isT(x)), 'factor'), tr: A.filter(isT).length, work: s(A, 'total'), adv: s(adv, 'amount'), at: now().slice(0, 16),
     days: A.map(x => [x.date, txt(x.projectName, 40) + (isT(x) && what(x) ? '، ' + txt(what(x), 40) : ''), isT(x) ? 0 : x.factor || 0, x.otHours || 0, x.transport || 0, x.deductions || 0, x.total || 0]), pay: P.map(x => [x.date, /سلف/.test(x.type) ? 1 : 0, x.amount || 0, txt(x.method, 20)]) }; d.paid = r2(s(P, 'amount') - d.adv); d.net = r2(d.old + d.work - d.adv - d.paid);
-  const key = Array.from(crypto.randomBytes(24), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, w.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
+  const key = newKey(); await api('/values/' + encodeURIComponent(q(SLIPS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [[key, w.id, a, z, now(), JSON.stringify(d)]] }) }); return { key, data: d };
 }
 async function open(key) {
   if (!/^[a-z2-9]{24}$/.test(key)) return null; const i = (await col(SLIPS, 'A2:A20000')).findIndex(r => r[0] === key); if (i < 0) return null;
@@ -150,5 +168,5 @@ async function cards(b) {
   const id = String(b.id || ''), o = { f: '', b: '' }; if (!WHO.test(id)) return { code: 400, err: 'bad' }; const l = await col(CARDS, 'A2:A2000');
   for (const s of ['f', 'b']) { const i = l.findIndex(r => r[0] === id + ':' + s); if (i >= 0) { const m = ((await col(CARDS, 'C' + (i + 2) + ':F' + (i + 2)))[0] || []).join(''); if (IMG.test(m)) o[s] = m; } } return o;
 }
-const DO = { load: async () => give(await book()), save, pics, pic, slip, slippdf: slipPdf, card, cards };
+const DO = { load: async () => give(await book()), save, pics, pic, slip, slippdf: slipPdf, report, card, cards };
 module.exports = { open, openPdf, date, run: async b => { try { return Object.prototype.hasOwnProperty.call(DO, b.do) ? await DO[b.do](b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } } };

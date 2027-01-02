@@ -4,7 +4,7 @@ const orders = require('./_orders.js'), crypto = require('crypto');
 const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب';
 const META = { created: 'تاريخ الإضافة', updated: 'آخر تعديل', deleted: 'محذوف (السلة)' };
 const T = {
-  projects: ['المشروعات', { id: 'الكود', name: 'اسم المشروع / الشركة', client: 'العميل / المالك', phone: 'تليفون العميل', location: 'الموقع والعنوان', contractValue: 'قيمة العقد', startDate: 'تاريخ البدء', status: 'حالة المشروع' }],
+  projects: ['المشروعات', { id: 'الكود', name: 'اسم المشروع / الشركة', client: 'العميل / المالك', phone: 'تليفون العميل', location: 'الموقع والعنوان', contractValue: 'قيمة العقد', startDate: 'تاريخ البدء', status: 'حالة المشروع', kind: 'نوع التعاقد' }],
   workers: ['العمالة', { id: 'الكود', name: 'الاسم', trade: 'المهنة / التخصص', wage: 'اليومية الأساسية', status: 'حالة العمل', phone: 'رقم الهاتف', startDate: 'تاريخ بدء العمل' }],
   attendance: ['اليوميات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', workerId: 'كود العامل', workerName: 'العامل', wage: 'اليومية', factor: 'نسبة الحضور', otHours: 'ساعات الإضافي', otPay: 'أجر الإضافي', transport: 'الانتقالات', deductions: 'الخصومات', total: 'مستحق اليوم', notes: 'بيان الأعمال والملاحظات' }],
   payments: ['السلف والمدفوعات', { id: 'الكود', date: 'التاريخ', workerId: 'كود العامل', workerName: 'العامل', type: 'نوع المعاملة', amount: 'المبلغ', method: 'طريقة الصرف', notes: 'ملاحظات' }],
@@ -40,7 +40,7 @@ async function book() {
 const live = l => l.filter(r => !r.deleted);
 // what the page gets: short rows, no national ids or card photos
 const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B.set.mult,
-  projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status), c: p.client, ph: p.phone, l: p.location, v: p.contractValue || 0 })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
+  projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status), c: p.client, ph: p.phone, l: p.location, v: p.contractValue || 0, k: /مصنعي/.test(p.kind) ? 1 : 0 })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
   att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: a.factor || 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: a.notes })),
   pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
   got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })),
@@ -74,7 +74,7 @@ async function save(b) {
       put('workers', r, Object.assign({ id: o.id, name: n, wage: a, trade: txt(o.t, 60), phone: txt(o.ph, 20), status: o.s }, r ? {} : { startDate: day() }));
     } else if (o.do === 'project') { // a site and its client
       const n = txt(o.n, 80), v = amt(o.v || 0, 1e9), r = find('projects', o.id); if (!/^P[A-Z0-9-]{3,26}$/.test(o.id || '') || !n || v == null) return no('bad'); if (B.projects.rows.some(x => !x.deleted && x.id !== o.id && x.name === n)) return no('same');
-      put('projects', r, Object.assign({ id: o.id, name: n, client: txt(o.c, 80), phone: txt(o.ph, 20), location: txt(o.l, 160), contractValue: v || '', status: o.off ? 'منتهي' : r && !/منتهي/.test(r.status) ? r.status : 'نشط' }, r ? {} : { startDate: day() }));
+      put('projects', r, Object.assign({ id: o.id, name: n, client: txt(o.c, 80), phone: txt(o.ph, 20), location: txt(o.l, 160), contractValue: v || '', status: o.off ? 'منتهي' : r && !/منتهي/.test(r.status) ? r.status : 'نشط', kind: o.k ? 'مصنعيات فقط' : o.k === 0 && (!r || /مصنعي/.test(r.kind)) ? 'توريد وتركيب' : (r && r.kind) || '' }, r ? {} : { startDate: day() }));
     } else if (o.do === 'got') { // money received from a client
       const d = okDate(o.d), p = find('projects', o.p), a = amt(o.a, 1e9); if (!/^C-[A-Z0-9]{8,24}$/.test(o.id || '') || !d || !p || !a || !WAYS.includes(o.h)) return no('bad'); if (find('claims', o.id)) return;
       put('claims', null, { id: o.id, date: d, projectId: p.id, projectName: p.name, title: txt(o.m, 120) || 'دفعة من العميل', approved: a, collected: a, method: o.h, status: 'محصل بالكامل', paidDate: d });

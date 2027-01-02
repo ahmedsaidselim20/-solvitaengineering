@@ -317,6 +317,11 @@ module.exports = async (req, res) => {
     try { await refundsIn(false, true); return res.end('آخر فحص ' + clock()); } catch (e) { console.error('refunds', e.message); return fail(502, 'refunds'); }
   }
   if (req.method === 'GET' && (req.query || {}).xpay) { res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#x', 10)) return fail(429, 'busy'); try { return res.end(JSON.stringify(await xpay.check())); } catch (e) { console.error('xpay', e.message); return fail(502, 'xpay'); } }
+  if (req.method === 'GET' && (req.query || {}).hman) { // /h/<key>.webmanifest: a man's attendance page as an icon on his phone, opening on his own link (Ahmed, 2027-01-02)
+    const k = String(req.query.hman); if (!/^[a-z2-9]{24}$/.test(k)) { res.statusCode = 404; return res.end('{}'); } const ic = n => ({ src: '/img/hodoor-icon-' + n + '.png', sizes: n + 'x' + n, type: 'image/png', purpose: 'any' });
+    res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8'); res.setHeader('X-Robots-Tag', 'noindex'); res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+    return res.end(JSON.stringify({ id: '/h/' + k, name: 'حضور سولفيتا', short_name: 'الحضور', lang: 'ar', dir: 'rtl', start_url: '/h/' + k, scope: '/h/', display: 'standalone', orientation: 'portrait', background_color: '#0b1b33', theme_color: '#0b1b33', icons: [ic(192), ic(512)] }));
+  }
   const book0 = !!(req.body && (req.body.kind === 'order' || /"kind":"order"/.test(typeof req.body === 'string' ? req.body : ''))), on = !book0 && (!!(process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) || !!(await orders.mailer()));
   if (req.method === 'GET' && (req.query || {}).track) {
     res.setHeader('Cache-Control', 'no-store');

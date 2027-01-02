@@ -228,6 +228,7 @@ async function marketTick() { if (Date.now() - MK_T < 1800000) return; MK_T = Da
 async function bossDo(b) {
   if (b.kind === 'prices') return { n: await require('./_market.js').apply() }; // the prices he ticked in «الأسعار والمكسب», now
   if (b.kind === 'boq') return require('./_boq.js').run(b); // estimates: his costs and profits, private sheet only
+  if (b.kind === 'days') return require('./_days.js').run(b); // #days: workers, attendance, advances and pay, in his own private book
   if (b.kind === 'prod') return require('./_prods.js').run(b); // #products: he adds and edits products from his phone
   if (b.kind === 'desk') { const [list, m] = await Promise.all([orders.all(), bosta.byOrder()]); list.forEach(o => { if (m[o.no]) o.ships = m[o.no]; }); return { list }; }
   if (b.kind === 'bosta' && (b.do === 'news' || b.do === 'areas')) return bostaDo(b, '');
@@ -417,7 +418,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#so', 60)) return fail(429, 'busy');
     try { if (!await require('./_guard.js').ok(b.token, 'social')) return fail(403, 'social'); const so = require('./_social.js')(orders, require('./photos.js').list), f = { next: so.next, post: so.post, failed: so.failed, check: so.check }[b.op]; return f ? res.end(JSON.stringify(await f(b))) : fail(400, 'op'); } catch (e) { console.error('social', e.message, e.say || ''); return fail(502, e.message === 'nokey' ? 'nokey' : 'social'); }
   }
-  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta|boq|prod)$/.test(b.kind)) {
+  if (b && /^(inv|invget|invmail|stage|desk|desklines|prices|bosta|boq|prod|days)$/.test(b.kind)) {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#b', 120)) return fail(429, 'busy');
     try { const who = await orders.whoIs(b.token); if (!who || !BOSS.includes(who)) return fail(403, 'owner'); const r = await bossDo(b); if (r.code) return fail(r.code, r.err); return res.end(JSON.stringify(r)); } catch (e) { console.error('owner', b.kind, e.message); return fail(502, e.message === 'long' ? 'long' : 'book'); }
   }

@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Alexandria:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
-<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715465"><\/script>')</script>
+<script>document.write('<script src="/p/manifest.js?t='+Math.floor(Date.now()/600000)+'&b=i715466"><\/script>')</script>
 <style id="app-css">
 html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: store-style shell (navy utility bar, sticky white header with search + cart, category rail), 1240px wrap.
@@ -6832,6 +6832,7 @@ function route(o) {
   else if (h === 'invoice') { html = vInvoice(); after = fillInvoice; tab = ''; }
   else if (h === 'desk') { html = vDesk(); after = fillDesk; tab = ''; }
   else if (h === 'boq') { html = vBoq(); after = fillBoq; tab = ''; }
+  else if (h === 'days') { html = vDays(); after = fillDays; tab = ''; }
   else if (h === 'products' || h.indexOf('products/') === 0) { html = vPrd(); after = fillPrd; tab = ''; }
   else if (h === 'visitors') { html = vVis(); after = fillVis; tab = ''; }
   else if (h === 'account') { html = vAccount(); after = fillAccount; tab = ''; }
@@ -7383,10 +7384,10 @@ Object.assign(T, {
    Each deploy writes version.json. When the app opens or comes back to the screen (and every few minutes),
    it checks: a new version reloads the page by itself (waiting if the visitor is typing or has a panel open);
    sheet changes (prices, products, texts) are fetched again too. */
-var BUILD = 'i715465', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
+var BUILD = 'i715466', SHEET_DONE = false, UPD = { last: 0, sheet: Date.now(), wait: null };
 function appBusy() {
   var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-  return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
+  return typing || !!($('layer') && $('layer').innerHTML) || (location.hash === '#invoice' && !!INV) || (location.hash === '#boq' && !!BOQ && BOQ.busy()) || (location.hash === '#days' && !!DAYS && DAYS.busy()) || (location.hash === '#fix' && fixAny()) || (location.hash.indexOf('#products') === 0 && !!PRD && PRD.busy()); // an open invoice lives only in this page: a reload would lose it
 }
 /* A phone can keep the site open for hours, and then it sends orders with an old version (Ahmed saw the old message come back that way).
    So an order never leaves from an old version: the page updates first, then the cart opens again as it was. */
@@ -7906,7 +7907,7 @@ function acctBtn() {
 function refreshAcct() {
   document.querySelectorAll('[data-acct]:not(.rv-in)').forEach(function (b) { b.outerHTML = acctBtn(); });
   paintRatings();
-  if (location.hash === '#account' || location.hash === '#customers' || location.hash === '#visitors' || location.hash === '#desk' || location.hash === '#boq' || location.hash.indexOf('#products') === 0) route({ keep: true, quiet: true, force: true });
+  if (location.hash === '#account' || location.hash === '#customers' || location.hash === '#visitors' || location.hash === '#desk' || location.hash === '#boq' || location.hash === '#days' || location.hash.indexOf('#products') === 0) route({ keep: true, quiet: true, force: true });
 }
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 function initAccounts() {
@@ -8717,6 +8718,26 @@ function fillBoq() {
       invoice: function (p) { INVP = p; INV = null; location.hash = 'invoice'; } }); BOQ.show();
   }, function () { var b = $('bqBox'); if (b) b.innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>الصفحة ماحمّلتش. راجع النت وافتحها تاني.</h3></div>'; });
 }
+/* ---------- «اليوميات» (#days, Ahmed 2027-01-02): workers' days, advances and pay, on the phone and the computer. All of it is in days.js, loaded only when he opens it ---------- */
+var DAYS = null;
+function vDays() {
+  var head = '<div class="wrap"><div class="phead"><nav class="crumbs"><a href="#home">' + t('home') + '</a><span class="s">/</span><span>يوميات الصنايعية</span></nav><h1>يوميات الصنايعية</h1></div>';
+  if (!FB.cfg) return head + '<div class="empty">' + ic('user-round') + '<h3>' + t('accNA') + '</h3></div></div>';
+  if (!FB.ready) return head + '<div class="empty">' + ic('loader-circle') + '<h3>' + t('loading') + '</h3></div></div>';
+  if (!isAdmin()) return head + '<div class="empty">' + ic('lock') + '<h3>الصفحة دي لصاحب الموقع فقط.</h3>' + (FB.user ? '' : '<button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button>') + '</div></div>';
+  return head + '<div id="dyBox"><p class="hint">' + t('loading') + '</p></div></div>';
+}
+function fillDays() {
+  if (!isAdmin() || !$('dyBox')) return; if (DAYS) return DAYS.show();
+  ivLoad('/days.js?b=' + BUILD).then(function () {
+    if (!DAYS) {
+      DAYS = window.SolvitaDays({ esc: esc, api: ownApi, back: function () { var f = $('fabBack'); if (f) f.click(); else location.hash = 'account'; }, open: function (p, x) { window.open(waChat(p, x), '_blank', 'noopener'); },
+        mark: function (on) { var l = $('layer'); if (on) { if (!l.innerHTML) l.innerHTML = '<i data-days hidden></i>'; } else if (l.querySelector('[data-days]')) closeLayer(); } }); // its panels count as one step back
+      new MutationObserver(function () { if (!$('layer').innerHTML) DAYS.back(); }).observe($('layer'), { childList: true });
+    }
+    if (location.hash === '#days') DAYS.show();
+  }, function () { var b = $('dyBox'); if (b) b.innerHTML = '<div class="empty">' + ic('circle-alert') + '<h3>الصفحة ماحمّلتش. راجع النت وافتحها تاني.</h3></div>'; });
+}
 /* ---------- «المنتجات» (#products, Ahmed 2026-12-29): he adds and edits products from his phone. All of it is in prods.js, loaded only when he opens it; the shop sheet stays the book (api/_prods.js) ---------- */
 var PRD = null;
 function vPrd() {
@@ -9108,7 +9129,7 @@ function vAccount() {
   if (!FB.user) return head + '<h1>' + t('acc') + '</h1></div><div class="empty">' + ic('user-round') + '<h3>' + t('needSign') + '</h3><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn primary sm" type="button" data-auth="in">' + ic('log-in') + t('signIn') + '</button><button class="btn line sm" type="button" data-auth="up">' + ic('user-plus') + t('signUp') + '</button></div></div></div>';
   var p = FB.prof || {};
   var co = isCo(FB.user.email), av = avHtml(myPhoto(), firstName(), 'lg'), chg = myPhoto() ? A2('غيّر الصورة', 'Change picture') : A2('حط صورتك', 'Add your picture');
-  return head + '<div class="me">' + (co ? av : '<label class="me-p">' + av + '<span class="me-c">' + ic('pencil') + '</span><input type="file" id="mePic" accept="image/*" aria-label="' + chg + '"></label>') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p>' + (co ? '' : '<div class="me-l"><label class="linkb" for="mePic">' + chg + '</label>' + (OWNPIC.test(p.photo || '') ? '<button class="linkb" type="button" data-nopic>' + A2('شيل الصورة', 'Remove picture') + '</button>' : '') + '</div>') + '</div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn amber sm" href="#products">' + ic('package') + 'المنتجات</a><a class="btn amber sm" href="#boq">' + ic('hard-hat') + 'المقايسات</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
+  return head + '<div class="me">' + (co ? av : '<label class="me-p">' + av + '<span class="me-c">' + ic('pencil') + '</span><input type="file" id="mePic" accept="image/*" aria-label="' + chg + '"></label>') + '<div><h1>' + t('hiName') + ' ' + esc(firstName()) + '</h1><p><span class="ltr">' + esc(FB.user.email || '') + '</span></p>' + (co ? '' : '<div class="me-l"><label class="linkb" for="mePic">' + chg + '</label>' + (OWNPIC.test(p.photo || '') ? '<button class="linkb" type="button" data-nopic>' + A2('شيل الصورة', 'Remove picture') + '</button>' : '') + '</div>') + '</div></div>' + ('<p class="acct-acts">' + (isAdmin() ? '<a class="btn amber sm" href="#desk">' + ic('clipboard-list') + 'طلبات العملاء</a><a class="btn amber sm" href="#products">' + ic('package') + 'المنتجات</a><a class="btn amber sm" href="#boq">' + ic('hard-hat') + 'المقايسات</a><a class="btn amber sm" href="#days">' + ic('users') + 'يوميات الصنايعية</a><a class="btn line sm" href="#visitors">' + ic('eye') + 'الزوار والتنزيلات</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#customers">' + ic('users') + t('cusLink') + '</a>' : '') + (isAdmin() ? '<a class="btn line sm" href="#invoice">' + ic('receipt-text') + 'فاتورة جديدة</a>' : '') + '<a class="btn line sm" href="#fav">' + ic('heart') + t('favs') + (FAV.length ? ' (' + FAV.length + ')' : '') + '</a>' + (INSTALL.standalone ? '' : '<button class="btn line sm" type="button" data-instgo>' + ic('download') + t('install') + '</button>') + '</p>') + '</div>' +
     '<div class="acct-grid"><form class="form" id="profForm" novalidate><h3>' + t('profH') + '</h3><div class="row2"><label class="fld">' + t('fName') + '<input id="p-name" autocomplete="name" value="' + esc(p.name || '') + '"></label><label class="fld">' + t('fPhone') + '<input id="p-phone" type="tel" dir="ltr" autocomplete="tel" value="' + esc(p.phone || '') + '"></label></div>' +
     '<label class="fld">' + t('fAddr') + '<input id="p-addr" autocomplete="street-address" value="' + esc(p.address || '') + '"></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">' + ic('save') + t('saveProf') + '</button><button class="btn line" type="button" data-logout>' + ic('log-out') + t('signOut') + '</button></div></form>' +
     '<div class="form"><h3>' + t('ordersH') + '</h3><div id="ordList"><p class="hint">' + t('loading') + '</p></div></div></div>' + (isAdmin() ? '' : '<p class="acct-del"><button class="linkb" type="button" data-delacc>' + ic('trash-2') + A2('امسح حسابي', 'Delete my account') + '</button></p>') + '<div style="height:40px"></div></div>';
@@ -9354,7 +9375,7 @@ document.addEventListener('click', function (ev) {
   if (el.hasAttribute('data-acct')) { if (FB.user) location.hash = '#account'; else openAuth('in'); return; }
   if (el.hasAttribute('data-auth')) { openAuth(el.getAttribute('data-auth')); return; }
   if (el.hasAttribute('data-google')) { googleSignIn(); return; }
-  if (el.hasAttribute('data-logout')) { FB.auth.signOut().then(function () { CF.name = CF.phone = CF.addr = CF.email = ''; try { localStorage.removeItem('solvita-acc-log'); sessionStorage.removeItem('solvita-prev'); sessionStorage.removeItem('solvita-boq'); } catch (e) {} toast(t('signedOut')); }); return; }
+  if (el.hasAttribute('data-logout')) { FB.auth.signOut().then(function () { CF.name = CF.phone = CF.addr = CF.email = ''; try { localStorage.removeItem('solvita-acc-log'); sessionStorage.removeItem('solvita-prev'); sessionStorage.removeItem('solvita-boq'); } catch (e) {} if (DAYS) DAYS.clear(); toast(t('signedOut')); }); return; }
 });
 document.addEventListener('submit', function (ev) {
   if (ev.target.id === 'authForm') { ev.preventDefault(); submitAuth(ev.target); }

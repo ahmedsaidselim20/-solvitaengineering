@@ -8,9 +8,12 @@ const T = {
   workers: ['العمالة', { id: 'الكود', name: 'الاسم', trade: 'المهنة / التخصص', wage: 'اليومية الأساسية', status: 'حالة العمل', phone: 'رقم الهاتف', startDate: 'تاريخ بدء العمل' }],
   attendance: ['اليوميات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', workerId: 'كود العامل', workerName: 'العامل', wage: 'اليومية', factor: 'نسبة الحضور', otHours: 'ساعات الإضافي', otPay: 'أجر الإضافي', transport: 'الانتقالات', deductions: 'الخصومات', total: 'مستحق اليوم', notes: 'بيان الأعمال والملاحظات' }],
   payments: ['السلف والمدفوعات', { id: 'الكود', date: 'التاريخ', workerId: 'كود العامل', workerName: 'العامل', type: 'نوع المعاملة', amount: 'المبلغ', method: 'طريقة الصرف', notes: 'ملاحظات' }],
-  claims: ['التحصيلات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', title: 'بيان الدفعة / رقم المستخلص', approved: 'القيمة المعتمدة', collected: 'المحصل', method: 'طريقة التحويل / المرجع', status: 'حالة السداد', paidDate: 'تاريخ الصرف الفعلي' }]
+  claims: ['التحصيلات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', title: 'بيان الدفعة / رقم المستخلص', approved: 'القيمة المعتمدة', collected: 'المحصل', method: 'طريقة التحويل / المرجع', status: 'حالة السداد', paidDate: 'تاريخ الصرف الفعلي' }],
+  items: ['بنود العملاء', { id: 'الكود', projectId: 'كود المشروع', projectName: 'المشروع', name: 'البند', unit: 'الوحدة', price: 'السعر' }],
+  done: ['الشغل المنفذ', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', itemId: 'كود البند', itemName: 'البند', unit: 'الوحدة', qty: 'الكمية', price: 'السعر', total: 'الإجمالي' }],
+  mats: ['الماتيريال', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', name: 'الصنف / البيان', cat: 'التصنيف', qty: 'الكمية', unit: 'الوحدة', price: 'سعر الوحدة', total: 'الإجمالي', method: 'طريقة الصرف', seller: 'المستلم / المورد', ok: 'الاعتماد', notes: 'ملاحظات' }]
 };
-const NUM = ['wage', 'factor', 'otHours', 'otPay', 'transport', 'deductions', 'total', 'amount', 'contractValue', 'approved', 'collected'];
+const NUM = ['wage', 'factor', 'otHours', 'otPay', 'transport', 'deductions', 'total', 'amount', 'contractValue', 'approved', 'collected', 'qty', 'price'], UNITS = ['متر', 'متر مربع', 'عدد', 'نقطة', 'مقطوعية'];
 const FAC = [0, 0.5, 1, 1.5, 2], TYPES = ['سلفة مؤقتة', 'دفعة قبض أسبوعي'], WAYS = ['نقداً كاش', 'إنستاباي', 'فودافون كاش', 'تحويل بنكي'], STS = ['نشط', 'إجازة', 'متوقف'];
 const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n), r2 = n => Math.round(n * 100) / 100;
 const num = v => { const n = typeof v === 'number' ? v : parseFloat(String(orders.west(v == null ? '' : v)).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
@@ -40,13 +43,16 @@ const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B
   projects: live(B.projects.rows).map(p => ({ id: p.id, n: p.name, off: /منتهي/.test(p.status), c: p.client, ph: p.phone, l: p.location, v: p.contractValue || 0 })), workers: live(B.workers.rows).map(w => ({ id: w.id, n: w.name, t: w.trade, w: w.wage || 0, s: w.status, p: w.phone })),
   att: live(B.attendance.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, w: a.workerId, g: a.wage || 0, f: a.factor || 0, o: a.otHours || 0, tr: a.transport || 0, x: a.deductions || 0, t: a.total || 0, m: a.notes })),
   pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
-  got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })) });
+  got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })),
+  items: live(B.items.rows).map(a => ({ id: a.id, p: a.projectId, n: a.name, u: a.unit, g: a.price || 0 })),
+  done: live(B.done.rows).filter(a => a.date).map(a => ({ d: a.date, p: a.projectId, i: a.itemId, n: a.itemName, u: a.unit, q: a.qty || 0, g: a.price || 0, t: a.total || 0 })),
+  mats: live(B.mats.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, p: a.projectId, n: a.name, q: a.qty || 0, a: a.total || 0, s: a.seller, h: a.method })) });
 async function save(b) {
   const ops = Array.isArray(b.ops) ? b.ops.slice(0, 80) : []; if (!ops.length) return { code: 400, err: 'bad' };
   const B = await book(), at = now(), touched = new Map(), fresh = [], log = [], bad = [];
   const find = (k, id) => B[k].rows.find(r => r.id === id), name = (k, id) => (find(k, id) || {}).name || '', f = n => num(n).toLocaleString('en-US');
   const bare = o => { const x = {}; Object.keys(o).forEach(k => { if (k[0] !== '_') x[k] = o[k]; }); return JSON.stringify(x); };
-  const sum = (k, r) => k === 'attendance' ? [r.date, r.workerName, r.projectName, 'حضور ' + (r.factor || 0), f(r.total) + ' ج'].join(' · ') : k === 'payments' ? [r.date, r.workerName, r.type, f(r.amount) + ' ج'].join(' · ') : k === 'claims' ? [r.date, r.projectName, r.title, 'محصل ' + f(r.collected) + ' ج'].join(' · ') : r.name;
+  const sum = (k, r) => k === 'attendance' ? [r.date, r.workerName, r.projectName, 'حضور ' + (r.factor || 0), f(r.total) + ' ج'].join(' · ') : k === 'payments' ? [r.date, r.workerName, r.type, f(r.amount) + ' ج'].join(' · ') : k === 'claims' ? [r.date, r.projectName, r.title, 'محصل ' + f(r.collected) + ' ج'].join(' · ') : k === 'done' ? [r.date, r.projectName, r.itemName, f(r.qty) + ' ' + r.unit, f(r.total) + ' ج'].join(' · ') : k === 'mats' ? [r.date, r.projectName, r.name, f(r.total) + ' ج'].join(' · ') : k === 'items' ? [r.projectName, r.name, f(r.price) + ' ج / ' + r.unit].join(' · ') : r.name;
   const put = (k, r, v, what) => { const old = r ? bare(r) : ''; if (!r) { r = { _new: 1, _r: [], created: at, deleted: '' }; B[k].rows.push(r); fresh.push([k, r]); } Object.assign(r, v, { updated: at }); if (!r._new) touched.set(r, k); log.push([at, what || (old ? 'تعديل' : 'إضافة'), T[k][0], r.id, sum(k, r) + ' (من صفحة اليوميات)', old, bare(r)]); return r; };
   const newId = p => p + '-' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 46656).toString(36).toUpperCase().padStart(3, '0');
   ops.forEach((o, i) => {
@@ -73,8 +79,23 @@ async function save(b) {
       const d = okDate(o.d), p = find('projects', o.p), a = amt(o.a, 1e9); if (!/^C-[A-Z0-9]{8,24}$/.test(o.id || '') || !d || !p || !a || !WAYS.includes(o.h)) return no('bad'); if (find('claims', o.id)) return;
       put('claims', null, { id: o.id, date: d, projectId: p.id, projectName: p.name, title: txt(o.m, 120) || 'دفعة من العميل', approved: a, collected: a, method: o.h, status: 'محصل بالكامل', paidDate: d });
     } else if (o.do === 'ungot') { const r = find('claims', o.id); if (!r) return no('none'); if (!r.deleted) put('claims', r, { deleted: at }, 'نقل للسلة'); }
+    else if (o.do === 'item') { // a client's price per metre; work already written keeps its price unless he asks (re)
+      const p = find('projects', o.p), n = txt(o.n, 80), a = amt(o.g, 1e7), r = find('items', o.id); if (!/^I-[A-Z0-9]{8,24}$/.test(o.id || '') || !p || !n || !a || !UNITS.includes(o.u) || (r && r.projectId !== p.id)) return no('bad');
+      if (B.items.rows.some(x => !x.deleted && x.id !== o.id && x.projectId === p.id && x.name === n)) return no('same');
+      put('items', r, { id: o.id, projectId: p.id, projectName: p.name, name: n, unit: o.u, price: a });
+      if (o.re) live(B.done.rows).filter(x => x.itemId === o.id).forEach(x => put('done', x, { itemName: n, unit: o.u, price: a, total: r2(x.qty * a) }));
+    } else if (o.do === 'unitem') { const r = find('items', o.id); if (!r) return no('none'); if (!r.deleted) put('items', r, { deleted: at }, 'نقل للسلة'); }
+    else if (o.do === 'work') { // what was finished of one item on one day; sent again = the same row
+      const d = okDate(o.d), p = find('projects', o.p), i1 = find('items', o.i), n = amt(o.q, 1e6); if (!d || !p || !i1 || i1.projectId !== p.id || n == null) return no('bad');
+      const same = B.done.rows.filter(r => r.date === d && r.itemId === i1.id), r = same.find(x => !x.deleted) || same.find(x => x._new);
+      if (!n) { live(same).forEach(x => put('done', x, { deleted: at }, 'نقل للسلة')); return; }
+      const g = r && !r.deleted ? r.price || 0 : i1.price || 0; put('done', r, { id: (r && r.id) || newId('D'), date: d, projectId: p.id, projectName: p.name, itemId: i1.id, itemName: i1.name, unit: i1.unit, qty: n, price: g, total: r2(n * g), deleted: '' });
+    } else if (o.do === 'mat') { // goods bought, charged to a site, or to Solvita itself (no site)
+      const d = okDate(o.d), p = o.p ? find('projects', o.p) : { id: '', name: 'عام' }, n = txt(o.n, 120), a = amt(o.a, 1e8), c = amt(o.q || 1, 1e6); if (!/^X-[A-Z0-9]{8,24}$/.test(o.id || '') || !d || !p || !n || !a || !c || !WAYS.includes(o.h)) return no('bad'); if (find('mats', o.id)) return;
+      put('mats', null, { id: o.id, date: d, projectId: p.id, projectName: p.name, name: n, cat: 'أخرى', qty: c, unit: 'عدد', price: r2(a / c), total: a, method: o.h, seller: txt(o.s, 80), ok: 'معتمد', notes: '' });
+    } else if (o.do === 'unmat') { const r = find('mats', o.id); if (!r) return no('none'); if (!r.deleted) put('mats', r, { deleted: at }, 'نقل للسلة'); }
     else if (o.do === 'del') { // only what nothing hangs on: with days or money recorded he is stopped / the site is closed instead, or the sums would lose their owner
-      const k = o.k === 'worker' ? 'workers' : o.k === 'project' ? 'projects' : '', r = k && find(k, o.id), c = k === 'workers' ? 'workerId' : 'projectId'; if (!r) return no('none'); if (['attendance', 'payments', 'claims'].some(t => B[t].rows.some(x => !x.deleted && x[c] === r.id))) return no('used'); if (!r.deleted) put(k, r, { deleted: at }, 'نقل للسلة');
+      const k = o.k === 'worker' ? 'workers' : o.k === 'project' ? 'projects' : '', r = k && find(k, o.id), c = k === 'workers' ? 'workerId' : 'projectId'; if (!r) return no('none'); if (['attendance', 'payments', 'claims', 'done', 'mats'].some(t => B[t].rows.some(x => !x.deleted && x[c] === r.id))) return no('used'); if (!r.deleted) put(k, r, { deleted: at }, 'نقل للسلة');
     }
     else no('bad');
   });

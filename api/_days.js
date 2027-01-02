@@ -1,7 +1,7 @@
 // «اليوميات» (#days, Ahmed 2027-01-02): workers, attendance, advances and pay. Called only from bossDo() in invoice.js, after his sign-in is checked.
 // The book is the sheet of his older program «منظومة الأعمال» (same tabs, same columns, same sums), so both show the same numbers. Nothing is ever erased: a removed row gets a date in «محذوف (السلة)».
 const orders = require('./_orders.js'), crypto = require('crypto'), zlib = require('zlib');
-const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب', CARDS = 'صور البطاقات';
+const BOOK = process.env.DAYS_SHEET || '1FAfyTf13axd-R_uylzGyN1xId1To1nhTvIJ9TCrgPlY', LOG = 'سجل التعديلات', SET = 'الإعدادات', PICS = 'صور العمالة', SLIPS = 'كشوف الحساب', CARDS = 'صور البطاقات', KEYS = 'لينكات الحضور';
 const META = { created: 'تاريخ الإضافة', updated: 'آخر تعديل', deleted: 'محذوف (السلة)' };
 const T = {
   projects: ['المشروعات', { id: 'الكود', name: 'اسم المشروع / الشركة', client: 'العميل / المالك', phone: 'تليفون العميل', location: 'الموقع والعنوان', contractValue: 'قيمة العقد', startDate: 'تاريخ البدء', status: 'حالة المشروع', kind: 'نوع التعاقد' }],
@@ -11,6 +11,7 @@ const T = {
   claims: ['التحصيلات', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', title: 'بيان الدفعة / رقم المستخلص', approved: 'القيمة المعتمدة', collected: 'المحصل', method: 'طريقة التحويل / المرجع', status: 'حالة السداد', paidDate: 'تاريخ الصرف الفعلي' }],
   items: ['بنود العملاء', { id: 'الكود', projectId: 'كود المشروع', projectName: 'المشروع', name: 'البند', unit: 'الوحدة', price: 'السعر', plan: 'الكمية المطلوبة' }],
   done: ['الشغل المنفذ', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', itemId: 'كود البند', itemName: 'البند', unit: 'الوحدة', qty: 'الكمية', price: 'السعر', total: 'الإجمالي' }],
+  punch: ['الحضور والانصراف', { id: 'الكود', date: 'التاريخ', workerId: 'كود العامل', workerName: 'العامل', projectId: 'كود المشروع', projectName: 'المشروع', tin: 'وقت الحضور', tout: 'وقت الانصراف' }],
   rates: ['تقييم الفنيين', { id: 'الكود', date: 'الأسبوع من', workerId: 'كود العامل', workerName: 'العامل', level: 'التقييم', text: 'الكلام' }],
   mats: ['الماتيريال', { id: 'الكود', date: 'التاريخ', projectId: 'كود المشروع', projectName: 'المشروع', name: 'الصنف / البيان', cat: 'التصنيف', qty: 'الكمية', unit: 'الوحدة', price: 'سعر الوحدة', total: 'الإجمالي', method: 'طريقة الصرف', seller: 'المستلم / المورد', ok: 'الاعتماد', notes: 'ملاحظات' }]
 };
@@ -47,7 +48,7 @@ const give = B => ({ today: day(), week: B.set.week, hours: B.set.hours, mult: B
   pay: live(B.payments.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, n: a.workerName, a: a.amount || 0, c: a.created, k: /سلف/.test(a.type) ? 'adv' : 'pay', h: a.method, m: a.notes })),
   got: live(B.claims.rows).filter(a => a.date && a.collected > 0).map(a => ({ id: a.id, d: a.date, p: a.projectId, a: a.collected, m: a.title, h: a.method })),
   items: live(B.items.rows).map(a => ({ id: a.id, p: a.projectId, n: a.name, u: a.unit, g: a.price || 0, z: a.plan || 0 })),
-  rates: live(B.rates.rows).filter(a => a.date).map(a => ({ w: a.workerId, d: a.date, l: LEV.indexOf(a.level), m: a.text })),
+  punch: live(B.punch.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, w: a.workerId, p: a.projectId, i: a.tin, o: a.tout })), rates: live(B.rates.rows).filter(a => a.date).map(a => ({ w: a.workerId, d: a.date, l: LEV.indexOf(a.level), m: a.text })),
   log: live(B.done.rows).filter(a => a.date && !a.itemId).map(a => ({ d: a.date, p: a.projectId, m: a.itemName, c: a.qty === '' ? null : a.qty })),
   done: live(B.done.rows).filter(a => a.date && a.itemId).map(a => ({ d: a.date, p: a.projectId, i: a.itemId, n: a.itemName, u: a.unit, q: a.qty || 0, g: a.price || 0, t: a.total || 0 })),
   mats: live(B.mats.rows).filter(a => a.date).map(a => ({ id: a.id, d: a.date, p: a.projectId, n: a.name, q: a.qty || 0, a: a.total || 0, s: a.seller, h: a.method })) });
@@ -56,7 +57,7 @@ async function save(b) {
   const B = await book(), at = now(), touched = new Map(), fresh = [], log = [], bad = [];
   const find = (k, id) => B[k].rows.find(r => r.id === id), name = (k, id) => (find(k, id) || {}).name || '', f = n => num(n).toLocaleString('en-US');
   const bare = o => { const x = {}; Object.keys(o).forEach(k => { if (k[0] !== '_') x[k] = o[k]; }); return JSON.stringify(x); };
-  const sum = (k, r) => k === 'attendance' ? [r.date, r.workerName, r.projectName, 'حضور ' + (r.factor || 0), f(r.total) + ' ج'].join(' · ') : k === 'payments' ? [r.date, r.workerName, r.type, f(r.amount) + ' ج'].join(' · ') : k === 'claims' ? [r.date, r.projectName, r.title, 'محصل ' + f(r.collected) + ' ج'].join(' · ') : k === 'rates' ? [r.date, r.workerName, r.level].join(' · ') : k === 'done' ? [r.date, r.projectName, r.itemName, f(r.qty) + ' ' + r.unit, f(r.total) + ' ج'].join(' · ') : k === 'mats' ? [r.date, r.projectName, r.name, f(r.total) + ' ج'].join(' · ') : k === 'items' ? [r.projectName, r.name, f(r.price) + ' ج / ' + r.unit].join(' · ') : r.name;
+  const sum = (k, r) => k === 'attendance' ? [r.date, r.workerName, r.projectName, 'حضور ' + (r.factor || 0), f(r.total) + ' ج'].join(' · ') : k === 'payments' ? [r.date, r.workerName, r.type, f(r.amount) + ' ج'].join(' · ') : k === 'claims' ? [r.date, r.projectName, r.title, 'محصل ' + f(r.collected) + ' ج'].join(' · ') : k === 'punch' ? [r.date, r.workerName, r.projectName, 'حضر ' + r.tin].join(' · ') : k === 'rates' ? [r.date, r.workerName, r.level].join(' · ') : k === 'done' ? [r.date, r.projectName, r.itemName, f(r.qty) + ' ' + r.unit, f(r.total) + ' ج'].join(' · ') : k === 'mats' ? [r.date, r.projectName, r.name, f(r.total) + ' ج'].join(' · ') : k === 'items' ? [r.projectName, r.name, f(r.price) + ' ج / ' + r.unit].join(' · ') : r.name;
   const put = (k, r, v, what) => { const old = r ? bare(r) : ''; if (!r) { r = { _new: 1, _r: [], created: at, deleted: '' }; B[k].rows.push(r); fresh.push([k, r]); } Object.assign(r, v, { updated: at }); if (!r._new) touched.set(r, k); log.push([at, what || (old ? 'تعديل' : 'إضافة'), T[k][0], r.id, sum(k, r) + ' (من صفحة اليوميات)', old, bare(r)]); return r; };
   const newId = p => p + '-' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 46656).toString(36).toUpperCase().padStart(3, '0');
   ops.forEach((o, i) => {
@@ -76,7 +77,8 @@ async function save(b) {
       const d = okDate(o.d), w = find('workers', o.w), l = Number(o.l); if (!d || !w || !(l === 0 || LEV[l])) return no('bad');
       const same = B.rates.rows.filter(r => r.date === d && r.workerId === w.id), r = same.find(x => !x.deleted) || same.find(x => x._new); if (!l) { live(same).forEach(x => put('rates', x, { deleted: at }, 'نقل للسلة')); return; }
       put('rates', r, { id: (r && r.id) || newId('R'), date: d, workerId: w.id, workerName: w.name, level: LEV[l], text: txt(o.m, 400), deleted: '' });
-    } else if (o.do === 'unpay') { const r = find('payments', o.id); if (!r) return no('none'); if (!r.deleted) put('payments', r, { deleted: at }, 'نقل للسلة'); }
+    } else if (o.do === 'unpunch') { const r = find('punch', o.id); if (!r) return no('none'); if (!r.deleted) put('punch', r, { deleted: at }, 'نقل للسلة'); }
+    else if (o.do === 'unpay') { const r = find('payments', o.id); if (!r) return no('none'); if (!r.deleted) put('payments', r, { deleted: at }, 'نقل للسلة'); }
     else if (o.do === 'worker') {
       const n = txt(o.n, 60), a = amt(o.g, 100000), r = find('workers', o.id); if (!/^W[A-Z0-9-]{3,26}$/.test(o.id || '') || !n || a == null || !STS.includes(o.s)) return no('bad');
       if (B.workers.rows.some(x => !x.deleted && x.id !== o.id && x.name === n)) return no('same');
@@ -177,5 +179,24 @@ async function cards(b) {
   const id = String(b.id || ''), o = { f: '', b: '' }; if (!WHO.test(id)) return { code: 400, err: 'bad' }; const l = await col(CARDS, 'A2:A2000');
   for (const s of ['f', 'b']) { const i = l.findIndex(r => r[0] === id + ':' + s); if (i >= 0) { const m = ((await col(CARDS, 'C' + (i + 2) + ':F' + (i + 2)))[0] || []).join(''); if (IMG.test(m)) o[s] = m; } } return o;
 }
-const DO = { load: async () => give(await book()), save, pics, pic, slip, slippdf: slipPdf, report, card, cards };
-module.exports = { open, openPdf, date, run: async b => { try { return Object.prototype.hasOwnProperty.call(DO, b.do) ? await DO[b.do](b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } } };
+// a man's own link (/h/<key>): he writes when he came and when he left, and sees nothing else. It never counts a day by itself: the owner confirms it on his screen
+async function hkey(b) {
+  const B = await book(), w = B.workers.rows.find(x => x.id === b.w && !x.deleted); if (!w) return { code: 400, err: 'bad' };
+  const l = await col(KEYS, 'A2:B300'), i = l.findIndex(r => r[1] === w.id); if (i >= 0 && KEY.test(l[i][0]) && !b.fresh) return { key: l[i][0] };
+  const key = newKey(), v = [key, w.id, w.name, now()]; if (i >= 0) await putRange(KEYS, 'A' + (i + 2) + ':D' + (i + 2), [v]); else await api('/values/' + encodeURIComponent(q(KEYS, 'A1')) + ':append?valueInputOption=RAW', { method: 'POST', body: JSON.stringify({ values: [v] }) }); return { key };
+}
+async function punch(b) {
+  if (!KEY.test(b.key || '')) return null; const l = (await col(KEYS, 'A2:B300')).find(r => r[0] === b.key); if (!l) return null;
+  const B = await book(), w = B.workers.rows.find(x => x.id === l[1] && !x.deleted); if (!w) return null; if (/متوقف/.test(w.status)) return { off: 1 };
+  const t = now(), d = t.slice(0, 10), hm = t.slice(11, 16), rows = live(B.punch.rows).filter(x => x.workerId === w.id), age = x => (Date.parse(t.replace(' ', 'T') + 'Z') - Date.parse(x.date + 'T' + x.tin + ':00Z')) / 36e5, by = (x, y) => x.date + x.tin < y.date + y.tin ? 1 : -1;
+  const sites = live(B.projects.rows).filter(p => !/منتهي|متوقف/.test(p.status)), line = r => { const a = r._r.slice(); while (a.length < B.punch.width) a.push(''); Object.keys(B.punch.at).forEach(c => { if (r[c] !== undefined) a[B.punch.at[c]] = r[c]; }); return a; };
+  let r = rows.filter(x => x.date === d || (!x.tout && age(x) < 18)).sort(by)[0]; // a night shift leaves after midnight
+  if (b.do === 'in' && !r) {
+    const p = sites.find(x => x.id === b.p); if (!p) return { code: 400 }; r = { _r: [], id: 'H-' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(2).toString('hex').toUpperCase(), date: d, workerId: w.id, workerName: w.name, projectId: p.id, projectName: p.name, tin: hm, tout: '', created: t, updated: t, deleted: '' };
+    await api('/values/' + encodeURIComponent(q(T.punch[0], 'A1')) + ':append?valueInputOption=RAW&insertDataOption=OVERWRITE', { method: 'POST', body: JSON.stringify({ values: [line(r)] }) });
+  } else if (b.do === 'out' && r && !r.tout) { Object.assign(r, { tout: hm, updated: t }); await putRange(T.punch[0], 'A' + r._n + ':' + L(B.punch.width - 1) + r._n, [line(r)]); }
+  const last = rows.sort(by)[0] || live(B.attendance.rows).filter(x => x.workerId === w.id).sort((x, y) => x.date < y.date ? 1 : -1)[0];
+  return { n: txt(w.name.replace(/\s*[0-9a-f]{8}-[0-9a-f-]{20,}$/, ''), 60), d, now: hm, i: r ? r.tin : '', o: r ? r.tout : '', at: r ? r.projectName : '', p: last ? last.projectId : '', sites: r ? [] : sites.map(p => ({ id: p.id, n: txt(p.name, 60) })) };
+}
+const DO = { hkey, load: async () => give(await book()), save, pics, pic, slip, slippdf: slipPdf, report, card, cards };
+module.exports = { punch, open, openPdf, date, run: async b => { try { return Object.prototype.hasOwnProperty.call(DO, b.do) ? await DO[b.do](b) : { code: 400, err: 'bad' }; } catch (e) { if (e.message === 'columns') return { code: 502, err: 'columns' }; if (/^days (403|404)/.test(e.message)) return { code: 502, err: 'share' }; throw e; } } };

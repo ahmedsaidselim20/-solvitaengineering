@@ -399,6 +399,10 @@ module.exports = async (req, res) => {
   if (!origin || (!OK_ORIGIN.test(origin) && !/^http:\/\/localhost(:\d+)?$/.test(origin))) return fail(403, 'origin');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
+  if (b && b.kind === 'punch') { // a man of the crew on his own link: when he came and left, nothing else in or out
+    res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip0 + '#h', 60)) return fail(429, 'busy');
+    try { const r = await require('./_days.js').punch({ key: String(b.key || ''), do: String(b.do || ''), p: String(b.p || '') }); return !r ? fail(404, 'none') : r.code ? fail(r.code, 'bad') : res.end(JSON.stringify(r)); } catch (e) { console.error('punch', e.message); return fail(502, 'book'); }
+  }
   if (b && b.kind === 'find') {
     res.setHeader('Cache-Control', 'no-store'); if (tooMany(ip + '#f', 10)) return fail(429, 'busy');
     try { return res.end(JSON.stringify({ hash: await orders.find(clip(b.no, 60), clip(b.phone, 30)) })); } catch (e) { console.error('find', e.message); return fail(502, 'find'); }

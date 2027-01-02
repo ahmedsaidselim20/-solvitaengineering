@@ -157,6 +157,7 @@
   "rewrites": [
     { "source": "/k/:id.pdf", "destination": "/api/invoice?slippdf=:id" },
     { "source": "/k/:id", "destination": "/go/k.html" },
+    { "source": "/h/:id", "destination": "/go/h.html" },
     { "source": "/t/:id", "destination": "/go/t.html" },
     { "source": "/ask", "destination": "/go/ask.html" },
     { "source": "/fix", "destination": "/go/fix.html" },

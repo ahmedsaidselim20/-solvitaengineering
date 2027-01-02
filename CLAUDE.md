@@ -287,7 +287,7 @@ photos from his Drive folder «صور منتجات سولفيتا الهندسي
 - He drops photos and films in the Drive folder «📣 للنشر على الفيس والسوشيال» (`15J04izzZzmSr0n3O6qWg3w6M1LmFov-t`, inside «لينك فيديو»); each becomes a row of the tab «النشر» (sheetId 90) in his PRIVATE sheet. He writes the text, chooses فيسبوك / انستجرام / تيك توك, and «نعم» in «انشر». Nothing goes out without that «نعم».
 - Workflow `social` (`tools/social.js`: fetch, logo, end card; files wait in the branch `media`, which does not deploy) → `kind:'social'` in `api/invoice.js` (proved by GitHub's signed token, `_guard.ok(token, 'social')`) → `api/_social.js` → Buffer (free plan: 3 channels). Key: «إعدادات خاصة» B10, expires 1 January 2028; never in chat, repo or the workflow.
 - Only pages named Solvita are ever used (his login also runs «Al-Saeed Technology»). A row goes out once: hidden column K is written BEFORE sending; to send again he makes a new row. TikTok gets the film WITHOUT the logo (its rules forbid programs to add one).
-- The logo on films (he wanted a professional one, same day): `tools/social/` (`logo.png`, `line.png`, `end-*.jpg`): our mark, SOLVITA in Cinzel, no box behind it, 2.2 s end card.
+- The logo on films (he wanted a professional one, same day): `tools/social/` (`logo.png`, `line.png`, `end-*.jpg`): our mark, SOLVITA in Cinzel, no box behind it, 2.2 s end card. Only the logo and the number 01032330331, no site address (Ahmed, 2027-01-02).
 - GitHub starts timers late: each run looks again every five minutes for most of an hour, and a post may wait some hours.
 
 ## Google Play app (started 2026-12-26)
